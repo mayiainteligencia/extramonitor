@@ -4,31 +4,35 @@ import { norm } from '../comun/texto';
 export interface SubSeccion { id: string; titulo: string }
 export type IconoSeccion = 'inicio' | 'plan' | 'flow' | 'check' | 'dinero' | 'grafica' | 'widgets';
 export interface Seccion { id: string; titulo: string; alias: string[]; icono: IconoSeccion; subsecciones: SubSeccion[] }
-/** Cualquier lugar al que se puede navegar: una sección ('flowchart') o una subsección ('flowchart:por-medio'). */
+/** Cualquier lugar al que se puede navegar: una sección ('crm') o una subsección ('crm:pipeline'). */
 export interface Destino { id: string; titulo: string; alias: string[] }
 
 const sub = (id: string, titulo: string): SubSeccion => ({ id, titulo });
 
 const S: Record<string, Seccion> = {
-  ejecutiva: { id: 'ejecutiva', titulo: 'Ejecutiva', alias: ['ceo', 'direccion', 'resumen'], icono: 'inicio',
-    subsecciones: [sub('resumen', 'Resumen'), sub('campanas-activas', 'Campañas activas'), sub('desviaciones', 'Desviaciones'), sub('aprobaciones-pendientes', 'Aprobaciones pendientes')] },
-  planeacion: { id: 'planeacion', titulo: 'Planeación', alias: ['mesa', 'brief', 'mix', 'medios', 'escenarios'], icono: 'plan',
-    subsecciones: [sub('brief', 'Brief'), sub('target-audiencia', 'Target & audiencia'), sub('mix-medios', 'Mix de medios'), sub('escenarios', 'Escenarios'), sub('alcance-frecuencia', 'Alcance & frecuencia')] },
-  flowchart: { id: 'flowchart', titulo: 'Flowchart', alias: ['flow', 'calendario', 'pauta'], icono: 'flow',
-    subsecciones: [sub('vista-anual', 'Vista anual'), sub('vista-mensual', 'Vista mensual'), sub('por-marca', 'Por marca'), sub('por-medio', 'Por medio'), sub('por-proveedor', 'Por proveedor')] },
-  aprobaciones: { id: 'aprobaciones', titulo: 'Aprobaciones', alias: ['aprobar', 'versiones'], icono: 'check',
-    subsecciones: [sub('pendientes', 'Pendientes'), sub('aprobadas', 'Aprobadas'), sub('rechazadas', 'Rechazadas'), sub('historial-versiones', 'Historial de versiones')] },
-  presupuesto: { id: 'presupuesto', titulo: 'Presupuesto', alias: ['budget', 'gasto', 'compromisos'], icono: 'dinero',
-    subsecciones: [sub('resumen', 'Resumen'), sub('por-medio', 'Por medio'), sub('por-marca', 'Por marca'), sub('por-trimestre', 'Por trimestre'), sub('compromisos', 'Compromisos')] },
-  resultados: { id: 'resultados', titulo: 'Resultados', alias: ['optimizacion', 'kpis'], icono: 'grafica',
-    subsecciones: [sub('dashboard', 'Dashboard'), sub('por-campana', 'Por campaña'), sub('por-canal', 'Por canal'), sub('kpis', 'KPIs'), sub('recomendaciones-ia', 'Recomendaciones IA')] },
+  ejecutiva: { id: 'ejecutiva', titulo: 'Ejecutiva', alias: ['direccion', 'resumen', 'inicio'], icono: 'inicio',
+    subsecciones: [sub('resumen', 'Resumen'), sub('indicadores-rectores', 'Indicadores rectores'), sub('alertas-gestion', 'Alertas de gestión'), sub('aprobaciones-pendientes', 'Aprobaciones pendientes')] },
+  crm: { id: 'crm', titulo: 'CRM', alias: ['prospectos', 'pipeline', 'ventas', 'cotizaciones'], icono: 'plan',
+    subsecciones: [sub('prospectos', 'Prospectos'), sub('empresas-contactos', 'Empresas y contactos'), sub('pipeline', 'Pipeline de oportunidades'), sub('cotizaciones', 'Cotizaciones y propuestas'), sub('actividades', 'Actividades y seguimiento')] },
+  contratos: { id: 'contratos', titulo: 'Contratos y programas', alias: ['contratos', 'planes', 'participantes', 'ficha de cliente'], icono: 'check',
+    subsecciones: [sub('contratos', 'Contratos'), sub('planes-vigencias', 'Planes y vigencias'), sub('programas-activos', 'Programas activos'), sub('participantes', 'Participantes'), sub('ficha-cliente', 'Ficha integral de cliente')] },
+  academica: { id: 'academica', titulo: 'Académica', alias: ['alumnos', 'grupos', 'instructores', 'sesiones', 'asistencia'], icono: 'grafica',
+    subsecciones: [sub('alumnos', 'Alumnos'), sub('grupos', 'Grupos'), sub('instructores', 'Instructores'), sub('sesiones', 'Sesiones'), sub('asistencia-evaluaciones', 'Asistencia y evaluaciones'), sub('avance', 'Avance')] },
+  finanzas: { id: 'finanzas', titulo: 'Finanzas', alias: ['facturacion', 'pagos', 'cartera', 'flujo', 'rentabilidad'], icono: 'dinero',
+    subsecciones: [sub('facturacion', 'Facturación'), sub('pagos', 'Pagos'), sub('cartera-vencida', 'Cartera vencida'), sub('flujo-previsto', 'Flujo previsto'), sub('rentabilidad', 'Rentabilidad por programa')] },
+  renovaciones: { id: 'renovaciones', titulo: 'Renovaciones', alias: ['vencimientos', 'calendario', 'historial'], icono: 'flow',
+    subsecciones: [sub('calendario-vencimientos', 'Calendario de vencimientos'), sub('proximos-programas', 'Próximos programas'), sub('seguimientos', 'Seguimientos'), sub('historial-relacion', 'Historial de relación')] },
+  b2b: { id: 'b2b', titulo: 'Inteligencia B2B', alias: ['sectores', 'cuentas objetivo', 'conversion'], icono: 'grafica',
+    subsecciones: [sub('sectores', 'Sectores'), sub('cuentas-objetivo', 'Cuentas objetivo'), sub('propuestas', 'Propuestas'), sub('conversion-b2b', 'Conversión B2B'), sub('resultados-programa', 'Resultados por programa')] },
   widgets: { id: 'widgets', titulo: 'Widgets', alias: ['galeria', 'graficas'], icono: 'widgets', subsecciones: [] },
 };
 
-// Mismas vistas por rol que el front actual (VISTAS_POR_ROL).
+/** Visibilidad de cada sección por rol, igual a la notación [Rol, Rol] del encargo. */
 export const SECCIONES_POR_ROL: Record<Rol, Seccion[]> = {
-  ceo: ['ejecutiva', 'flowchart', 'presupuesto', 'resultados', 'widgets'].map(k => S[k]),
-  planner: ['planeacion', 'flowchart', 'aprobaciones', 'presupuesto', 'widgets'].map(k => S[k]),
+  direccion: ['ejecutiva', 'crm', 'contratos', 'academica', 'finanzas', 'renovaciones', 'b2b', 'widgets'].map(k => S[k]),
+  comercial: ['crm', 'contratos', 'renovaciones', 'b2b', 'widgets'].map(k => S[k]),
+  academica: ['academica', 'widgets'].map(k => S[k]),
+  finanzas: ['finanzas', 'contratos', 'renovaciones', 'widgets'].map(k => S[k]),
 };
 
 /** Secciones + subsecciones aplanadas, para el buscador y el asistente. */

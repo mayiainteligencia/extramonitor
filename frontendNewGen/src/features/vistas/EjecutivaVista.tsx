@@ -1,68 +1,72 @@
-import { BadgeDollarSign, CheckSquare, Megaphone, Users } from 'lucide-react';
-import { cumplimientoPorMedio, totalCampana } from '../../application/planeacion/consultas';
+import { AlertTriangle, BadgeDollarSign, CheckSquare, FileWarning, Users } from 'lucide-react';
+import {
+  contratosSinPrograma, facturasSinConciliar, kpisAcademicos, kpisComerciales, kpisFinancieros, renovacionesProximas, seguimientosVencidos,
+} from '../../application/planeacion/consultas';
 import { fmt, fmtMXNCorto } from '../../domain/comun/formato';
-import { listaCampanasFlow, listaVersiones, mock, useOverrides } from '../../infrastructure/planeacion/store';
+import { LABEL_SEMAFORO } from '../../domain/planeacion/metricas';
+import { listaVersiones, mock, useOverrides } from '../../infrastructure/planeacion/store';
 import { BentoItem } from '../../ui/layouts/BentoGrid';
-import { BarChart, BarList, DonutChart } from '../../ui/charts/charts';
-import { Card, DataTable, KpiCard } from '../../ui/widgets';
+import { BarChart, DonutChart } from '../../ui/charts/charts';
+import { Card, DataTable, Etiqueta, KpiCard } from '../../ui/widgets';
 import { InsightsCard } from './compartido/InsightsCard';
 import { Kpis, OrigenTag, signo, type VistaProps } from './compartido/util';
 
 export function EjecutivaVista({ subId, rol }: VistaProps) {
   const o = useOverrides();
-  const marcas = mock.marcas;
-  const total = marcas.reduce((s, m) => s + m.presupuesto, 0);
-  const campanas = listaCampanasFlow();
+  const com = kpisComerciales(o);
+  const fin = kpisFinancieros(o);
+  const aca = kpisAcademicos();
   const pendientes = listaVersiones(o).filter(v => v.estado === 'pendiente');
 
-  if (subId === 'campanas-activas') return (
+  if (subId === 'indicadores-rectores') return (
     <>
       <Kpis items={[
-        { etiqueta: 'Campañas activas', valor: fmt(campanas.length), icono: <Megaphone size={20} /> },
-        { etiqueta: 'Inversión del Flow', valor: fmtMXNCorto(campanas.reduce((s, c) => s + totalCampana(c), 0)), icono: <BadgeDollarSign size={20} /> },
-        { etiqueta: 'Medios distintos', valor: fmt(new Set(campanas.flatMap(c => c.medios.map(m => m.medio))).size) },
-        { etiqueta: 'Categorías', valor: fmt(new Set(campanas.map(c => c.categoria ?? 'Sin categoría')).size) },
+        { etiqueta: 'Tasa de conversión', valor: `${com.tasaConversion.toFixed(1)}%`, icono: <Users size={20} /> },
+        { etiqueta: 'Asistencia promedio', valor: `${aca.asistenciaProm.toFixed(0)}%` },
+        { etiqueta: 'Cobranza realizada', valor: fmtMXNCorto(fin.cobranzaRealizada), sub: `de ${fmtMXNCorto(fin.cobranzaProgramada)}` },
+        { etiqueta: 'Cartera vencida', valor: fmtMXNCorto(fin.carteraVencida), icono: <AlertTriangle size={20} /> },
       ]} />
       <BentoItem size="lg">
-        <Card titulo="Inversión por campaña">
-          <BarChart data={campanas.map(c => ({ label: c.campana, valores: [totalCampana(c)] }))} formato={fmtMXNCorto} />
+        <Card titulo="Ventas por modelo de negocio">
+          <BarChart data={[
+            { label: 'B2B', valores: [com.ventasB2B] }, { label: 'B2C', valores: [com.ventasB2C] }, { label: 'B2B2C', valores: [com.ventasB2B2C] },
+          ]} formato={fmtMXNCorto} />
         </Card>
       </BentoItem>
       <BentoItem size="lg">
-        <Card titulo="Campañas activas (jerarquía del Flow)" flush>
-          <DataTable keyOf={c => c.id} filas={campanas} columnas={[
-            { titulo: 'Categoría', render: c => c.categoria ?? '—' },
-            { titulo: 'Campaña', render: c => <b>{c.campana}</b> },
-            { titulo: 'Medios', derecha: true, render: c => fmt(c.medios.length) },
-            { titulo: 'Inversión', derecha: true, render: c => fmtMXNCorto(totalCampana(c)) },
+        <Card titulo="Contratos activos" flush>
+          <DataTable keyOf={c => c.id} filas={mock.contratos} columnas={[
+            { titulo: 'Cliente', render: c => <b>{mock.clientes.find(x => x.id === c.clienteId)?.nombre ?? c.clienteId}</b> },
+            { titulo: 'Modelo', render: c => c.modelo },
+            { titulo: 'Estatus', render: c => <Etiqueta tono={c.estatus === 'Vigente' ? 'ok' : c.estatus === 'Vencido' ? 'alerta' : 'pend'}>{c.estatus}</Etiqueta> },
+            { titulo: 'Valor', derecha: true, render: c => fmtMXNCorto(c.valorTotal) },
           ]} />
         </Card>
       </BentoItem>
     </>
   );
 
-  if (subId === 'desviaciones') {
-    const d = mock.simulado.desviaciones;
-    const pl = d.reduce((s, x) => s + x.planeado, 0), re = d.reduce((s, x) => s + x.real, 0);
+  if (subId === 'alertas-gestion') {
+    const vencidos = seguimientosVencidos(o);
+    const sinPrograma = contratosSinPrograma();
+    const renov = renovacionesProximas().filter(r => r.semaforo !== 'verde');
+    const sinConciliar = facturasSinConciliar(o);
     return (
       <>
         <Kpis items={[
-          { etiqueta: 'Planeado', valor: fmtMXNCorto(pl) }, { etiqueta: 'Real', valor: fmtMXNCorto(re), sub: 'simulado' },
-          { etiqueta: 'Desviación global', valor: `${signo(re - pl)}${pl ? (((re - pl) / pl) * 100).toFixed(1) : 0}%` },
-          { etiqueta: 'Campañas bajo plan', valor: `${d.filter(x => x.delta_pct < 0).length}/${d.length}` },
+          { etiqueta: 'Seguimientos vencidos', valor: fmt(vencidos.length), icono: <AlertTriangle size={20} /> },
+          { etiqueta: 'Contratos sin programa', valor: fmt(sinPrograma.length) },
+          { etiqueta: 'Planes próximos a vencer', valor: fmt(renov.length) },
+          { etiqueta: 'Facturas sin conciliar', valor: fmt(sinConciliar.length), icono: <FileWarning size={20} /> },
         ]} />
-        <BentoItem size="lg">
-          <Card titulo="Planeado vs. real por campaña" derecha={<OrigenTag origen="simulado" />}>
-            <BarChart series={['Planeado', 'Real']} formato={fmtMXNCorto} data={d.map(x => ({ label: x.campana, valores: [x.planeado, x.real] }))} />
-          </Card>
-        </BentoItem>
-        <BentoItem size="lg">
-          <Card titulo="Desviaciones" flush>
-            <DataTable keyOf={x => x.campana} filas={d} columnas={[
-              { titulo: 'Campaña', render: x => <b>{x.campana}</b> },
-              { titulo: 'Planeado', derecha: true, render: x => fmtMXNCorto(x.planeado) },
-              { titulo: 'Real', derecha: true, render: x => fmtMXNCorto(x.real) },
-              { titulo: 'Desv.', derecha: true, render: x => <b style={{ color: x.delta_pct < 0 ? 'var(--accent)' : 'var(--text)' }}>{signo(x.delta_pct)}{x.delta_pct}%</b> },
+        <BentoItem size="full">
+          <Card titulo="Renovaciones que requieren atención" flush>
+            <DataTable keyOf={r => r.id} vacio="No hay renovaciones en riesgo." filas={renov} columnas={[
+              { titulo: 'Cliente', render: r => <b>{mock.clientes.find(c => c.id === r.clienteId)?.nombre ?? r.clienteId}</b> },
+              { titulo: 'Vence', render: r => r.fechaVencimiento },
+              { titulo: 'Días', derecha: true, render: r => fmt(r.dias) },
+              { titulo: 'Semáforo', render: r => <Etiqueta tono={r.semaforo === 'rojo' ? 'alerta' : 'pend'}>{LABEL_SEMAFORO[r.semaforo]}</Etiqueta> },
+              { titulo: 'Responsable', render: r => r.responsable },
             ]} />
           </Card>
         </BentoItem>
@@ -80,7 +84,7 @@ export function EjecutivaVista({ subId, rol }: VistaProps) {
     ]} />
     <BentoItem size="full">
       <Card titulo="Aprobaciones pendientes — de mayor a menor monto" flush>
-        <DataTable keyOf={v => v.id} vacio="No hay versiones pendientes." filas={[...pendientes].sort((a, b) => Math.abs(b.delta_inversion ?? 0) - Math.abs(a.delta_inversion ?? 0))} columnas={[
+        <DataTable keyOf={v => v.id} vacio="No hay propuestas pendientes." filas={[...pendientes].sort((a, b) => Math.abs(b.delta_inversion ?? 0) - Math.abs(a.delta_inversion ?? 0))} columnas={[
           { titulo: 'Etiqueta', render: v => <b>{v.etiqueta}</b> },
           { titulo: 'Motivo', render: v => v.motivo },
           { titulo: 'Autor', render: v => v.autor },
@@ -93,30 +97,26 @@ export function EjecutivaVista({ subId, rol }: VistaProps) {
   );
 
   // resumen
-  const medios = cumplimientoPorMedio().sort((a, b) => a.cprpReal - b.cprpReal);
   return (
     <>
-      <BentoItem size="kpi"><KpiCard etiqueta="Inversión gestionada" valor={fmtMXNCorto(total)} icono={<BadgeDollarSign size={20} />} /></BentoItem>
-      <BentoItem size="kpi"><KpiCard etiqueta="Cuentas" valor={fmt(marcas.length)} sub={`${marcas.filter(m => m.origen === 'real').length} reales`} icono={<Users size={20} />} /></BentoItem>
-      <BentoItem size="kpi"><KpiCard etiqueta="Campañas del Flow" valor={fmt(campanas.length)} icono={<Megaphone size={20} />} /></BentoItem>
-      <BentoItem size="kpi"><KpiCard etiqueta="Versiones pendientes" valor={fmt(pendientes.length)} icono={<CheckSquare size={20} />} /></BentoItem>
+      <BentoItem size="kpi"><KpiCard etiqueta="Ventas contratadas" valor={fmtMXNCorto(com.ventasB2B + com.ventasB2C + com.ventasB2B2C)} icono={<BadgeDollarSign size={20} />} /></BentoItem>
+      <BentoItem size="kpi"><KpiCard etiqueta="Clientes" valor={fmt(mock.clientes.filter(c => c.estatus === 'Activo').length)} sub={`${fmt(mock.clientes.length)} en total`} icono={<Users size={20} />} /></BentoItem>
+      <BentoItem size="kpi"><KpiCard etiqueta="Contratos vigentes" valor={fmt(mock.contratos.filter(c => c.estatus === 'Vigente').length)} /></BentoItem>
+      <BentoItem size="kpi"><KpiCard etiqueta="Propuestas pendientes" valor={fmt(pendientes.length)} icono={<CheckSquare size={20} />} /></BentoItem>
       <BentoItem size="lg">
-        <Card titulo="Inversión por marca"><DonutChart datos={marcas.map(m => ({ nombre: m.nombre, valor: m.presupuesto }))} formato={fmtMXNCorto} /></Card>
+        <Card titulo="Ventas por modelo"><DonutChart datos={[
+          { nombre: 'B2B', valor: com.ventasB2B }, { nombre: 'B2C', valor: com.ventasB2C }, { nombre: 'B2B2C', valor: com.ventasB2B2C },
+        ]} formato={fmtMXNCorto} /></Card>
       </BentoItem>
       <BentoItem size="lg"><InsightsCard rol={rol} /></BentoItem>
       <BentoItem size="lg">
-        <Card titulo="Presupuesto aprobado por marca" flush>
-          <DataTable keyOf={m => m.id} filas={marcas} columnas={[
-            { titulo: 'Marca', render: m => <b>{m.nombre}</b> },
-            { titulo: 'Origen', render: m => <OrigenTag origen={m.origen} /> },
-            { titulo: 'Presupuesto', derecha: true, render: m => fmtMXNCorto(m.presupuesto) },
-            { titulo: '%', derecha: true, render: m => `${((m.presupuesto / total) * 100).toFixed(1)}%` },
+        <Card titulo="Clientes activos" flush>
+          <DataTable keyOf={c => c.id} filas={mock.clientes} columnas={[
+            { titulo: 'Cliente', render: c => <b>{c.nombre}</b> },
+            { titulo: 'Modelo', render: c => c.modelo },
+            { titulo: 'Origen', render: c => <OrigenTag origen={c.origen} /> },
+            { titulo: 'Estatus', render: c => <Etiqueta tono={c.estatus === 'Activo' ? 'ok' : 'pend'}>{c.estatus}</Etiqueta> },
           ]} />
-        </Card>
-      </BentoItem>
-      <BentoItem size="lg">
-        <Card titulo="Medios por eficiencia (CPRP real, menor es mejor)">
-          <BarList destacar={0} items={medios.map(m => ({ label: m.medio, valor: m.cprpReal, texto: `${fmtMXNCorto(m.cprpReal)} · ${m.cumplimiento.toFixed(0)}%` }))} />
         </Card>
       </BentoItem>
     </>

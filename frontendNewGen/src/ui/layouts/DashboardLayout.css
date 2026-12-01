@@ -15,7 +15,7 @@
   background: transparent; color: inherit; text-align: left; font-size: 14px; border-radius: var(--radius-pill) 0 0 var(--radius-pill);
   position: relative; transition: background .15s;
 }
-.dash__item:hover { background: rgba(255, 255, 255, 0.12); }
+.dash__item:hover { background: rgba(11, 61, 145, 0.08); }
 .dash__item.is-active { background: var(--bg); color: var(--sidebar-active-text); font-weight: 600; }
 /* esquinas cóncavas que unen el ítem activo con el fondo de la página */
 .dash__item.is-active::before, .dash__item.is-active::after { content: ''; position: absolute; right: 0; width: 20px; height: 20px; pointer-events: none; }

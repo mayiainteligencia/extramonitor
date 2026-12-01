@@ -1,7 +1,7 @@
 import type { AuthRepository, Rol, Sesion } from '../../domain/auth/types';
 import { ROLES } from '../../domain/auth/types';
 
-const KEY = 'havasdata:sesion';
+const KEY = 'englishup:sesion';
 
 const leer = (): Sesion | null => {
   try {
@@ -13,12 +13,13 @@ const guardar = (s: Sesion) => { try { localStorage.setItem(KEY, JSON.stringify(
 
 let actual = leer();
 
-// ponytail: usuarios mock hardcodeados; ceo@mayi.com tal cual lo pidieron, se acepta también ceo@mayia.com.
-const PASSWORD = '123456martin';
+// ponytail: usuarios mock hardcodeados, uno por rol — swap a backend real cuando exista.
+const PASSWORD = '123456';
 const USUARIOS: Record<string, Rol> = {
-  'planner@mayia.com': 'planner',
-  'ceo@mayi.com': 'ceo',
-  'ceo@mayia.com': 'ceo',
+  'direccion@englishup.mx': 'direccion',
+  'comercial@englishup.mx': 'comercial',
+  'academica@englishup.mx': 'academica',
+  'finanzas@englishup.mx': 'finanzas',
 };
 
 export const authLocal: AuthRepository = {

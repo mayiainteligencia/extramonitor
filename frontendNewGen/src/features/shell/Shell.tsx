@@ -67,7 +67,7 @@ export function Shell({ sesion, onSalir }: Props) {
           <BentoItem size="md">
             <HeroCard
               acento={acento}
-              titulo="MAYIA · tu asesor de campaña"
+              titulo="MAYIA · tu asesor"
               subtitulo={<>Pulsa y pregunta por voz · di <strong>«MAYIA»</strong> para enviar</>}
               onClick={() => setMayiaAbierta(true)}
             />
