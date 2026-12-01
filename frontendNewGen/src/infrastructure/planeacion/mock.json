@@ -1,156 +1,98 @@
 {
-  "meta": { "generado_en": "2026-11-30", "fuentes": ["mock English Up by CAE — demo, sin datos reales"] },
-  "empresas": [
-    { "id": "E1", "nombre": "Corporativo Textil de Celaya", "sector": "Manufactura", "tamano": "201+", "ciudad": "Celaya", "modelo": "B2B", "origen": "simulado" },
-    { "id": "E2", "nombre": "Grupo Agroindustrial Bajío", "sector": "Agroindustria", "tamano": "51-200", "ciudad": "Celaya", "modelo": "B2B", "origen": "simulado" },
-    { "id": "E3", "nombre": "Hospital San Rafael", "sector": "Salud", "tamano": "201+", "ciudad": "Celaya", "modelo": "B2B2C", "origen": "simulado" },
-    { "id": "E4", "nombre": "Automotriz Dynamics Guanajuato", "sector": "Automotriz", "tamano": "201+", "ciudad": "Celaya", "modelo": "B2B", "origen": "simulado" },
-    { "id": "E5", "nombre": "Despacho Contable Ríos & Asociados", "sector": "Servicios profesionales", "tamano": "1-50", "ciudad": "Celaya", "modelo": "B2B", "origen": "simulado" },
-    { "id": "E6", "nombre": "Colegio Bilingüe Horizonte", "sector": "Educación", "tamano": "51-200", "ciudad": "Celaya", "modelo": "B2B2C", "origen": "simulado" }
+  "meta": { "generado_en": "2026-12-01", "fuentes": ["mock Bisa's Turismo Inteligente — demo, sin datos reales"] },
+  "clientes": [
+    { "id": "C1", "nombre": "Familia Rodríguez Mendoza", "segmento": "Familias", "estatus": "Activo", "fechaAlta": "2024-03-10", "origen": "simulado" },
+    { "id": "C2", "nombre": "Laura y Fernando Castillo", "segmento": "Parejas", "estatus": "Activo", "fechaAlta": "2023-11-02", "origen": "simulado" },
+    { "id": "C3", "nombre": "Grupo Senderos de León A.C.", "segmento": "Grupos", "estatus": "Activo", "fechaAlta": "2022-06-15", "origen": "simulado" },
+    { "id": "C4", "nombre": "Corporativo Minerales del Bajío", "segmento": "Empresas", "estatus": "Activo", "fechaAlta": "2021-09-01", "origen": "simulado" },
+    { "id": "C5", "nombre": "Patricia Luna", "segmento": "Clientes recurrentes", "estatus": "Activo", "fechaAlta": "2020-01-20", "origen": "simulado" },
+    { "id": "C6", "nombre": "Jorge Villaseñor", "segmento": "Viajeros con requerimientos particulares", "estatus": "Inactivo", "fechaAlta": "2023-05-18", "origen": "simulado" }
   ],
   "contactos": [
-    { "nombre": "Rodrigo Elizondo", "puesto": "Gerente de RH", "telefono": "461 123 4567", "email": "relizondo@textilcelaya.mx", "empresaId": "E1" },
-    { "nombre": "Mariana Suárez", "puesto": "Directora de Capital Humano", "telefono": "461 234 5678", "email": "msuarez@agrobajio.mx", "empresaId": "E2" },
-    { "nombre": "Dr. Alejandro Nava", "puesto": "Subdirector Médico", "telefono": "461 345 6789", "email": "anava@hospitalsanrafael.mx", "empresaId": "E3" },
-    { "nombre": "Claudia Reyes", "puesto": "Gerente de Capacitación", "telefono": "461 456 7890", "email": "creyes@dynamicsgto.mx", "empresaId": "E4" },
-    { "nombre": "Lic. Ríos", "puesto": "Socio Director", "telefono": "461 567 8901", "email": "rios@riosasociados.mx", "empresaId": "E5" },
-    { "nombre": "Patricia Gómez", "puesto": "Directora Académica", "telefono": "461 678 9012", "email": "pgomez@colegiohorizonte.mx", "empresaId": "E6" },
-    { "nombre": "Ing. Salgado", "puesto": "Gerente de Planta", "telefono": "461 789 0123", "email": "salgado@textilcelaya.mx", "empresaId": "E1" },
-    { "nombre": "Ing. Torres", "puesto": "Jefe de Producción", "telefono": "461 890 1234", "email": "torres@dynamicsgto.mx", "empresaId": "E4" }
+    { "nombre": "Ana Rodríguez", "telefono": "477 123 4567", "email": "ana.rodriguez@gmail.com", "clienteId": "C1" },
+    { "nombre": "Fernando Castillo", "telefono": "477 234 5678", "email": "fernando.castillo@gmail.com", "clienteId": "C2" },
+    { "nombre": "Lic. Rebeca Soto", "telefono": "477 345 6789", "email": "rsoto@senderosleon.org", "clienteId": "C3" },
+    { "nombre": "Ing. Patricio Elizondo", "telefono": "477 456 7890", "email": "pelizondo@mineralesbajio.mx", "clienteId": "C4" },
+    { "nombre": "Patricia Luna", "telefono": "477 567 8901", "email": "patricia.luna@hotmail.com", "clienteId": "C5" },
+    { "nombre": "Jorge Villaseñor", "telefono": "477 678 9012", "email": "jorge.villasenor@outlook.com", "clienteId": "C6" }
+  ],
+  "preferencias": [
+    { "clienteId": "C1", "tipoViaje": "Familiar / Playa", "presupuestoAprox": 85000, "destinosInteres": ["Cancún", "Puerto Vallarta"], "notas": "Viajan con 2 niños pequeños, buscan hotel con kids club." },
+    { "clienteId": "C2", "tipoViaje": "Luna de miel / Lujo", "presupuestoAprox": 120000, "destinosInteres": ["Riviera Maya", "Santorini"], "notas": "Prefieren privacidad, buscan experiencias gastronómicas." },
+    { "clienteId": "C3", "tipoViaje": "Grupo / Cultural", "presupuestoAprox": 450000, "destinosInteres": ["Perú", "Guatemala"], "notas": "Grupo de 22 personas, requieren guía bilingüe." },
+    { "clienteId": "C4", "tipoViaje": "Negocios / Convención", "presupuestoAprox": 300000, "destinosInteres": ["Cancún", "Ciudad de México"], "notas": "Convención anual de ventas, 35 asistentes." },
+    { "clienteId": "C5", "tipoViaje": "Aventura / Naturaleza", "presupuestoAprox": 60000, "destinosInteres": ["Costa Rica", "Oaxaca"], "notas": "Cliente frecuente, siempre pide upgrade de habitación." },
+    { "clienteId": "C6", "tipoViaje": "Requerimientos particulares", "presupuestoAprox": 95000, "destinosInteres": ["Europa"], "notas": "Movilidad reducida, necesita transporte adaptado." }
+  ],
+  "canales": [
+    { "nombre": "Referido", "prospectosGenerados": 4, "costoTotal": 0 },
+    { "nombre": "Redes sociales", "prospectosGenerados": 6, "costoTotal": 18000 },
+    { "nombre": "Google Ads", "prospectosGenerados": 7, "costoTotal": 32000 },
+    { "nombre": "Web", "prospectosGenerados": 3, "costoTotal": 4000 },
+    { "nombre": "Evento", "prospectosGenerados": 2, "costoTotal": 25000 }
+  ],
+  "campanas": [
+    { "id": "CAM1", "nombre": "Verano Playa 2026", "canal": "Google Ads", "inversion": 32000, "prospectosGenerados": 7, "fechaInicio": "2026-05-01", "fechaFin": "2026-08-31" },
+    { "id": "CAM2", "nombre": "Grupos Fin de Año", "canal": "Redes sociales", "inversion": 18000, "prospectosGenerados": 6, "fechaInicio": "2026-09-01", "fechaFin": "2026-12-15" }
   ],
   "prospectos": [
-    { "id": "P1", "nombre": "Automotriz Dynamics Guanajuato", "empresaId": "E4", "canal": "Referido", "etapa": "Propuesta", "valorEstimado": 180000, "responsable": "Diego (Comercial)", "fechaAlta": "2026-10-05", "modelo": "B2B", "origen": "simulado" },
-    { "id": "P2", "nombre": "Grupo Agroindustrial Bajío — ampliación", "empresaId": "E2", "canal": "Evento", "etapa": "Diagnóstico", "valorEstimado": 95000, "responsable": "Diego (Comercial)", "fechaAlta": "2026-10-20", "modelo": "B2B", "origen": "simulado" },
-    { "id": "P3", "nombre": "Hospital San Rafael — ampliación a 2 grupos", "empresaId": "E3", "canal": "Web", "etapa": "Calificación", "valorEstimado": 220000, "responsable": "Fernanda (Dirección)", "fechaAlta": "2026-09-12", "modelo": "B2B2C", "origen": "simulado" },
-    { "id": "P4", "nombre": "Colegio Bilingüe Horizonte — renovación", "empresaId": "E6", "canal": "Referido", "etapa": "Contratación", "valorEstimado": 150000, "responsable": "Diego (Comercial)", "fechaAlta": "2026-10-28", "modelo": "B2B2C", "origen": "simulado" },
-    { "id": "P5", "nombre": "Laura Jiménez", "empresaId": null, "canal": "Web", "etapa": "Captación", "valorEstimado": 18000, "responsable": "Diego (Comercial)", "fechaAlta": "2026-11-20", "modelo": "B2C", "origen": "simulado" },
-    { "id": "P6", "nombre": "Despacho Contable Ríos & Asociados", "empresaId": "E5", "canal": "Llamada fría", "etapa": "Propuesta", "valorEstimado": 60000, "responsable": "Diego (Comercial)", "fechaAlta": "2026-11-02", "modelo": "B2B", "origen": "simulado" },
-    { "id": "P7", "nombre": "Jorge Nava", "empresaId": null, "canal": "Referido", "etapa": "Calificación", "valorEstimado": 15000, "responsable": "Diego (Comercial)", "fechaAlta": "2026-11-18", "modelo": "B2C", "origen": "simulado" },
-    { "id": "P8", "nombre": "Corporativo Textil de Celaya — planta 2", "empresaId": "E1", "canal": "Evento", "etapa": "Captación", "valorEstimado": 130000, "responsable": "Diego (Comercial)", "fechaAlta": "2026-11-25", "modelo": "B2B", "origen": "simulado" }
+    { "id": "P1", "nombre": "Familia Ortiz Navarro", "segmento": "Familias", "canal": "Referido", "campanaId": null, "etapa": "Propuesta", "valorEstimado": 78000, "responsable": "Diego (Asesor comercial)", "fechaAlta": "2026-11-05", "origen": "simulado" },
+    { "id": "P2", "nombre": "Grupo Valle Dorado", "segmento": "Grupos", "canal": "Redes sociales", "campanaId": "CAM2", "etapa": "Diseño del viaje", "valorEstimado": 260000, "responsable": "Diego (Asesor comercial)", "fechaAlta": "2026-10-15", "origen": "simulado" },
+    { "id": "P3", "nombre": "Despacho Jurídico Soto y Asociados", "segmento": "Empresas", "canal": "Referido", "campanaId": null, "etapa": "Identificación de necesidades", "valorEstimado": 180000, "responsable": "Diego (Asesor comercial)", "fechaAlta": "2026-11-10", "origen": "simulado" },
+    { "id": "P4", "nombre": "Karina y Esteban Ríos", "segmento": "Parejas", "canal": "Google Ads", "campanaId": "CAM1", "etapa": "Seguimiento", "valorEstimado": 95000, "responsable": "Diego (Asesor comercial)", "fechaAlta": "2026-10-28", "origen": "simulado" },
+    { "id": "P5", "nombre": "Mónica Treviño", "segmento": "Viajeros con requerimientos particulares", "canal": "Web", "campanaId": null, "etapa": "Contacto", "valorEstimado": 68000, "responsable": "Diego (Asesor comercial)", "fechaAlta": "2026-11-20", "origen": "simulado" },
+    { "id": "P6", "nombre": "Colegio Loyola — viaje de generación", "segmento": "Grupos", "canal": "Evento", "campanaId": "CAM2", "etapa": "Atracción", "valorEstimado": 320000, "responsable": "Diego (Asesor comercial)", "fechaAlta": "2026-11-25", "origen": "simulado" },
+    { "id": "P7", "nombre": "Familia Guzmán Peña", "segmento": "Familias", "canal": "Referido", "campanaId": null, "etapa": "Confirmación", "valorEstimado": 82000, "responsable": "Diego (Asesor comercial)", "fechaAlta": "2026-10-01", "origen": "simulado" },
+    { "id": "P8", "nombre": "Grupo Constructora del Bajío", "segmento": "Empresas", "canal": "Google Ads", "campanaId": "CAM1", "etapa": "Propuesta", "valorEstimado": 210000, "responsable": "Diego (Asesor comercial)", "fechaAlta": "2026-11-12", "origen": "simulado" }
   ],
-  "clientes": [
-    { "id": "C1", "nombre": "Corporativo Textil de Celaya", "empresaId": "E1", "modelo": "B2B", "estatus": "Activo", "fechaAlta": "2023-02-01", "origen": "simulado" },
-    { "id": "C2", "nombre": "Grupo Agroindustrial Bajío", "empresaId": "E2", "modelo": "B2B", "estatus": "Activo", "fechaAlta": "2022-08-15", "origen": "simulado" },
-    { "id": "C3", "nombre": "Hospital San Rafael", "empresaId": "E3", "modelo": "B2B2C", "estatus": "Activo", "fechaAlta": "2021-05-10", "origen": "simulado" },
-    { "id": "C4", "nombre": "Despacho Contable Ríos & Asociados", "empresaId": "E5", "modelo": "B2B", "estatus": "Activo", "fechaAlta": "2024-01-20", "origen": "simulado" },
-    { "id": "C5", "nombre": "Laura Jiménez", "empresaId": null, "modelo": "B2C", "estatus": "Activo", "fechaAlta": "2026-09-15", "origen": "simulado" },
-    { "id": "C6", "nombre": "Colegio Bilingüe Horizonte", "empresaId": "E6", "modelo": "B2B2C", "estatus": "Inactivo", "fechaAlta": "2020-09-01", "origen": "simulado" }
+  "resultados": [
+    { "id": "RES1", "prospectoId": "P7", "tipo": "Venta", "motivo": null, "satisfaccion": 5, "fecha": "2026-10-20" },
+    { "id": "RES2", "prospectoId": "P9", "tipo": "Pérdida", "motivo": "Presupuesto fuera de alcance", "satisfaccion": null, "fecha": "2026-09-15" },
+    { "id": "RES3", "prospectoId": "P10", "tipo": "Pérdida", "motivo": "Eligió otra agencia", "satisfaccion": null, "fecha": "2026-08-30" },
+    { "id": "RES4", "prospectoId": "P13", "tipo": "Venta", "motivo": null, "satisfaccion": 4, "fecha": "2026-07-01" },
+    { "id": "RES5", "prospectoId": "P11", "tipo": "Pérdida", "motivo": "No respondió seguimiento", "satisfaccion": null, "fecha": "2026-11-01" },
+    { "id": "RES6", "prospectoId": "P12", "tipo": "Venta", "motivo": null, "satisfaccion": 5, "fecha": "2026-06-10" }
   ],
-  "programas": [
-    { "id": "PR1", "nombre": "Inglés Corporativo Intermedio", "nivel": "B1", "modalidad": "Híbrido", "duracionSemanas": 24, "costoVariablePorAlumno": 1800 },
-    { "id": "PR2", "nombre": "Inglés para Manufactura y Seguridad", "nivel": "A2", "modalidad": "Presencial", "duracionSemanas": 20, "costoVariablePorAlumno": 1500 },
-    { "id": "PR3", "nombre": "Inglés Médico y Atención al Paciente", "nivel": "B2", "modalidad": "Online", "duracionSemanas": 16, "costoVariablePorAlumno": 2000 },
-    { "id": "PR4", "nombre": "Inglés para Niños y Adolescentes", "nivel": "A1-A2", "modalidad": "Presencial", "duracionSemanas": 36, "costoVariablePorAlumno": 1200 },
-    { "id": "PR5", "nombre": "Inglés de Negocios Avanzado", "nivel": "C1", "modalidad": "Online", "duracionSemanas": 12, "costoVariablePorAlumno": 2400 }
+  "reservas": [
+    { "id": "R1", "clienteId": "C1", "segmento": "Familias", "destinos": ["Cancún"], "fechaSalida": "2026-12-20", "fechaRegreso": "2026-12-27", "valorTotal": 82000, "ingresoNeto": 9800, "anticipoPagado": 40000, "estatus": "Confirmada", "origen": "simulado" },
+    { "id": "R2", "clienteId": "C2", "segmento": "Parejas", "destinos": ["Riviera Maya"], "fechaSalida": "2026-12-10", "fechaRegreso": "2026-12-17", "valorTotal": 118000, "ingresoNeto": 16500, "anticipoPagado": 118000, "estatus": "Confirmada", "origen": "simulado" },
+    { "id": "R3", "clienteId": "C3", "segmento": "Grupos", "destinos": ["Perú"], "fechaSalida": "2027-01-15", "fechaRegreso": "2027-01-25", "valorTotal": 420000, "ingresoNeto": 46000, "anticipoPagado": 150000, "estatus": "Por confirmar", "origen": "simulado" },
+    { "id": "R4", "clienteId": "C4", "segmento": "Empresas", "destinos": ["Cancún"], "fechaSalida": "2027-02-05", "fechaRegreso": "2027-02-08", "valorTotal": 295000, "ingresoNeto": 29500, "anticipoPagado": 100000, "estatus": "Por confirmar", "origen": "simulado" },
+    { "id": "R5", "clienteId": "C5", "segmento": "Clientes recurrentes", "destinos": ["Costa Rica"], "fechaSalida": "2026-12-05", "fechaRegreso": "2026-12-12", "valorTotal": 58000, "ingresoNeto": 8700, "anticipoPagado": 58000, "estatus": "Confirmada", "origen": "simulado" },
+    { "id": "R6", "clienteId": "C6", "segmento": "Viajeros con requerimientos particulares", "destinos": ["España", "Portugal"], "fechaSalida": "2026-09-01", "fechaRegreso": "2026-09-15", "valorTotal": 92000, "ingresoNeto": 12000, "anticipoPagado": 92000, "estatus": "Completada", "origen": "simulado" },
+    { "id": "R7", "clienteId": "C1", "segmento": "Familias", "destinos": ["Puerto Vallarta"], "fechaSalida": "2025-07-10", "fechaRegreso": "2025-07-17", "valorTotal": 75000, "ingresoNeto": 9000, "anticipoPagado": 75000, "estatus": "Completada", "origen": "simulado" }
   ],
-  "planes": [
-    { "id": "PL1", "nombre": "Plan Semestral 48h", "horas": 48, "precio": 9600, "vigenciaMeses": 6 },
-    { "id": "PL2", "nombre": "Plan Anual 96h", "horas": 96, "precio": 17280, "vigenciaMeses": 12 },
-    { "id": "PL3", "nombre": "Plan Intensivo 24h", "horas": 24, "precio": 6000, "vigenciaMeses": 3 },
-    { "id": "PL4", "nombre": "Plan Corporativo Multigrupo 120h", "horas": 120, "precio": 21600, "vigenciaMeses": 12 }
+  "proveedores": [
+    { "id": "PV1", "nombre": "Hotel Riu Cancún", "tipo": "Hospedaje", "ciudad": "Cancún", "calificacion": 4.5 },
+    { "id": "PV2", "nombre": "Aerolíneas Bajío Travel", "tipo": "Transporte", "ciudad": "León", "calificacion": 4.0 },
+    { "id": "PV3", "nombre": "Tours Mayas Explorer", "tipo": "Tour", "ciudad": "Cancún", "calificacion": 4.7 },
+    { "id": "PV4", "nombre": "Seguros Viaje Seguro", "tipo": "Seguro", "ciudad": "León", "calificacion": 4.2 },
+    { "id": "PV5", "nombre": "Transportes Perú Andino", "tipo": "Transporte", "ciudad": "Lima", "calificacion": 4.3 }
   ],
-  "contratos": [
-    { "id": "K1", "clienteId": "C1", "programaId": "PR2", "planId": "PL2", "modelo": "B2B", "fechaInicio": "2026-03-01", "fechaFin": "2027-03-01", "valorTotal": 17280, "estatus": "Vigente", "origen": "simulado" },
-    { "id": "K2", "clienteId": "C2", "programaId": "PR1", "planId": "PL1", "modelo": "B2B", "fechaInicio": "2026-06-01", "fechaFin": "2026-12-20", "valorTotal": 9600, "estatus": "Por vencer", "origen": "simulado" },
-    { "id": "K3", "clienteId": "C3", "programaId": "PR3", "planId": "PL4", "modelo": "B2B2C", "fechaInicio": "2025-12-01", "fechaFin": "2027-01-15", "valorTotal": 21600, "estatus": "Por vencer", "origen": "simulado" },
-    { "id": "K4", "clienteId": "C4", "programaId": "PR5", "planId": "PL3", "modelo": "B2B", "fechaInicio": "2026-09-01", "fechaFin": "2026-12-05", "valorTotal": 6000, "estatus": "Por vencer", "origen": "simulado" },
-    { "id": "K5", "clienteId": "C5", "programaId": "PR5", "planId": "PL3", "modelo": "B2C", "fechaInicio": "2026-09-15", "fechaFin": "2026-12-15", "valorTotal": 6000, "estatus": "Por vencer", "origen": "simulado" },
-    { "id": "K6", "clienteId": "C6", "programaId": "PR4", "planId": "PL2", "modelo": "B2B2C", "fechaInicio": "2024-12-01", "fechaFin": "2026-10-01", "valorTotal": 17280, "estatus": "Vencido", "origen": "simulado" },
-    { "id": "K7", "clienteId": "C1", "programaId": null, "planId": "PL3", "modelo": "B2B", "fechaInicio": "2026-10-01", "fechaFin": "2027-01-01", "valorTotal": 6000, "estatus": "Vigente", "origen": "simulado" }
+  "servicios": [
+    { "id": "S1", "reservaId": "R1", "proveedorId": "PV1", "tipo": "Hospedaje", "fechaInicio": "2026-12-20", "fechaFin": "2026-12-27", "costo": 48000, "estatus": "Confirmado", "condiciones": "7 noches, todo incluido, habitación familiar." },
+    { "id": "S2", "reservaId": "R1", "proveedorId": "PV2", "tipo": "Transporte", "fechaInicio": "2026-12-20", "fechaFin": "2026-12-27", "costo": 18000, "estatus": "Confirmado", "condiciones": "Vuelo redondo León–Cancún, 4 pasajeros." },
+    { "id": "S3", "reservaId": "R2", "proveedorId": "PV1", "tipo": "Hospedaje", "fechaInicio": "2026-12-10", "fechaFin": "2026-12-17", "costo": 72000, "estatus": "Confirmado", "condiciones": "Suite luna de miel, 7 noches." },
+    { "id": "S4", "reservaId": "R3", "proveedorId": "PV5", "tipo": "Transporte", "fechaInicio": "2027-01-15", "fechaFin": "2027-01-25", "costo": 180000, "estatus": "Pendiente", "condiciones": "Transporte terrestre para 22 personas." },
+    { "id": "S5", "reservaId": "R3", "proveedorId": "PV3", "tipo": "Tour", "fechaInicio": "2027-01-17", "fechaFin": "2027-01-22", "costo": 95000, "estatus": "Pendiente", "condiciones": "Tour cultural guiado, grupo de 22." },
+    { "id": "S6", "reservaId": "R4", "proveedorId": "PV1", "tipo": "Hospedaje", "fechaInicio": "2027-02-05", "fechaFin": "2027-02-08", "costo": 165000, "estatus": "Pendiente", "condiciones": "Salón de convenciones + 35 habitaciones." },
+    { "id": "S7", "reservaId": "R5", "proveedorId": "PV3", "tipo": "Tour", "fechaInicio": "2026-12-06", "fechaFin": "2026-12-11", "costo": 32000, "estatus": "Confirmado", "condiciones": "Tour de aventura, ziplines y rafting." },
+    { "id": "S8", "reservaId": "R1", "proveedorId": "PV4", "tipo": "Seguro", "fechaInicio": "2026-12-20", "fechaFin": "2026-12-27", "costo": 2400, "estatus": "Confirmado", "condiciones": "Seguro de viaje, 4 personas." }
   ],
-  "participantes": [
-    { "id": "AL1", "nombre": "Ricardo Fuentes", "clienteId": "C1", "programaId": "PR2", "grupoId": "G1", "nivel": "A2", "estatus": "Activo", "asistenciaPct": 92, "origen": "simulado" },
-    { "id": "AL2", "nombre": "Beatriz Soto", "clienteId": "C1", "programaId": "PR2", "grupoId": "G1", "nivel": "A2", "estatus": "Activo", "asistenciaPct": 78, "origen": "simulado" },
-    { "id": "AL3", "nombre": "Manuel Herrera", "clienteId": "C1", "programaId": "PR2", "grupoId": "G1", "nivel": "A2", "estatus": "Activo", "asistenciaPct": 65, "origen": "simulado" },
-    { "id": "AL4", "nombre": "Karla Ibarra", "clienteId": "C2", "programaId": "PR1", "grupoId": "G2", "nivel": "B1", "estatus": "Activo", "asistenciaPct": 88, "origen": "simulado" },
-    { "id": "AL5", "nombre": "Omar Castillo", "clienteId": "C2", "programaId": "PR1", "grupoId": "G2", "nivel": "B1", "estatus": "Activo", "asistenciaPct": 95, "origen": "simulado" },
-    { "id": "AL6", "nombre": "Daniela Rangel", "clienteId": "C3", "programaId": "PR3", "grupoId": "G3", "nivel": "B2", "estatus": "Activo", "asistenciaPct": 97, "origen": "simulado" },
-    { "id": "AL7", "nombre": "Luis Peña", "clienteId": "C3", "programaId": "PR3", "grupoId": "G3", "nivel": "B2", "estatus": "Activo", "asistenciaPct": 70, "origen": "simulado" },
-    { "id": "AL8", "nombre": "Valeria Cortés", "clienteId": "C6", "programaId": "PR4", "grupoId": "G4", "nivel": "A1", "estatus": "Activo", "asistenciaPct": 90, "origen": "simulado" },
-    { "id": "AL9", "nombre": "Emilio Vargas", "clienteId": "C6", "programaId": "PR4", "grupoId": "G4", "nivel": "A1", "estatus": "Activo", "asistenciaPct": 60, "origen": "simulado" },
-    { "id": "AL10", "nombre": "Ana Villarreal", "clienteId": "C4", "programaId": "PR5", "grupoId": "G5", "nivel": "C1", "estatus": "Activo", "asistenciaPct": 100, "origen": "simulado" },
-    { "id": "AL11", "nombre": "Jorge Ríos", "clienteId": "C4", "programaId": "PR5", "grupoId": "G5", "nivel": "C1", "estatus": "Activo", "asistenciaPct": 85, "origen": "simulado" },
-    { "id": "AL12", "nombre": "Laura Jiménez", "clienteId": "C5", "programaId": "PR5", "grupoId": "G5", "nivel": "C1", "estatus": "Activo", "asistenciaPct": 93, "origen": "simulado" },
-    { "id": "AL13", "nombre": "Patricia Luna", "clienteId": "C1", "programaId": "PR2", "grupoId": "G1", "nivel": "A2", "estatus": "Egresado", "asistenciaPct": 96, "origen": "simulado" },
-    { "id": "AL14", "nombre": "Sergio Camacho", "clienteId": "C3", "programaId": "PR3", "grupoId": "G3", "nivel": "B2", "estatus": "Baja", "asistenciaPct": 40, "origen": "simulado" }
-  ],
-  "instructores": [
-    { "id": "I1", "nombre": "Mariana López", "especialidad": "Business English", "certificacion": "TKT + CELTA" },
-    { "id": "I2", "nombre": "Carlos Medina", "especialidad": "Inglés técnico / manufactura", "certificacion": "TESOL" },
-    { "id": "I3", "nombre": "Sofía Ortega", "especialidad": "Inglés médico", "certificacion": "CELTA" },
-    { "id": "I4", "nombre": "Andrés Pérez", "especialidad": "Inglés para niños", "certificacion": "TKT Young Learners" }
-  ],
-  "grupos": [
-    { "id": "G1", "nombre": "Textil — Turno Matutino", "programaId": "PR2", "instructorId": "I2", "horario": "Lun-Mié-Vie 7:00", "cupo": 15, "inscritos": 14 },
-    { "id": "G2", "nombre": "Agro — Nivel A1", "programaId": "PR1", "instructorId": "I2", "horario": "Mar-Jue 17:00", "cupo": 12, "inscritos": 10 },
-    { "id": "G3", "nombre": "Hospital San Rafael — Médico B2", "programaId": "PR3", "instructorId": "I3", "horario": "Sáb 9:00", "cupo": 10, "inscritos": 9 },
-    { "id": "G4", "nombre": "Colegio Horizonte — Niños A1", "programaId": "PR4", "instructorId": "I4", "horario": "Lun-Mié 16:00", "cupo": 20, "inscritos": 18 },
-    { "id": "G5", "nombre": "Negocios Avanzado C1", "programaId": "PR5", "instructorId": "I1", "horario": "Vie 18:00", "cupo": 10, "inscritos": 8 }
-  ],
-  "sesiones": [
-    { "id": "S1", "grupoId": "G1", "fecha": "2026-11-24", "hora": "07:00", "tema": "Present perfect en reportes de producción", "estatus": "Impartida", "horasImpartidas": 2 },
-    { "id": "S2", "grupoId": "G1", "fecha": "2026-11-26", "hora": "07:00", "tema": "Vocabulario de seguridad industrial", "estatus": "Impartida", "horasImpartidas": 2 },
-    { "id": "S3", "grupoId": "G1", "fecha": "2026-12-01", "hora": "07:00", "tema": "Simulacro de auditoría en inglés", "estatus": "Programada", "horasImpartidas": 0 },
-    { "id": "S4", "grupoId": "G2", "fecha": "2026-11-25", "hora": "17:00", "tema": "Vocabulario agroindustrial básico", "estatus": "Impartida", "horasImpartidas": 2 },
-    { "id": "S5", "grupoId": "G2", "fecha": "2026-12-02", "hora": "17:00", "tema": "Órdenes y medidas de campo", "estatus": "Programada", "horasImpartidas": 0 },
-    { "id": "S6", "grupoId": "G3", "fecha": "2026-11-22", "hora": "09:00", "tema": "Vocabulario de atención al paciente", "estatus": "Impartida", "horasImpartidas": 3 },
-    { "id": "S7", "grupoId": "G3", "fecha": "2026-11-29", "hora": "09:00", "tema": "Diálogos de admisión hospitalaria", "estatus": "Impartida", "horasImpartidas": 3 },
-    { "id": "S8", "grupoId": "G4", "fecha": "2026-11-26", "hora": "16:00", "tema": "Animales y colores", "estatus": "Impartida", "horasImpartidas": 1.5 },
-    { "id": "S9", "grupoId": "G4", "fecha": "2026-12-03", "hora": "16:00", "tema": "Rutinas diarias", "estatus": "Programada", "horasImpartidas": 0 },
-    { "id": "S10", "grupoId": "G5", "fecha": "2026-11-27", "hora": "18:00", "tema": "Negociación y cierre de ventas en inglés", "estatus": "Impartida", "horasImpartidas": 2 }
-  ],
-  "evaluaciones": [
-    { "id": "EV1", "participanteId": "AL1", "tipo": "Parcial", "fecha": "2026-11-15", "calificacion": 88, "nivelAlcanzado": "A2" },
-    { "id": "EV2", "participanteId": "AL2", "tipo": "Parcial", "fecha": "2026-11-15", "calificacion": 74, "nivelAlcanzado": "A2" },
-    { "id": "EV3", "participanteId": "AL4", "tipo": "Parcial", "fecha": "2026-11-10", "calificacion": 91, "nivelAlcanzado": "B1" },
-    { "id": "EV4", "participanteId": "AL6", "tipo": "Final", "fecha": "2026-11-20", "calificacion": 95, "nivelAlcanzado": "B2" },
-    { "id": "EV5", "participanteId": "AL7", "tipo": "Parcial", "fecha": "2026-11-10", "calificacion": 68, "nivelAlcanzado": "B1" },
-    { "id": "EV6", "participanteId": "AL8", "tipo": "Diagnóstico", "fecha": "2026-09-05", "calificacion": 55, "nivelAlcanzado": "A1" },
-    { "id": "EV7", "participanteId": "AL10", "tipo": "Final", "fecha": "2026-11-22", "calificacion": 98, "nivelAlcanzado": "C1" },
-    { "id": "EV8", "participanteId": "AL13", "tipo": "Final", "fecha": "2026-10-01", "calificacion": 96, "nivelAlcanzado": "A2" }
-  ],
-  "facturas": [
-    { "id": "F1", "folio": "EU-2026-0901", "clienteId": "C1", "contratoId": "K1", "fecha": "2026-09-01", "fechaVencimiento": "2026-09-15", "monto": 2880, "estatus": "Pagada", "origen": "simulado" },
-    { "id": "F2", "folio": "EU-2026-1001", "clienteId": "C1", "contratoId": "K1", "fecha": "2026-10-01", "fechaVencimiento": "2026-10-15", "monto": 2880, "estatus": "Pagada", "origen": "simulado" },
-    { "id": "F3", "folio": "EU-2026-1002", "clienteId": "C2", "contratoId": "K2", "fecha": "2026-10-01", "fechaVencimiento": "2026-10-31", "monto": 4800, "estatus": "Pagada", "origen": "simulado" },
-    { "id": "F4", "folio": "EU-2026-1101", "clienteId": "C2", "contratoId": "K2", "fecha": "2026-11-01", "fechaVencimiento": "2026-11-15", "monto": 4800, "estatus": "Vencida", "origen": "simulado" },
-    { "id": "F5", "folio": "EU-2026-1102", "clienteId": "C3", "contratoId": "K3", "fecha": "2026-11-01", "fechaVencimiento": "2026-11-20", "monto": 5400, "estatus": "Vencida", "origen": "simulado" },
-    { "id": "F6", "folio": "EU-2026-1103", "clienteId": "C4", "contratoId": "K4", "fecha": "2026-11-10", "fechaVencimiento": "2026-12-05", "monto": 6000, "estatus": "Pendiente", "origen": "simulado" },
-    { "id": "F7", "folio": "EU-2026-1104", "clienteId": "C5", "contratoId": "K5", "fecha": "2026-11-15", "fechaVencimiento": "2026-12-15", "monto": 6000, "estatus": "Pendiente", "origen": "simulado" },
-    { "id": "F8", "folio": "EU-2026-0902", "clienteId": "C6", "contratoId": "K6", "fecha": "2026-09-01", "fechaVencimiento": "2026-09-20", "monto": 17280, "estatus": "Vencida", "origen": "simulado" }
-  ],
-  "pagos": [
-    { "id": "PG1", "facturaId": "F1", "fecha": "2026-09-10", "monto": 2880, "metodo": "Transferencia" },
-    { "id": "PG2", "facturaId": "F2", "fecha": "2026-10-10", "monto": 2880, "metodo": "Transferencia" },
-    { "id": "PG3", "facturaId": "F3", "fecha": "2026-10-28", "monto": 4800, "metodo": "Tarjeta" }
-  ],
-  "renovaciones": [
-    { "id": "R1", "contratoId": "K2", "clienteId": "C2", "fechaVencimiento": "2026-12-20", "estatus": "En gestión", "responsable": "Diego (Comercial)", "probabilidad": 70 },
-    { "id": "R2", "contratoId": "K3", "clienteId": "C3", "fechaVencimiento": "2027-01-15", "estatus": "Próxima", "responsable": "Diego (Comercial)", "probabilidad": 55 },
-    { "id": "R3", "contratoId": "K4", "clienteId": "C4", "fechaVencimiento": "2026-12-05", "estatus": "En gestión", "responsable": "Diego (Comercial)", "probabilidad": 80 },
-    { "id": "R4", "contratoId": "K5", "clienteId": "C5", "fechaVencimiento": "2026-12-15", "estatus": "Próxima", "responsable": "Diego (Comercial)", "probabilidad": 40 },
-    { "id": "R5", "contratoId": "K6", "clienteId": "C6", "fechaVencimiento": "2026-10-01", "estatus": "Perdida", "responsable": "Diego (Comercial)", "probabilidad": 10 }
+  "pagosProveedor": [
+    { "id": "PG1", "servicioId": "S1", "proveedorId": "PV1", "fecha": "2026-11-25", "monto": 48000, "estatus": "Pagado" },
+    { "id": "PG2", "servicioId": "S2", "proveedorId": "PV2", "fecha": "2026-11-26", "monto": 18000, "estatus": "Pagado" },
+    { "id": "PG3", "servicioId": "S3", "proveedorId": "PV1", "fecha": "2026-11-20", "monto": 72000, "estatus": "Pagado" },
+    { "id": "PG4", "servicioId": "S7", "proveedorId": "PV3", "fecha": "2026-11-28", "monto": 32000, "estatus": "Pagado" },
+    { "id": "PG5", "servicioId": "S4", "proveedorId": "PV5", "fecha": "2026-12-15", "monto": 180000, "estatus": "Pendiente" },
+    { "id": "PG6", "servicioId": "S6", "proveedorId": "PV1", "fecha": "2027-01-10", "monto": 165000, "estatus": "Pendiente" }
   ],
   "versiones": [
-    { "id": "v-1", "origen": "simulado", "prospectoId": "P1", "etiqueta": "Propuesta Automotriz Dynamics — Plan Corporativo 120h", "motivo": "Capacitación de 3 líneas de producción, turno matutino.", "autor": "Diego (Comercial)", "rol": "comercial", "fecha": "2026-11-20", "hora": "10:15", "estado": "pendiente", "delta_inversion": 21600 },
-    { "id": "v-2", "origen": "simulado", "prospectoId": "P6", "etiqueta": "Cotización Despacho Ríos — Plan Intensivo 24h", "motivo": "Equipo contable necesita nivel B1 antes de una auditoría internacional.", "autor": "Diego (Comercial)", "rol": "comercial", "fecha": "2026-11-18", "hora": "16:40", "estado": "pendiente", "delta_inversion": 6000 },
-    { "id": "v-3", "origen": "simulado", "contratoId": "K6", "etiqueta": "Descuento de renovación Colegio Horizonte 10%", "motivo": "Retener a un cliente de 5 años con una oferta de renovación con descuento.", "autor": "Diego (Comercial)", "rol": "comercial", "fecha": "2026-11-10", "estado": "rechazada", "comentarioResolucion": "Monto fuera de política, proponer 5% en su lugar.", "delta_inversion": -1728 },
-    { "id": "v-4", "origen": "simulado", "prospectoId": "P4", "etiqueta": "Contrato Colegio Horizonte — Plan Anual 96h (renovación)", "motivo": "Renovación en curso tras negociar el descuento.", "autor": "Diego (Comercial)", "rol": "comercial", "fecha": "2026-11-25", "estado": "aprobada", "delta_inversion": 17280 },
-    { "id": "v-5", "origen": "simulado", "prospectoId": "P3", "etiqueta": "Propuesta Hospital San Rafael — ampliación a 2 grupos", "motivo": "El piloto con 1 grupo funcionó bien, buscan escalar a 2.", "autor": "Fernanda (Dirección)", "rol": "direccion", "fecha": "2026-11-27", "estado": "pendiente", "delta_inversion": 21600 },
-    { "id": "v-6", "origen": "simulado", "prospectoId": "P8", "etiqueta": "Propuesta Textil de Celaya — nueva planta", "motivo": "Expansión a la planta 2, 40 empleados nuevos.", "autor": "Diego (Comercial)", "rol": "comercial", "fecha": "2026-11-29", "estado": "pendiente", "delta_inversion": 18000 }
-  ],
-  "sectores": [
-    { "nombre": "Manufactura", "empresas": 2, "conversionPct": 42 },
-    { "nombre": "Agroindustria", "empresas": 1, "conversionPct": 35 },
-    { "nombre": "Salud", "empresas": 1, "conversionPct": 50 },
-    { "nombre": "Automotriz", "empresas": 1, "conversionPct": 38 },
-    { "nombre": "Servicios profesionales", "empresas": 1, "conversionPct": 60 }
-  ],
-  "cuentasObjetivo": [
-    { "nombre": "Parque Industrial Amistad", "sector": "Manufactura", "potencial": 320000, "etapa": "Captación" },
-    { "nombre": "Grupo Lechero del Bajío", "sector": "Agroindustria", "potencial": 140000, "etapa": "Calificación" },
-    { "nombre": "Hospital Ángeles Celaya", "sector": "Salud", "potencial": 260000, "etapa": "Captación" },
-    { "nombre": "Vitro Automotriz", "sector": "Automotriz", "potencial": 200000, "etapa": "Diagnóstico" },
-    { "nombre": "Despacho Fiscal Monarca", "sector": "Servicios profesionales", "potencial": 50000, "etapa": "Propuesta" }
+    { "id": "v-1", "origen": "simulado", "prospectoId": "P1", "etiqueta": "Cotización Familia Ortiz Navarro — Cancún 7 noches", "motivo": "Paquete familiar con kids club, propuesta inicial.", "autor": "Diego (Asesor comercial)", "rol": "asesor", "fecha": "2026-11-20", "hora": "11:00", "estado": "pendiente", "delta_inversion": 78000 },
+    { "id": "v-2", "origen": "simulado", "prospectoId": "P8", "etiqueta": "Propuesta Constructora del Bajío — convención Cancún", "motivo": "35 asistentes, 3 noches, salón de eventos incluido.", "autor": "Diego (Asesor comercial)", "rol": "asesor", "fecha": "2026-11-22", "hora": "15:30", "estado": "pendiente", "delta_inversion": 210000 },
+    { "id": "v-3", "origen": "simulado", "contratoId": "R3", "etiqueta": "Ajuste de itinerario Grupo Senderos — Perú", "motivo": "El cliente pide agregar un día extra en Cusco.", "autor": "Diego (Asesor comercial)", "rol": "asesor", "fecha": "2026-11-10", "estado": "aprobada", "delta_inversion": 15000 },
+    { "id": "v-4", "origen": "simulado", "prospectoId": "P4", "etiqueta": "Cotización Karina y Esteban Ríos — Riviera Maya", "motivo": "Propuesta de aniversario, versión económica.", "autor": "Diego (Asesor comercial)", "rol": "asesor", "fecha": "2026-10-30", "estado": "rechazada", "comentarioResolucion": "El cliente pidió una opción con mejor hotel, se reenvía.", "delta_inversion": 95000 },
+    { "id": "v-5", "origen": "simulado", "prospectoId": "P2", "etiqueta": "Propuesta Grupo Valle Dorado — paquete grupal", "motivo": "22 personas, cotización preliminar con 3 opciones de hotel.", "autor": "Diego (Asesor comercial)", "rol": "asesor", "fecha": "2026-11-26", "estado": "pendiente", "delta_inversion": 260000 },
+    { "id": "v-6", "origen": "simulado", "prospectoId": "P6", "etiqueta": "Propuesta Colegio Loyola — viaje de generación", "motivo": "Primer contacto, cotización exploratoria.", "autor": "Diego (Asesor comercial)", "rol": "asesor", "fecha": "2026-11-29", "estado": "pendiente", "delta_inversion": 320000 }
   ]
 }

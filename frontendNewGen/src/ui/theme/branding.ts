@@ -1,33 +1,33 @@
 // ÚNICO archivo de marca: cambia colores y tipografía aquí y toda la UI se actualiza.
 // El ítem activo del sidebar usa el color de fondo de la página (bg) para fundirse con ella.
-// Paleta de English Up by CAE: blanco, azul, azul fuerte y rojo.
+// Paleta de Bisa's Turismo Inteligente: dorado, morado oscuro y blanco (logo en assets/bisasLogo.jpeg).
 // Si cambias la tipografía, importa su @fontsource en app/main.tsx.
 export const branding = {
-  nombre: 'English Up by CAE',
-  subtitulo: 'Inteligencia Educativa, Comercial y Financiera',
+  nombre: "Bisa's Turismo Inteligente",
+  subtitulo: 'Inteligencia Comercial y Experiencias Turísticas',
   fuentes: {
     titulo: "'Poppins', sans-serif",
     cuerpo: "'Poppins', 'Inter', sans-serif",
   },
-  // rojo/rojoHover se mantienen con estos nombres porque Shell.tsx (intocable) los referencia directo.
-  marca: { rojo: '#D62828', rojoHover: '#B01E1E', negro: '#0B3D91', blanco: '#FFFFFF' },
+  // rojo/rojoHover se mantienen con estos nombres porque Shell.tsx (intocable) los referencia directo; aquí guardan el dorado de marca.
+  marca: { rojo: '#C6952E', rojoHover: '#E0B94A', negro: '#3D1B3A', blanco: '#FFFFFF' },
   temas: {
-    // Claro: sidebar blanca (el logo es PNG y se pierde sobre fondo de color), acentos azules, activo en rojo.
+    // Claro: sidebar blanca (el logo se pierde sobre fondo de color), acentos dorados, título en morado oscuro.
     claro: {
-      bg: '#FFFFFF', surface: '#F2F5FA', surface2: '#E4ECF7',
-      text: '#0E1726', textMuted: '#5B6B82', title: '#0B3D91', border: 'rgba(11,61,145,0.14)',
-      accent: '#1565C0', accentHover: '#0B3D91', onAccent: '#FFFFFF',
-      sidebarBg: '#FFFFFF', sidebarText: '#0E1726', sidebarActiveText: '#D62828',
-      // Paleta de gráficas: azul, rojo, azul fuerte y neutros.
-      serie1: '#1565C0', serie2: '#D62828', serie3: '#0B3D91', serie4: '#5B6B82', serie5: '#9FB4D8', serie6: '#0E1726',
+      bg: '#FFFFFF', surface: '#F7F3EC', surface2: '#EFE6D3',
+      text: '#241427', textMuted: '#6B5B6A', title: '#3D1B3A', border: 'rgba(61,27,58,0.14)',
+      accent: '#C6952E', accentHover: '#3D1B3A', onAccent: '#241427',
+      sidebarBg: '#FFFFFF', sidebarText: '#3D1B3A', sidebarActiveText: '#C6952E',
+      // Paleta de gráficas: dorado, morado oscuro, dorado claro y neutros.
+      serie1: '#C6952E', serie2: '#3D1B3A', serie3: '#E0B94A', serie4: '#6B5B6A', serie5: '#C9A9C4', serie6: '#241427',
     },
-    // Oscuro: sidebar blanca también (mismo motivo del logo), resto de la UI en azul muy oscuro, letras blancas.
+    // Oscuro: sidebar blanca también (mismo motivo del logo), resto de la UI en morado casi negro, letras blancas.
     oscuro: {
-      bg: '#081021', surface: '#101B33', surface2: '#192A4D',
+      bg: '#1A0E1A', surface: '#241627', surface2: '#30203A',
       text: '#FFFFFF', textMuted: 'rgba(255,255,255,0.62)', title: '#FFFFFF', border: 'rgba(255,255,255,0.14)',
-      accent: '#3E82D6', accentHover: '#5C97E0', onAccent: '#FFFFFF',
-      sidebarBg: '#FFFFFF', sidebarText: '#0E1726', sidebarActiveText: '#D62828',
-      serie1: '#E63946', serie2: '#3E82D6', serie3: '#FFFFFF', serie4: '#9AA6B8', serie5: '#F2778A', serie6: '#5C6B85',
+      accent: '#D9AE4E', accentHover: '#E8C878', onAccent: '#1A0E1A',
+      sidebarBg: '#FFFFFF', sidebarText: '#3D1B3A', sidebarActiveText: '#C6952E',
+      serie1: '#D9AE4E', serie2: '#9C6FA0', serie3: '#FFFFFF', serie4: '#9AA0A6', serie5: '#E8C878', serie6: '#5C5068',
     },
   },
 } as const;

@@ -1,14 +1,14 @@
 // Agregaciones de solo lectura sobre el store: lo que las vistas pintan, calculado en un solo lugar.
-import { diasEntre, semaforoCartera, semaforoRenovacion, semaforoSeguimiento } from '../../domain/planeacion/metricas';
-import type { Contrato, EtapaProspecto } from '../../domain/planeacion/types';
-import { getEtapaProspecto, getFacturas, mock, type OverridesState } from '../../infrastructure/planeacion/store';
+import { diasEntre, semaforoSaldo, semaforoSeguimiento, semaforoViajeProximo } from '../../domain/planeacion/metricas';
+import type { EtapaProspecto } from '../../domain/planeacion/types';
+import { getEtapaProspecto, getPagosProveedor, mock, type OverridesState } from '../../infrastructure/planeacion/store';
 
 const HOY = () => new Date().toISOString().slice(0, 10);
 
 // ── Comerciales ──
 
 export function pipelinePorEtapa(o: OverridesState) {
-  const etapas: EtapaProspecto[] = ['Captación', 'Calificación', 'Diagnóstico', 'Propuesta', 'Contratación'];
+  const etapas: EtapaProspecto[] = ['Atracción', 'Contacto', 'Identificación de necesidades', 'Diseño del viaje', 'Propuesta', 'Seguimiento', 'Confirmación'];
   return etapas.map(etapa => {
     const fs = mock.prospectos.filter(p => getEtapaProspecto(o, p.id) === etapa);
     return { etapa, cantidad: fs.length, valor: fs.reduce((s, p) => s + p.valorEstimado, 0) };
@@ -16,114 +16,120 @@ export function pipelinePorEtapa(o: OverridesState) {
 }
 
 export function kpisComerciales(o: OverridesState) {
-  const propuestas = mock.prospectos.filter(p => getEtapaProspecto(o, p.id) === 'Propuesta' || getEtapaProspecto(o, p.id) === 'Contratación').length;
-  const contratosNuevos = mock.contratos.length;
-  const ventasB2B = mock.contratos.filter(c => c.modelo === 'B2B').reduce((s, c) => s + c.valorTotal, 0);
-  const ventasB2C = mock.contratos.filter(c => c.modelo === 'B2C').reduce((s, c) => s + c.valorTotal, 0);
-  const ventasB2B2C = mock.contratos.filter(c => c.modelo === 'B2B2C').reduce((s, c) => s + c.valorTotal, 0);
+  const calificados = mock.prospectos.filter(p => !['Atracción', 'Contacto'].includes(getEtapaProspecto(o, p.id)));
+  const cotizacionesEnviadas = mock.versiones.length;
+  const reservasConfirmadas = mock.reservas.filter(r => r.estatus === 'Confirmada' || r.estatus === 'Completada').length;
+  const ventasPorSegmento = mock.reservas.reduce<Record<string, number>>((acc, r) => {
+    acc[r.segmento] = (acc[r.segmento] ?? 0) + r.valorTotal;
+    return acc;
+  }, {});
+  const clientesRecurrentes = mock.clientes.filter(c => c.segmento === 'Clientes recurrentes' || mock.reservas.filter(r => r.clienteId === c.id).length > 1).length;
+  const inversionTotal = mock.canales.reduce((s, c) => s + c.costoTotal, 0);
+  const prospectosTotal = mock.canales.reduce((s, c) => s + c.prospectosGenerados, 0);
   return {
-    prospectos: mock.prospectos.length,
-    propuestas,
-    contratos: contratosNuevos,
-    tasaConversion: mock.prospectos.length ? (contratosNuevos / mock.prospectos.length) * 100 : 0,
-    ventasB2B, ventasB2C, ventasB2B2C,
+    prospectosNuevos: mock.prospectos.length,
+    prospectosCalificados: calificados.length,
+    cotizacionesEnviadas,
+    reservasConfirmadas,
+    tasaConversion: mock.prospectos.length ? (reservasConfirmadas / mock.prospectos.length) * 100 : 0,
+    ventasPorSegmento,
+    clientesRecurrentes,
+    costoAdquisicion: prospectosTotal ? inversionTotal / prospectosTotal : 0,
   };
+}
+
+export function ventasPorCanal() {
+  return mock.canales.map(c => ({ canal: c.nombre, prospectos: c.prospectosGenerados, costo: c.costoTotal, costoPorProspecto: c.prospectosGenerados ? c.costoTotal / c.prospectosGenerados : 0 }));
 }
 
 export function seguimientosVencidos(o: OverridesState) {
-  return mock.prospectos.filter(p => semaforoSeguimiento(diasEntre(p.fechaAlta, HOY())) === 'rojo' && getEtapaProspecto(o, p.id) !== 'Contratación');
+  return mock.prospectos.filter(p => semaforoSeguimiento(diasEntre(p.fechaAlta, HOY())) === 'rojo' && getEtapaProspecto(o, p.id) !== 'Confirmación');
 }
 
-// ── Académicos ──
-
-export function kpisAcademicos() {
-  const activos = mock.participantes.filter(p => p.estatus === 'Activo');
-  const egresados = mock.participantes.filter(p => p.estatus === 'Egresado');
-  const horasImpartidas = mock.sesiones.filter(s => s.estatus === 'Impartida').reduce((s, x) => s + x.horasImpartidas, 0);
-  const asistenciaProm = activos.length ? activos.reduce((s, p) => s + p.asistenciaPct, 0) / activos.length : 0;
-  const finalizacionPct = mock.participantes.length ? (egresados.length / mock.participantes.length) * 100 : 0;
-  return {
-    programasActivos: mock.programas.length,
-    alumnos: mock.participantes.length,
-    grupos: mock.grupos.length,
-    horasImpartidas,
-    asistenciaProm,
-    finalizacionPct,
-  };
+export function motivosPerdida() {
+  const perdidas = mock.resultados.filter(r => r.tipo === 'Pérdida');
+  const acc: Record<string, number> = {};
+  perdidas.forEach(r => { const m = r.motivo ?? 'Sin especificar'; acc[m] = (acc[m] ?? 0) + 1; });
+  return Object.entries(acc).map(([motivo, cantidad]) => ({ motivo, cantidad }));
 }
 
-export function asistenciaPorGrupo() {
-  return mock.grupos.map(g => {
-    const ps = mock.participantes.filter(p => p.grupoId === g.id);
-    const prom = ps.length ? ps.reduce((s, p) => s + p.asistenciaPct, 0) / ps.length : 0;
-    return { grupo: g.nombre, asistencia: prom, alumnos: ps.length };
-  });
+export function satisfaccionPromedio() {
+  const ventas = mock.resultados.filter(r => r.tipo === 'Venta' && r.satisfaccion != null);
+  return ventas.length ? ventas.reduce((s, r) => s + (r.satisfaccion ?? 0), 0) / ventas.length : 0;
 }
 
 // ── Financieros ──
+// Regla económica: el ingreso comercial de la agencia es el ingreso neto, no el valor
+// total cobrado al cliente (ese dinero en gran parte se destina a proveedores).
 
-export function kpisFinancieros(o: OverridesState) {
-  const facturas = getFacturas(o);
-  const ingresosContratados = mock.contratos.reduce((s, c) => s + c.valorTotal, 0);
-  const facturado = facturas.reduce((s, f) => s + f.monto, 0);
-  const cobranzaRealizada = facturas.filter(f => f.estatus === 'Pagada').reduce((s, f) => s + f.monto, 0);
-  const cobranzaProgramada = facturas.reduce((s, f) => s + f.monto, 0);
-  const carteraVencida = facturas.filter(f => f.estatus === 'Vencida').reduce((s, f) => s + f.monto, 0);
-  return { ingresosContratados, facturado, cobranzaRealizada, cobranzaProgramada, carteraVencida };
+export function kpisFinancieros() {
+  const ingresoNetoTotal = mock.reservas.reduce((s, r) => s + r.ingresoNeto, 0);
+  const valorTotalVendido = mock.reservas.reduce((s, r) => s + r.valorTotal, 0);
+  const costoProveedores = mock.servicios.reduce((s, sv) => s + sv.costo, 0);
+  const anticipos = mock.reservas.reduce((s, r) => s + r.anticipoPagado, 0);
+  const saldosPendientes = mock.reservas.reduce((s, r) => s + Math.max(0, r.valorTotal - r.anticipoPagado), 0);
+  const margenContribucion = ingresoNetoTotal; // la comisión/honorario YA es neta de costo de servicio
+  return { ingresoNetoTotal, valorTotalVendido, costoProveedores, anticipos, saldosPendientes, margenContribucion };
 }
 
-export function carteraPorCliente(o: OverridesState) {
-  const facturas = getFacturas(o).filter(f => f.estatus !== 'Pagada');
-  const acc: Record<string, { monto: number; diasVencido: number }> = {};
-  facturas.forEach(f => {
-    const dias = Math.max(0, diasEntre(f.fechaVencimiento, HOY()));
-    acc[f.clienteId] = { monto: (acc[f.clienteId]?.monto ?? 0) + f.monto, diasVencido: Math.max(acc[f.clienteId]?.diasVencido ?? 0, dias) };
-  });
-  return Object.entries(acc).map(([clienteId, v]) => {
-    const cliente = mock.clientes.find(c => c.id === clienteId);
-    return { cliente: cliente?.nombre ?? clienteId, ...v, semaforo: semaforoCartera(v.diasVencido) };
+export function saldosPendientesPorCliente() {
+  return mock.reservas.filter(r => r.valorTotal > r.anticipoPagado).map(r => {
+    const cliente = mock.clientes.find(c => c.id === r.clienteId);
+    const diasVencido = Math.max(0, diasEntre(r.fechaSalida, HOY())); // saldo que debió liquidarse antes de salir
+    return { cliente: cliente?.nombre ?? r.clienteId, reservaId: r.id, saldo: r.valorTotal - r.anticipoPagado, semaforo: semaforoSaldo(diasVencido) };
   });
 }
 
-export function margenPorPrograma() {
-  return mock.programas.map(programa => {
-    const participantes = mock.participantes.filter(p => p.programaId === programa.id);
-    const contratos = mock.contratos.filter(c => c.programaId === programa.id);
-    const ingreso = contratos.reduce((s, c) => s + c.valorTotal, 0);
-    const costo = participantes.length * programa.costoVariablePorAlumno;
-    return { programa: programa.nombre, ingreso, costo, margen: ingreso - costo };
+export function compromisosConProveedores(o: OverridesState) {
+  return getPagosProveedor(o).filter(p => p.estatus === 'Pendiente');
+}
+
+export function rentabilidadPorSegmento() {
+  const segmentos = Array.from(new Set(mock.reservas.map(r => r.segmento)));
+  return segmentos.map(segmento => {
+    const rs = mock.reservas.filter(r => r.segmento === segmento);
+    const ingresoNeto = rs.reduce((s, r) => s + r.ingresoNeto, 0);
+    const valorTotal = rs.reduce((s, r) => s + r.valorTotal, 0);
+    return { segmento, reservas: rs.length, ingresoNeto, valorTotal };
   });
 }
 
-export function flujoPrevisto(o: OverridesState) {
-  const facturas = getFacturas(o).filter(f => f.estatus !== 'Pagada');
+export function rentabilidadPorProveedor() {
+  return mock.proveedores.map(p => {
+    const servicios = mock.servicios.filter(s => s.proveedorId === p.id);
+    return { proveedor: p.nombre, servicios: servicios.length, costoTotal: servicios.reduce((s, x) => s + x.costo, 0) };
+  });
+}
+
+export function flujoEsperado() {
   const porMes: Record<string, number> = {};
-  facturas.forEach(f => { const mes = f.fechaVencimiento.slice(0, 7); porMes[mes] = (porMes[mes] ?? 0) + f.monto; });
+  mock.reservas.filter(r => r.valorTotal > r.anticipoPagado).forEach(r => {
+    const mes = r.fechaSalida.slice(0, 7);
+    porMes[mes] = (porMes[mes] ?? 0) + (r.valorTotal - r.anticipoPagado);
+  });
   return Object.entries(porMes).sort(([a], [b]) => a.localeCompare(b)).map(([mes, total]) => ({ mes, total }));
 }
 
-export function contratosDelCliente(clienteId: string): Contrato[] {
-  return mock.contratos.filter(c => c.clienteId === clienteId);
+export function reservasDelCliente(clienteId: string) {
+  return mock.reservas.filter(r => r.clienteId === clienteId);
 }
 
-// ── Gestión ──
+// ── Gestión / próximos viajes ──
 
-export function contratosSinPrograma() {
-  return mock.contratos.filter(c => !c.programaId);
-}
-
-export function renovacionesProximas() {
-  return mock.renovaciones.map(r => ({ ...r, dias: diasEntre(HOY(), r.fechaVencimiento), semaforo: semaforoRenovacion(diasEntre(HOY(), r.fechaVencimiento)) }))
+export function viajesProximos() {
+  return mock.reservas
+    .filter(r => r.estatus !== 'Completada' && r.estatus !== 'Cancelada')
+    .map(r => ({ ...r, dias: diasEntre(HOY(), r.fechaSalida), semaforo: semaforoViajeProximo(diasEntre(HOY(), r.fechaSalida)) }))
     .sort((a, b) => a.dias - b.dias);
 }
 
-export function facturasSinConciliar(o: OverridesState) {
-  const pagos = new Set(mock.pagos.map(p => p.facturaId));
-  return getFacturas(o).filter(f => f.estatus === 'Pagada' && !pagos.has(f.id));
+export function serviciosSinConfirmar() {
+  return mock.servicios.filter(s => s.estatus === 'Pendiente');
 }
 
-// ── Inteligencia B2B ──
+// ── Fidelización ──
 
-export function conversionB2B() {
-  return mock.sectores.map(s => ({ ...s }));
+export function clientesAnteriores() {
+  return mock.clientes.map(c => ({ cliente: c, reservas: reservasDelCliente(c.id).filter(r => r.estatus === 'Completada') }))
+    .filter(x => x.reservas.length > 0);
 }

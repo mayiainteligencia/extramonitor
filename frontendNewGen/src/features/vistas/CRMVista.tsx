@@ -1,20 +1,21 @@
 import { useState } from 'react';
-import { BadgeDollarSign, Building2, Plus, Target, Users } from 'lucide-react';
+import { BadgeDollarSign, Plus, Target, Users } from 'lucide-react';
 import { fmtMXNCorto } from '../../domain/comun/formato';
 import { diasEntre, semaforoSeguimiento, LABEL_SEMAFORO } from '../../domain/planeacion/metricas';
 import type { EtapaProspecto } from '../../domain/planeacion/types';
 import {
-  agregarNotaProspecto, avanzarEtapaProspecto, crearPropuesta, getEtapaProspecto, getNotasProspecto, listaVersiones, mock, useOverrides,
+  agregarNotaProspecto, avanzarEtapaProspecto, crearPropuesta, getEtapaProspecto, getNotasProspecto, getBitacora, listaVersiones, mock, useOverrides,
 } from '../../infrastructure/planeacion/store';
-import { pipelinePorEtapa, kpisComerciales } from '../../application/planeacion/consultas';
+import { kpisComerciales } from '../../application/planeacion/consultas';
 import { BentoItem } from '../../ui/layouts/BentoGrid';
 import { BarChart, DonutChart } from '../../ui/charts/charts';
 import { Boton, Card, DataTable, Etiqueta, KpiCard, useToast } from '../../ui/widgets';
 import { GuardarVersionModal } from './compartido/GuardarVersionModal';
 import { InsightsCard } from './compartido/InsightsCard';
-import { OrigenTag, type VistaProps } from './compartido/util';
+import { LineaTiempo } from './compartido/LineaTiempo';
+import { type VistaProps } from './compartido/util';
 
-const ETAPAS: EtapaProspecto[] = ['Captación', 'Calificación', 'Diagnóstico', 'Propuesta', 'Contratación'];
+const ETAPAS: EtapaProspecto[] = ['Atracción', 'Contacto', 'Identificación de necesidades', 'Diseño del viaje', 'Propuesta', 'Seguimiento', 'Confirmación'];
 
 export function CRMVista({ subId, rol }: VistaProps) {
   const o = useOverrides();
@@ -25,53 +26,41 @@ export function CRMVista({ subId, rol }: VistaProps) {
 
   const cabecera = (
     <>
-      <BentoItem size="kpi"><KpiCard etiqueta="Prospectos" valor={String(com.prospectos)} icono={<Users size={20} />} /></BentoItem>
+      <BentoItem size="kpi"><KpiCard etiqueta="Clientes" valor={String(mock.clientes.length)} icono={<Users size={20} />} /></BentoItem>
       <BentoItem size="kpi"><KpiCard etiqueta="Valor en pipeline" valor={fmtMXNCorto(mock.prospectos.reduce((s, p) => s + p.valorEstimado, 0))} icono={<BadgeDollarSign size={20} />} /></BentoItem>
       <BentoItem size="kpi"><KpiCard etiqueta="Tasa de conversión" valor={`${com.tasaConversion.toFixed(1)}%`} icono={<Target size={20} />} /></BentoItem>
-      <BentoItem size="kpi"><KpiCard etiqueta="Propuestas" valor={String(com.propuestas)} /></BentoItem>
+      <BentoItem size="kpi"><KpiCard etiqueta="Oportunidades" valor={String(mock.prospectos.length)} /></BentoItem>
     </>
   );
 
-  if (subId === 'empresas-contactos') return (
+  if (subId === 'preferencias') return (
     <>
       {cabecera}
-      <BentoItem size="lg">
-        <Card titulo="Empresas" flush>
-          <DataTable keyOf={e => e.id} filas={mock.empresas} columnas={[
-            { titulo: 'Empresa', render: e => <b>{e.nombre}</b> },
-            { titulo: 'Sector', render: e => e.sector },
-            { titulo: 'Tamaño', render: e => e.tamano },
-            { titulo: 'Modelo', render: e => e.modelo },
-            { titulo: 'Origen', render: e => <OrigenTag origen={e.origen} /> },
-          ]} />
-        </Card>
-      </BentoItem>
-      <BentoItem size="lg">
-        <Card titulo="Contactos" flush>
-          <DataTable keyOf={c => c.email} filas={mock.contactos} columnas={[
-            { titulo: 'Nombre', render: c => <b>{c.nombre}</b> },
-            { titulo: 'Puesto', render: c => c.puesto ?? '—' },
-            { titulo: 'Empresa', render: c => mock.empresas.find(e => e.id === c.empresaId)?.nombre ?? '—' },
-            { titulo: 'Teléfono', render: c => c.telefono },
-            { titulo: 'Email', render: c => c.email },
+      <BentoItem size="full">
+        <Card titulo="Preferencias del viajero" flush>
+          <DataTable keyOf={p => p.clienteId} filas={mock.preferencias} columnas={[
+            { titulo: 'Cliente', render: p => <b>{mock.clientes.find(c => c.id === p.clienteId)?.nombre ?? p.clienteId}</b> },
+            { titulo: 'Tipo de viaje', render: p => p.tipoViaje },
+            { titulo: 'Presupuesto aprox.', derecha: true, render: p => fmtMXNCorto(p.presupuestoAprox) },
+            { titulo: 'Destinos de interés', render: p => p.destinosInteres.join(', ') },
+            { titulo: 'Notas', render: p => p.notas },
           ]} />
         </Card>
       </BentoItem>
     </>
   );
 
-  if (subId === 'pipeline') {
-    const datos = pipelinePorEtapa(o);
+  if (subId === 'oportunidades') {
+    const porEtapa = ETAPAS.map(etapa => ({ etapa, cantidad: mock.prospectos.filter(p => getEtapaProspecto(o, p.id) === etapa).length }));
     return (
       <>
         {cabecera}
-        <BentoItem size="lg"><Card titulo="Prospectos por etapa"><BarChart data={datos.map(d => ({ label: d.etapa, valores: [d.cantidad] }))} formato={v => `${v}`} /></Card></BentoItem>
-        <BentoItem size="lg"><Card titulo="Valor en pipeline por etapa"><DonutChart datos={datos.map(d => ({ nombre: d.etapa, valor: d.valor }))} formato={fmtMXNCorto} /></Card></BentoItem>
+        <BentoItem size="full"><Card titulo="Oportunidades por etapa"><BarChart data={porEtapa.map(d => ({ label: d.etapa, valores: [d.cantidad] }))} formato={v => `${v}`} /></Card></BentoItem>
         <BentoItem size="full">
-          <Card titulo="Prospectos — mover de etapa" flush>
+          <Card titulo="Oportunidades — mover de etapa" flush>
             <DataTable keyOf={p => p.id} filas={mock.prospectos} columnas={[
               { titulo: 'Prospecto', render: p => <b>{p.nombre}</b> },
-              { titulo: 'Modelo', render: p => p.modelo },
+              { titulo: 'Segmento', render: p => p.segmento },
               { titulo: 'Valor estimado', derecha: true, render: p => fmtMXNCorto(p.valorEstimado) },
               { titulo: 'Etapa', render: p => (
                 <div className="chips">
@@ -87,42 +76,17 @@ export function CRMVista({ subId, rol }: VistaProps) {
     );
   }
 
-  if (subId === 'cotizaciones') {
-    const versiones = listaVersiones(o);
-    return (
-      <>
-        {cabecera}
-        <BentoItem size="full">
-          <Card titulo="Cotizaciones y propuestas" derecha={<Boton onClick={() => setModal(true)}><Plus size={14} /> Nueva propuesta</Boton>} flush>
-            <DataTable keyOf={v => v.id} filas={versiones} columnas={[
-              { titulo: 'Propuesta', render: v => <b>{v.etiqueta}</b> },
-              { titulo: 'Autor', render: v => v.autor },
-              { titulo: 'Fecha', render: v => v.fecha },
-              { titulo: 'Monto', derecha: true, render: v => fmtMXNCorto(v.delta_inversion ?? 0) },
-              { titulo: 'Estado', render: v => <Etiqueta tono={v.estado === 'aprobada' ? 'ok' : v.estado === 'rechazada' ? 'alerta' : 'pend'}>{v.estado}</Etiqueta> },
-            ]} />
-          </Card>
-        </BentoItem>
-        {modal && <GuardarVersionModal onCerrar={() => setModal(false)} onGuardar={(etiqueta, motivo) => {
-          crearPropuesta({ etiqueta, motivo, monto: 0 });
-          toast({ titulo: 'Propuesta registrada', msg: etiqueta });
-        }} />}
-      </>
-    );
-  }
-
-  if (subId === 'actividades') return (
+  if (subId === 'seguimiento') return (
     <>
       {cabecera}
       <BentoItem size="full">
-        <Card titulo="Actividades y seguimiento" flush>
+        <Card titulo="Seguimiento y actividades" flush>
           <DataTable keyOf={p => p.id} filas={mock.prospectos} columnas={[
             { titulo: 'Prospecto', render: p => <b>{p.nombre}</b> },
             { titulo: 'Última alta', render: p => p.fechaAlta },
             { titulo: 'Seguimiento', render: p => {
-              const dias = diasEntre(p.fechaAlta);
-              const nivel = semaforoSeguimiento(dias);
-              return <Etiqueta tono={nivel === 'rojo' ? 'alerta' : nivel === 'ambar' ? 'pend' : 'ok'}>{LABEL_SEMAFORO[nivel]}</Etiqueta>;
+              const nivel = semaforoSeguimiento(diasEntre(p.fechaAlta));
+              return <Etiqueta tono={nivel === 'rojo' ? 'alerta' : nivel === 'amarillo' ? 'pend' : 'ok'}>{LABEL_SEMAFORO[nivel]}</Etiqueta>;
             } },
             { titulo: 'Notas', render: p => (
               <div className="chips">
@@ -141,22 +105,50 @@ export function CRMVista({ subId, rol }: VistaProps) {
     </>
   );
 
-  // prospectos (por defecto)
+  if (subId === 'historial') {
+    const versiones = listaVersiones(o);
+    return (
+      <>
+        {cabecera}
+        <BentoItem size="xl"><Card titulo="Historial de propuestas"><LineaTiempo versiones={versiones} /></Card></BentoItem>
+        <BentoItem size="wide">
+          <Card titulo="Bitácora de actividad">
+            <div className="insights">{getBitacora(o, 20).length === 0 ? <p>Todavía no hay cambios registrados en esta sesión.</p> : getBitacora(o, 20).map(b => <p key={b.id}>{b.mensaje}</p>)}</div>
+          </Card>
+        </BentoItem>
+      </>
+    );
+  }
+
+  // clientes y contactos (por defecto)
   return (
     <>
       {cabecera}
       <BentoItem size="lg"><InsightsCard rol={rol} /></BentoItem>
       <BentoItem size="lg">
-        <Card titulo="Empresas con más potencial" flush>
-          <DataTable keyOf={e => e.id} filas={[...mock.empresas].sort((a, b) => a.nombre.localeCompare(b.nombre))} columnas={[
-            { titulo: 'Empresa', render: e => <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}><Building2 size={14} /><b>{e.nombre}</b></div> },
-            { titulo: 'Sector', render: e => e.sector },
-            { titulo: 'Modelo', render: e => e.modelo },
+        <Card titulo="Distribución por segmento"><DonutChart datos={Object.entries(com.ventasPorSegmento).map(([seg, v]) => ({ nombre: seg, valor: v }))} formato={fmtMXNCorto} /></Card>
+      </BentoItem>
+      <BentoItem size="lg">
+        <Card titulo="Clientes" flush>
+          <DataTable keyOf={c => c.id} filas={mock.clientes} columnas={[
+            { titulo: 'Cliente', render: c => <b>{c.nombre}</b> },
+            { titulo: 'Segmento', render: c => c.segmento },
+            { titulo: 'Estatus', render: c => <Etiqueta tono={c.estatus === 'Activo' ? 'ok' : 'pend'}>{c.estatus}</Etiqueta> },
+          ]} />
+        </Card>
+      </BentoItem>
+      <BentoItem size="lg">
+        <Card titulo="Contactos" flush>
+          <DataTable keyOf={c => c.email} filas={mock.contactos} columnas={[
+            { titulo: 'Nombre', render: c => <b>{c.nombre}</b> },
+            { titulo: 'Cliente', render: c => mock.clientes.find(x => x.id === c.clienteId)?.nombre ?? '—' },
+            { titulo: 'Teléfono', render: c => c.telefono },
+            { titulo: 'Email', render: c => c.email },
           ]} />
         </Card>
       </BentoItem>
       <BentoItem size="full">
-        <Card titulo="Prospectos" flush>
+        <Card titulo="Oportunidades abiertas" derecha={<Boton onClick={() => setModal(true)}><Plus size={14} /> Nueva propuesta</Boton>} flush>
           <DataTable keyOf={p => p.id} filas={mock.prospectos} columnas={[
             { titulo: 'Prospecto', render: p => <b>{p.nombre}</b> },
             { titulo: 'Canal', render: p => p.canal },
@@ -166,6 +158,10 @@ export function CRMVista({ subId, rol }: VistaProps) {
           ]} />
         </Card>
       </BentoItem>
+      {modal && <GuardarVersionModal onCerrar={() => setModal(false)} onGuardar={(etiqueta, motivo) => {
+        crearPropuesta({ etiqueta, motivo, monto: 0 });
+        toast({ titulo: 'Propuesta registrada', msg: etiqueta });
+      }} />}
     </>
   );
 }
