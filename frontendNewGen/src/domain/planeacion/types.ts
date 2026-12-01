@@ -2,33 +2,58 @@ import type { Rol } from '../auth/types';
 export type { Rol };
 
 // Formas de mock.json y del store. Cada registro relevante lleva `origen`:
-// 'real' (vendría de Arenia/Excel ya conectado), 'importado' (cargado desde Arenia u hojas de cálculo)
-// o 'simulado' (dato de ejemplo para esta demo — no es una cifra real de Bisa's).
+// 'real' (vendría de SYS FACTORY/CONTPAQ ya conectado), 'importado' (cargado desde
+// SYS FACTORY, CONTPAQ o el sistema de inventarios) o 'simulado' (dato de ejemplo
+// para esta demo — no es una cifra real de Scandalo).
 export type Origen = 'real' | 'importado' | 'simulado';
 
-export type Segmento = 'Parejas' | 'Familias' | 'Grupos' | 'Empresas' | 'Clientes recurrentes' | 'Viajeros con requerimientos particulares';
+export type TipoCanal = 'Consumidor final' | 'Empresas' | 'Distribuidores';
 
-export interface Canal {
-  nombre: string;
-  prospectosGenerados: number;
-  costoTotal: number;
-}
+export type EstadoDesarrolloModelo = 'Concepto' | 'Desarrollo' | 'Costeo' | 'Validado' | 'Catálogo' | 'Descontinuado';
 
-export interface Campana {
+export interface Coleccion {
   id: string;
   nombre: string;
-  canal: string;
-  inversion: number;
-  prospectosGenerados: number;
-  fechaInicio: string;
-  fechaFin: string;
+  temporada: 'Primavera-Verano' | 'Otoño-Invierno';
+  anio: number;
 }
 
-export interface Contacto {
+export interface Modelo {
+  id: string;
   nombre: string;
-  telefono: string;
-  email: string;
-  clienteId?: string;
+  coleccionId: string;
+  categoria: string; // "Casual", "Formal", "Deportivo", "Bota"...
+  estadoDesarrollo: EstadoDesarrolloModelo;
+  costoMaterial: number;
+  costoManoObra: number;
+  costoEmpaqueLogistica: number;
+  precioVenta: number;
+  origen: Origen;
+}
+
+export interface Variante {
+  id: string;
+  modeloId: string;
+  talla: string;
+  color: string;
+  sku: string;
+}
+
+export interface Proveedor {
+  id: string;
+  nombre: string;
+  tipoMaterial: string;
+  ciudad: string;
+  calificacion: number; // 1–5
+}
+
+export interface Material {
+  id: string;
+  nombre: string;
+  tipo: 'Cuero' | 'Textil' | 'Suela' | 'Herraje' | 'Empaque';
+  unidad: string;
+  costoUnitario: number;
+  proveedorId: string;
 }
 
 export type EstatusCliente = 'Activo' | 'Inactivo';
@@ -36,104 +61,103 @@ export type EstatusCliente = 'Activo' | 'Inactivo';
 export interface Cliente {
   id: string;
   nombre: string;
-  segmento: Segmento;
+  canal: TipoCanal;
+  ciudad: string;
   estatus: EstatusCliente;
   fechaAlta: string;
   origen: Origen;
 }
 
-export interface Preferencia {
-  clienteId: string;
-  tipoViaje: string; // "Playa", "Aventura", "Cultural", "Lujo", "Negocios"...
-  presupuestoAprox: number;
-  destinosInteres: string[];
-  notas: string;
-}
-
-export type EtapaProspecto = 'Atracción' | 'Contacto' | 'Identificación de necesidades' | 'Diseño del viaje' | 'Propuesta' | 'Seguimiento' | 'Confirmación';
-
-export interface Prospecto {
+export interface Distribuidor {
   id: string;
   nombre: string;
-  segmento: Segmento;
-  canal: string;
-  campanaId: string | null;
-  etapa: EtapaProspecto;
-  valorEstimado: number;
-  responsable: string;
+  zona: string;
+  estatus: EstatusCliente;
   fechaAlta: string;
   origen: Origen;
 }
 
-export type TipoResultado = 'Venta' | 'Pérdida';
+export type EstatusPedido = 'Confirmado' | 'En proceso' | 'Entregado' | 'Cancelado';
 
-export interface Resultado {
+export interface Pedido {
   id: string;
-  prospectoId: string;
-  tipo: TipoResultado;
-  motivo: string | null;
-  satisfaccion: number | null; // 1–5, solo cuando hubo venta y viaje concluido
+  clienteId: string | null;
+  distribuidorId: string | null;
+  canal: TipoCanal;
+  modeloId: string;
+  varianteId: string;
+  cantidad: number;
+  precioUnitario: number;
   fecha: string;
-}
-
-export type EstatusReserva = 'Confirmada' | 'Por confirmar' | 'Cancelada' | 'Completada';
-
-export interface Reserva {
-  id: string;
-  clienteId: string;
-  segmento: Segmento;
-  destinos: string[];
-  fechaSalida: string;
-  fechaRegreso: string;
-  /** Lo que paga el cliente — no confundir con el ingreso neto de la agencia. */
-  valorTotal: number;
-  /** Comisión/honorario/margen que efectivamente se queda la agencia. */
-  ingresoNeto: number;
-  anticipoPagado: number;
-  estatus: EstatusReserva;
+  estatus: EstatusPedido;
   origen: Origen;
 }
 
-export type TipoServicio = 'Hospedaje' | 'Transporte' | 'Tour' | 'Seguro' | 'Otro';
-
-export interface Proveedor {
+export interface Venta {
   id: string;
-  nombre: string;
-  tipo: TipoServicio;
-  ciudad: string;
-  calificacion: number; // 1–5
-}
-
-export type EstatusServicio = 'Confirmado' | 'Pendiente' | 'Cancelado';
-
-export interface Servicio {
-  id: string;
-  reservaId: string;
-  proveedorId: string;
-  tipo: TipoServicio;
-  fechaInicio: string;
-  fechaFin: string;
-  /** Lo que se le paga al proveedor — costo, no ingreso de la agencia. */
-  costo: number;
-  estatus: EstatusServicio;
-  condiciones: string;
-}
-
-export type EstatusPago = 'Pagado' | 'Pendiente';
-
-export interface PagoProveedor {
-  id: string;
-  servicioId: string;
-  proveedorId: string;
+  pedidoId: string;
+  modeloId: string;
+  canal: TipoCanal;
   fecha: string;
-  monto: number;
-  estatus: EstatusPago;
+  unidades: number;
+  ingresoNeto: number;
+  costoVariable: number;
+}
+
+export type EtapaProduccion = 'Corte' | 'Costura' | 'Montado' | 'Acabado' | 'Empaque';
+export type EstatusOrden = 'En proceso' | 'Completada' | 'Retrasada';
+
+export interface OrdenProduccion {
+  id: string;
+  modeloId: string;
+  cantidad: number;
+  etapa: EtapaProduccion;
+  responsable: string;
+  fechaInicio: string;
+  fechaEstimada: string;
+  fechaReal: string | null;
+  estatus: EstatusOrden;
+  origen: Origen;
+}
+
+export type TipoIncidencia = 'Retrabajo' | 'Defecto' | 'Merma';
+
+export interface IncidenciaCalidad {
+  id: string;
+  ordenId: string;
+  tipo: TipoIncidencia;
+  descripcion: string;
+  fecha: string;
+  costoRetrabajo: number;
+}
+
+export interface InventarioMateriaPrima {
+  materialId: string;
+  cantidadDisponible: number;
+  cantidadMinima: number;
+}
+
+export interface InventarioProductoTerminado {
+  varianteId: string;
+  cantidadDisponible: number;
+  cantidadMinima: number;
+}
+
+export type TipoMovimiento = 'Entrada' | 'Salida';
+
+export interface MovimientoInventario {
+  id: string;
+  tipo: TipoMovimiento;
+  referencia: string; // materialId o varianteId
+  cantidad: number;
+  fecha: string;
+  motivo: string;
 }
 
 export type EstadoVersion = 'pendiente' | 'aprobada' | 'rechazada';
 
-/** Registro versionable genérico (cotización/propuesta): lo usan Ejecutiva, CRM y Experiencias.
- * `contratoId` aquí enlaza con el id de una Reserva cuando la cotización ya tiene viaje asociado. */
+/** Registro versionable genérico (versión de diseño / aprobación): lo usan Ejecutiva y Laboratorio de diseño.
+ * `contratoId` aquí enlaza con el id de un Modelo o Colección cuando la versión ya tiene un desarrollo asociado. */
 export interface Version {
   id: string;
   origen: Origen;
@@ -147,12 +171,12 @@ export interface Version {
   hora?: string;
   estado: EstadoVersion;
   comentarioResolucion?: string;
-  /** Valor total propuesto al cliente (no el ingreso neto) — pinta la línea de tiempo. */
+  /** Costo o impacto económico que propone la versión — pinta la línea de tiempo. */
   delta_inversion?: number;
   restaurada_de?: string;
 }
 
-/** Una línea de la bitácora de actividad — "Marisol (Dirección) aprobó la cotización X, 14:32". */
+/** Una línea de la bitácora de actividad — "Renata (Diseño) aprobó la versión X, 14:32". */
 export interface BitacoraEntry {
   id: string;
   fecha: string;
@@ -163,21 +187,27 @@ export interface BitacoraEntry {
 
 export interface MockData {
   meta: { generado_en: string; fuentes: string[] };
-  clientes: Cliente[];
-  contactos: Contacto[];
-  preferencias: Preferencia[];
-  prospectos: Prospecto[];
-  resultados: Resultado[];
-  reservas: Reserva[];
+  colecciones: Coleccion[];
+  modelos: Modelo[];
+  variantes: Variante[];
   proveedores: Proveedor[];
-  servicios: Servicio[];
-  pagosProveedor: PagoProveedor[];
+  materiales: Material[];
+  clientes: Cliente[];
+  distribuidores: Distribuidor[];
+  pedidos: Pedido[];
+  ventas: Venta[];
+  ordenesProduccion: OrdenProduccion[];
+  incidenciasCalidad: IncidenciaCalidad[];
+  inventarioMateriaPrima: InventarioMateriaPrima[];
+  inventarioProductoTerminado: InventarioProductoTerminado[];
+  movimientosInventario: MovimientoInventario[];
   versiones: Version[];
-  canales: Canal[];
-  campanas: Campana[];
 }
 
 export const ACTOR_POR_ROL: Record<Rol, string> = {
-  direccion: 'Marisol (Dirección)', asesor: 'Diego (Asesor comercial)', administracion: 'Héctor (Administración)',
+  direccion: 'Marisol (Dirección)', comercial: 'Diego (Comercial)', diseno: 'Renata (Diseño)',
+  operaciones: 'Héctor (Operaciones)', finanzas: 'Claudia (Finanzas)',
 };
-export const INICIALES_POR_ROL: Record<Rol, string> = { direccion: 'MD', asesor: 'DA', administracion: 'HA' };
+export const INICIALES_POR_ROL: Record<Rol, string> = {
+  direccion: 'MD', comercial: 'DC', diseno: 'RD', operaciones: 'HO', finanzas: 'CF',
+};

@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { Boton, Modal, useToast } from '../../../ui/widgets';
 
-/** Modal genérico para registrar una propuesta/cotización pendiente de revisión — lo usan CRM y Experiencias.
- * Es siempre un borrador: no muestra tarifas, disponibilidad ni confirmaciones inventadas. */
+/** Modal genérico para registrar una versión de diseño/aprobación pendiente de revisión — lo usan Ejecutiva y Laboratorio de diseño.
+ * Es siempre un borrador: requiere validación técnica y aprobación humana antes de pasar a catálogo. */
 export function GuardarVersionModal({ onCerrar, onGuardar }: { onCerrar: () => void; onGuardar: (etiqueta: string, motivo: string) => void }) {
   const [etiqueta, setEtiqueta] = useState('');
   const [motivo, setMotivo] = useState('');
@@ -11,14 +11,14 @@ export function GuardarVersionModal({ onCerrar, onGuardar }: { onCerrar: () => v
   const guardar = () => {
     if (!valido) return;
     onGuardar(etiqueta.trim(), motivo.trim());
-    toast({ titulo: 'Propuesta guardada', msg: `${etiqueta} quedó pendiente de revisión.` });
+    toast({ titulo: 'Versión guardada', msg: `${etiqueta} quedó pendiente de revisión.` });
     onCerrar();
   };
   return (
-    <Modal titulo="Nueva propuesta" onCerrar={onCerrar}>
-      <label className="fld">Etiqueta<input value={etiqueta} onChange={e => setEtiqueta(e.target.value)} placeholder="Cotización Familia García · Riviera Maya" autoFocus /></label>
-      <label className="fld">Motivo<textarea value={motivo} onChange={e => setMotivo(e.target.value)} placeholder="¿Por qué se hace esta propuesta?" /></label>
-      <Boton onClick={guardar} disabled={!valido}>Guardar propuesta pendiente</Boton>
+    <Modal titulo="Nueva versión" onCerrar={onCerrar}>
+      <label className="fld">Etiqueta<input value={etiqueta} onChange={e => setEtiqueta(e.target.value)} placeholder="Concepto Mocasín Urbano · variación otoño" autoFocus /></label>
+      <label className="fld">Motivo<textarea value={motivo} onChange={e => setMotivo(e.target.value)} placeholder="¿Por qué se hace esta versión?" /></label>
+      <Boton onClick={guardar} disabled={!valido}>Guardar versión pendiente</Boton>
     </Modal>
   );
 }

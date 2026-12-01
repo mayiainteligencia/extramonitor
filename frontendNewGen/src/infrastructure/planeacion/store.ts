@@ -1,29 +1,24 @@
 // Capa de datos única del front: mock.json + los cambios del usuario, guardados
 // en localStorage. Ningún componente importa mock.json directo — todos pasan
 // por los selectores de aquí, para que "Restablecer datos" se vea consistente
-// en toda la plataforma. Listo para swap a Arenia/Excel real sin tocar
-// domain/ ni features/.
+// en toda la plataforma. Listo para swap a SYS FACTORY/CONTPAQ/inventarios real
+// sin tocar domain/ ni features/.
 import { useSyncExternalStore } from 'react';
 import mockRaw from './mock.json';
-import type {
-  MockData, Version, EstadoVersion, Rol, BitacoraEntry, EtapaProspecto, EstatusPago,
-} from '../../domain/planeacion/types';
+import type { MockData, Version, EstadoVersion, Rol, BitacoraEntry, EstatusOrden } from '../../domain/planeacion/types';
 import { ACTOR_POR_ROL } from '../../domain/planeacion/types';
-import { fmtMXN } from '../../domain/comun/formato';
 
 const mock = mockRaw as unknown as MockData;
 export { mock };
 
-const STORAGE_KEY = 'bisas:overrides';
+const STORAGE_KEY = 'scandalo:overrides';
 
 export interface OverridesState {
   rol: Rol;
   bitacora: BitacoraEntry[];
   versionesExtra: Version[];
   versionEstados: Record<string, { estado: EstadoVersion; comentario?: string }>;
-  prospectoEtapaOverrides: Record<string, EtapaProspecto>;
-  prospectoNotas: Record<string, string[]>;
-  pagoEstadoOverrides: Record<string, EstatusPago>;
+  ordenEstadoOverrides: Record<string, EstatusOrden>;
 }
 
 const ESTADO_INICIAL: OverridesState = {
@@ -31,9 +26,7 @@ const ESTADO_INICIAL: OverridesState = {
   bitacora: [],
   versionesExtra: [],
   versionEstados: {},
-  prospectoEtapaOverrides: {},
-  prospectoNotas: {},
-  pagoEstadoOverrides: {},
+  ordenEstadoOverrides: {},
 };
 
 import { ROLES } from '../../domain/auth/types';
@@ -102,9 +95,9 @@ export function setRol(rol: Rol) {
   set({ rol });
 }
 
-// ── Cotizaciones / propuestas (registro versionable genérico) ──
-// Regla de control: una propuesta es siempre un borrador — nunca muestra tarifas,
-// disponibilidad ni confirmaciones inventadas, y no se envía sola al cliente.
+// ── Versiones de diseño / aprobaciones (registro versionable genérico) ──
+// Regla de control: el diseño asistido es apoyo, no decide solo — toda versión
+// requiere validación técnica y aprobación humana explícita antes de pasar a catálogo.
 
 export function listaVersiones(o: OverridesState): Version[] {
   return [...mock.versiones, ...o.versionesExtra].map(v => {
@@ -113,11 +106,10 @@ export function listaVersiones(o: OverridesState): Version[] {
   });
 }
 
-export function crearPropuesta(input: { etiqueta: string; motivo: string; monto: number; prospectoId?: string; contratoId?: string }): Version {
+export function crearPropuesta(input: { etiqueta: string; motivo: string; monto: number; contratoId?: string }): Version {
   const version: Version = {
     id: `v-${Date.now()}`,
     origen: 'simulado',
-    prospectoId: input.prospectoId,
     contratoId: input.contratoId,
     etiqueta: input.etiqueta,
     motivo: input.motivo,
@@ -128,12 +120,11 @@ export function crearPropuesta(input: { etiqueta: string; motivo: string; monto:
     estado: 'pendiente',
     delta_inversion: input.monto,
   };
-  registrar(`${ACTOR_POR_ROL[estado.rol]} registró la propuesta "${input.etiqueta}" (${fmtMXN(input.monto)}), ${horaActual()}`);
+  registrar(`${ACTOR_POR_ROL[estado.rol]} registró "${input.etiqueta}", ${horaActual()}`);
   set({ versionesExtra: [...estado.versionesExtra, version] });
   return version;
 }
 
-/** Aprobar/rechazar siempre requiere esta llamada explícita — nunca ocurre sola. */
 export function setEstadoVersion(id: string, nuevoEstado: EstadoVersion, comentario?: string) {
   const v = listaVersiones(estado).find(x => x.id === id);
   registrar(`${ACTOR_POR_ROL[estado.rol]} ${nuevoEstado === 'aprobada' ? 'aprobó' : 'rechazó'} "${v?.etiqueta ?? id}"${comentario ? ` — "${comentario}"` : ''}, ${horaActual()}`);
@@ -156,44 +147,20 @@ export function restaurarVersion(id: string): Version {
     comentarioResolucion: undefined,
     restaurada_de: v.id,
   };
-  registrar(`${ACTOR_POR_ROL[estado.rol]} restauró la propuesta "${v.etiqueta}", ${horaActual()}`);
+  registrar(`${ACTOR_POR_ROL[estado.rol]} restauró "${v.etiqueta}", ${horaActual()}`);
   set({ versionesExtra: [...estado.versionesExtra, version] });
   return version;
 }
 
-// ── CRM / Captación: pipeline de prospectos ──
+// ── Producción: avance de orden ──
+// Rojo del control de IA: cerrar una orden de producción es una acción vinculante,
+// siempre requiere esta llamada explícita desde Operaciones, nunca se dispara sola.
 
-export function getEtapaProspecto(o: OverridesState, prospectoId: string): EtapaProspecto {
-  const p = mock.prospectos.find(x => x.id === prospectoId);
-  return o.prospectoEtapaOverrides[prospectoId] ?? p?.etapa ?? 'Atracción';
+export function getOrdenes(o: OverridesState) {
+  return mock.ordenesProduccion.map(ord => ({ ...ord, estatus: o.ordenEstadoOverrides[ord.id] ?? ord.estatus }));
 }
 
-export function avanzarEtapaProspecto(prospectoId: string, nuevaEtapa: EtapaProspecto) {
-  const p = mock.prospectos.find(x => x.id === prospectoId);
-  registrar(`${ACTOR_POR_ROL[estado.rol]} movió "${p?.nombre ?? prospectoId}" a ${nuevaEtapa}, ${horaActual()}`);
-  set({ prospectoEtapaOverrides: { ...estado.prospectoEtapaOverrides, [prospectoId]: nuevaEtapa } });
-}
-
-export function getNotasProspecto(o: OverridesState, prospectoId: string): string[] {
-  return o.prospectoNotas[prospectoId] ?? [];
-}
-
-export function agregarNotaProspecto(prospectoId: string, nota: string) {
-  const p = mock.prospectos.find(x => x.id === prospectoId);
-  const prev = estado.prospectoNotas[prospectoId] ?? [];
-  registrar(`${ACTOR_POR_ROL[estado.rol]} agregó un seguimiento a "${p?.nombre ?? prospectoId}", ${horaActual()}`);
-  set({ prospectoNotas: { ...estado.prospectoNotas, [prospectoId]: [nota, ...prev] } });
-}
-
-// ── Finanzas: pagos a proveedores ──
-// Rojo del control de IA: marcar un pago como realizado es una acción vinculante,
-// siempre requiere esta llamada explícita desde Finanzas, nunca se dispara sola.
-
-export function getPagosProveedor(o: OverridesState) {
-  return mock.pagosProveedor.map(p => ({ ...p, estatus: o.pagoEstadoOverrides[p.id] ?? p.estatus }));
-}
-
-export function marcarPagoRealizado(pagoId: string) {
-  registrar(`${ACTOR_POR_ROL[estado.rol]} registró el pago a proveedor ${pagoId} como realizado, ${horaActual()}`);
-  set({ pagoEstadoOverrides: { ...estado.pagoEstadoOverrides, [pagoId]: 'Pagado' } });
+export function marcarOrdenCompletada(ordenId: string) {
+  registrar(`${ACTOR_POR_ROL[estado.rol]} marcó la orden ${ordenId} como completada, ${horaActual()}`);
+  set({ ordenEstadoOverrides: { ...estado.ordenEstadoOverrides, [ordenId]: 'Completada' } });
 }

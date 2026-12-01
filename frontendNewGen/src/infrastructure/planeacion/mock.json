@@ -1,98 +1,121 @@
 {
-  "meta": { "generado_en": "2026-12-01", "fuentes": ["mock Bisa's Turismo Inteligente — demo, sin datos reales"] },
-  "clientes": [
-    { "id": "C1", "nombre": "Familia Rodríguez Mendoza", "segmento": "Familias", "estatus": "Activo", "fechaAlta": "2024-03-10", "origen": "simulado" },
-    { "id": "C2", "nombre": "Laura y Fernando Castillo", "segmento": "Parejas", "estatus": "Activo", "fechaAlta": "2023-11-02", "origen": "simulado" },
-    { "id": "C3", "nombre": "Grupo Senderos de León A.C.", "segmento": "Grupos", "estatus": "Activo", "fechaAlta": "2022-06-15", "origen": "simulado" },
-    { "id": "C4", "nombre": "Corporativo Minerales del Bajío", "segmento": "Empresas", "estatus": "Activo", "fechaAlta": "2021-09-01", "origen": "simulado" },
-    { "id": "C5", "nombre": "Patricia Luna", "segmento": "Clientes recurrentes", "estatus": "Activo", "fechaAlta": "2020-01-20", "origen": "simulado" },
-    { "id": "C6", "nombre": "Jorge Villaseñor", "segmento": "Viajeros con requerimientos particulares", "estatus": "Inactivo", "fechaAlta": "2023-05-18", "origen": "simulado" }
+  "meta": { "generado_en": "2026-12-01", "fuentes": ["mock Calzado Scandalo — demo, sin datos reales"] },
+  "colecciones": [
+    { "id": "COL1", "nombre": "Verano Urbano 2026", "temporada": "Primavera-Verano", "anio": 2026 },
+    { "id": "COL2", "nombre": "Invierno Ejecutivo 2026", "temporada": "Otoño-Invierno", "anio": 2026 },
+    { "id": "COL3", "nombre": "Primavera Deportiva 2027", "temporada": "Primavera-Verano", "anio": 2027 }
   ],
-  "contactos": [
-    { "nombre": "Ana Rodríguez", "telefono": "477 123 4567", "email": "ana.rodriguez@gmail.com", "clienteId": "C1" },
-    { "nombre": "Fernando Castillo", "telefono": "477 234 5678", "email": "fernando.castillo@gmail.com", "clienteId": "C2" },
-    { "nombre": "Lic. Rebeca Soto", "telefono": "477 345 6789", "email": "rsoto@senderosleon.org", "clienteId": "C3" },
-    { "nombre": "Ing. Patricio Elizondo", "telefono": "477 456 7890", "email": "pelizondo@mineralesbajio.mx", "clienteId": "C4" },
-    { "nombre": "Patricia Luna", "telefono": "477 567 8901", "email": "patricia.luna@hotmail.com", "clienteId": "C5" },
-    { "nombre": "Jorge Villaseñor", "telefono": "477 678 9012", "email": "jorge.villasenor@outlook.com", "clienteId": "C6" }
+  "modelos": [
+    { "id": "M1", "nombre": "Mocasín Urbano Classic", "coleccionId": "COL1", "categoria": "Casual", "estadoDesarrollo": "Catálogo", "costoMaterial": 210, "costoManoObra": 95, "costoEmpaqueLogistica": 35, "precioVenta": 690, "origen": "simulado" },
+    { "id": "M2", "nombre": "Oxford Ejecutivo Negro", "coleccionId": "COL2", "categoria": "Formal", "estadoDesarrollo": "Catálogo", "costoMaterial": 260, "costoManoObra": 110, "costoEmpaqueLogistica": 40, "precioVenta": 820, "origen": "simulado" },
+    { "id": "M3", "nombre": "Tenis Urban Runner", "coleccionId": "COL3", "categoria": "Deportivo", "estadoDesarrollo": "Validado", "costoMaterial": 180, "costoManoObra": 85, "costoEmpaqueLogistica": 30, "precioVenta": 590, "origen": "simulado" },
+    { "id": "M4", "nombre": "Bota Trabajo Resistente", "coleccionId": "COL2", "categoria": "Bota", "estadoDesarrollo": "Catálogo", "costoMaterial": 310, "costoManoObra": 130, "costoEmpaqueLogistica": 45, "precioVenta": 980, "origen": "simulado" },
+    { "id": "M5", "nombre": "Sandalia Verano Confort", "coleccionId": "COL1", "categoria": "Casual", "estadoDesarrollo": "Costeo", "costoMaterial": 95, "costoManoObra": 45, "costoEmpaqueLogistica": 20, "precioVenta": 350, "origen": "simulado" },
+    { "id": "M6", "nombre": "Tenis Lifestyle Prisma", "coleccionId": "COL3", "categoria": "Deportivo", "estadoDesarrollo": "Desarrollo", "costoMaterial": 0, "costoManoObra": 0, "costoEmpaqueLogistica": 0, "precioVenta": 0, "origen": "simulado" },
+    { "id": "M7", "nombre": "Mocasín Dama Elegance", "coleccionId": "COL2", "categoria": "Formal", "estadoDesarrollo": "Concepto", "costoMaterial": 0, "costoManoObra": 0, "costoEmpaqueLogistica": 0, "precioVenta": 0, "origen": "simulado" },
+    { "id": "M8", "nombre": "Bota Moto Urbana", "coleccionId": "COL1", "categoria": "Bota", "estadoDesarrollo": "Catálogo", "costoMaterial": 290, "costoManoObra": 120, "costoEmpaqueLogistica": 40, "precioVenta": 940, "origen": "simulado" }
   ],
-  "preferencias": [
-    { "clienteId": "C1", "tipoViaje": "Familiar / Playa", "presupuestoAprox": 85000, "destinosInteres": ["Cancún", "Puerto Vallarta"], "notas": "Viajan con 2 niños pequeños, buscan hotel con kids club." },
-    { "clienteId": "C2", "tipoViaje": "Luna de miel / Lujo", "presupuestoAprox": 120000, "destinosInteres": ["Riviera Maya", "Santorini"], "notas": "Prefieren privacidad, buscan experiencias gastronómicas." },
-    { "clienteId": "C3", "tipoViaje": "Grupo / Cultural", "presupuestoAprox": 450000, "destinosInteres": ["Perú", "Guatemala"], "notas": "Grupo de 22 personas, requieren guía bilingüe." },
-    { "clienteId": "C4", "tipoViaje": "Negocios / Convención", "presupuestoAprox": 300000, "destinosInteres": ["Cancún", "Ciudad de México"], "notas": "Convención anual de ventas, 35 asistentes." },
-    { "clienteId": "C5", "tipoViaje": "Aventura / Naturaleza", "presupuestoAprox": 60000, "destinosInteres": ["Costa Rica", "Oaxaca"], "notas": "Cliente frecuente, siempre pide upgrade de habitación." },
-    { "clienteId": "C6", "tipoViaje": "Requerimientos particulares", "presupuestoAprox": 95000, "destinosInteres": ["Europa"], "notas": "Movilidad reducida, necesita transporte adaptado." }
-  ],
-  "canales": [
-    { "nombre": "Referido", "prospectosGenerados": 4, "costoTotal": 0 },
-    { "nombre": "Redes sociales", "prospectosGenerados": 6, "costoTotal": 18000 },
-    { "nombre": "Google Ads", "prospectosGenerados": 7, "costoTotal": 32000 },
-    { "nombre": "Web", "prospectosGenerados": 3, "costoTotal": 4000 },
-    { "nombre": "Evento", "prospectosGenerados": 2, "costoTotal": 25000 }
-  ],
-  "campanas": [
-    { "id": "CAM1", "nombre": "Verano Playa 2026", "canal": "Google Ads", "inversion": 32000, "prospectosGenerados": 7, "fechaInicio": "2026-05-01", "fechaFin": "2026-08-31" },
-    { "id": "CAM2", "nombre": "Grupos Fin de Año", "canal": "Redes sociales", "inversion": 18000, "prospectosGenerados": 6, "fechaInicio": "2026-09-01", "fechaFin": "2026-12-15" }
-  ],
-  "prospectos": [
-    { "id": "P1", "nombre": "Familia Ortiz Navarro", "segmento": "Familias", "canal": "Referido", "campanaId": null, "etapa": "Propuesta", "valorEstimado": 78000, "responsable": "Diego (Asesor comercial)", "fechaAlta": "2026-11-05", "origen": "simulado" },
-    { "id": "P2", "nombre": "Grupo Valle Dorado", "segmento": "Grupos", "canal": "Redes sociales", "campanaId": "CAM2", "etapa": "Diseño del viaje", "valorEstimado": 260000, "responsable": "Diego (Asesor comercial)", "fechaAlta": "2026-10-15", "origen": "simulado" },
-    { "id": "P3", "nombre": "Despacho Jurídico Soto y Asociados", "segmento": "Empresas", "canal": "Referido", "campanaId": null, "etapa": "Identificación de necesidades", "valorEstimado": 180000, "responsable": "Diego (Asesor comercial)", "fechaAlta": "2026-11-10", "origen": "simulado" },
-    { "id": "P4", "nombre": "Karina y Esteban Ríos", "segmento": "Parejas", "canal": "Google Ads", "campanaId": "CAM1", "etapa": "Seguimiento", "valorEstimado": 95000, "responsable": "Diego (Asesor comercial)", "fechaAlta": "2026-10-28", "origen": "simulado" },
-    { "id": "P5", "nombre": "Mónica Treviño", "segmento": "Viajeros con requerimientos particulares", "canal": "Web", "campanaId": null, "etapa": "Contacto", "valorEstimado": 68000, "responsable": "Diego (Asesor comercial)", "fechaAlta": "2026-11-20", "origen": "simulado" },
-    { "id": "P6", "nombre": "Colegio Loyola — viaje de generación", "segmento": "Grupos", "canal": "Evento", "campanaId": "CAM2", "etapa": "Atracción", "valorEstimado": 320000, "responsable": "Diego (Asesor comercial)", "fechaAlta": "2026-11-25", "origen": "simulado" },
-    { "id": "P7", "nombre": "Familia Guzmán Peña", "segmento": "Familias", "canal": "Referido", "campanaId": null, "etapa": "Confirmación", "valorEstimado": 82000, "responsable": "Diego (Asesor comercial)", "fechaAlta": "2026-10-01", "origen": "simulado" },
-    { "id": "P8", "nombre": "Grupo Constructora del Bajío", "segmento": "Empresas", "canal": "Google Ads", "campanaId": "CAM1", "etapa": "Propuesta", "valorEstimado": 210000, "responsable": "Diego (Asesor comercial)", "fechaAlta": "2026-11-12", "origen": "simulado" }
-  ],
-  "resultados": [
-    { "id": "RES1", "prospectoId": "P7", "tipo": "Venta", "motivo": null, "satisfaccion": 5, "fecha": "2026-10-20" },
-    { "id": "RES2", "prospectoId": "P9", "tipo": "Pérdida", "motivo": "Presupuesto fuera de alcance", "satisfaccion": null, "fecha": "2026-09-15" },
-    { "id": "RES3", "prospectoId": "P10", "tipo": "Pérdida", "motivo": "Eligió otra agencia", "satisfaccion": null, "fecha": "2026-08-30" },
-    { "id": "RES4", "prospectoId": "P13", "tipo": "Venta", "motivo": null, "satisfaccion": 4, "fecha": "2026-07-01" },
-    { "id": "RES5", "prospectoId": "P11", "tipo": "Pérdida", "motivo": "No respondió seguimiento", "satisfaccion": null, "fecha": "2026-11-01" },
-    { "id": "RES6", "prospectoId": "P12", "tipo": "Venta", "motivo": null, "satisfaccion": 5, "fecha": "2026-06-10" }
-  ],
-  "reservas": [
-    { "id": "R1", "clienteId": "C1", "segmento": "Familias", "destinos": ["Cancún"], "fechaSalida": "2026-12-20", "fechaRegreso": "2026-12-27", "valorTotal": 82000, "ingresoNeto": 9800, "anticipoPagado": 40000, "estatus": "Confirmada", "origen": "simulado" },
-    { "id": "R2", "clienteId": "C2", "segmento": "Parejas", "destinos": ["Riviera Maya"], "fechaSalida": "2026-12-10", "fechaRegreso": "2026-12-17", "valorTotal": 118000, "ingresoNeto": 16500, "anticipoPagado": 118000, "estatus": "Confirmada", "origen": "simulado" },
-    { "id": "R3", "clienteId": "C3", "segmento": "Grupos", "destinos": ["Perú"], "fechaSalida": "2027-01-15", "fechaRegreso": "2027-01-25", "valorTotal": 420000, "ingresoNeto": 46000, "anticipoPagado": 150000, "estatus": "Por confirmar", "origen": "simulado" },
-    { "id": "R4", "clienteId": "C4", "segmento": "Empresas", "destinos": ["Cancún"], "fechaSalida": "2027-02-05", "fechaRegreso": "2027-02-08", "valorTotal": 295000, "ingresoNeto": 29500, "anticipoPagado": 100000, "estatus": "Por confirmar", "origen": "simulado" },
-    { "id": "R5", "clienteId": "C5", "segmento": "Clientes recurrentes", "destinos": ["Costa Rica"], "fechaSalida": "2026-12-05", "fechaRegreso": "2026-12-12", "valorTotal": 58000, "ingresoNeto": 8700, "anticipoPagado": 58000, "estatus": "Confirmada", "origen": "simulado" },
-    { "id": "R6", "clienteId": "C6", "segmento": "Viajeros con requerimientos particulares", "destinos": ["España", "Portugal"], "fechaSalida": "2026-09-01", "fechaRegreso": "2026-09-15", "valorTotal": 92000, "ingresoNeto": 12000, "anticipoPagado": 92000, "estatus": "Completada", "origen": "simulado" },
-    { "id": "R7", "clienteId": "C1", "segmento": "Familias", "destinos": ["Puerto Vallarta"], "fechaSalida": "2025-07-10", "fechaRegreso": "2025-07-17", "valorTotal": 75000, "ingresoNeto": 9000, "anticipoPagado": 75000, "estatus": "Completada", "origen": "simulado" }
+  "variantes": [
+    { "id": "V1", "modeloId": "M1", "talla": "26", "color": "Café", "sku": "MUC-26-CAF" },
+    { "id": "V2", "modeloId": "M1", "talla": "27", "color": "Negro", "sku": "MUC-27-NEG" },
+    { "id": "V3", "modeloId": "M2", "talla": "27", "color": "Negro", "sku": "OEN-27-NEG" },
+    { "id": "V4", "modeloId": "M2", "talla": "28", "color": "Negro", "sku": "OEN-28-NEG" },
+    { "id": "V5", "modeloId": "M3", "talla": "26", "color": "Gris", "sku": "TUR-26-GRI" },
+    { "id": "V6", "modeloId": "M3", "talla": "27", "color": "Azul", "sku": "TUR-27-AZU" },
+    { "id": "V7", "modeloId": "M4", "talla": "28", "color": "Café", "sku": "BTR-28-CAF" },
+    { "id": "V8", "modeloId": "M8", "talla": "27", "color": "Negro", "sku": "BMU-27-NEG" }
   ],
   "proveedores": [
-    { "id": "PV1", "nombre": "Hotel Riu Cancún", "tipo": "Hospedaje", "ciudad": "Cancún", "calificacion": 4.5 },
-    { "id": "PV2", "nombre": "Aerolíneas Bajío Travel", "tipo": "Transporte", "ciudad": "León", "calificacion": 4.0 },
-    { "id": "PV3", "nombre": "Tours Mayas Explorer", "tipo": "Tour", "ciudad": "Cancún", "calificacion": 4.7 },
-    { "id": "PV4", "nombre": "Seguros Viaje Seguro", "tipo": "Seguro", "ciudad": "León", "calificacion": 4.2 },
-    { "id": "PV5", "nombre": "Transportes Perú Andino", "tipo": "Transporte", "ciudad": "Lima", "calificacion": 4.3 }
+    { "id": "PV1", "nombre": "Curtiduría León Piel", "tipoMaterial": "Cuero", "ciudad": "León", "calificacion": 4.6 },
+    { "id": "PV2", "nombre": "Textiles del Bajío", "tipoMaterial": "Textil", "ciudad": "León", "calificacion": 4.1 },
+    { "id": "PV3", "nombre": "Suelas Industriales GTO", "tipoMaterial": "Suela", "ciudad": "Irapuato", "calificacion": 4.3 },
+    { "id": "PV4", "nombre": "Herrajes y Hebillas MX", "tipoMaterial": "Herraje", "ciudad": "León", "calificacion": 4.0 },
+    { "id": "PV5", "nombre": "Empaques Bajío Pack", "tipoMaterial": "Empaque", "ciudad": "Silao", "calificacion": 4.4 }
   ],
-  "servicios": [
-    { "id": "S1", "reservaId": "R1", "proveedorId": "PV1", "tipo": "Hospedaje", "fechaInicio": "2026-12-20", "fechaFin": "2026-12-27", "costo": 48000, "estatus": "Confirmado", "condiciones": "7 noches, todo incluido, habitación familiar." },
-    { "id": "S2", "reservaId": "R1", "proveedorId": "PV2", "tipo": "Transporte", "fechaInicio": "2026-12-20", "fechaFin": "2026-12-27", "costo": 18000, "estatus": "Confirmado", "condiciones": "Vuelo redondo León–Cancún, 4 pasajeros." },
-    { "id": "S3", "reservaId": "R2", "proveedorId": "PV1", "tipo": "Hospedaje", "fechaInicio": "2026-12-10", "fechaFin": "2026-12-17", "costo": 72000, "estatus": "Confirmado", "condiciones": "Suite luna de miel, 7 noches." },
-    { "id": "S4", "reservaId": "R3", "proveedorId": "PV5", "tipo": "Transporte", "fechaInicio": "2027-01-15", "fechaFin": "2027-01-25", "costo": 180000, "estatus": "Pendiente", "condiciones": "Transporte terrestre para 22 personas." },
-    { "id": "S5", "reservaId": "R3", "proveedorId": "PV3", "tipo": "Tour", "fechaInicio": "2027-01-17", "fechaFin": "2027-01-22", "costo": 95000, "estatus": "Pendiente", "condiciones": "Tour cultural guiado, grupo de 22." },
-    { "id": "S6", "reservaId": "R4", "proveedorId": "PV1", "tipo": "Hospedaje", "fechaInicio": "2027-02-05", "fechaFin": "2027-02-08", "costo": 165000, "estatus": "Pendiente", "condiciones": "Salón de convenciones + 35 habitaciones." },
-    { "id": "S7", "reservaId": "R5", "proveedorId": "PV3", "tipo": "Tour", "fechaInicio": "2026-12-06", "fechaFin": "2026-12-11", "costo": 32000, "estatus": "Confirmado", "condiciones": "Tour de aventura, ziplines y rafting." },
-    { "id": "S8", "reservaId": "R1", "proveedorId": "PV4", "tipo": "Seguro", "fechaInicio": "2026-12-20", "fechaFin": "2026-12-27", "costo": 2400, "estatus": "Confirmado", "condiciones": "Seguro de viaje, 4 personas." }
+  "materiales": [
+    { "id": "MT1", "nombre": "Piel genuina café", "tipo": "Cuero", "unidad": "pie²", "costoUnitario": 45, "proveedorId": "PV1" },
+    { "id": "MT2", "nombre": "Piel genuina negra", "tipo": "Cuero", "unidad": "pie²", "costoUnitario": 48, "proveedorId": "PV1" },
+    { "id": "MT3", "nombre": "Malla deportiva", "tipo": "Textil", "unidad": "metro", "costoUnitario": 22, "proveedorId": "PV2" },
+    { "id": "MT4", "nombre": "Suela EVA", "tipo": "Suela", "unidad": "par", "costoUnitario": 38, "proveedorId": "PV3" },
+    { "id": "MT5", "nombre": "Hebilla metálica", "tipo": "Herraje", "unidad": "pieza", "costoUnitario": 12, "proveedorId": "PV4" },
+    { "id": "MT6", "nombre": "Caja individual", "tipo": "Empaque", "unidad": "pieza", "costoUnitario": 9, "proveedorId": "PV5" }
   ],
-  "pagosProveedor": [
-    { "id": "PG1", "servicioId": "S1", "proveedorId": "PV1", "fecha": "2026-11-25", "monto": 48000, "estatus": "Pagado" },
-    { "id": "PG2", "servicioId": "S2", "proveedorId": "PV2", "fecha": "2026-11-26", "monto": 18000, "estatus": "Pagado" },
-    { "id": "PG3", "servicioId": "S3", "proveedorId": "PV1", "fecha": "2026-11-20", "monto": 72000, "estatus": "Pagado" },
-    { "id": "PG4", "servicioId": "S7", "proveedorId": "PV3", "fecha": "2026-11-28", "monto": 32000, "estatus": "Pagado" },
-    { "id": "PG5", "servicioId": "S4", "proveedorId": "PV5", "fecha": "2026-12-15", "monto": 180000, "estatus": "Pendiente" },
-    { "id": "PG6", "servicioId": "S6", "proveedorId": "PV1", "fecha": "2027-01-10", "monto": 165000, "estatus": "Pendiente" }
+  "clientes": [
+    { "id": "CL1", "nombre": "Tienda Propia León Centro", "canal": "Consumidor final", "ciudad": "León", "estatus": "Activo", "fechaAlta": "2021-03-01", "origen": "simulado" },
+    { "id": "CL2", "nombre": "Grupo Hotelero Bajío", "canal": "Empresas", "ciudad": "León", "estatus": "Activo", "fechaAlta": "2022-07-10", "origen": "simulado" },
+    { "id": "CL3", "nombre": "Constructora Vial del Centro", "canal": "Empresas", "ciudad": "Irapuato", "estatus": "Activo", "fechaAlta": "2023-02-20", "origen": "simulado" },
+    { "id": "CL4", "nombre": "E-commerce propio", "canal": "Consumidor final", "ciudad": "León", "estatus": "Activo", "fechaAlta": "2020-01-15", "origen": "simulado" },
+    { "id": "CL5", "nombre": "Mariana Gómez", "canal": "Consumidor final", "ciudad": "Celaya", "estatus": "Activo", "fechaAlta": "2024-05-05", "origen": "simulado" },
+    { "id": "CL6", "nombre": "Corporativo Financiero Regional", "canal": "Empresas", "ciudad": "Querétaro", "estatus": "Inactivo", "fechaAlta": "2021-11-01", "origen": "simulado" }
+  ],
+  "distribuidores": [
+    { "id": "D1", "nombre": "Distribuidora Calzado Centro", "zona": "Bajío", "estatus": "Activo", "fechaAlta": "2019-04-01", "origen": "simulado" },
+    { "id": "D2", "nombre": "Comercializadora Jalisco Shoes", "zona": "Occidente", "estatus": "Activo", "fechaAlta": "2020-09-15", "origen": "simulado" },
+    { "id": "D3", "nombre": "Distribuidora Norte Confort", "zona": "Noreste", "estatus": "Activo", "fechaAlta": "2022-01-10", "origen": "simulado" },
+    { "id": "D4", "nombre": "Mayorista Sureste Pies", "zona": "Sureste", "estatus": "Inactivo", "fechaAlta": "2018-06-01", "origen": "simulado" }
+  ],
+  "pedidos": [
+    { "id": "P1", "clienteId": "CL1", "distribuidorId": null, "canal": "Consumidor final", "modeloId": "M1", "varianteId": "V2", "cantidad": 12, "precioUnitario": 690, "fecha": "2026-11-20", "estatus": "Entregado", "origen": "simulado" },
+    { "id": "P2", "clienteId": "CL4", "distribuidorId": null, "canal": "Consumidor final", "modeloId": "M3", "varianteId": "V6", "cantidad": 30, "precioUnitario": 590, "fecha": "2026-11-22", "estatus": "Entregado", "origen": "simulado" },
+    { "id": "P3", "clienteId": null, "distribuidorId": "D1", "canal": "Distribuidores", "modeloId": "M2", "varianteId": "V3", "cantidad": 60, "precioUnitario": 650, "fecha": "2026-11-15", "estatus": "En proceso", "origen": "simulado" },
+    { "id": "P4", "clienteId": "CL3", "distribuidorId": null, "canal": "Empresas", "modeloId": "M4", "varianteId": "V7", "cantidad": 150, "precioUnitario": 850, "fecha": "2026-11-10", "estatus": "En proceso", "origen": "simulado" },
+    { "id": "P5", "clienteId": null, "distribuidorId": "D2", "canal": "Distribuidores", "modeloId": "M1", "varianteId": "V1", "cantidad": 80, "precioUnitario": 580, "fecha": "2026-11-25", "estatus": "Confirmado", "origen": "simulado" },
+    { "id": "P6", "clienteId": "CL2", "distribuidorId": null, "canal": "Empresas", "modeloId": "M8", "varianteId": "V8", "cantidad": 40, "precioUnitario": 780, "fecha": "2026-11-18", "estatus": "Entregado", "origen": "simulado" },
+    { "id": "P7", "clienteId": "CL5", "distribuidorId": null, "canal": "Consumidor final", "modeloId": "M1", "varianteId": "V2", "cantidad": 3, "precioUnitario": 690, "fecha": "2026-11-28", "estatus": "Confirmado", "origen": "simulado" },
+    { "id": "P8", "clienteId": null, "distribuidorId": "D3", "canal": "Distribuidores", "modeloId": "M3", "varianteId": "V5", "cantidad": 100, "precioUnitario": 480, "fecha": "2026-11-05", "estatus": "Cancelado", "origen": "simulado" }
+  ],
+  "ventas": [
+    { "id": "VT1", "pedidoId": "P1", "modeloId": "M1", "canal": "Consumidor final", "fecha": "2026-11-20", "unidades": 12, "ingresoNeto": 8280, "costoVariable": 4080 },
+    { "id": "VT2", "pedidoId": "P2", "modeloId": "M3", "canal": "Consumidor final", "fecha": "2026-11-22", "unidades": 30, "ingresoNeto": 17700, "costoVariable": 8850 },
+    { "id": "VT3", "pedidoId": "P6", "modeloId": "M8", "canal": "Empresas", "fecha": "2026-11-18", "unidades": 40, "ingresoNeto": 31200, "costoVariable": 18000 },
+    { "id": "VT4", "pedidoId": "hist-1", "modeloId": "M4", "canal": "Empresas", "fecha": "2026-10-05", "unidades": 100, "ingresoNeto": 85000, "costoVariable": 48500 },
+    { "id": "VT5", "pedidoId": "hist-2", "modeloId": "M2", "canal": "Consumidor final", "fecha": "2026-10-12", "unidades": 25, "ingresoNeto": 20500, "costoVariable": 10250 },
+    { "id": "VT6", "pedidoId": "hist-3", "modeloId": "M1", "canal": "Distribuidores", "fecha": "2026-10-20", "unidades": 70, "ingresoNeto": 40600, "costoVariable": 23800 }
+  ],
+  "ordenesProduccion": [
+    { "id": "OP1", "modeloId": "M1", "cantidad": 100, "etapa": "Empaque", "responsable": "Héctor (Operaciones)", "fechaInicio": "2026-11-10", "fechaEstimada": "2026-11-24", "fechaReal": "2026-11-23", "estatus": "Completada", "origen": "simulado" },
+    { "id": "OP2", "modeloId": "M2", "cantidad": 60, "etapa": "Montado", "responsable": "Héctor (Operaciones)", "fechaInicio": "2026-11-18", "fechaEstimada": "2026-11-30", "fechaReal": null, "estatus": "En proceso", "origen": "simulado" },
+    { "id": "OP3", "modeloId": "M4", "cantidad": 150, "etapa": "Costura", "responsable": "Héctor (Operaciones)", "fechaInicio": "2026-11-12", "fechaEstimada": "2026-11-26", "fechaReal": null, "estatus": "Retrasada", "origen": "simulado" },
+    { "id": "OP4", "modeloId": "M3", "cantidad": 80, "etapa": "Corte", "responsable": "Héctor (Operaciones)", "fechaInicio": "2026-11-28", "fechaEstimada": "2026-12-10", "fechaReal": null, "estatus": "En proceso", "origen": "simulado" },
+    { "id": "OP5", "modeloId": "M8", "cantidad": 40, "etapa": "Acabado", "responsable": "Héctor (Operaciones)", "fechaInicio": "2026-11-15", "fechaEstimada": "2026-11-27", "fechaReal": "2026-11-26", "estatus": "Completada", "origen": "simulado" },
+    { "id": "OP6", "modeloId": "M1", "cantidad": 80, "etapa": "Corte", "responsable": "Héctor (Operaciones)", "fechaInicio": "2026-11-29", "fechaEstimada": "2026-12-05", "fechaReal": null, "estatus": "En proceso", "origen": "simulado" }
+  ],
+  "incidenciasCalidad": [
+    { "id": "IC1", "ordenId": "OP3", "tipo": "Retrabajo", "descripcion": "Costuras desalineadas en lote de botas, 12 pares retrabajados.", "fecha": "2026-11-24", "costoRetrabajo": 3600 },
+    { "id": "IC2", "ordenId": "OP1", "tipo": "Defecto", "descripcion": "5 pares con suela mal pegada detectados en inspección final.", "fecha": "2026-11-22", "costoRetrabajo": 1200 },
+    { "id": "IC3", "ordenId": "OP2", "tipo": "Merma", "descripcion": "Desperdicio de piel superior al estándar en el corte.", "fecha": "2026-11-20", "costoRetrabajo": 850 },
+    { "id": "IC4", "ordenId": "OP5", "tipo": "Retrabajo", "descripcion": "Ajuste de acabado en 3 pares por rayones menores.", "fecha": "2026-11-25", "costoRetrabajo": 450 }
+  ],
+  "inventarioMateriaPrima": [
+    { "materialId": "MT1", "cantidadDisponible": 320, "cantidadMinima": 200 },
+    { "materialId": "MT2", "cantidadDisponible": 150, "cantidadMinima": 200 },
+    { "materialId": "MT3", "cantidadDisponible": 410, "cantidadMinima": 150 },
+    { "materialId": "MT4", "cantidadDisponible": 180, "cantidadMinima": 180 },
+    { "materialId": "MT5", "cantidadDisponible": 900, "cantidadMinima": 300 },
+    { "materialId": "MT6", "cantidadDisponible": 50, "cantidadMinima": 300 }
+  ],
+  "inventarioProductoTerminado": [
+    { "varianteId": "V1", "cantidadDisponible": 45, "cantidadMinima": 20 },
+    { "varianteId": "V2", "cantidadDisponible": 8, "cantidadMinima": 20 },
+    { "varianteId": "V3", "cantidadDisponible": 30, "cantidadMinima": 15 },
+    { "varianteId": "V4", "cantidadDisponible": 60, "cantidadMinima": 15 },
+    { "varianteId": "V5", "cantidadDisponible": 5, "cantidadMinima": 10 },
+    { "varianteId": "V8", "cantidadDisponible": 22, "cantidadMinima": 10 }
+  ],
+  "movimientosInventario": [
+    { "id": "MV1", "tipo": "Entrada", "referencia": "MT1", "cantidad": 200, "fecha": "2026-11-20", "motivo": "Compra a Curtiduría León Piel" },
+    { "id": "MV2", "tipo": "Salida", "referencia": "MT1", "cantidad": 120, "fecha": "2026-11-22", "motivo": "Consumo orden OP1" },
+    { "id": "MV3", "tipo": "Entrada", "referencia": "V1", "cantidad": 100, "fecha": "2026-11-23", "motivo": "Producción terminada OP1" },
+    { "id": "MV4", "tipo": "Salida", "referencia": "V1", "cantidad": 55, "fecha": "2026-11-25", "motivo": "Pedidos P1 y P5" },
+    { "id": "MV5", "tipo": "Entrada", "referencia": "MT4", "cantidad": 150, "fecha": "2026-11-18", "motivo": "Compra a Suelas Industriales GTO" },
+    { "id": "MV6", "tipo": "Salida", "referencia": "MT6", "cantidad": 280, "fecha": "2026-11-24", "motivo": "Consumo empaque de producción" }
   ],
   "versiones": [
-    { "id": "v-1", "origen": "simulado", "prospectoId": "P1", "etiqueta": "Cotización Familia Ortiz Navarro — Cancún 7 noches", "motivo": "Paquete familiar con kids club, propuesta inicial.", "autor": "Diego (Asesor comercial)", "rol": "asesor", "fecha": "2026-11-20", "hora": "11:00", "estado": "pendiente", "delta_inversion": 78000 },
-    { "id": "v-2", "origen": "simulado", "prospectoId": "P8", "etiqueta": "Propuesta Constructora del Bajío — convención Cancún", "motivo": "35 asistentes, 3 noches, salón de eventos incluido.", "autor": "Diego (Asesor comercial)", "rol": "asesor", "fecha": "2026-11-22", "hora": "15:30", "estado": "pendiente", "delta_inversion": 210000 },
-    { "id": "v-3", "origen": "simulado", "contratoId": "R3", "etiqueta": "Ajuste de itinerario Grupo Senderos — Perú", "motivo": "El cliente pide agregar un día extra en Cusco.", "autor": "Diego (Asesor comercial)", "rol": "asesor", "fecha": "2026-11-10", "estado": "aprobada", "delta_inversion": 15000 },
-    { "id": "v-4", "origen": "simulado", "prospectoId": "P4", "etiqueta": "Cotización Karina y Esteban Ríos — Riviera Maya", "motivo": "Propuesta de aniversario, versión económica.", "autor": "Diego (Asesor comercial)", "rol": "asesor", "fecha": "2026-10-30", "estado": "rechazada", "comentarioResolucion": "El cliente pidió una opción con mejor hotel, se reenvía.", "delta_inversion": 95000 },
-    { "id": "v-5", "origen": "simulado", "prospectoId": "P2", "etiqueta": "Propuesta Grupo Valle Dorado — paquete grupal", "motivo": "22 personas, cotización preliminar con 3 opciones de hotel.", "autor": "Diego (Asesor comercial)", "rol": "asesor", "fecha": "2026-11-26", "estado": "pendiente", "delta_inversion": 260000 },
-    { "id": "v-6", "origen": "simulado", "prospectoId": "P6", "etiqueta": "Propuesta Colegio Loyola — viaje de generación", "motivo": "Primer contacto, cotización exploratoria.", "autor": "Diego (Asesor comercial)", "rol": "asesor", "fecha": "2026-11-29", "estado": "pendiente", "delta_inversion": 320000 }
+    { "id": "v-1", "origen": "simulado", "contratoId": "M6", "etiqueta": "Concepto Tenis Lifestyle Prisma — paleta otoño", "motivo": "Primera propuesta de diseño para validación de Dirección.", "autor": "Renata (Diseño)", "rol": "diseno", "fecha": "2026-11-20", "hora": "10:00", "estado": "pendiente", "delta_inversion": 0 },
+    { "id": "v-2", "origen": "simulado", "contratoId": "M7", "etiqueta": "Concepto Mocasín Dama Elegance", "motivo": "Exploración de siluetas para el segmento formal femenino.", "autor": "Renata (Diseño)", "rol": "diseno", "fecha": "2026-11-22", "estado": "pendiente", "delta_inversion": 0 },
+    { "id": "v-3", "origen": "simulado", "contratoId": "M3", "etiqueta": "Validación técnica Tenis Urban Runner", "motivo": "Costeo y manufacturabilidad aprobados, listo para producción piloto.", "autor": "Renata (Diseño)", "rol": "diseno", "fecha": "2026-10-15", "estado": "aprobada", "delta_inversion": 295 },
+    { "id": "v-4", "origen": "simulado", "contratoId": "M5", "etiqueta": "Ajuste de costeo Sandalia Verano Confort", "motivo": "El costo de la piel subió, se propone ajustar el precio de venta.", "autor": "Claudia (Finanzas)", "rol": "finanzas", "fecha": "2026-11-18", "estado": "rechazada", "comentarioResolucion": "Se requiere buscar proveedor alterno antes de subir el precio.", "delta_inversion": 350 },
+    { "id": "v-5", "origen": "simulado", "contratoId": "M8", "etiqueta": "Aprobación de colección Bota Moto Urbana", "motivo": "Pase a catálogo tras validación de ventas piloto.", "autor": "Renata (Diseño)", "rol": "diseno", "fecha": "2026-10-01", "estado": "aprobada", "delta_inversion": 940 },
+    { "id": "v-6", "origen": "simulado", "contratoId": "M6", "etiqueta": "Referencia de tendencia — sneakers técnicos 2027", "motivo": "Benchmark de mercado para inspirar la siguiente colección, sin copiar diseños de terceros.", "autor": "Renata (Diseño)", "rol": "diseno", "fecha": "2026-11-28", "estado": "pendiente", "delta_inversion": 0 }
   ]
 }

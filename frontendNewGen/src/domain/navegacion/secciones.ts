@@ -4,34 +4,36 @@ import { norm } from '../comun/texto';
 export interface SubSeccion { id: string; titulo: string }
 export type IconoSeccion = 'inicio' | 'plan' | 'flow' | 'check' | 'dinero' | 'grafica' | 'widgets';
 export interface Seccion { id: string; titulo: string; alias: string[]; icono: IconoSeccion; subsecciones: SubSeccion[] }
-/** Cualquier lugar al que se puede navegar: una sección ('crm') o una subsección ('crm:clientes'). */
+/** Cualquier lugar al que se puede navegar: una sección ('diseno') o una subsección ('diseno:conceptos'). */
 export interface Destino { id: string; titulo: string; alias: string[] }
 
 const sub = (id: string, titulo: string): SubSeccion => ({ id, titulo });
 
 const S: Record<string, Seccion> = {
   ejecutiva: { id: 'ejecutiva', titulo: 'Ejecutiva', alias: ['direccion', 'resumen', 'inicio'], icono: 'inicio',
-    subsecciones: [sub('resumen', 'Resumen'), sub('indicadores-rectores', 'Indicadores rectores'), sub('alertas', 'Alertas'), sub('resultados-canal', 'Resultados por canal')] },
-  crm: { id: 'crm', titulo: 'CRM', alias: ['clientes', 'contactos', 'preferencias', 'oportunidades'], icono: 'plan',
-    subsecciones: [sub('clientes-contactos', 'Clientes y contactos'), sub('preferencias', 'Preferencias del viajero'), sub('oportunidades', 'Oportunidades'), sub('seguimiento', 'Seguimiento y actividades'), sub('historial', 'Historial')] },
-  captacion: { id: 'captacion', titulo: 'Captación', alias: ['prospectos', 'canales', 'campanas', 'segmentos'], icono: 'grafica',
-    subsecciones: [sub('origen-prospectos', 'Origen de prospectos'), sub('canales', 'Canales'), sub('campanas', 'Campañas'), sub('segmentos', 'Segmentos'), sub('calidad-prospectos', 'Calidad de prospectos')] },
-  experiencias: { id: 'experiencias', titulo: 'Experiencias', alias: ['itinerarios', 'destinos', 'cotizaciones', 'propuestas'], icono: 'check',
-    subsecciones: [sub('requerimientos', 'Requerimientos del viajero'), sub('destinos', 'Destinos'), sub('itinerarios', 'Itinerarios preliminares'), sub('opciones', 'Opciones'), sub('propuestas-cotizaciones', 'Propuestas y cotizaciones')] },
-  reservas: { id: 'reservas', titulo: 'Reservas y servicios', alias: ['reservas', 'servicios', 'proveedores', 'documentos'], icono: 'flow',
-    subsecciones: [sub('reservas-confirmadas', 'Reservas confirmadas'), sub('servicios', 'Servicios'), sub('proveedores', 'Proveedores'), sub('fechas-condiciones', 'Fechas y condiciones'), sub('documentos', 'Documentos')] },
-  finanzas: { id: 'finanzas', titulo: 'Finanzas', alias: ['ingresos', 'comisiones', 'costos', 'rentabilidad', 'cobros', 'flujo'], icono: 'dinero',
-    subsecciones: [sub('ingresos-netos', 'Ingresos netos'), sub('comisiones-honorarios', 'Comisiones y honorarios'), sub('costos', 'Costos'), sub('rentabilidad', 'Rentabilidad por viaje/segmento'), sub('cobros-pagos', 'Cobros y pagos a proveedores'), sub('flujo-esperado', 'Flujo esperado')] },
-  fidelizacion: { id: 'fidelizacion', titulo: 'Fidelización', alias: ['clientes anteriores', 'satisfaccion', 'recompra', 'referidos'], icono: 'grafica',
-    subsecciones: [sub('clientes-anteriores', 'Clientes anteriores'), sub('satisfaccion', 'Satisfacción'), sub('recompra', 'Recompra'), sub('referidos', 'Referidos'), sub('historial-experiencias', 'Historial de experiencias')] },
+    subsecciones: [sub('resumen', 'Resumen'), sub('indicadores-rectores', 'Indicadores rectores'), sub('alertas', 'Alertas'), sub('decisiones', 'Decisiones por autorizar')] },
+  comercial: { id: 'comercial', titulo: 'Inteligencia comercial', alias: ['ventas', 'clientes', 'distribuidores', 'segmentacion'], icono: 'plan',
+    subsecciones: [sub('historial-ventas', 'Historial de ventas'), sub('segmentacion', 'Segmentación'), sub('desempeno-modelo', 'Desempeño por modelo'), sub('desempeno-canal', 'Desempeño por canal'), sub('clientes-distribuidores', 'Clientes y distribuidores'), sub('resultados-periodo', 'Resultados por periodo')] },
+  diseno: { id: 'diseno', titulo: 'Laboratorio de diseño', alias: ['conceptos', 'tendencias', 'versiones', 'aprobaciones'], icono: 'check',
+    subsecciones: [sub('conceptos', 'Conceptos'), sub('variaciones', 'Variaciones'), sub('tendencias', 'Referencias y tendencias'), sub('comparaciones', 'Comparaciones'), sub('versiones-aprobaciones', 'Versiones y aprobaciones'), sub('biblioteca', 'Biblioteca autorizada')] },
+  modelos: { id: 'modelos', titulo: 'Modelos y colecciones', alias: ['catalogo', 'tallas', 'colores', 'materiales'], icono: 'grafica',
+    subsecciones: [sub('catalogos', 'Catálogos'), sub('ficha-modelo', 'Ficha digital del modelo'), sub('tallas-colores', 'Tallas y colores'), sub('materiales', 'Materiales'), sub('estado-desarrollo', 'Estado de desarrollo'), sub('relacion-ventas', 'Relación con ventas')] },
+  inventarios: { id: 'inventarios', titulo: 'Inventarios y compras', alias: ['materia prima', 'producto terminado', 'reposicion', 'compras'], icono: 'flow',
+    subsecciones: [sub('materias-primas', 'Materias primas'), sub('producto-terminado', 'Producto terminado'), sub('movimientos', 'Movimientos'), sub('disponibilidad-rotacion', 'Disponibilidad y rotación'), sub('alertas-reposicion', 'Alertas de reposición'), sub('compras-criticas', 'Compras y materiales críticos')] },
+  produccion: { id: 'produccion', titulo: 'Producción y calidad', alias: ['ordenes', 'etapas', 'incidencias', 'retrabajo'], icono: 'check',
+    subsecciones: [sub('ordenes-produccion', 'Órdenes de producción'), sub('etapas-responsables', 'Etapas y responsables'), sub('tiempos-cumplimiento', 'Tiempos y cumplimiento'), sub('incidencias-retrabajo', 'Incidencias y retrabajo'), sub('evidencias', 'Evidencias')] },
+  finanzas: { id: 'finanzas', titulo: 'Finanzas y rentabilidad', alias: ['costos', 'margenes', 'precios', 'capital de trabajo'], icono: 'dinero',
+    subsecciones: [sub('costos-modelo', 'Costos por modelo'), sub('margenes', 'Márgenes'), sub('precios', 'Precios'), sub('desviaciones', 'Desviaciones'), sub('resultados-modelo-canal', 'Resultados por modelo y canal'), sub('capital-trabajo', 'Capital de trabajo')] },
   widgets: { id: 'widgets', titulo: 'Widgets', alias: ['galeria', 'graficas'], icono: 'widgets', subsecciones: [] },
 };
 
 /** Visibilidad de cada sección por rol, igual a la notación [Rol, Rol] del encargo. */
 export const SECCIONES_POR_ROL: Record<Rol, Seccion[]> = {
-  direccion: ['ejecutiva', 'crm', 'captacion', 'reservas', 'finanzas', 'fidelizacion', 'widgets'].map(k => S[k]),
-  asesor: ['crm', 'captacion', 'experiencias', 'reservas', 'fidelizacion', 'widgets'].map(k => S[k]),
-  administracion: ['finanzas', 'reservas', 'widgets'].map(k => S[k]),
+  direccion: ['ejecutiva', 'comercial', 'diseno', 'modelos', 'inventarios', 'produccion', 'finanzas', 'widgets'].map(k => S[k]),
+  comercial: ['comercial', 'modelos', 'widgets'].map(k => S[k]),
+  diseno: ['diseno', 'modelos', 'widgets'].map(k => S[k]),
+  operaciones: ['produccion', 'inventarios', 'modelos', 'widgets'].map(k => S[k]),
+  finanzas: ['finanzas', 'inventarios', 'widgets'].map(k => S[k]),
 };
 
 /** Secciones + subsecciones aplanadas, para el buscador y el asistente. */

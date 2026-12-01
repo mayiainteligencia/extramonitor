@@ -1,7 +1,7 @@
 import type { AuthRepository, Rol, Sesion } from '../../domain/auth/types';
 import { ROLES } from '../../domain/auth/types';
 
-const KEY = 'bisas:sesion';
+const KEY = 'scandalo:sesion';
 
 const leer = (): Sesion | null => {
   try {
@@ -16,9 +16,11 @@ let actual = leer();
 // ponytail: usuarios mock hardcodeados, uno por rol — swap a backend real cuando exista.
 const PASSWORD = '123456';
 const USUARIOS: Record<string, Rol> = {
-  'direccion@bisas.mx': 'direccion',
-  'asesor@bisas.mx': 'asesor',
-  'administracion@bisas.mx': 'administracion',
+  'direccion@scandalo.mx': 'direccion',
+  'comercial@scandalo.mx': 'comercial',
+  'diseno@scandalo.mx': 'diseno',
+  'operaciones@scandalo.mx': 'operaciones',
+  'finanzas@scandalo.mx': 'finanzas',
 };
 
 export const authLocal: AuthRepository = {
