@@ -1,5 +1,5 @@
-import { createContext, useCallback, useContext, useState, type ButtonHTMLAttributes, type ReactNode, type SelectHTMLAttributes } from 'react';
-import { AlertTriangle, ArrowDownRight, ArrowUpRight, CheckCircle, Info, X } from 'lucide-react';
+import { createContext, useCallback, useContext, useMemo, useState, type ButtonHTMLAttributes, type ReactNode, type SelectHTMLAttributes } from 'react';
+import { AlertTriangle, ArrowDownRight, ArrowUpRight, CheckCircle, ChevronLeft, ChevronRight, Info, X } from 'lucide-react';
 import './cards.css';
 
 /** Tarjeta de dashboard: título en mayúsculas, acciones a la derecha y cuerpo que hace scroll dentro de la celda bento. */
@@ -45,16 +45,39 @@ export function Tabs({ items, activo, onChange }: { items: { id: string; titulo:
 
 export interface Columna<T> { titulo: string; render: (fila: T) => ReactNode; derecha?: boolean }
 
+// ponytail: paginación simple (sin librería) en vez de virtualización — de sobra para
+// las cientos de filas de actividades/horas de una oficina; si crece a miles, subir a
+// una lista virtualizada (react-window) sin tocar la API de este componente.
+const TAM_PAGINA = 15;
+
 export function DataTable<T>({ columnas, filas, keyOf, vacio = 'Sin datos.' }: { columnas: Columna<T>[]; filas: T[]; keyOf: (f: T) => string; vacio?: string }) {
+  const [pagina, setPagina] = useState(0);
+  const totalPaginas = Math.max(1, Math.ceil(filas.length / TAM_PAGINA));
+  const paginaActual = Math.min(pagina, totalPaginas - 1);
+  const visibles = useMemo(
+    () => filas.length > TAM_PAGINA ? filas.slice(paginaActual * TAM_PAGINA, paginaActual * TAM_PAGINA + TAM_PAGINA) : filas,
+    [filas, paginaActual],
+  );
   return (
     <div className="tbl-wrap">
       <table className="tbl">
         <thead><tr>{columnas.map((c, i) => <th key={i} className={c.derecha ? 'r' : ''}>{c.titulo}</th>)}</tr></thead>
         <tbody>
-          {filas.map(f => <tr key={keyOf(f)}>{columnas.map((c, i) => <td key={i} className={c.derecha ? 'r' : ''}>{c.render(f)}</td>)}</tr>)}
+          {visibles.map(f => <tr key={keyOf(f)}>{columnas.map((c, i) => <td key={i} className={c.derecha ? 'r' : ''}>{c.render(f)}</td>)}</tr>)}
           {filas.length === 0 && <tr><td colSpan={columnas.length} className="tbl__empty">{vacio}</td></tr>}
         </tbody>
       </table>
+      {filas.length > TAM_PAGINA && (
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: 10, padding: '10px 4px 0', fontSize: 12.5, color: 'var(--text-muted)' }}>
+          <span>{paginaActual * TAM_PAGINA + 1}–{Math.min(filas.length, (paginaActual + 1) * TAM_PAGINA)} de {filas.length}</span>
+          <button type="button" className="btn btn--borde" style={{ padding: '4px 8px' }} disabled={paginaActual === 0} aria-label="Página anterior" onClick={() => setPagina(p => Math.max(0, p - 1))}>
+            <ChevronLeft size={14} />
+          </button>
+          <button type="button" className="btn btn--borde" style={{ padding: '4px 8px' }} disabled={paginaActual >= totalPaginas - 1} aria-label="Página siguiente" onClick={() => setPagina(p => Math.min(totalPaginas - 1, p + 1))}>
+            <ChevronRight size={14} />
+          </button>
+        </div>
+      )}
     </div>
   );
 }

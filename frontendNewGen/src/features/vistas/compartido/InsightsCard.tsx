@@ -1,8 +1,7 @@
 import { Sparkles } from 'lucide-react';
 import type { Rol } from '../../../domain/auth/types';
-import { fmt, fmtMXN, fmtMXNCorto } from '../../../domain/comun/formato';
 import {
-  alertasReposicion, cumplimientoOrdenes, kpisComerciales, kpisRentabilidad, costoRetrabajoTotal,
+  actividadesVisiblesPara, alertasAtendidas, kpisHoras, kpisOperativos, rubrosConSemaforo,
 } from '../../../application/planeacion/consultas';
 import { listaVersiones, useOverrides } from '../../../infrastructure/planeacion/store';
 import { Card } from '../../../ui/widgets';
@@ -11,39 +10,34 @@ import { ConNegritas } from './util';
 /** "Lo que detectamos": frases por plantilla, cada una con la cifra que la respalda. */
 export function InsightsCard({ rol }: { rol: Rol }) {
   const o = useOverrides();
-  const com = kpisComerciales();
-  const rent = kpisRentabilidad();
-  const alertas = alertasReposicion();
-  const cumplimiento = cumplimientoOrdenes(o);
+  const op = kpisOperativos(o);
+  const hrs = kpisHoras();
+  const riesgo = rubrosConSemaforo(o).filter(r => r.semaforo === 'rojo');
+  const alertas = alertasAtendidas();
+  const mias = actividadesVisiblesPara(o);
   const ultima = [...listaVersiones(o)].sort((a, b) => (b.fecha + (b.hora ?? '')).localeCompare(a.fecha + (a.hora ?? '')))[0];
 
   const frases: Record<Rol, string[]> = {
-    direccion: [
-      `Ingresos netos: **${fmtMXNCorto(com.ingresosNetos)}** sobre ${fmt(com.unidadesVendidas)} unidades vendidas.`,
-      `Margen de contribución: **${rent.margenPct.toFixed(1)}%**.`,
-      alertas.length ? `**${alertas.length}** alertas de inventario abiertas.` : 'Sin alertas de inventario por el momento.',
-      ultima ? `Último movimiento de diseño: "${ultima.etiqueta}".` : 'Sin movimientos registrados todavía en esta sesión.',
+    socia: [
+      `**${op.encargosActivos}** encargos activos, **${op.encargosConcluidos}** concluidos.`,
+      riesgo.length ? `**${riesgo.length}** rubros con fecha comprometida vencida o por vencer.` : 'Sin rubros en riesgo de fecha por el momento.',
+      `**${op.observacionesPendientes}** observaciones pendientes de atender.`,
+      ultima ? `Último movimiento: "${ultima.etiqueta}" (${ultima.estado}).` : 'Sin movimientos registrados todavía en esta sesión.',
     ],
-    comercial: [
-      `Unidades vendidas: **${fmt(com.unidadesVendidas)}**, ingreso neto ${fmtMXNCorto(com.ingresosNetos)}.`,
-      `Pedido promedio: **${fmtMXN(com.pedidoPromedio)}**.`,
-      `Clientes recurrentes: **${com.clientesRecurrentes}**.`,
-      `Pedidos activos: **${com.pedidosActivos}**.`,
+    supervisor: [
+      `**${op.actividadesRevisadas}** actividades revisadas de **${op.actividadesRegistradas}** registradas.`,
+      riesgo.length ? `**${riesgo.length}** rubros requieren atención por fecha.` : 'Ningún rubro de tu equipo está en riesgo de fecha.',
+      `Desviación de horas: **${hrs.desviacionPct >= 0 ? '+' : ''}${hrs.desviacionPct.toFixed(1)}%** (registradas vs. presupuestadas).`,
     ],
-    diseno: [
-      ultima ? `Último movimiento: "${ultima.etiqueta}" (${ultima.estado}).` : 'Sin movimientos de diseño todavía en esta sesión.',
-      'Todo concepto requiere validación técnica (manufacturabilidad, costo, aceptación) antes de pasar a catálogo.',
-      'La IA de diseño nunca usa referencias confidenciales sin autorización ni imita diseños de terceros.',
+    auditor: [
+      `Tienes **${mias.length}** actividades asignadas.`,
+      `Horas de retrabajo del periodo: **${hrs.horasRetrabajo.toFixed(0)}**.`,
+      'Recuerda: la conclusión técnica de un rubro siempre la aprueba tu supervisor o la socia.',
     ],
-    operaciones: [
-      `Cumplimiento de órdenes: **${cumplimiento.cumplimientoPct.toFixed(0)}%** (${cumplimiento.completadas} de ${cumplimiento.total}).`,
-      `Costo de retrabajo acumulado: **${fmtMXNCorto(costoRetrabajoTotal())}**.`,
-      alertas.length ? `**${alertas.length}** alertas de inventario que pueden frenar producción.` : 'Sin alertas de inventario que afecten producción.',
-    ],
-    finanzas: [
-      `Margen de contribución: **${fmtMXNCorto(rent.margenContribucion)}** (${rent.margenPct.toFixed(1)}%).`,
-      `Ventas netas: **${fmtMXNCorto(rent.ventasNetas)}**, costos variables ${fmtMXNCorto(rent.costosVariables)}.`,
-      `Costo de retrabajo: **${fmtMXNCorto(costoRetrabajoTotal())}** — impacta el margen operativo.`,
+    sistemas: [
+      `**${alertas.atendidas}** de **${alertas.total}** observaciones atendidas.`,
+      'El SGI nacional sigue siendo el sistema oficial de horas — esta plataforma lo complementa, no lo sustituye.',
+      'La comunicación externa a clientes requiere siempre autorización expresa de la firma.',
     ],
   };
 

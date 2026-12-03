@@ -1,32 +1,33 @@
 // Capa de datos única del front: mock.json + los cambios del usuario, guardados
 // en localStorage. Ningún componente importa mock.json directo — todos pasan
 // por los selectores de aquí, para que "Restablecer datos" se vea consistente
-// en toda la plataforma. Listo para swap a SYS FACTORY/CONTPAQ/inventarios real
-// sin tocar domain/ ni features/.
+// en toda la plataforma. Listo para swap a SGI/Auditor Legajo/Odoo/CONTPAQi real
+// sin tocar domain/ ni features/. El SGI nacional sigue siendo el sistema oficial
+// de horas — esta plataforma lo complementa, no lo sustituye.
 import { useSyncExternalStore } from 'react';
 import mockRaw from './mock.json';
-import type { MockData, Version, EstadoVersion, Rol, BitacoraEntry, EstatusOrden } from '../../domain/planeacion/types';
+import type { MockData, Version, EstadoVersion, Rol, BitacoraEntry, EstadoTecnico } from '../../domain/planeacion/types';
 import { ACTOR_POR_ROL } from '../../domain/planeacion/types';
 
 const mock = mockRaw as unknown as MockData;
 export { mock };
 
-const STORAGE_KEY = 'scandalo:overrides';
+const STORAGE_KEY = 'crowe:overrides';
 
 export interface OverridesState {
   rol: Rol;
   bitacora: BitacoraEntry[];
   versionesExtra: Version[];
   versionEstados: Record<string, { estado: EstadoVersion; comentario?: string }>;
-  ordenEstadoOverrides: Record<string, EstatusOrden>;
+  rubroEstadoOverrides: Record<string, EstadoTecnico>;
 }
 
 const ESTADO_INICIAL: OverridesState = {
-  rol: 'direccion',
+  rol: 'socia',
   bitacora: [],
   versionesExtra: [],
   versionEstados: {},
-  ordenEstadoOverrides: {},
+  rubroEstadoOverrides: {},
 };
 
 import { ROLES } from '../../domain/auth/types';
@@ -36,7 +37,7 @@ function cargar(): OverridesState {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return ESTADO_INICIAL;
     const data = { ...ESTADO_INICIAL, ...JSON.parse(raw) };
-    if (!ROLES.includes(data.rol)) data.rol = 'direccion';
+    if (!ROLES.includes(data.rol)) data.rol = 'socia';
     return data;
   } catch {
     return ESTADO_INICIAL; // localStorage bloqueado o dato corrupto: arranca limpio
@@ -95,9 +96,9 @@ export function setRol(rol: Rol) {
   set({ rol });
 }
 
-// ── Versiones de diseño / aprobaciones (registro versionable genérico) ──
-// Regla de control: el diseño asistido es apoyo, no decide solo — toda versión
-// requiere validación técnica y aprobación humana explícita antes de pasar a catálogo.
+// ── Versiones (papeles de trabajo / aprobaciones) — registro versionable genérico ──
+// Regla de control: la IA nunca aprueba conclusión técnica ni declara una revisión
+// concluida — toda versión requiere esta llamada explícita, hecha por una persona.
 
 export function listaVersiones(o: OverridesState): Version[] {
   return [...mock.versiones, ...o.versionesExtra].map(v => {
@@ -152,15 +153,16 @@ export function restaurarVersion(id: string): Version {
   return version;
 }
 
-// ── Producción: avance de orden ──
-// Rojo del control de IA: cerrar una orden de producción es una acción vinculante,
-// siempre requiere esta llamada explícita desde Operaciones, nunca se dispara sola.
+// ── Rubros: avance de estado técnico ──
+// Rojo del control de IA: declarar un rubro revisado/supervisado/cerrado es una
+// conclusión técnica — siempre requiere esta llamada explícita hecha por una persona.
 
-export function getOrdenes(o: OverridesState) {
-  return mock.ordenesProduccion.map(ord => ({ ...ord, estatus: o.ordenEstadoOverrides[ord.id] ?? ord.estatus }));
+export function getRubros(o: OverridesState) {
+  return mock.rubros.map(r => ({ ...r, estadoTecnico: o.rubroEstadoOverrides[r.id] ?? r.estadoTecnico }));
 }
 
-export function marcarOrdenCompletada(ordenId: string) {
-  registrar(`${ACTOR_POR_ROL[estado.rol]} marcó la orden ${ordenId} como completada, ${horaActual()}`);
-  set({ ordenEstadoOverrides: { ...estado.ordenEstadoOverrides, [ordenId]: 'Completada' } });
+export function avanzarEstadoRubro(rubroId: string, nuevoEstado: EstadoTecnico) {
+  const r = mock.rubros.find(x => x.id === rubroId);
+  registrar(`${ACTOR_POR_ROL[estado.rol]} marcó "${r?.nombre ?? rubroId}" como ${nuevoEstado}, ${horaActual()}`);
+  set({ rubroEstadoOverrides: { ...estado.rubroEstadoOverrides, [rubroId]: nuevoEstado } });
 }

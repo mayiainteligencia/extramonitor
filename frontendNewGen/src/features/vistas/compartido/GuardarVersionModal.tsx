@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { Boton, Modal, useToast } from '../../../ui/widgets';
 
-/** Modal genérico para registrar una versión de diseño/aprobación pendiente de revisión — lo usan Ejecutiva y Laboratorio de diseño.
- * Es siempre un borrador: requiere validación técnica y aprobación humana antes de pasar a catálogo. */
+/** Modal genérico para registrar un papel de trabajo/aprobación pendiente de revisión — lo usan Ejecutiva y Calidad y trazabilidad.
+ * La IA nunca declara una conclusión técnica ni cierra una revisión: toda versión requiere aprobación humana. */
 export function GuardarVersionModal({ onCerrar, onGuardar }: { onCerrar: () => void; onGuardar: (etiqueta: string, motivo: string) => void }) {
   const [etiqueta, setEtiqueta] = useState('');
   const [motivo, setMotivo] = useState('');
@@ -16,7 +16,7 @@ export function GuardarVersionModal({ onCerrar, onGuardar }: { onCerrar: () => v
   };
   return (
     <Modal titulo="Nueva versión" onCerrar={onCerrar}>
-      <label className="fld">Etiqueta<input value={etiqueta} onChange={e => setEtiqueta(e.target.value)} placeholder="Concepto Mocasín Urbano · variación otoño" autoFocus /></label>
+      <label className="fld">Etiqueta<input value={etiqueta} onChange={e => setEtiqueta(e.target.value)} placeholder="Ajuste propuesto — Cuentas por cobrar" autoFocus /></label>
       <label className="fld">Motivo<textarea value={motivo} onChange={e => setMotivo(e.target.value)} placeholder="¿Por qué se hace esta versión?" /></label>
       <Boton onClick={guardar} disabled={!valido}>Guardar versión pendiente</Boton>
     </Modal>

@@ -4,36 +4,35 @@ import { norm } from '../comun/texto';
 export interface SubSeccion { id: string; titulo: string }
 export type IconoSeccion = 'inicio' | 'plan' | 'flow' | 'check' | 'dinero' | 'grafica' | 'widgets';
 export interface Seccion { id: string; titulo: string; alias: string[]; icono: IconoSeccion; subsecciones: SubSeccion[] }
-/** Cualquier lugar al que se puede navegar: una sección ('diseno') o una subsección ('diseno:conceptos'). */
+/** Cualquier lugar al que se puede navegar: una sección ('horas') o una subsección ('horas:presupuestadas-registradas'). */
 export interface Destino { id: string; titulo: string; alias: string[] }
 
 const sub = (id: string, titulo: string): SubSeccion => ({ id, titulo });
 
 const S: Record<string, Seccion> = {
-  ejecutiva: { id: 'ejecutiva', titulo: 'Ejecutiva', alias: ['direccion', 'resumen', 'inicio'], icono: 'inicio',
-    subsecciones: [sub('resumen', 'Resumen'), sub('indicadores-rectores', 'Indicadores rectores'), sub('alertas', 'Alertas'), sub('decisiones', 'Decisiones por autorizar')] },
-  comercial: { id: 'comercial', titulo: 'Inteligencia comercial', alias: ['ventas', 'clientes', 'distribuidores', 'segmentacion'], icono: 'plan',
-    subsecciones: [sub('historial-ventas', 'Historial de ventas'), sub('segmentacion', 'Segmentación'), sub('desempeno-modelo', 'Desempeño por modelo'), sub('desempeno-canal', 'Desempeño por canal'), sub('clientes-distribuidores', 'Clientes y distribuidores'), sub('resultados-periodo', 'Resultados por periodo')] },
-  diseno: { id: 'diseno', titulo: 'Laboratorio de diseño', alias: ['conceptos', 'tendencias', 'versiones', 'aprobaciones'], icono: 'check',
-    subsecciones: [sub('conceptos', 'Conceptos'), sub('variaciones', 'Variaciones'), sub('tendencias', 'Referencias y tendencias'), sub('comparaciones', 'Comparaciones'), sub('versiones-aprobaciones', 'Versiones y aprobaciones'), sub('biblioteca', 'Biblioteca autorizada')] },
-  modelos: { id: 'modelos', titulo: 'Modelos y colecciones', alias: ['catalogo', 'tallas', 'colores', 'materiales'], icono: 'grafica',
-    subsecciones: [sub('catalogos', 'Catálogos'), sub('ficha-modelo', 'Ficha digital del modelo'), sub('tallas-colores', 'Tallas y colores'), sub('materiales', 'Materiales'), sub('estado-desarrollo', 'Estado de desarrollo'), sub('relacion-ventas', 'Relación con ventas')] },
-  inventarios: { id: 'inventarios', titulo: 'Inventarios y compras', alias: ['materia prima', 'producto terminado', 'reposicion', 'compras'], icono: 'flow',
-    subsecciones: [sub('materias-primas', 'Materias primas'), sub('producto-terminado', 'Producto terminado'), sub('movimientos', 'Movimientos'), sub('disponibilidad-rotacion', 'Disponibilidad y rotación'), sub('alertas-reposicion', 'Alertas de reposición'), sub('compras-criticas', 'Compras y materiales críticos')] },
-  produccion: { id: 'produccion', titulo: 'Producción y calidad', alias: ['ordenes', 'etapas', 'incidencias', 'retrabajo'], icono: 'check',
-    subsecciones: [sub('ordenes-produccion', 'Órdenes de producción'), sub('etapas-responsables', 'Etapas y responsables'), sub('tiempos-cumplimiento', 'Tiempos y cumplimiento'), sub('incidencias-retrabajo', 'Incidencias y retrabajo'), sub('evidencias', 'Evidencias')] },
-  finanzas: { id: 'finanzas', titulo: 'Finanzas y rentabilidad', alias: ['costos', 'margenes', 'precios', 'capital de trabajo'], icono: 'dinero',
-    subsecciones: [sub('costos-modelo', 'Costos por modelo'), sub('margenes', 'Márgenes'), sub('precios', 'Precios'), sub('desviaciones', 'Desviaciones'), sub('resultados-modelo-canal', 'Resultados por modelo y canal'), sub('capital-trabajo', 'Capital de trabajo')] },
+  ejecutiva: { id: 'ejecutiva', titulo: 'Ejecutiva', alias: ['socia', 'resumen', 'inicio'], icono: 'inicio',
+    subsecciones: [sub('resumen', 'Resumen'), sub('indicadores-rectores', 'Indicadores rectores'), sub('alertas', 'Alertas'), sub('aprobaciones-pendientes', 'Aprobaciones pendientes')] },
+  clientes: { id: 'clientes', titulo: 'Clientes y encargos', alias: ['catalogo', 'encargos', 'expedientes'], icono: 'plan',
+    subsecciones: [sub('catalogo-clientes', 'Catálogo de clientes'), sub('encargos-activos', 'Encargos activos'), sub('periodos-responsables', 'Periodos y responsables'), sub('fechas', 'Fechas comprometidas y reales'), sub('expediente', 'Expediente por cliente y encargo')] },
+  rubros: { id: 'rubros', titulo: 'Rubros e índices', alias: ['estructura', 'procedimientos', 'plantillas'], icono: 'check',
+    subsecciones: [sub('estructura', 'Estructura de auditoría'), sub('procedimientos', 'Procedimientos'), sub('plantillas', 'Plantillas estandarizadas')] },
+  actividades: { id: 'actividades', titulo: 'Actividades y estados', alias: ['mis actividades', 'estados tecnicos', 'seguimiento'], icono: 'flow',
+    subsecciones: [sub('mis-actividades', 'Mis actividades'), sub('por-rubro', 'Por rubro'), sub('por-responsable', 'Por responsable'), sub('estados-tecnicos', 'Estados técnicos'), sub('historial-seguimiento', 'Historial de seguimiento')] },
+  horas: { id: 'horas', titulo: 'Horas y productividad', alias: ['presupuestadas', 'registradas', 'rentabilidad', 'cargas'], icono: 'dinero',
+    subsecciones: [sub('presupuestadas-registradas', 'Presupuestadas vs registradas'), sub('por-cliente', 'Por cliente'), sub('por-rubro', 'Por rubro'), sub('por-colaborador', 'Por colaborador'), sub('por-equipo', 'Por equipo'), sub('desviaciones', 'Desviaciones'), sub('cargas-trabajo', 'Cargas de trabajo'), sub('rentabilidad-encargo', 'Rentabilidad por encargo')] },
+  planificacion: { id: 'planificacion', titulo: 'Alertas y planificación', alias: ['vencimientos', 'atrasos', 'supervision', 'capacidad'], icono: 'grafica',
+    subsecciones: [sub('vencimientos-atrasos', 'Vencimientos y atrasos'), sub('revision-pendiente', 'Revisión pendiente'), sub('supervision-pendiente', 'Supervisión pendiente'), sub('observaciones', 'Observaciones'), sub('capacidad', 'Capacidad por equipo y periodo'), sub('resumenes-supervisor', 'Resúmenes por supervisor')] },
+  calidad: { id: 'calidad', titulo: 'Calidad y trazabilidad', alias: ['roles', 'permisos', 'versiones', 'conciliacion'], icono: 'check',
+    subsecciones: [sub('roles-permisos', 'Roles y permisos'), sub('historial-revisiones', 'Historial de revisiones'), sub('observaciones-calidad', 'Observaciones'), sub('versiones-aprobaciones', 'Versiones y aprobaciones'), sub('reportes-cumplimiento', 'Reportes de cumplimiento'), sub('fuentes-conciliacion', 'Fuentes y conciliación')] },
   widgets: { id: 'widgets', titulo: 'Widgets', alias: ['galeria', 'graficas'], icono: 'widgets', subsecciones: [] },
 };
 
 /** Visibilidad de cada sección por rol, igual a la notación [Rol, Rol] del encargo. */
 export const SECCIONES_POR_ROL: Record<Rol, Seccion[]> = {
-  direccion: ['ejecutiva', 'comercial', 'diseno', 'modelos', 'inventarios', 'produccion', 'finanzas', 'widgets'].map(k => S[k]),
-  comercial: ['comercial', 'modelos', 'widgets'].map(k => S[k]),
-  diseno: ['diseno', 'modelos', 'widgets'].map(k => S[k]),
-  operaciones: ['produccion', 'inventarios', 'modelos', 'widgets'].map(k => S[k]),
-  finanzas: ['finanzas', 'inventarios', 'widgets'].map(k => S[k]),
+  socia: ['ejecutiva', 'clientes', 'rubros', 'horas', 'planificacion', 'calidad', 'widgets'].map(k => S[k]),
+  supervisor: ['ejecutiva', 'clientes', 'rubros', 'actividades', 'horas', 'planificacion', 'calidad', 'widgets'].map(k => S[k]),
+  auditor: ['clientes', 'rubros', 'actividades', 'horas', 'widgets'].map(k => S[k]),
+  sistemas: ['calidad', 'widgets'].map(k => S[k]),
 };
 
 /** Secciones + subsecciones aplanadas, para el buscador y el asistente. */

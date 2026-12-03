@@ -1,121 +1,112 @@
 {
-  "meta": { "generado_en": "2026-12-01", "fuentes": ["mock Calzado Scandalo — demo, sin datos reales"] },
-  "colecciones": [
-    { "id": "COL1", "nombre": "Verano Urbano 2026", "temporada": "Primavera-Verano", "anio": 2026 },
-    { "id": "COL2", "nombre": "Invierno Ejecutivo 2026", "temporada": "Otoño-Invierno", "anio": 2026 },
-    { "id": "COL3", "nombre": "Primavera Deportiva 2027", "temporada": "Primavera-Verano", "anio": 2027 }
-  ],
-  "modelos": [
-    { "id": "M1", "nombre": "Mocasín Urbano Classic", "coleccionId": "COL1", "categoria": "Casual", "estadoDesarrollo": "Catálogo", "costoMaterial": 210, "costoManoObra": 95, "costoEmpaqueLogistica": 35, "precioVenta": 690, "origen": "simulado" },
-    { "id": "M2", "nombre": "Oxford Ejecutivo Negro", "coleccionId": "COL2", "categoria": "Formal", "estadoDesarrollo": "Catálogo", "costoMaterial": 260, "costoManoObra": 110, "costoEmpaqueLogistica": 40, "precioVenta": 820, "origen": "simulado" },
-    { "id": "M3", "nombre": "Tenis Urban Runner", "coleccionId": "COL3", "categoria": "Deportivo", "estadoDesarrollo": "Validado", "costoMaterial": 180, "costoManoObra": 85, "costoEmpaqueLogistica": 30, "precioVenta": 590, "origen": "simulado" },
-    { "id": "M4", "nombre": "Bota Trabajo Resistente", "coleccionId": "COL2", "categoria": "Bota", "estadoDesarrollo": "Catálogo", "costoMaterial": 310, "costoManoObra": 130, "costoEmpaqueLogistica": 45, "precioVenta": 980, "origen": "simulado" },
-    { "id": "M5", "nombre": "Sandalia Verano Confort", "coleccionId": "COL1", "categoria": "Casual", "estadoDesarrollo": "Costeo", "costoMaterial": 95, "costoManoObra": 45, "costoEmpaqueLogistica": 20, "precioVenta": 350, "origen": "simulado" },
-    { "id": "M6", "nombre": "Tenis Lifestyle Prisma", "coleccionId": "COL3", "categoria": "Deportivo", "estadoDesarrollo": "Desarrollo", "costoMaterial": 0, "costoManoObra": 0, "costoEmpaqueLogistica": 0, "precioVenta": 0, "origen": "simulado" },
-    { "id": "M7", "nombre": "Mocasín Dama Elegance", "coleccionId": "COL2", "categoria": "Formal", "estadoDesarrollo": "Concepto", "costoMaterial": 0, "costoManoObra": 0, "costoEmpaqueLogistica": 0, "precioVenta": 0, "origen": "simulado" },
-    { "id": "M8", "nombre": "Bota Moto Urbana", "coleccionId": "COL1", "categoria": "Bota", "estadoDesarrollo": "Catálogo", "costoMaterial": 290, "costoManoObra": 120, "costoEmpaqueLogistica": 40, "precioVenta": 940, "origen": "simulado" }
-  ],
-  "variantes": [
-    { "id": "V1", "modeloId": "M1", "talla": "26", "color": "Café", "sku": "MUC-26-CAF" },
-    { "id": "V2", "modeloId": "M1", "talla": "27", "color": "Negro", "sku": "MUC-27-NEG" },
-    { "id": "V3", "modeloId": "M2", "talla": "27", "color": "Negro", "sku": "OEN-27-NEG" },
-    { "id": "V4", "modeloId": "M2", "talla": "28", "color": "Negro", "sku": "OEN-28-NEG" },
-    { "id": "V5", "modeloId": "M3", "talla": "26", "color": "Gris", "sku": "TUR-26-GRI" },
-    { "id": "V6", "modeloId": "M3", "talla": "27", "color": "Azul", "sku": "TUR-27-AZU" },
-    { "id": "V7", "modeloId": "M4", "talla": "28", "color": "Café", "sku": "BTR-28-CAF" },
-    { "id": "V8", "modeloId": "M8", "talla": "27", "color": "Negro", "sku": "BMU-27-NEG" }
-  ],
-  "proveedores": [
-    { "id": "PV1", "nombre": "Curtiduría León Piel", "tipoMaterial": "Cuero", "ciudad": "León", "calificacion": 4.6 },
-    { "id": "PV2", "nombre": "Textiles del Bajío", "tipoMaterial": "Textil", "ciudad": "León", "calificacion": 4.1 },
-    { "id": "PV3", "nombre": "Suelas Industriales GTO", "tipoMaterial": "Suela", "ciudad": "Irapuato", "calificacion": 4.3 },
-    { "id": "PV4", "nombre": "Herrajes y Hebillas MX", "tipoMaterial": "Herraje", "ciudad": "León", "calificacion": 4.0 },
-    { "id": "PV5", "nombre": "Empaques Bajío Pack", "tipoMaterial": "Empaque", "ciudad": "Silao", "calificacion": 4.4 }
-  ],
-  "materiales": [
-    { "id": "MT1", "nombre": "Piel genuina café", "tipo": "Cuero", "unidad": "pie²", "costoUnitario": 45, "proveedorId": "PV1" },
-    { "id": "MT2", "nombre": "Piel genuina negra", "tipo": "Cuero", "unidad": "pie²", "costoUnitario": 48, "proveedorId": "PV1" },
-    { "id": "MT3", "nombre": "Malla deportiva", "tipo": "Textil", "unidad": "metro", "costoUnitario": 22, "proveedorId": "PV2" },
-    { "id": "MT4", "nombre": "Suela EVA", "tipo": "Suela", "unidad": "par", "costoUnitario": 38, "proveedorId": "PV3" },
-    { "id": "MT5", "nombre": "Hebilla metálica", "tipo": "Herraje", "unidad": "pieza", "costoUnitario": 12, "proveedorId": "PV4" },
-    { "id": "MT6", "nombre": "Caja individual", "tipo": "Empaque", "unidad": "pieza", "costoUnitario": 9, "proveedorId": "PV5" }
-  ],
+  "meta": { "generado_en": "2026-12-03", "fuentes": ["mock Crowe Gossler · Irapuato — demo, sin datos reales"] },
   "clientes": [
-    { "id": "CL1", "nombre": "Tienda Propia León Centro", "canal": "Consumidor final", "ciudad": "León", "estatus": "Activo", "fechaAlta": "2021-03-01", "origen": "simulado" },
-    { "id": "CL2", "nombre": "Grupo Hotelero Bajío", "canal": "Empresas", "ciudad": "León", "estatus": "Activo", "fechaAlta": "2022-07-10", "origen": "simulado" },
-    { "id": "CL3", "nombre": "Constructora Vial del Centro", "canal": "Empresas", "ciudad": "Irapuato", "estatus": "Activo", "fechaAlta": "2023-02-20", "origen": "simulado" },
-    { "id": "CL4", "nombre": "E-commerce propio", "canal": "Consumidor final", "ciudad": "León", "estatus": "Activo", "fechaAlta": "2020-01-15", "origen": "simulado" },
-    { "id": "CL5", "nombre": "Mariana Gómez", "canal": "Consumidor final", "ciudad": "Celaya", "estatus": "Activo", "fechaAlta": "2024-05-05", "origen": "simulado" },
-    { "id": "CL6", "nombre": "Corporativo Financiero Regional", "canal": "Empresas", "ciudad": "Querétaro", "estatus": "Inactivo", "fechaAlta": "2021-11-01", "origen": "simulado" }
+    { "id": "CLI-001", "nombre": "Corporativo Industrial del Bajío", "sector": "Manufactura", "ciudad": "Irapuato", "estatus": "Activo", "origen": "simulado" },
+    { "id": "CLI-002", "nombre": "Grupo Agroexportador Centro", "sector": "Agroindustria", "ciudad": "Irapuato", "estatus": "Activo", "origen": "simulado" },
+    { "id": "CLI-003", "nombre": "Constructora Vial Guanajuato", "sector": "Construcción", "ciudad": "León", "estatus": "Activo", "origen": "simulado" },
+    { "id": "CLI-004", "nombre": "Distribuidora Comercial del Centro", "sector": "Comercio", "ciudad": "Celaya", "estatus": "Activo", "origen": "simulado" },
+    { "id": "CLI-005", "nombre": "Servicios Financieros Regionales", "sector": "Servicios financieros", "ciudad": "Irapuato", "estatus": "Activo", "origen": "simulado" },
+    { "id": "CLI-006", "nombre": "Hospital Privado San Miguel", "sector": "Salud", "ciudad": "Irapuato", "estatus": "Activo", "origen": "simulado" },
+    { "id": "CLI-007", "nombre": "Transportes del Bajío", "sector": "Logística", "ciudad": "Silao", "estatus": "Activo", "origen": "simulado" },
+    { "id": "CLI-008", "nombre": "Inmobiliaria Centro Histórico", "sector": "Inmobiliario", "ciudad": "León", "estatus": "Inactivo", "origen": "simulado" }
   ],
-  "distribuidores": [
-    { "id": "D1", "nombre": "Distribuidora Calzado Centro", "zona": "Bajío", "estatus": "Activo", "fechaAlta": "2019-04-01", "origen": "simulado" },
-    { "id": "D2", "nombre": "Comercializadora Jalisco Shoes", "zona": "Occidente", "estatus": "Activo", "fechaAlta": "2020-09-15", "origen": "simulado" },
-    { "id": "D3", "nombre": "Distribuidora Norte Confort", "zona": "Noreste", "estatus": "Activo", "fechaAlta": "2022-01-10", "origen": "simulado" },
-    { "id": "D4", "nombre": "Mayorista Sureste Pies", "zona": "Sureste", "estatus": "Inactivo", "fechaAlta": "2018-06-01", "origen": "simulado" }
+  "equipos": [
+    { "id": "EQ1", "nombre": "Equipo A", "supervisorId": "C2" },
+    { "id": "EQ2", "nombre": "Equipo B", "supervisorId": "C3" },
+    { "id": "EQ3", "nombre": "Equipo Fiscal", "supervisorId": "C2" }
   ],
-  "pedidos": [
-    { "id": "P1", "clienteId": "CL1", "distribuidorId": null, "canal": "Consumidor final", "modeloId": "M1", "varianteId": "V2", "cantidad": 12, "precioUnitario": 690, "fecha": "2026-11-20", "estatus": "Entregado", "origen": "simulado" },
-    { "id": "P2", "clienteId": "CL4", "distribuidorId": null, "canal": "Consumidor final", "modeloId": "M3", "varianteId": "V6", "cantidad": 30, "precioUnitario": 590, "fecha": "2026-11-22", "estatus": "Entregado", "origen": "simulado" },
-    { "id": "P3", "clienteId": null, "distribuidorId": "D1", "canal": "Distribuidores", "modeloId": "M2", "varianteId": "V3", "cantidad": 60, "precioUnitario": 650, "fecha": "2026-11-15", "estatus": "En proceso", "origen": "simulado" },
-    { "id": "P4", "clienteId": "CL3", "distribuidorId": null, "canal": "Empresas", "modeloId": "M4", "varianteId": "V7", "cantidad": 150, "precioUnitario": 850, "fecha": "2026-11-10", "estatus": "En proceso", "origen": "simulado" },
-    { "id": "P5", "clienteId": null, "distribuidorId": "D2", "canal": "Distribuidores", "modeloId": "M1", "varianteId": "V1", "cantidad": 80, "precioUnitario": 580, "fecha": "2026-11-25", "estatus": "Confirmado", "origen": "simulado" },
-    { "id": "P6", "clienteId": "CL2", "distribuidorId": null, "canal": "Empresas", "modeloId": "M8", "varianteId": "V8", "cantidad": 40, "precioUnitario": 780, "fecha": "2026-11-18", "estatus": "Entregado", "origen": "simulado" },
-    { "id": "P7", "clienteId": "CL5", "distribuidorId": null, "canal": "Consumidor final", "modeloId": "M1", "varianteId": "V2", "cantidad": 3, "precioUnitario": 690, "fecha": "2026-11-28", "estatus": "Confirmado", "origen": "simulado" },
-    { "id": "P8", "clienteId": null, "distribuidorId": "D3", "canal": "Distribuidores", "modeloId": "M3", "varianteId": "V5", "cantidad": 100, "precioUnitario": 480, "fecha": "2026-11-05", "estatus": "Cancelado", "origen": "simulado" }
+  "colaboradores": [
+    { "id": "C1", "nombre": "Marisol Herrera", "rol": "socia", "equipoId": "EQ1", "horasDisponiblesSemana": 40 },
+    { "id": "C2", "nombre": "Renata Soto", "rol": "supervisor", "equipoId": "EQ1", "horasDisponiblesSemana": 45 },
+    { "id": "C3", "nombre": "Héctor Ramírez", "rol": "supervisor", "equipoId": "EQ2", "horasDisponiblesSemana": 45 },
+    { "id": "C4", "nombre": "Diego Navarro", "rol": "auditor", "equipoId": "EQ1", "horasDisponiblesSemana": 48 },
+    { "id": "C5", "nombre": "Paola Jiménez", "rol": "auditor", "equipoId": "EQ1", "horasDisponiblesSemana": 48 },
+    { "id": "C6", "nombre": "Jorge Mendoza", "rol": "auditor", "equipoId": "EQ2", "horasDisponiblesSemana": 48 },
+    { "id": "C7", "nombre": "Valeria Cortés", "rol": "auditor", "equipoId": "EQ3", "horasDisponiblesSemana": 48 },
+    { "id": "C8", "nombre": "Andrés Gómez", "rol": "sistemas", "equipoId": "EQ3", "horasDisponiblesSemana": 40 }
   ],
-  "ventas": [
-    { "id": "VT1", "pedidoId": "P1", "modeloId": "M1", "canal": "Consumidor final", "fecha": "2026-11-20", "unidades": 12, "ingresoNeto": 8280, "costoVariable": 4080 },
-    { "id": "VT2", "pedidoId": "P2", "modeloId": "M3", "canal": "Consumidor final", "fecha": "2026-11-22", "unidades": 30, "ingresoNeto": 17700, "costoVariable": 8850 },
-    { "id": "VT3", "pedidoId": "P6", "modeloId": "M8", "canal": "Empresas", "fecha": "2026-11-18", "unidades": 40, "ingresoNeto": 31200, "costoVariable": 18000 },
-    { "id": "VT4", "pedidoId": "hist-1", "modeloId": "M4", "canal": "Empresas", "fecha": "2026-10-05", "unidades": 100, "ingresoNeto": 85000, "costoVariable": 48500 },
-    { "id": "VT5", "pedidoId": "hist-2", "modeloId": "M2", "canal": "Consumidor final", "fecha": "2026-10-12", "unidades": 25, "ingresoNeto": 20500, "costoVariable": 10250 },
-    { "id": "VT6", "pedidoId": "hist-3", "modeloId": "M1", "canal": "Distribuidores", "fecha": "2026-10-20", "unidades": 70, "ingresoNeto": 40600, "costoVariable": 23800 }
+  "encargos": [
+    { "id": "E1", "clienteId": "CLI-001", "tipoServicio": "Auditoría financiera", "periodo": "Ejercicio 2025", "socioId": "C1", "supervisorId": "C2", "fechaInicio": "2026-09-01", "fechaCompromiso": "2026-12-15", "fechaReal": null, "estatus": "Activo", "origen": "simulado" },
+    { "id": "E2", "clienteId": "CLI-002", "tipoServicio": "Revisión fiscal", "periodo": "Ejercicio 2025", "socioId": "C1", "supervisorId": "C3", "fechaInicio": "2026-10-01", "fechaCompromiso": "2026-12-20", "fechaReal": null, "estatus": "Activo", "origen": "simulado" },
+    { "id": "E3", "clienteId": "CLI-003", "tipoServicio": "Auditoría financiera", "periodo": "Ejercicio 2025", "socioId": "C1", "supervisorId": "C2", "fechaInicio": "2026-08-15", "fechaCompromiso": "2026-11-30", "fechaReal": null, "estatus": "Activo", "origen": "simulado" },
+    { "id": "E4", "clienteId": "CLI-004", "tipoServicio": "Consultoría", "periodo": "2026", "socioId": "C1", "supervisorId": "C3", "fechaInicio": "2026-11-01", "fechaCompromiso": "2027-01-15", "fechaReal": null, "estatus": "Activo", "origen": "simulado" },
+    { "id": "E5", "clienteId": "CLI-005", "tipoServicio": "Dictamen", "periodo": "Ejercicio 2025", "socioId": "C1", "supervisorId": "C2", "fechaInicio": "2026-07-01", "fechaCompromiso": "2026-10-30", "fechaReal": "2026-10-28", "estatus": "Concluido", "origen": "simulado" },
+    { "id": "E6", "clienteId": "CLI-006", "tipoServicio": "Auditoría financiera", "periodo": "Ejercicio 2025", "socioId": "C1", "supervisorId": "C3", "fechaInicio": "2026-09-15", "fechaCompromiso": "2026-12-10", "fechaReal": null, "estatus": "Activo", "origen": "simulado" },
+    { "id": "E7", "clienteId": "CLI-007", "tipoServicio": "Revisión fiscal", "periodo": "Ejercicio 2025", "socioId": "C1", "supervisorId": "C2", "fechaInicio": "2026-10-15", "fechaCompromiso": "2026-12-05", "fechaReal": null, "estatus": "Activo", "origen": "simulado" },
+    { "id": "E8", "clienteId": "CLI-008", "tipoServicio": "Dictamen", "periodo": "Ejercicio 2024", "socioId": "C1", "supervisorId": "C2", "fechaInicio": "2025-08-01", "fechaCompromiso": "2025-11-30", "fechaReal": "2025-11-25", "estatus": "Concluido", "origen": "simulado" }
   ],
-  "ordenesProduccion": [
-    { "id": "OP1", "modeloId": "M1", "cantidad": 100, "etapa": "Empaque", "responsable": "Héctor (Operaciones)", "fechaInicio": "2026-11-10", "fechaEstimada": "2026-11-24", "fechaReal": "2026-11-23", "estatus": "Completada", "origen": "simulado" },
-    { "id": "OP2", "modeloId": "M2", "cantidad": 60, "etapa": "Montado", "responsable": "Héctor (Operaciones)", "fechaInicio": "2026-11-18", "fechaEstimada": "2026-11-30", "fechaReal": null, "estatus": "En proceso", "origen": "simulado" },
-    { "id": "OP3", "modeloId": "M4", "cantidad": 150, "etapa": "Costura", "responsable": "Héctor (Operaciones)", "fechaInicio": "2026-11-12", "fechaEstimada": "2026-11-26", "fechaReal": null, "estatus": "Retrasada", "origen": "simulado" },
-    { "id": "OP4", "modeloId": "M3", "cantidad": 80, "etapa": "Corte", "responsable": "Héctor (Operaciones)", "fechaInicio": "2026-11-28", "fechaEstimada": "2026-12-10", "fechaReal": null, "estatus": "En proceso", "origen": "simulado" },
-    { "id": "OP5", "modeloId": "M8", "cantidad": 40, "etapa": "Acabado", "responsable": "Héctor (Operaciones)", "fechaInicio": "2026-11-15", "fechaEstimada": "2026-11-27", "fechaReal": "2026-11-26", "estatus": "Completada", "origen": "simulado" },
-    { "id": "OP6", "modeloId": "M1", "cantidad": 80, "etapa": "Corte", "responsable": "Héctor (Operaciones)", "fechaInicio": "2026-11-29", "fechaEstimada": "2026-12-05", "fechaReal": null, "estatus": "En proceso", "origen": "simulado" }
+  "rubros": [
+    { "id": "R1", "encargoId": "E1", "nombre": "Caja y bancos", "responsableId": "C4", "estadoTecnico": "Revisado", "horasPresupuestadas": 20, "horasRegistradas": 22, "fechaCompromiso": "2026-11-20", "fechaReal": "2026-11-19", "origen": "simulado" },
+    { "id": "R2", "encargoId": "E1", "nombre": "Cuentas por cobrar", "responsableId": "C5", "estadoTecnico": "En revisión", "horasPresupuestadas": 30, "horasRegistradas": 28, "fechaCompromiso": "2026-12-05", "fechaReal": null, "origen": "simulado" },
+    { "id": "R3", "encargoId": "E1", "nombre": "Inventarios", "responsableId": "C4", "estadoTecnico": "En proceso", "horasPresupuestadas": 25, "horasRegistradas": 18, "fechaCompromiso": "2026-12-10", "fechaReal": null, "origen": "simulado" },
+    { "id": "R4", "encargoId": "E2", "nombre": "Ingresos", "responsableId": "C6", "estadoTecnico": "Preparado", "horasPresupuestadas": 18, "horasRegistradas": 19, "fechaCompromiso": "2026-12-08", "fechaReal": null, "origen": "simulado" },
+    { "id": "R5", "encargoId": "E2", "nombre": "Costos y gastos", "responsableId": "C6", "estadoTecnico": "Pendiente", "horasPresupuestadas": 22, "horasRegistradas": 0, "fechaCompromiso": "2026-12-18", "fechaReal": null, "origen": "simulado" },
+    { "id": "R6", "encargoId": "E3", "nombre": "Activo fijo", "responsableId": "C5", "estadoTecnico": "Observado", "horasPresupuestadas": 15, "horasRegistradas": 20, "fechaCompromiso": "2026-11-25", "fechaReal": null, "origen": "simulado" },
+    { "id": "R7", "encargoId": "E3", "nombre": "Pasivos y provisiones", "responsableId": "C5", "estadoTecnico": "Supervisado", "horasPresupuestadas": 20, "horasRegistradas": 21, "fechaCompromiso": "2026-11-28", "fechaReal": "2026-11-27", "origen": "simulado" },
+    { "id": "R8", "encargoId": "E4", "nombre": "Capital contable", "responsableId": "C7", "estadoTecnico": "En proceso", "horasPresupuestadas": 12, "horasRegistradas": 8, "fechaCompromiso": "2026-12-20", "fechaReal": null, "origen": "simulado" },
+    { "id": "R9", "encargoId": "E6", "nombre": "Caja y bancos", "responsableId": "C4", "estadoTecnico": "Cerrado", "horasPresupuestadas": 18, "horasRegistradas": 17, "fechaCompromiso": "2026-11-10", "fechaReal": "2026-11-09", "origen": "simulado" },
+    { "id": "R10", "encargoId": "E6", "nombre": "Cuentas por cobrar", "responsableId": "C6", "estadoTecnico": "En revisión", "horasPresupuestadas": 28, "horasRegistradas": 30, "fechaCompromiso": "2026-12-04", "fechaReal": null, "origen": "simulado" },
+    { "id": "R11", "encargoId": "E7", "nombre": "Ingresos", "responsableId": "C7", "estadoTecnico": "En proceso", "horasPresupuestadas": 16, "horasRegistradas": 14, "fechaCompromiso": "2026-12-04", "fechaReal": null, "origen": "simulado" },
+    { "id": "R12", "encargoId": "E5", "nombre": "Capital contable", "responsableId": "C5", "estadoTecnico": "Cerrado", "horasPresupuestadas": 10, "horasRegistradas": 10, "fechaCompromiso": "2026-10-25", "fechaReal": "2026-10-24", "origen": "simulado" }
   ],
-  "incidenciasCalidad": [
-    { "id": "IC1", "ordenId": "OP3", "tipo": "Retrabajo", "descripcion": "Costuras desalineadas en lote de botas, 12 pares retrabajados.", "fecha": "2026-11-24", "costoRetrabajo": 3600 },
-    { "id": "IC2", "ordenId": "OP1", "tipo": "Defecto", "descripcion": "5 pares con suela mal pegada detectados en inspección final.", "fecha": "2026-11-22", "costoRetrabajo": 1200 },
-    { "id": "IC3", "ordenId": "OP2", "tipo": "Merma", "descripcion": "Desperdicio de piel superior al estándar en el corte.", "fecha": "2026-11-20", "costoRetrabajo": 850 },
-    { "id": "IC4", "ordenId": "OP5", "tipo": "Retrabajo", "descripcion": "Ajuste de acabado en 3 pares por rayones menores.", "fecha": "2026-11-25", "costoRetrabajo": 450 }
+  "indices": [
+    { "id": "I1", "rubroId": "R1", "nombre": "Confirmaciones bancarias", "estadoTecnico": "Revisado" },
+    { "id": "I2", "rubroId": "R1", "nombre": "Conciliación de saldos", "estadoTecnico": "Revisado" },
+    { "id": "I3", "rubroId": "R2", "nombre": "Circularización de clientes", "estadoTecnico": "En revisión" },
+    { "id": "I4", "rubroId": "R2", "nombre": "Estimación de incobrables", "estadoTecnico": "En proceso" },
+    { "id": "I5", "rubroId": "R3", "nombre": "Toma física de inventario", "estadoTecnico": "En proceso" },
+    { "id": "I6", "rubroId": "R6", "nombre": "Verificación de bajas de activo", "estadoTecnico": "Observado" },
+    { "id": "I7", "rubroId": "R10", "nombre": "Circularización de clientes", "estadoTecnico": "En revisión" }
   ],
-  "inventarioMateriaPrima": [
-    { "materialId": "MT1", "cantidadDisponible": 320, "cantidadMinima": 200 },
-    { "materialId": "MT2", "cantidadDisponible": 150, "cantidadMinima": 200 },
-    { "materialId": "MT3", "cantidadDisponible": 410, "cantidadMinima": 150 },
-    { "materialId": "MT4", "cantidadDisponible": 180, "cantidadMinima": 180 },
-    { "materialId": "MT5", "cantidadDisponible": 900, "cantidadMinima": 300 },
-    { "materialId": "MT6", "cantidadDisponible": 50, "cantidadMinima": 300 }
+  "actividades": [
+    { "id": "A1", "rubroId": "R1", "indiceId": "I1", "descripcion": "Envío de confirmaciones bancarias a 5 instituciones", "responsableId": "C4", "fecha": "2026-11-10", "horas": 4, "estadoTecnico": "Revisado", "origen": "simulado" },
+    { "id": "A2", "rubroId": "R1", "indiceId": "I2", "descripcion": "Conciliación de saldos contables vs. estados de cuenta", "responsableId": "C4", "fecha": "2026-11-15", "horas": 6, "estadoTecnico": "Revisado", "origen": "simulado" },
+    { "id": "A3", "rubroId": "R2", "indiceId": "I3", "descripcion": "Circularización a 15 clientes principales", "responsableId": "C5", "fecha": "2026-11-25", "horas": 8, "estadoTecnico": "En revisión", "origen": "simulado" },
+    { "id": "A4", "rubroId": "R2", "indiceId": "I4", "descripcion": "Análisis de antigüedad de saldos y estimación de incobrables", "responsableId": "C5", "fecha": "2026-11-28", "horas": 5, "estadoTecnico": "En proceso", "origen": "simulado" },
+    { "id": "A5", "rubroId": "R3", "indiceId": "I5", "descripcion": "Observación de toma física de inventario en almacén", "responsableId": "C4", "fecha": "2026-11-30", "horas": 10, "estadoTecnico": "En proceso", "origen": "simulado" },
+    { "id": "A6", "rubroId": "R6", "indiceId": "I6", "descripcion": "Revisión de pólizas de baja de activo fijo", "responsableId": "C5", "fecha": "2026-11-20", "horas": 6, "estadoTecnico": "Observado", "origen": "simulado" },
+    { "id": "A7", "rubroId": "R10", "indiceId": "I7", "descripcion": "Seguimiento a confirmaciones de clientes pendientes", "responsableId": "C6", "fecha": "2026-12-01", "horas": 4, "estadoTecnico": "En revisión", "origen": "simulado" },
+    { "id": "A8", "rubroId": "R4", "indiceId": null, "descripcion": "Prueba de corte de ingresos del cuarto trimestre", "responsableId": "C6", "fecha": "2026-11-29", "horas": 7, "estadoTecnico": "Preparado", "origen": "simulado" },
+    { "id": "A9", "rubroId": "R8", "indiceId": null, "descripcion": "Revisión de movimientos de capital social", "responsableId": "C7", "fecha": "2026-11-27", "horas": 3, "estadoTecnico": "En proceso", "origen": "simulado" },
+    { "id": "A10", "rubroId": "R11", "indiceId": null, "descripcion": "Prueba analítica de ingresos vs. presupuesto", "responsableId": "C7", "fecha": "2026-12-02", "horas": 4, "estadoTecnico": "En proceso", "origen": "simulado" }
   ],
-  "inventarioProductoTerminado": [
-    { "varianteId": "V1", "cantidadDisponible": 45, "cantidadMinima": 20 },
-    { "varianteId": "V2", "cantidadDisponible": 8, "cantidadMinima": 20 },
-    { "varianteId": "V3", "cantidadDisponible": 30, "cantidadMinima": 15 },
-    { "varianteId": "V4", "cantidadDisponible": 60, "cantidadMinima": 15 },
-    { "varianteId": "V5", "cantidadDisponible": 5, "cantidadMinima": 10 },
-    { "varianteId": "V8", "cantidadDisponible": 22, "cantidadMinima": 10 }
+  "registrosHoras": [
+    { "id": "H1", "colaboradorId": "C4", "actividadId": "A1", "fecha": "2026-11-10", "horas": 4, "origen": "simulado" },
+    { "id": "H2", "colaboradorId": "C4", "actividadId": "A2", "fecha": "2026-11-15", "horas": 6, "origen": "simulado" },
+    { "id": "H3", "colaboradorId": "C5", "actividadId": "A3", "fecha": "2026-11-25", "horas": 8, "origen": "simulado" },
+    { "id": "H4", "colaboradorId": "C5", "actividadId": "A4", "fecha": "2026-11-28", "horas": 5, "origen": "simulado" },
+    { "id": "H5", "colaboradorId": "C4", "actividadId": "A5", "fecha": "2026-11-30", "horas": 10, "origen": "simulado" },
+    { "id": "H6", "colaboradorId": "C5", "actividadId": "A6", "fecha": "2026-11-20", "horas": 6, "origen": "simulado" },
+    { "id": "H7", "colaboradorId": "C6", "actividadId": "A7", "fecha": "2026-12-01", "horas": 4, "origen": "simulado" },
+    { "id": "H8", "colaboradorId": "C6", "actividadId": "A8", "fecha": "2026-11-29", "horas": 7, "origen": "simulado" },
+    { "id": "H9", "colaboradorId": "C7", "actividadId": "A9", "fecha": "2026-11-27", "horas": 3, "origen": "simulado" },
+    { "id": "H10", "colaboradorId": "C7", "actividadId": "A10", "fecha": "2026-12-02", "horas": 4, "origen": "simulado" },
+    { "id": "H11", "colaboradorId": "C4", "actividadId": "A1", "fecha": "2026-12-01", "horas": 3, "origen": "simulado" },
+    { "id": "H12", "colaboradorId": "C5", "actividadId": "A3", "fecha": "2026-12-02", "horas": 2, "origen": "simulado" }
   ],
-  "movimientosInventario": [
-    { "id": "MV1", "tipo": "Entrada", "referencia": "MT1", "cantidad": 200, "fecha": "2026-11-20", "motivo": "Compra a Curtiduría León Piel" },
-    { "id": "MV2", "tipo": "Salida", "referencia": "MT1", "cantidad": 120, "fecha": "2026-11-22", "motivo": "Consumo orden OP1" },
-    { "id": "MV3", "tipo": "Entrada", "referencia": "V1", "cantidad": 100, "fecha": "2026-11-23", "motivo": "Producción terminada OP1" },
-    { "id": "MV4", "tipo": "Salida", "referencia": "V1", "cantidad": 55, "fecha": "2026-11-25", "motivo": "Pedidos P1 y P5" },
-    { "id": "MV5", "tipo": "Entrada", "referencia": "MT4", "cantidad": 150, "fecha": "2026-11-18", "motivo": "Compra a Suelas Industriales GTO" },
-    { "id": "MV6", "tipo": "Salida", "referencia": "MT6", "cantidad": 280, "fecha": "2026-11-24", "motivo": "Consumo empaque de producción" }
+  "observaciones": [
+    { "id": "O1", "rubroId": "R6", "descripcion": "Falta soporte documental de 2 bajas de activo fijo.", "autorId": "C2", "fecha": "2026-11-21", "estatus": "Pendiente" },
+    { "id": "O2", "rubroId": "R2", "descripcion": "Cliente no ha respondido circularización, se requiere procedimiento alternativo.", "autorId": "C2", "fecha": "2026-11-29", "estatus": "Pendiente" },
+    { "id": "O3", "rubroId": "R10", "descripcion": "Diferencia entre saldo contable y confirmación de cliente, pendiente de aclarar.", "autorId": "C3", "fecha": "2026-12-01", "estatus": "Pendiente" },
+    { "id": "O4", "rubroId": "R1", "descripcion": "Conciliación bancaria con partida en tránsito no identificada.", "autorId": "C2", "fecha": "2026-11-16", "estatus": "Atendida" }
+  ],
+  "revisiones": [
+    { "id": "RV1", "rubroId": "R1", "revisorId": "C2", "fecha": "2026-11-19", "resultado": "Aprobado" },
+    { "id": "RV2", "rubroId": "R7", "revisorId": "C2", "fecha": "2026-11-26", "resultado": "Aprobado" },
+    { "id": "RV3", "rubroId": "R6", "revisorId": "C2", "fecha": "2026-11-21", "resultado": "Con observaciones" },
+    { "id": "RV4", "rubroId": "R9", "revisorId": "C3", "fecha": "2026-11-08", "resultado": "Aprobado" }
+  ],
+  "supervisiones": [
+    { "id": "SV1", "rubroId": "R7", "supervisorId": "C1", "fecha": "2026-11-27", "resultado": "Aprobado" },
+    { "id": "SV2", "rubroId": "R9", "supervisorId": "C1", "fecha": "2026-11-09", "resultado": "Aprobado" },
+    { "id": "SV3", "rubroId": "R12", "supervisorId": "C1", "fecha": "2026-10-24", "resultado": "Aprobado" }
   ],
   "versiones": [
-    { "id": "v-1", "origen": "simulado", "contratoId": "M6", "etiqueta": "Concepto Tenis Lifestyle Prisma — paleta otoño", "motivo": "Primera propuesta de diseño para validación de Dirección.", "autor": "Renata (Diseño)", "rol": "diseno", "fecha": "2026-11-20", "hora": "10:00", "estado": "pendiente", "delta_inversion": 0 },
-    { "id": "v-2", "origen": "simulado", "contratoId": "M7", "etiqueta": "Concepto Mocasín Dama Elegance", "motivo": "Exploración de siluetas para el segmento formal femenino.", "autor": "Renata (Diseño)", "rol": "diseno", "fecha": "2026-11-22", "estado": "pendiente", "delta_inversion": 0 },
-    { "id": "v-3", "origen": "simulado", "contratoId": "M3", "etiqueta": "Validación técnica Tenis Urban Runner", "motivo": "Costeo y manufacturabilidad aprobados, listo para producción piloto.", "autor": "Renata (Diseño)", "rol": "diseno", "fecha": "2026-10-15", "estado": "aprobada", "delta_inversion": 295 },
-    { "id": "v-4", "origen": "simulado", "contratoId": "M5", "etiqueta": "Ajuste de costeo Sandalia Verano Confort", "motivo": "El costo de la piel subió, se propone ajustar el precio de venta.", "autor": "Claudia (Finanzas)", "rol": "finanzas", "fecha": "2026-11-18", "estado": "rechazada", "comentarioResolucion": "Se requiere buscar proveedor alterno antes de subir el precio.", "delta_inversion": 350 },
-    { "id": "v-5", "origen": "simulado", "contratoId": "M8", "etiqueta": "Aprobación de colección Bota Moto Urbana", "motivo": "Pase a catálogo tras validación de ventas piloto.", "autor": "Renata (Diseño)", "rol": "diseno", "fecha": "2026-10-01", "estado": "aprobada", "delta_inversion": 940 },
-    { "id": "v-6", "origen": "simulado", "contratoId": "M6", "etiqueta": "Referencia de tendencia — sneakers técnicos 2027", "motivo": "Benchmark de mercado para inspirar la siguiente colección, sin copiar diseños de terceros.", "autor": "Renata (Diseño)", "rol": "diseno", "fecha": "2026-11-28", "estado": "pendiente", "delta_inversion": 0 }
+    { "id": "v-1", "origen": "simulado", "contratoId": "R2", "etiqueta": "Plan alternativo de circularización — Cuentas por cobrar E1", "motivo": "El cliente no respondió, se propone un procedimiento alternativo (revisión de cobros posteriores).", "autor": "Diego (Auditor)", "rol": "auditor", "fecha": "2026-11-29", "estado": "pendiente", "delta_inversion": 0 },
+    { "id": "v-2", "origen": "simulado", "contratoId": "R6", "etiqueta": "Aprobación de ajuste — Activo fijo E3", "motivo": "Se identifican 2 bajas sin soporte, se propone un ajuste.", "autor": "Renata (Supervisor)", "rol": "supervisor", "fecha": "2026-11-22", "estado": "pendiente", "delta_inversion": 350000 },
+    { "id": "v-3", "origen": "simulado", "contratoId": "R1", "etiqueta": "Cierre de Caja y bancos — E1", "motivo": "Conciliaciones y confirmaciones completas, listo para cierre.", "autor": "Renata (Supervisor)", "rol": "supervisor", "fecha": "2026-11-19", "estado": "aprobada", "delta_inversion": 0 },
+    { "id": "v-4", "origen": "simulado", "contratoId": "E5", "etiqueta": "Cierre de encargo — Servicios Financieros Regionales", "motivo": "Dictamen concluido, todos los rubros supervisados.", "autor": "Marisol (Socia)", "rol": "socia", "fecha": "2026-10-28", "estado": "aprobada", "delta_inversion": 0 },
+    { "id": "v-5", "origen": "simulado", "contratoId": "R10", "etiqueta": "Ajuste por diferencia en confirmación de cliente — E6", "motivo": "Diferencia pendiente de aclarar con el cliente.", "autor": "Renata (Supervisor)", "rol": "supervisor", "fecha": "2026-12-01", "estado": "rechazada", "comentarioResolucion": "Se requiere evidencia adicional antes de registrar el ajuste.", "delta_inversion": 45000 },
+    { "id": "v-6", "origen": "simulado", "contratoId": "R3", "etiqueta": "Extensión de plazo — Inventarios E1", "motivo": "La toma física tomó más tiempo del previsto por conteo cíclico adicional.", "autor": "Diego (Auditor)", "rol": "auditor", "fecha": "2026-12-02", "estado": "pendiente", "delta_inversion": 0 }
   ]
 }

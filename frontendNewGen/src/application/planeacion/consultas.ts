@@ -1,140 +1,119 @@
 // Agregaciones de solo lectura sobre el store: lo que las vistas pintan, calculado en un solo lugar.
-import { diasEntre, semaforoDesviacion, semaforoInventario, semaforoOrden } from '../../domain/planeacion/metricas';
-import type { TipoCanal } from '../../domain/planeacion/types';
-import { getOrdenes, mock, type OverridesState } from '../../infrastructure/planeacion/store';
+import { diasEntre, semaforoCarga, semaforoDesviacionHoras, semaforoFecha } from '../../domain/planeacion/metricas';
+import { getRubros, mock, type OverridesState } from '../../infrastructure/planeacion/store';
 
 const HOY = () => new Date().toISOString().slice(0, 10);
+const ESTADOS_CONCLUIDOS = new Set(['Revisado', 'Supervisado', 'Cerrado']);
 
-// ── Comerciales ──
+// ── Operativos ──
 
-export function kpisComerciales() {
-  const unidadesVendidas = mock.ventas.reduce((s, v) => s + v.unidades, 0);
-  const ingresosNetos = mock.ventas.reduce((s, v) => s + v.ingresoNeto, 0);
-  const pedidos = mock.pedidos.filter(p => p.estatus !== 'Cancelado');
-  const pedidoPromedio = pedidos.length ? pedidos.reduce((s, p) => s + p.cantidad * p.precioUnitario, 0) / pedidos.length : 0;
-  const clientesConMasDeUnPedido = mock.clientes.filter(c => mock.pedidos.filter(p => p.clienteId === c.id).length > 1).length;
-  return { unidadesVendidas, ingresosNetos, pedidoPromedio, clientesRecurrentes: clientesConMasDeUnPedido, pedidosActivos: pedidos.length };
+export function kpisOperativos(o: OverridesState) {
+  const rubros = getRubros(o);
+  const encargosActivos = mock.encargos.filter(e => e.estatus === 'Activo').length;
+  const encargosConcluidos = mock.encargos.filter(e => e.estatus === 'Concluido').length;
+  const actividadesRegistradas = mock.actividades.length;
+  const actividadesConcluidas = mock.actividades.filter(a => ESTADOS_CONCLUIDOS.has(a.estadoTecnico)).length;
+  const actividadesRevisadas = mock.actividades.filter(a => a.estadoTecnico === 'Revisado' || a.estadoTecnico === 'Supervisado' || a.estadoTecnico === 'Cerrado').length;
+  const actividadesSupervisadas = mock.actividades.filter(a => a.estadoTecnico === 'Supervisado' || a.estadoTecnico === 'Cerrado').length;
+  const observacionesPendientes = mock.observaciones.filter(ob => ob.estatus === 'Pendiente').length;
+  return { encargosActivos, encargosConcluidos, actividadesRegistradas, actividadesConcluidas, actividadesRevisadas, actividadesSupervisadas, observacionesPendientes, rubrosTotal: rubros.length };
 }
 
-export function ventasPorModelo() {
-  const acc: Record<string, { unidades: number; ingreso: number }> = {};
-  mock.ventas.forEach(v => {
-    const m = mock.modelos.find(x => x.id === v.modeloId);
-    const nombre = m?.nombre ?? v.modeloId;
-    acc[nombre] = { unidades: (acc[nombre]?.unidades ?? 0) + v.unidades, ingreso: (acc[nombre]?.ingreso ?? 0) + v.ingresoNeto };
-  });
-  return Object.entries(acc).map(([modelo, v]) => ({ modelo, ...v }));
-}
-
-export function ventasPorCanal() {
-  const canales: TipoCanal[] = ['Consumidor final', 'Empresas', 'Distribuidores'];
-  return canales.map(canal => {
-    const vs = mock.ventas.filter(v => v.canal === canal);
-    return { canal, unidades: vs.reduce((s, v) => s + v.unidades, 0), ingreso: vs.reduce((s, v) => s + v.ingresoNeto, 0) };
+export function rubrosConSemaforo(o: OverridesState) {
+  return getRubros(o).map(r => {
+    const dias = r.estadoTecnico === 'Cerrado' ? 0 : diasEntre(HOY(), r.fechaCompromiso);
+    return { ...r, diasParaVencer: dias, semaforo: semaforoFecha(dias) };
   });
 }
 
-export function clientesYDistribuidores() {
-  return { clientes: mock.clientes, distribuidores: mock.distribuidores };
+export function observacionesPendientes() {
+  return mock.observaciones.filter(o => o.estatus === 'Pendiente');
 }
 
-// ── Rentabilidad ──
-// Margen de contribución = ventas netas − costos variables atribuibles.
-
-export function kpisRentabilidad() {
-  const ventasNetas = mock.ventas.reduce((s, v) => s + v.ingresoNeto, 0);
-  const costosVariables = mock.ventas.reduce((s, v) => s + v.costoVariable, 0);
-  const margenContribucion = ventasNetas - costosVariables;
-  const margenPct = ventasNetas ? (margenContribucion / ventasNetas) * 100 : 0;
-  return { ventasNetas, costosVariables, margenContribucion, margenPct };
+export function cumplimientoFechas() {
+  const cerrados = mock.rubros.filter(r => r.estadoTecnico === 'Cerrado' && r.fechaReal);
+  const aTiempo = cerrados.filter(r => (r.fechaReal as string) <= r.fechaCompromiso);
+  return { total: cerrados.length, aTiempo: aTiempo.length, pct: cerrados.length ? (aTiempo.length / cerrados.length) * 100 : 0 };
 }
 
-export function costoPorModelo() {
-  return mock.modelos.filter(m => m.precioVenta > 0).map(m => {
-    const costoTotal = m.costoMaterial + m.costoManoObra + m.costoEmpaqueLogistica;
-    const margen = m.precioVenta - costoTotal;
-    const margenPct = m.precioVenta ? (margen / m.precioVenta) * 100 : 0;
-    return { modelo: m.nombre, costoMaterial: m.costoMaterial, costoManoObra: m.costoManoObra, costoEmpaque: m.costoEmpaqueLogistica, precioVenta: m.precioVenta, margen, margenPct };
-  });
-}
-
-export function desviacionesCosto() {
-  // Comparación simple: margen real del modelo vs. el margen objetivo de referencia (35%).
-  const OBJETIVO = 35;
-  return costoPorModelo().map(c => ({ ...c, desviacionPct: c.margenPct - OBJETIVO, semaforo: semaforoDesviacion(c.margenPct - OBJETIVO) }));
-}
-
-// ── Inventario y caja ──
-
-export function inventarioMateriaPrimaConSemaforo() {
-  return mock.inventarioMateriaPrima.map(inv => {
-    const mat = mock.materiales.find(m => m.id === inv.materialId);
-    return { material: mat?.nombre ?? inv.materialId, ...inv, semaforo: semaforoInventario(inv.cantidadDisponible, inv.cantidadMinima) };
-  });
-}
-
-export function inventarioProductoTerminadoConSemaforo() {
-  return mock.inventarioProductoTerminado.map(inv => {
-    const variante = mock.variantes.find(v => v.id === inv.varianteId);
-    const modelo = variante ? mock.modelos.find(m => m.id === variante.modeloId) : undefined;
+/** Días entre que un rubro quedó "Revisado" y su supervisión — y entre preparación (última actividad) y revisión. */
+export function tiemposPreparacionRevisionSupervision() {
+  return mock.rubros.map(r => {
+    const actividadesRubro = mock.actividades.filter(a => a.rubroId === r.id);
+    const ultimaActividad = actividadesRubro.length ? actividadesRubro.reduce((a, b) => (a.fecha > b.fecha ? a : b)).fecha : null;
+    const revision = mock.revisiones.find(rv => rv.rubroId === r.id);
+    const supervision = mock.supervisiones.find(sv => sv.rubroId === r.id);
     return {
-      sku: variante?.sku ?? inv.varianteId,
-      modelo: modelo?.nombre ?? '—',
-      talla: variante?.talla ?? '—',
-      color: variante?.color ?? '—',
-      ...inv,
-      semaforo: semaforoInventario(inv.cantidadDisponible, inv.cantidadMinima),
+      rubro: r.nombre,
+      diasPreparacionARevision: ultimaActividad && revision ? diasEntre(ultimaActividad, revision.fecha) : null,
+      diasRevisionASupervision: revision && supervision ? diasEntre(revision.fecha, supervision.fecha) : null,
     };
+  }).filter(x => x.diasPreparacionARevision !== null || x.diasRevisionASupervision !== null);
+}
+
+export function alertasAtendidas() {
+  const atendidas = mock.observaciones.filter(o => o.estatus === 'Atendida').length;
+  return { atendidas, total: mock.observaciones.length };
+}
+
+// ── Horas ──
+
+export function kpisHoras() {
+  const presupuestadas = mock.rubros.reduce((s, r) => s + r.horasPresupuestadas, 0);
+  const registradas = mock.rubros.reduce((s, r) => s + r.horasRegistradas, 0);
+  const desviacionPct = presupuestadas ? ((registradas - presupuestadas) / presupuestadas) * 100 : 0;
+  const horasRetrabajo = mock.rubros.reduce((s, r) => s + Math.max(0, r.horasRegistradas - r.horasPresupuestadas), 0);
+  return { presupuestadas, registradas, desviacionPct, horasRetrabajo };
+}
+
+export function horasPorRubro() {
+  return mock.rubros.map(r => {
+    const desviacionPct = r.horasPresupuestadas ? ((r.horasRegistradas - r.horasPresupuestadas) / r.horasPresupuestadas) * 100 : 0;
+    return { rubro: r.nombre, presupuestadas: r.horasPresupuestadas, registradas: r.horasRegistradas, desviacionPct, semaforo: semaforoDesviacionHoras(Math.abs(desviacionPct)) };
   });
 }
 
-export function alertasReposicion() {
-  return [
-    ...inventarioMateriaPrimaConSemaforo().filter(i => i.semaforo !== 'verde').map(i => ({ item: i.material, tipo: 'Materia prima', semaforo: i.semaforo })),
-    ...inventarioProductoTerminadoConSemaforo().filter(i => i.semaforo !== 'verde').map(i => ({ item: `${i.modelo} ${i.talla}/${i.color}`, tipo: 'Producto terminado', semaforo: i.semaforo })),
-  ];
-}
-
-export function productosBajaRotacion() {
-  return inventarioProductoTerminadoConSemaforo().filter(i => i.cantidadDisponible > i.cantidadMinima * 2);
-}
-
-export function capitalComprometido() {
-  const materiaPrima = mock.inventarioMateriaPrima.reduce((s, inv) => {
-    const mat = mock.materiales.find(m => m.id === inv.materialId);
-    return s + inv.cantidadDisponible * (mat?.costoUnitario ?? 0);
-  }, 0);
-  const productoTerminado = mock.inventarioProductoTerminado.reduce((s, inv) => {
-    const variante = mock.variantes.find(v => v.id === inv.varianteId);
-    const modelo = variante ? mock.modelos.find(m => m.id === variante.modeloId) : undefined;
-    const costoUnitario = modelo ? modelo.costoMaterial + modelo.costoManoObra + modelo.costoEmpaqueLogistica : 0;
-    return s + inv.cantidadDisponible * costoUnitario;
-  }, 0);
-  return { materiaPrima, productoTerminado, total: materiaPrima + productoTerminado };
-}
-
-// ── Producción ──
-
-export function ordenesConSemaforo(o: OverridesState) {
-  return getOrdenes(o).map(ord => {
-    const diasRetraso = ord.estatus === 'Completada' ? 0 : Math.max(0, diasEntre(ord.fechaEstimada, HOY()));
-    return { ...ord, diasRetraso, semaforo: semaforoOrden(diasRetraso) };
+export function horasPorColaborador() {
+  return mock.colaboradores.filter(c => c.rol !== 'sistemas').map(c => {
+    const horas = mock.registrosHoras.filter(h => h.colaboradorId === c.id).reduce((s, h) => s + h.horas, 0);
+    const pctUtilizacion = c.horasDisponiblesSemana ? (horas / c.horasDisponiblesSemana) * 100 : 0;
+    return { colaborador: c.nombre, horas, disponibles: c.horasDisponiblesSemana, pctUtilizacion, semaforo: semaforoCarga(pctUtilizacion) };
   });
 }
 
-export function cumplimientoOrdenes(o: OverridesState) {
-  const ordenes = getOrdenes(o);
-  const completadas = ordenes.filter(x => x.estatus === 'Completada');
-  const aTiempo = completadas.filter(x => !x.fechaReal || x.fechaReal <= x.fechaEstimada);
-  return { total: ordenes.length, completadas: completadas.length, aTiempo: aTiempo.length, cumplimientoPct: completadas.length ? (aTiempo.length / completadas.length) * 100 : 0 };
+export function actividadesPorResponsable() {
+  return mock.colaboradores.filter(c => c.rol !== 'sistemas').map(c => ({
+    colaborador: c.nombre,
+    actividades: mock.actividades.filter(a => a.responsableId === c.id).length,
+  })).filter(x => x.actividades > 0);
 }
 
-export function incidenciasPorTipo() {
-  const acc: Record<string, { cantidad: number; costo: number }> = {};
-  mock.incidenciasCalidad.forEach(i => { acc[i.tipo] = { cantidad: (acc[i.tipo]?.cantidad ?? 0) + 1, costo: (acc[i.tipo]?.costo ?? 0) + i.costoRetrabajo }; });
-  return Object.entries(acc).map(([tipo, v]) => ({ tipo, ...v }));
+export function utilizacionPorEquipo() {
+  return mock.equipos.map(eq => {
+    const miembros = mock.colaboradores.filter(c => c.equipoId === eq.id);
+    const cargas = horasPorColaborador().filter(h => miembros.some(m => m.nombre === h.colaborador));
+    const prom = cargas.length ? cargas.reduce((s, c) => s + c.pctUtilizacion, 0) / cargas.length : 0;
+    return { equipo: eq.nombre, miembros: miembros.length, utilizacionProm: prom };
+  });
 }
 
-export function costoRetrabajoTotal() {
-  return mock.incidenciasCalidad.reduce((s, i) => s + i.costoRetrabajo, 0);
+export function horasDisponiblesTotales() {
+  return mock.colaboradores.reduce((s, c) => s + c.horasDisponiblesSemana, 0);
+}
+
+// ── Rentabilidad (pend) ──
+// No se calcula: todavía no hay costos ni honorarios autorizados por la firma.
+// margen de contribución = honorarios netos atribuibles − costos variables directamente atribuibles.
+
+export function rentabilidadPorEncargo() {
+  return mock.encargos.map(e => ({ encargo: e.id, cliente: mock.clientes.find(c => c.id === e.clienteId)?.nombre ?? e.clienteId, disponible: false as const }));
+}
+
+// ── Visibilidad por rol: el Auditor solo ve sus actividades y encargos asignados ──
+// Demo: sin login por colaborador todavía, se ilustra con el primer auditor del mock.
+
+export function actividadesVisiblesPara(o: OverridesState) {
+  if (o.rol !== 'auditor') return mock.actividades;
+  const yo = mock.colaboradores.find(c => c.rol === 'auditor');
+  return yo ? mock.actividades.filter(a => a.responsableId === yo.id) : mock.actividades;
 }

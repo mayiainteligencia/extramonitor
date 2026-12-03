@@ -1,7 +1,7 @@
 import type { AuthRepository, Rol, Sesion } from '../../domain/auth/types';
 import { ROLES } from '../../domain/auth/types';
 
-const KEY = 'scandalo:sesion';
+const KEY = 'crowe:sesion';
 
 const leer = (): Sesion | null => {
   try {
@@ -13,22 +13,17 @@ const guardar = (s: Sesion) => { try { localStorage.setItem(KEY, JSON.stringify(
 
 let actual = leer();
 
-// ponytail: usuarios mock hardcodeados, uno por rol — swap a backend real cuando exista.
-const PASSWORD = '123456';
-const USUARIOS: Record<string, Rol> = {
-  'direccion@scandalo.mx': 'direccion',
-  'comercial@scandalo.mx': 'comercial',
-  'diseno@scandalo.mx': 'diseno',
-  'operaciones@scandalo.mx': 'operaciones',
-  'finanzas@scandalo.mx': 'finanzas',
+// ponytail: login abierto para la demo — cualquier usuario/password entra, sin backend
+// real todavía. Si el texto escrito menciona un rol, se usa ese; si no, entra como socia
+// (acceso completo). Quitar este atajo en cuanto haya login real.
+const rolDeTexto = (texto: string): Rol => {
+  const t = texto.trim().toLowerCase();
+  return ROLES.find(r => t.includes(r)) ?? 'socia';
 };
 
 export const authLocal: AuthRepository = {
-  async iniciarSesion({ usuario, password }) {
-    const email = usuario.trim().toLowerCase();
-    const rol = USUARIOS[email];
-    if (!rol || password !== PASSWORD) throw new Error('Usuario o contraseña incorrectos');
-    actual = { usuario: email, rol };
+  async iniciarSesion({ usuario }) {
+    actual = { usuario: usuario.trim() || 'demo', rol: rolDeTexto(usuario) };
     guardar(actual);
     return actual;
   },

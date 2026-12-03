@@ -1,8 +1,8 @@
 import type { Notificacion } from '../../domain/notificaciones/types';
 
 export const NOTIFICACIONES_MOCK: Notificacion[] = [
-  { id: 1, tipo: 'urgente', titulo: 'Orden retrasada', mensaje: 'Una orden de producción lleva más de 3 días de retraso frente a su fecha estimada.', tiempo: 'Hace 3 min', leida: false },
-  { id: 2, tipo: 'alerta', titulo: 'Material bajo mínimo', mensaje: 'Un material de cuero está por debajo del nivel mínimo de inventario.', tiempo: 'Hace 22 min', leida: false },
-  { id: 3, tipo: 'exito', titulo: 'Versión aprobada', mensaje: 'Dirección aprobó el pase a catálogo de Bota Moto Urbana.', tiempo: 'Hace 1 hora', leida: true },
-  { id: 4, tipo: 'info', titulo: 'Nuevo concepto pendiente', mensaje: 'Hay un concepto de diseño esperando validación en Laboratorio de diseño.', tiempo: 'Hace 2 horas', leida: true },
+  { id: 1, tipo: 'urgente', titulo: 'Fecha comprometida vencida', mensaje: 'Un rubro no cerró en la fecha comprometida con el cliente.', tiempo: 'Hace 3 min', leida: false },
+  { id: 2, tipo: 'alerta', titulo: 'Observación pendiente', mensaje: 'Hay una observación sin atender en un rubro con revisión en curso.', tiempo: 'Hace 22 min', leida: false },
+  { id: 3, tipo: 'exito', titulo: 'Rubro supervisado', mensaje: 'La socia supervisó Pasivos y provisiones del encargo de Constructora Vial Guanajuato.', tiempo: 'Hace 1 hora', leida: true },
+  { id: 4, tipo: 'info', titulo: 'Nueva versión pendiente', mensaje: 'Hay un papel de trabajo esperando aprobación en Calidad y trazabilidad.', tiempo: 'Hace 2 horas', leida: true },
 ];

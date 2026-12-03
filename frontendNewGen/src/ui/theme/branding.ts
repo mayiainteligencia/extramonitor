@@ -1,33 +1,34 @@
 // ÚNICO archivo de marca: cambia colores y tipografía aquí y toda la UI se actualiza.
 // El ítem activo del sidebar usa el color de fondo de la página (bg) para fundirse con ella.
-// Paleta de Calzado Scandalo: blanco, rojo y azul (logo en assets/scandaloLogo.png, fondo transparente).
+// Paleta de Crowe Gossler: azul rey oscuro, amarillo y blanco (logo en assets/croweLogo.png).
+// Texto sobre amarillo siempre oscuro (contraste) — el amarillo no se usa como fondo sólido de botones.
 // Si cambias la tipografía, importa su @fontsource en app/main.tsx.
 export const branding = {
-  nombre: 'Calzado Scandalo',
-  subtitulo: 'Inteligencia de Diseño, Comercialización y Manufactura',
+  nombre: "Crowe Gossler · Irapuato",
+  subtitulo: 'Gestión, Supervisión y Rentabilidad de Auditorías',
   fuentes: {
     titulo: "'Poppins', sans-serif",
     cuerpo: "'Poppins', 'Inter', sans-serif",
   },
-  // rojo/rojoHover se mantienen con estos nombres porque Shell.tsx (intocable) los referencia directo; aquí guardan el rojo de marca.
-  marca: { rojo: '#D7263D', rojoHover: '#FF4D5E', negro: '#1D4ED8', blanco: '#FFFFFF' },
+  // rojo/rojoHover se mantienen con estos nombres porque Shell.tsx (intocable) los referencia directo; aquí guardan el azul de marca.
+  marca: { rojo: '#12358F', rojoHover: '#4C7DFF', negro: '#FFC20E', blanco: '#FFFFFF' },
   temas: {
-    // Claro: fondo blanco, acento rojo, secundario azul, sidebar azul marino oscuro.
+    // Claro: fondo blanco, acento azul rey oscuro, secundario amarillo, sidebar azul rey muy oscuro.
     claro: {
       bg: '#FFFFFF', surface: '#F7F8FA', surface2: '#EDEFF3',
-      text: '#121417', textMuted: '#5B6470', title: '#0B1F4D', border: 'rgba(11,31,77,0.14)',
-      accent: '#D7263D', accentHover: '#B01E30', onAccent: '#FFFFFF',
-      sidebarBg: '#0B1F4D', sidebarText: 'rgba(255,255,255,0.78)', sidebarActiveText: '#D7263D',
-      // Paleta de gráficas: alterna rojos, azules y neutros/grises.
-      serie1: '#D7263D', serie2: '#1D4ED8', serie3: '#FF8A93', serie4: '#5B6470', serie5: '#8FB0F5', serie6: '#121417',
+      text: '#121417', textMuted: '#5B6470', title: '#0A1F5C', border: 'rgba(10,31,92,0.14)',
+      accent: '#12358F', accentHover: '#0A2570', onAccent: '#FFFFFF',
+      sidebarBg: '#0A1F5C', sidebarText: 'rgba(255,255,255,0.78)', sidebarActiveText: '#FFC20E',
+      // Paleta de gráficas: alterna azules, amarillos y neutros/grises.
+      serie1: '#12358F', serie2: '#FFC20E', serie3: '#4C7DFF', serie4: '#5B6470', serie5: '#8FA8E0', serie6: '#121417',
     },
-    // Oscuro: fondo azul noche, superficies azul más claro, acento rojo, sidebar azul muy profundo.
+    // Oscuro: fondo azul noche, superficies azul más claro, acento azul brillante, sidebar azul muy profundo.
     oscuro: {
-      bg: '#0A1330', surface: '#101B3D', surface2: '#16224D',
+      bg: '#07123A', surface: '#0E1C4A', surface2: '#152656',
       text: '#FFFFFF', textMuted: 'rgba(255,255,255,0.62)', title: '#FFFFFF', border: 'rgba(255,255,255,0.14)',
-      accent: '#FF4D5E', accentHover: '#FF7A86', onAccent: '#0A1330',
-      sidebarBg: '#050A1C', sidebarText: 'rgba(255,255,255,0.85)', sidebarActiveText: '#FF4D5E',
-      serie1: '#FF4D5E', serie2: '#5B8DEF', serie3: '#FFFFFF', serie4: '#9AA6C4', serie5: '#FF99A3', serie6: '#2A3B6B',
+      accent: '#4C7DFF', accentHover: '#6E96FF', onAccent: '#FFFFFF',
+      sidebarBg: '#040B22', sidebarText: 'rgba(255,255,255,0.85)', sidebarActiveText: '#FFD23F',
+      serie1: '#4C7DFF', serie2: '#FFD23F', serie3: '#FFFFFF', serie4: '#9AA6C4', serie5: '#8FB0F5', serie6: '#2A3B6B',
     },
   },
 } as const;
