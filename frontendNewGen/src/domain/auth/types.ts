@@ -1,7 +1,7 @@
-export type Rol = 'socia' | 'supervisor' | 'auditor' | 'sistemas';
-export const ROLES: Rol[] = ['socia', 'supervisor', 'auditor', 'sistemas'];
+export type Rol = 'direccion' | 'comercial' | 'administracion' | 'produccion';
+export const ROLES: Rol[] = ['direccion', 'comercial', 'administracion', 'produccion'];
 export const NOMBRE_ROL: Record<Rol, string> = {
-  socia: 'Socia de oficina', supervisor: 'Supervisor/Gerente', auditor: 'Auditor', sistemas: 'Sistemas',
+  direccion: 'Dirección', comercial: 'Gerencia Comercial', administracion: 'Administración', produccion: 'Producción',
 };
 
 export interface Sesion { usuario: string; rol: Rol }

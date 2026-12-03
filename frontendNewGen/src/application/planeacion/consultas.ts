@@ -1,119 +1,142 @@
 // Agregaciones de solo lectura sobre el store: lo que las vistas pintan, calculado en un solo lugar.
-import { diasEntre, semaforoCarga, semaforoDesviacionHoras, semaforoFecha } from '../../domain/planeacion/metricas';
-import { getRubros, mock, type OverridesState } from '../../infrastructure/planeacion/store';
+import { diasEntre, semaforoAntiguedad, semaforoFechaPedido, semaforoVencimiento } from '../../domain/planeacion/metricas';
+import { getCotizaciones, mock, type OverridesState } from '../../infrastructure/planeacion/store';
 
 const HOY = () => new Date().toISOString().slice(0, 10);
-const ESTADOS_CONCLUIDOS = new Set(['Revisado', 'Supervisado', 'Cerrado']);
 
-// ── Operativos ──
+// ── Comerciales ──
 
-export function kpisOperativos(o: OverridesState) {
-  const rubros = getRubros(o);
-  const encargosActivos = mock.encargos.filter(e => e.estatus === 'Activo').length;
-  const encargosConcluidos = mock.encargos.filter(e => e.estatus === 'Concluido').length;
-  const actividadesRegistradas = mock.actividades.length;
-  const actividadesConcluidas = mock.actividades.filter(a => ESTADOS_CONCLUIDOS.has(a.estadoTecnico)).length;
-  const actividadesRevisadas = mock.actividades.filter(a => a.estadoTecnico === 'Revisado' || a.estadoTecnico === 'Supervisado' || a.estadoTecnico === 'Cerrado').length;
-  const actividadesSupervisadas = mock.actividades.filter(a => a.estadoTecnico === 'Supervisado' || a.estadoTecnico === 'Cerrado').length;
-  const observacionesPendientes = mock.observaciones.filter(ob => ob.estatus === 'Pendiente').length;
-  return { encargosActivos, encargosConcluidos, actividadesRegistradas, actividadesConcluidas, actividadesRevisadas, actividadesSupervisadas, observacionesPendientes, rubrosTotal: rubros.length };
+export function kpisComerciales(o: OverridesState) {
+  const cotizaciones = getCotizaciones(o);
+  const emitidas = cotizaciones.filter(c => c.fechaEnvio !== null);
+  const aceptadas = cotizaciones.filter(c => c.etapa === 'Aceptada');
+  const pendientes = cotizaciones.filter(c => c.etapa === 'Pendiente');
+  const valorCotizaciones = cotizaciones.reduce((s, c) => s + c.importe, 0);
+  const valorVentasConfirmadas = aceptadas.reduce((s, c) => s + c.importe, 0);
+  const oportunidadesActivas = mock.oportunidades.filter(op => op.etapa !== 'Ganada' && op.etapa !== 'Perdida').length;
+  const tiempoRespuesta = emitidas.length
+    ? emitidas.reduce((s, c) => s + diasEntre(c.fechaSolicitud, c.fechaEnvio as string), 0) / emitidas.length
+    : 0;
+  return {
+    tasaConversion: emitidas.length ? (aceptadas.length / emitidas.length) * 100 : 0,
+    valorCotizaciones, valorVentasConfirmadas, oportunidadesActivas,
+    cotizacionesEmitidas: emitidas.length, cotizacionesAceptadas: aceptadas.length, cotizacionesPendientes: pendientes.length,
+    tiempoRespuesta,
+    seguimientosEfectuados: mock.actividadesSeguimiento.length,
+  };
 }
 
-export function rubrosConSemaforo(o: OverridesState) {
-  return getRubros(o).map(r => {
-    const dias = r.estadoTecnico === 'Cerrado' ? 0 : diasEntre(HOY(), r.fechaCompromiso);
-    return { ...r, diasParaVencer: dias, semaforo: semaforoFecha(dias) };
+export function clientesNuevosYRecurrentes() {
+  const nuevos = mock.clientes.filter(c => diasEntre(c.fechaAlta) <= 90).length;
+  const recurrentes = mock.clientes.filter(c => mock.pedidos.filter(p => p.clienteId === c.id).length > 1).length;
+  return { nuevos, recurrentes, total: mock.clientes.length };
+}
+
+export function cotizacionesConSemaforo(o: OverridesState) {
+  return getCotizaciones(o).map(c => {
+    const dias = c.ultimoContacto ? diasEntre(c.ultimoContacto) : diasEntre(c.fechaSolicitud);
+    return { ...c, diasSinContacto: dias, semaforo: semaforoAntiguedad(dias) };
   });
 }
 
-export function observacionesPendientes() {
-  return mock.observaciones.filter(o => o.estatus === 'Pendiente');
+export function motivosPerdida() {
+  const perdidas = mock.oportunidades.filter(op => op.etapa === 'Perdida' && op.motivoPerdida);
+  const acc: Record<string, number> = {};
+  perdidas.forEach(op => { const m = op.motivoPerdida as string; acc[m] = (acc[m] ?? 0) + 1; });
+  return Object.entries(acc).map(([motivo, cantidad]) => ({ motivo, cantidad }));
 }
 
-export function cumplimientoFechas() {
-  const cerrados = mock.rubros.filter(r => r.estadoTecnico === 'Cerrado' && r.fechaReal);
-  const aTiempo = cerrados.filter(r => (r.fechaReal as string) <= r.fechaCompromiso);
-  return { total: cerrados.length, aTiempo: aTiempo.length, pct: cerrados.length ? (aTiempo.length / cerrados.length) * 100 : 0 };
+// ── Financieros ──
+// Trazabilidad: cotización aceptada → pedido (venta) → factura → cobro.
+// Una cotización aceptada NO es efectivo disponible hasta que se cobra la factura.
+
+export function kpisFinancieros() {
+  const porCobrar = mock.facturas.filter(f => f.estatus !== 'Pagada');
+  const saldosVencidos = mock.facturas.filter(f => f.estatus === 'Vencida').reduce((s, f) => s + f.monto, 0);
+  const cobrosRecibidos = mock.cobros.reduce((s, c) => s + c.monto, 0);
+  const cuentasPorPagar = mock.cuentasPorPagar.filter(cp => cp.estatus !== 'Pagada').reduce((s, cp) => s + cp.monto, 0);
+  const diasPromedioCobranza = mock.cobros.length
+    ? mock.cobros.reduce((s, c) => {
+      const f = mock.facturas.find(x => x.id === c.facturaId);
+      return s + (f ? diasEntre(f.fecha, c.fecha) : 0);
+    }, 0) / mock.cobros.length
+    : 0;
+  const flujoOperativoProyectado = porCobrar.reduce((s, f) => s + f.monto, 0) - cuentasPorPagar;
+  return {
+    facturasPorCobrar: porCobrar.reduce((s, f) => s + f.monto, 0),
+    saldosVencidos, cobrosRecibidos, cuentasPorPagar, diasPromedioCobranza, flujoOperativoProyectado,
+  };
 }
 
-/** Días entre que un rubro quedó "Revisado" y su supervisión — y entre preparación (última actividad) y revisión. */
-export function tiemposPreparacionRevisionSupervision() {
-  return mock.rubros.map(r => {
-    const actividadesRubro = mock.actividades.filter(a => a.rubroId === r.id);
-    const ultimaActividad = actividadesRubro.length ? actividadesRubro.reduce((a, b) => (a.fecha > b.fecha ? a : b)).fecha : null;
-    const revision = mock.revisiones.find(rv => rv.rubroId === r.id);
-    const supervision = mock.supervisiones.find(sv => sv.rubroId === r.id);
-    return {
-      rubro: r.nombre,
-      diasPreparacionARevision: ultimaActividad && revision ? diasEntre(ultimaActividad, revision.fecha) : null,
-      diasRevisionASupervision: revision && supervision ? diasEntre(revision.fecha, supervision.fecha) : null,
-    };
-  }).filter(x => x.diasPreparacionARevision !== null || x.diasRevisionASupervision !== null);
-}
-
-export function alertasAtendidas() {
-  const atendidas = mock.observaciones.filter(o => o.estatus === 'Atendida').length;
-  return { atendidas, total: mock.observaciones.length };
-}
-
-// ── Horas ──
-
-export function kpisHoras() {
-  const presupuestadas = mock.rubros.reduce((s, r) => s + r.horasPresupuestadas, 0);
-  const registradas = mock.rubros.reduce((s, r) => s + r.horasRegistradas, 0);
-  const desviacionPct = presupuestadas ? ((registradas - presupuestadas) / presupuestadas) * 100 : 0;
-  const horasRetrabajo = mock.rubros.reduce((s, r) => s + Math.max(0, r.horasRegistradas - r.horasPresupuestadas), 0);
-  return { presupuestadas, registradas, desviacionPct, horasRetrabajo };
-}
-
-export function horasPorRubro() {
-  return mock.rubros.map(r => {
-    const desviacionPct = r.horasPresupuestadas ? ((r.horasRegistradas - r.horasPresupuestadas) / r.horasPresupuestadas) * 100 : 0;
-    return { rubro: r.nombre, presupuestadas: r.horasPresupuestadas, registradas: r.horasRegistradas, desviacionPct, semaforo: semaforoDesviacionHoras(Math.abs(desviacionPct)) };
+export function facturasConSemaforo() {
+  return mock.facturas.map(f => {
+    const dias = f.estatus === 'Pagada' ? 0 : diasEntre(f.fechaVencimiento, HOY());
+    return { ...f, diasVencido: dias, semaforo: semaforoVencimiento(dias) };
   });
 }
 
-export function horasPorColaborador() {
-  return mock.colaboradores.filter(c => c.rol !== 'sistemas').map(c => {
-    const horas = mock.registrosHoras.filter(h => h.colaboradorId === c.id).reduce((s, h) => s + h.horas, 0);
-    const pctUtilizacion = c.horasDisponiblesSemana ? (horas / c.horasDisponiblesSemana) * 100 : 0;
-    return { colaborador: c.nombre, horas, disponibles: c.horasDisponiblesSemana, pctUtilizacion, semaforo: semaforoCarga(pctUtilizacion) };
+export function cuentasPorPagarConSemaforo() {
+  return mock.cuentasPorPagar.map(cp => {
+    const dias = cp.estatus === 'Pagada' ? 0 : diasEntre(cp.fechaVencimiento, HOY());
+    return { ...cp, diasVencido: dias, semaforo: semaforoVencimiento(dias) };
   });
 }
 
-export function actividadesPorResponsable() {
-  return mock.colaboradores.filter(c => c.rol !== 'sistemas').map(c => ({
-    colaborador: c.nombre,
-    actividades: mock.actividades.filter(a => a.responsableId === c.id).length,
-  })).filter(x => x.actividades > 0);
+export function flujoProyectadoPorMes() {
+  const porMes: Record<string, number> = {};
+  mock.facturas.filter(f => f.estatus !== 'Pagada').forEach(f => {
+    const mes = f.fechaVencimiento.slice(0, 7);
+    porMes[mes] = (porMes[mes] ?? 0) + f.monto;
+  });
+  return Object.entries(porMes).sort(([a], [b]) => a.localeCompare(b)).map(([mes, total]) => ({ mes, total }));
 }
 
-export function utilizacionPorEquipo() {
-  return mock.equipos.map(eq => {
-    const miembros = mock.colaboradores.filter(c => c.equipoId === eq.id);
-    const cargas = horasPorColaborador().filter(h => miembros.some(m => m.nombre === h.colaborador));
-    const prom = cargas.length ? cargas.reduce((s, c) => s + c.pctUtilizacion, 0) / cargas.length : 0;
-    return { equipo: eq.nombre, miembros: miembros.length, utilizacionProm: prom };
+export function trazabilidadCotizacionAPedido(cotizacionId: string) {
+  const cotizacion = mock.cotizaciones.find(c => c.id === cotizacionId);
+  const pedido = mock.pedidos.find(p => p.cotizacionId === cotizacionId);
+  const facturas = pedido ? mock.facturas.filter(f => f.pedidoId === pedido.id) : [];
+  const cobros = facturas.flatMap(f => mock.cobros.filter(c => c.facturaId === f.id));
+  return { cotizacion, pedido, facturas, cobros };
+}
+
+// ── Costos (itemizado, sin declarar margen — ver nota de rentabilidad) ──
+
+export function costosPorPedido(pedidoId: string) {
+  return mock.costos.filter(c => c.pedidoId === pedidoId);
+}
+
+export function costosPorTipo() {
+  const acc: Record<string, number> = {};
+  mock.costos.forEach(c => { acc[c.tipo] = (acc[c.tipo] ?? 0) + c.monto; });
+  return Object.entries(acc).map(([tipo, monto]) => ({ tipo, monto }));
+}
+
+/** Rentabilidad por proyecto — "pend": no hay registros de costeo suficientes ni
+ * honorarios/ingresos netos autorizados por la firma. No se calcula con datos inventados. */
+export function rentabilidadPorProyecto() {
+  return mock.pedidos.map(p => ({ pedido: p.id, cliente: mock.clientes.find(c => c.id === p.clienteId)?.nombre ?? p.clienteId, disponible: false as const }));
+}
+
+// ── Pedidos y producción ──
+
+export function pedidosConSemaforo() {
+  return mock.pedidos.filter(p => p.estatus !== 'Entregado' && p.estatus !== 'Cancelado').map(p => {
+    const dias = diasEntre(HOY(), p.fechaCompromiso);
+    return { ...p, diasParaVencer: dias, semaforo: semaforoFechaPedido(dias) };
   });
 }
 
-export function horasDisponiblesTotales() {
-  return mock.colaboradores.reduce((s, c) => s + c.horasDisponiblesSemana, 0);
+export function ordenesPorEtapa() {
+  const etapas = ['Corte', 'Maquinado', 'Soldadura', 'Ensamble', 'Acabado', 'Empaque'] as const;
+  return etapas.map(etapa => ({ etapa, cantidad: mock.ordenesProduccion.filter(o => o.etapa === etapa).length })).filter(e => e.cantidad > 0);
 }
 
-// ── Rentabilidad (pend) ──
-// No se calcula: todavía no hay costos ni honorarios autorizados por la firma.
-// margen de contribución = honorarios netos atribuibles − costos variables directamente atribuibles.
+// ── Datos e integración ──
 
-export function rentabilidadPorEncargo() {
-  return mock.encargos.map(e => ({ encargo: e.id, cliente: mock.clientes.find(c => c.id === e.clienteId)?.nombre ?? e.clienteId, disponible: false as const }));
-}
-
-// ── Visibilidad por rol: el Auditor solo ve sus actividades y encargos asignados ──
-// Demo: sin login por colaborador todavía, se ilustra con el primer auditor del mock.
-
-export function actividadesVisiblesPara(o: OverridesState) {
-  if (o.rol !== 'auditor') return mock.actividades;
-  const yo = mock.colaboradores.find(c => c.rol === 'auditor');
-  return yo ? mock.actividades.filter(a => a.responsableId === yo.id) : mock.actividades;
+export function fuentesClientesDuplicados() {
+  // Heurística simple: mismo nombre normalizado apareciendo más de una vez (no hay más de uno en el mock,
+  // se deja la función lista para cuando entren clientes de varias fuentes reales).
+  const acc: Record<string, number> = {};
+  mock.clientes.forEach(c => { const k = c.nombre.trim().toLowerCase(); acc[k] = (acc[k] ?? 0) + 1; });
+  return Object.entries(acc).filter(([, n]) => n > 1).map(([nombre, veces]) => ({ nombre, veces }));
 }

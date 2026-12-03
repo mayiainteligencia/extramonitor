@@ -1,112 +1,128 @@
 {
-  "meta": { "generado_en": "2026-12-03", "fuentes": ["mock Crowe Gossler · Irapuato — demo, sin datos reales"] },
+  "meta": { "generado_en": "2026-12-03", "fuentes": ["mock DATITECH — demo, sin datos reales"] },
   "clientes": [
-    { "id": "CLI-001", "nombre": "Corporativo Industrial del Bajío", "sector": "Manufactura", "ciudad": "Irapuato", "estatus": "Activo", "origen": "simulado" },
-    { "id": "CLI-002", "nombre": "Grupo Agroexportador Centro", "sector": "Agroindustria", "ciudad": "Irapuato", "estatus": "Activo", "origen": "simulado" },
-    { "id": "CLI-003", "nombre": "Constructora Vial Guanajuato", "sector": "Construcción", "ciudad": "León", "estatus": "Activo", "origen": "simulado" },
-    { "id": "CLI-004", "nombre": "Distribuidora Comercial del Centro", "sector": "Comercio", "ciudad": "Celaya", "estatus": "Activo", "origen": "simulado" },
-    { "id": "CLI-005", "nombre": "Servicios Financieros Regionales", "sector": "Servicios financieros", "ciudad": "Irapuato", "estatus": "Activo", "origen": "simulado" },
-    { "id": "CLI-006", "nombre": "Hospital Privado San Miguel", "sector": "Salud", "ciudad": "Irapuato", "estatus": "Activo", "origen": "simulado" },
-    { "id": "CLI-007", "nombre": "Transportes del Bajío", "sector": "Logística", "ciudad": "Silao", "estatus": "Activo", "origen": "simulado" },
-    { "id": "CLI-008", "nombre": "Inmobiliaria Centro Histórico", "sector": "Inmobiliario", "ciudad": "León", "estatus": "Inactivo", "origen": "simulado" }
+    { "id": "CL1", "nombre": "Industrias Metálicas del Bajío", "sector": "Automotriz", "ciudad": "Celaya", "estatus": "Activo", "fechaAlta": "2021-04-01", "origen": "simulado" },
+    { "id": "CL2", "nombre": "Grupo Agroindustrial San Rafael", "sector": "Agroindustria", "ciudad": "Celaya", "estatus": "Activo", "fechaAlta": "2022-02-15", "origen": "simulado" },
+    { "id": "CL3", "nombre": "Constructora Centro-Bajío", "sector": "Construcción", "ciudad": "Irapuato", "estatus": "Activo", "fechaAlta": "2023-06-01", "origen": "simulado" },
+    { "id": "CL4", "nombre": "Planta Alimentos del Centro", "sector": "Alimentos", "ciudad": "Salamanca", "estatus": "Activo", "fechaAlta": "2020-09-10", "origen": "simulado" },
+    { "id": "CL5", "nombre": "Maquinaria Pesada Guanajuato", "sector": "Maquinaria", "ciudad": "León", "estatus": "Activo", "fechaAlta": "2024-01-20", "origen": "simulado" },
+    { "id": "CL6", "nombre": "Energía Industrial del Bajío", "sector": "Energía", "ciudad": "Celaya", "estatus": "Activo", "fechaAlta": "2022-11-05", "origen": "simulado" },
+    { "id": "CL7", "nombre": "Empaques y Envases Centro", "sector": "Empaque", "ciudad": "Celaya", "estatus": "Inactivo", "fechaAlta": "2019-08-01", "origen": "simulado" },
+    { "id": "CL8", "nombre": "Automotriz Partes del Bajío", "sector": "Automotriz", "ciudad": "Silao", "estatus": "Activo", "fechaAlta": "2023-03-12", "origen": "simulado" }
   ],
-  "equipos": [
-    { "id": "EQ1", "nombre": "Equipo A", "supervisorId": "C2" },
-    { "id": "EQ2", "nombre": "Equipo B", "supervisorId": "C3" },
-    { "id": "EQ3", "nombre": "Equipo Fiscal", "supervisorId": "C2" }
+  "contactos": [
+    { "nombre": "Ing. Fernando Ruiz", "puesto": "Gerente de Mantenimiento", "telefono": "461 123 4567", "email": "fruiz@metalicasbajio.mx", "clienteId": "CL1" },
+    { "nombre": "Lic. Daniela Soto", "puesto": "Compras", "telefono": "461 234 5678", "email": "dsoto@agrosanrafael.mx", "clienteId": "CL2" },
+    { "nombre": "Ing. Roberto Camacho", "puesto": "Director de Obra", "telefono": "462 345 6789", "email": "rcamacho@construcentro.mx", "clienteId": "CL3" },
+    { "nombre": "Ing. Paola Reyes", "puesto": "Gerente de Planta", "telefono": "464 456 7890", "email": "preyes@alimentoscentro.mx", "clienteId": "CL4" },
+    { "nombre": "Ing. Hugo Martínez", "puesto": "Jefe de Mantenimiento", "telefono": "477 567 8901", "email": "hmartinez@maquinariagto.mx", "clienteId": "CL5" },
+    { "nombre": "Lic. Carla Núñez", "puesto": "Gerente de Compras", "telefono": "461 678 9012", "email": "cnunez@energiabajio.mx", "clienteId": "CL6" },
+    { "nombre": "Ing. Sergio Villa", "puesto": "Director de Operaciones", "telefono": "461 789 0123", "email": "svilla@empaquescentro.mx", "clienteId": "CL7" },
+    { "nombre": "Ing. Mariana López", "puesto": "Gerente de Ingeniería", "telefono": "472 890 1234", "email": "mlopez@autopartesbajio.mx", "clienteId": "CL8" }
   ],
-  "colaboradores": [
-    { "id": "C1", "nombre": "Marisol Herrera", "rol": "socia", "equipoId": "EQ1", "horasDisponiblesSemana": 40 },
-    { "id": "C2", "nombre": "Renata Soto", "rol": "supervisor", "equipoId": "EQ1", "horasDisponiblesSemana": 45 },
-    { "id": "C3", "nombre": "Héctor Ramírez", "rol": "supervisor", "equipoId": "EQ2", "horasDisponiblesSemana": 45 },
-    { "id": "C4", "nombre": "Diego Navarro", "rol": "auditor", "equipoId": "EQ1", "horasDisponiblesSemana": 48 },
-    { "id": "C5", "nombre": "Paola Jiménez", "rol": "auditor", "equipoId": "EQ1", "horasDisponiblesSemana": 48 },
-    { "id": "C6", "nombre": "Jorge Mendoza", "rol": "auditor", "equipoId": "EQ2", "horasDisponiblesSemana": 48 },
-    { "id": "C7", "nombre": "Valeria Cortés", "rol": "auditor", "equipoId": "EQ3", "horasDisponiblesSemana": 48 },
-    { "id": "C8", "nombre": "Andrés Gómez", "rol": "sistemas", "equipoId": "EQ3", "horasDisponiblesSemana": 40 }
+  "solicitudes": [
+    { "id": "S1", "clienteId": "CL1", "descripcion": "Fabricación de 4 tolvas de acero inoxidable para línea de pintura", "requerimientosTecnicos": "Acero 304, espesor 3mm, capacidad 500L c/u", "documentos": ["Plano_tolva_v2.dwg", "Especificacion_tecnica.pdf"], "fecha": "2026-11-10", "responsable": "Marco (Comercial)", "estatus": "Cotizada", "origen": "simulado" },
+    { "id": "S2", "clienteId": "CL2", "descripcion": "Estructura metálica para silo de granos", "requerimientosTecnicos": "Acero A36, altura 12m, capacidad 200 ton", "documentos": ["Plano_silo_estructura.dwg"], "fecha": "2026-11-20", "responsable": "Marco (Comercial)", "estatus": "En revisión técnica", "origen": "simulado" },
+    { "id": "S3", "clienteId": "CL5", "descripcion": "Maquinado de 20 flechas de transmisión", "requerimientosTecnicos": "Acero 4140, tolerancia ±0.02mm", "documentos": ["Plano_flecha_rev3.dwg"], "fecha": "2026-11-25", "responsable": "Marco (Comercial)", "estatus": "En revisión técnica", "origen": "simulado" },
+    { "id": "S4", "clienteId": "CL4", "descripcion": "Tanque de almacenamiento sanitario 5000L", "requerimientosTecnicos": "Acero 316L, certificación sanitaria", "documentos": ["Plano_tanque_sanitario.pdf"], "fecha": "2026-12-01", "responsable": "Marco (Comercial)", "estatus": "Nueva", "origen": "simulado" },
+    { "id": "S5", "clienteId": "CL3", "descripcion": "Estructura de soporte para equipo de bombeo", "requerimientosTecnicos": "Acero A36, carga máxima 8 ton", "documentos": ["Croquis_soporte.jpg"], "fecha": "2026-10-15", "responsable": "Marco (Comercial)", "estatus": "Cotizada", "origen": "simulado" },
+    { "id": "S6", "clienteId": "CL6", "descripcion": "Ductería industrial para extracción de polvo", "requerimientosTecnicos": "Lámina galvanizada cal. 14, 40m lineales", "documentos": ["Plano_ducteria.dwg"], "fecha": "2026-11-28", "responsable": "Marco (Comercial)", "estatus": "Nueva", "origen": "simulado" },
+    { "id": "S7", "clienteId": "CL8", "descripcion": "Maquinado de prototipos de soporte de motor", "requerimientosTecnicos": "Aluminio 6061, 10 piezas", "documentos": ["Plano_soporte_motor_v1.dwg"], "fecha": "2026-11-05", "responsable": "Marco (Comercial)", "estatus": "Cotizada", "origen": "simulado" },
+    { "id": "S8", "clienteId": "CL1", "descripcion": "Pailería para ampliación de línea de producción", "requerimientosTecnicos": "Acero al carbón, 15m de ducto + 3 campanas de extracción", "documentos": ["Layout_ampliacion.pdf"], "fecha": "2026-11-30", "responsable": "Marco (Comercial)", "estatus": "En revisión técnica", "origen": "simulado" }
   ],
-  "encargos": [
-    { "id": "E1", "clienteId": "CLI-001", "tipoServicio": "Auditoría financiera", "periodo": "Ejercicio 2025", "socioId": "C1", "supervisorId": "C2", "fechaInicio": "2026-09-01", "fechaCompromiso": "2026-12-15", "fechaReal": null, "estatus": "Activo", "origen": "simulado" },
-    { "id": "E2", "clienteId": "CLI-002", "tipoServicio": "Revisión fiscal", "periodo": "Ejercicio 2025", "socioId": "C1", "supervisorId": "C3", "fechaInicio": "2026-10-01", "fechaCompromiso": "2026-12-20", "fechaReal": null, "estatus": "Activo", "origen": "simulado" },
-    { "id": "E3", "clienteId": "CLI-003", "tipoServicio": "Auditoría financiera", "periodo": "Ejercicio 2025", "socioId": "C1", "supervisorId": "C2", "fechaInicio": "2026-08-15", "fechaCompromiso": "2026-11-30", "fechaReal": null, "estatus": "Activo", "origen": "simulado" },
-    { "id": "E4", "clienteId": "CLI-004", "tipoServicio": "Consultoría", "periodo": "2026", "socioId": "C1", "supervisorId": "C3", "fechaInicio": "2026-11-01", "fechaCompromiso": "2027-01-15", "fechaReal": null, "estatus": "Activo", "origen": "simulado" },
-    { "id": "E5", "clienteId": "CLI-005", "tipoServicio": "Dictamen", "periodo": "Ejercicio 2025", "socioId": "C1", "supervisorId": "C2", "fechaInicio": "2026-07-01", "fechaCompromiso": "2026-10-30", "fechaReal": "2026-10-28", "estatus": "Concluido", "origen": "simulado" },
-    { "id": "E6", "clienteId": "CLI-006", "tipoServicio": "Auditoría financiera", "periodo": "Ejercicio 2025", "socioId": "C1", "supervisorId": "C3", "fechaInicio": "2026-09-15", "fechaCompromiso": "2026-12-10", "fechaReal": null, "estatus": "Activo", "origen": "simulado" },
-    { "id": "E7", "clienteId": "CLI-007", "tipoServicio": "Revisión fiscal", "periodo": "Ejercicio 2025", "socioId": "C1", "supervisorId": "C2", "fechaInicio": "2026-10-15", "fechaCompromiso": "2026-12-05", "fechaReal": null, "estatus": "Activo", "origen": "simulado" },
-    { "id": "E8", "clienteId": "CLI-008", "tipoServicio": "Dictamen", "periodo": "Ejercicio 2024", "socioId": "C1", "supervisorId": "C2", "fechaInicio": "2025-08-01", "fechaCompromiso": "2025-11-30", "fechaReal": "2025-11-25", "estatus": "Concluido", "origen": "simulado" }
+  "oportunidades": [
+    { "id": "O1", "clienteId": "CL1", "nombre": "Tolvas acero inoxidable — línea de pintura", "canal": "Referido", "responsable": "Marco (Comercial)", "fechaAlta": "2026-11-10", "valorEstimado": 185000, "etapa": "Cotizando", "motivoPerdida": null, "origen": "simulado" },
+    { "id": "O2", "clienteId": "CL2", "nombre": "Estructura silo de granos", "canal": "Licitación", "responsable": "Marco (Comercial)", "fechaAlta": "2026-11-20", "valorEstimado": 420000, "etapa": "Calificada", "motivoPerdida": null, "origen": "simulado" },
+    { "id": "O3", "clienteId": "CL5", "nombre": "Maquinado de flechas de transmisión", "canal": "Referido", "responsable": "Marco (Comercial)", "fechaAlta": "2026-11-25", "valorEstimado": 96000, "etapa": "Calificada", "motivoPerdida": null, "origen": "simulado" },
+    { "id": "O4", "clienteId": "CL4", "nombre": "Tanque sanitario 5000L", "canal": "Web", "responsable": "Marco (Comercial)", "fechaAlta": "2026-12-01", "valorEstimado": 230000, "etapa": "Nueva", "motivoPerdida": null, "origen": "simulado" },
+    { "id": "O5", "clienteId": "CL3", "nombre": "Soporte para equipo de bombeo", "canal": "Referido", "responsable": "Marco (Comercial)", "fechaAlta": "2026-10-15", "valorEstimado": 68000, "etapa": "Ganada", "motivoPerdida": null, "origen": "simulado" },
+    { "id": "O6", "clienteId": "CL6", "nombre": "Ductería de extracción de polvo", "canal": "Evento industrial", "responsable": "Marco (Comercial)", "fechaAlta": "2026-11-28", "valorEstimado": 142000, "etapa": "Nueva", "motivoPerdida": null, "origen": "simulado" },
+    { "id": "O7", "clienteId": "CL8", "nombre": "Prototipos soporte de motor", "canal": "Referido", "responsable": "Marco (Comercial)", "fechaAlta": "2026-11-05", "valorEstimado": 45000, "etapa": "Negociación", "motivoPerdida": null, "origen": "simulado" },
+    { "id": "O8", "clienteId": "CL7", "nombre": "Mantenimiento de línea de empaque", "canal": "Llamada fría", "responsable": "Marco (Comercial)", "fechaAlta": "2026-09-01", "valorEstimado": 75000, "etapa": "Perdida", "motivoPerdida": "Cliente decidió mantenimiento interno", "origen": "simulado" }
   ],
-  "rubros": [
-    { "id": "R1", "encargoId": "E1", "nombre": "Caja y bancos", "responsableId": "C4", "estadoTecnico": "Revisado", "horasPresupuestadas": 20, "horasRegistradas": 22, "fechaCompromiso": "2026-11-20", "fechaReal": "2026-11-19", "origen": "simulado" },
-    { "id": "R2", "encargoId": "E1", "nombre": "Cuentas por cobrar", "responsableId": "C5", "estadoTecnico": "En revisión", "horasPresupuestadas": 30, "horasRegistradas": 28, "fechaCompromiso": "2026-12-05", "fechaReal": null, "origen": "simulado" },
-    { "id": "R3", "encargoId": "E1", "nombre": "Inventarios", "responsableId": "C4", "estadoTecnico": "En proceso", "horasPresupuestadas": 25, "horasRegistradas": 18, "fechaCompromiso": "2026-12-10", "fechaReal": null, "origen": "simulado" },
-    { "id": "R4", "encargoId": "E2", "nombre": "Ingresos", "responsableId": "C6", "estadoTecnico": "Preparado", "horasPresupuestadas": 18, "horasRegistradas": 19, "fechaCompromiso": "2026-12-08", "fechaReal": null, "origen": "simulado" },
-    { "id": "R5", "encargoId": "E2", "nombre": "Costos y gastos", "responsableId": "C6", "estadoTecnico": "Pendiente", "horasPresupuestadas": 22, "horasRegistradas": 0, "fechaCompromiso": "2026-12-18", "fechaReal": null, "origen": "simulado" },
-    { "id": "R6", "encargoId": "E3", "nombre": "Activo fijo", "responsableId": "C5", "estadoTecnico": "Observado", "horasPresupuestadas": 15, "horasRegistradas": 20, "fechaCompromiso": "2026-11-25", "fechaReal": null, "origen": "simulado" },
-    { "id": "R7", "encargoId": "E3", "nombre": "Pasivos y provisiones", "responsableId": "C5", "estadoTecnico": "Supervisado", "horasPresupuestadas": 20, "horasRegistradas": 21, "fechaCompromiso": "2026-11-28", "fechaReal": "2026-11-27", "origen": "simulado" },
-    { "id": "R8", "encargoId": "E4", "nombre": "Capital contable", "responsableId": "C7", "estadoTecnico": "En proceso", "horasPresupuestadas": 12, "horasRegistradas": 8, "fechaCompromiso": "2026-12-20", "fechaReal": null, "origen": "simulado" },
-    { "id": "R9", "encargoId": "E6", "nombre": "Caja y bancos", "responsableId": "C4", "estadoTecnico": "Cerrado", "horasPresupuestadas": 18, "horasRegistradas": 17, "fechaCompromiso": "2026-11-10", "fechaReal": "2026-11-09", "origen": "simulado" },
-    { "id": "R10", "encargoId": "E6", "nombre": "Cuentas por cobrar", "responsableId": "C6", "estadoTecnico": "En revisión", "horasPresupuestadas": 28, "horasRegistradas": 30, "fechaCompromiso": "2026-12-04", "fechaReal": null, "origen": "simulado" },
-    { "id": "R11", "encargoId": "E7", "nombre": "Ingresos", "responsableId": "C7", "estadoTecnico": "En proceso", "horasPresupuestadas": 16, "horasRegistradas": 14, "fechaCompromiso": "2026-12-04", "fechaReal": null, "origen": "simulado" },
-    { "id": "R12", "encargoId": "E5", "nombre": "Capital contable", "responsableId": "C5", "estadoTecnico": "Cerrado", "horasPresupuestadas": 10, "horasRegistradas": 10, "fechaCompromiso": "2026-10-25", "fechaReal": "2026-10-24", "origen": "simulado" }
+  "cotizaciones": [
+    { "id": "C1", "oportunidadId": "O1", "clienteId": "CL1", "productoServicio": "4 tolvas de acero inoxidable", "importe": 185000, "fechaSolicitud": "2026-11-10", "fechaEnvio": "2026-11-18", "responsable": "Marco (Comercial)", "etapa": "En negociación", "ultimoContacto": "2026-11-28", "proximaActividad": "2026-12-05", "resultado": null, "motivoPerdida": null, "origen": "simulado" },
+    { "id": "C2", "oportunidadId": "O2", "clienteId": "CL2", "productoServicio": "Estructura metálica silo de granos", "importe": 420000, "fechaSolicitud": "2026-11-20", "fechaEnvio": null, "responsable": "Marco (Comercial)", "etapa": "Pendiente", "ultimoContacto": null, "proximaActividad": "2026-12-08", "resultado": null, "motivoPerdida": null, "origen": "simulado" },
+    { "id": "C3", "oportunidadId": "O3", "clienteId": "CL5", "productoServicio": "Maquinado de 20 flechas de transmisión", "importe": 96000, "fechaSolicitud": "2026-11-25", "fechaEnvio": null, "responsable": "Marco (Comercial)", "etapa": "Pendiente", "ultimoContacto": null, "proximaActividad": "2026-12-04", "resultado": null, "motivoPerdida": null, "origen": "simulado" },
+    { "id": "C4", "oportunidadId": "O5", "clienteId": "CL3", "productoServicio": "Soporte para equipo de bombeo", "importe": 68000, "fechaSolicitud": "2026-10-15", "fechaEnvio": "2026-10-20", "responsable": "Marco (Comercial)", "etapa": "Aceptada", "ultimoContacto": "2026-10-25", "proximaActividad": null, "resultado": "Convertida en pedido P1", "motivoPerdida": null, "origen": "simulado" },
+    { "id": "C5", "oportunidadId": "O7", "clienteId": "CL8", "productoServicio": "Prototipos soporte de motor", "importe": 45000, "fechaSolicitud": "2026-11-05", "fechaEnvio": "2026-11-12", "responsable": "Marco (Comercial)", "etapa": "En seguimiento", "ultimoContacto": "2026-11-26", "proximaActividad": "2026-12-06", "resultado": null, "motivoPerdida": null, "origen": "simulado" },
+    { "id": "C6", "oportunidadId": "O8", "clienteId": "CL7", "productoServicio": "Mantenimiento de línea de empaque", "importe": 75000, "fechaSolicitud": "2026-09-01", "fechaEnvio": "2026-09-05", "responsable": "Marco (Comercial)", "etapa": "Rechazada", "ultimoContacto": "2026-09-20", "proximaActividad": null, "resultado": "Perdida", "motivoPerdida": "Cliente decidió mantenimiento interno", "origen": "simulado" },
+    { "id": "C7", "oportunidadId": null, "clienteId": "CL4", "productoServicio": "Tanque sanitario 5000L", "importe": 230000, "fechaSolicitud": "2026-12-01", "fechaEnvio": null, "responsable": "Marco (Comercial)", "etapa": "Pendiente", "ultimoContacto": null, "proximaActividad": "2026-12-09", "resultado": null, "motivoPerdida": null, "origen": "simulado" },
+    { "id": "C8", "oportunidadId": null, "clienteId": "CL1", "productoServicio": "Pailería ampliación línea de producción", "importe": 310000, "fechaSolicitud": "2026-11-30", "fechaEnvio": null, "responsable": "Marco (Comercial)", "etapa": "Pendiente", "ultimoContacto": null, "proximaActividad": "2026-12-10", "resultado": null, "motivoPerdida": null, "origen": "simulado" }
   ],
-  "indices": [
-    { "id": "I1", "rubroId": "R1", "nombre": "Confirmaciones bancarias", "estadoTecnico": "Revisado" },
-    { "id": "I2", "rubroId": "R1", "nombre": "Conciliación de saldos", "estadoTecnico": "Revisado" },
-    { "id": "I3", "rubroId": "R2", "nombre": "Circularización de clientes", "estadoTecnico": "En revisión" },
-    { "id": "I4", "rubroId": "R2", "nombre": "Estimación de incobrables", "estadoTecnico": "En proceso" },
-    { "id": "I5", "rubroId": "R3", "nombre": "Toma física de inventario", "estadoTecnico": "En proceso" },
-    { "id": "I6", "rubroId": "R6", "nombre": "Verificación de bajas de activo", "estadoTecnico": "Observado" },
-    { "id": "I7", "rubroId": "R10", "nombre": "Circularización de clientes", "estadoTecnico": "En revisión" }
+  "actividadesSeguimiento": [
+    { "id": "A1", "cotizacionId": "C1", "fecha": "2026-11-18", "autor": "Marco (Comercial)", "nota": "Cotización enviada por correo, se agenda llamada de seguimiento." },
+    { "id": "A2", "cotizacionId": "C1", "fecha": "2026-11-28", "autor": "Marco (Comercial)", "nota": "Cliente pide ajustar tiempo de entrega, se revisa con Producción." },
+    { "id": "A3", "cotizacionId": "C4", "fecha": "2026-10-20", "autor": "Marco (Comercial)", "nota": "Cotización enviada, cliente confirma presupuesto aprobado." },
+    { "id": "A4", "cotizacionId": "C4", "fecha": "2026-10-25", "autor": "Marco (Comercial)", "nota": "Cliente acepta, se convierte en pedido." },
+    { "id": "A5", "cotizacionId": "C5", "fecha": "2026-11-12", "autor": "Marco (Comercial)", "nota": "Cotización enviada para prototipos." },
+    { "id": "A6", "cotizacionId": "C5", "fecha": "2026-11-26", "autor": "Marco (Comercial)", "nota": "Seguimiento telefónico, cliente evaluando internamente." },
+    { "id": "A7", "cotizacionId": "C6", "fecha": "2026-09-05", "autor": "Marco (Comercial)", "nota": "Cotización enviada de mantenimiento." },
+    { "id": "A8", "cotizacionId": "C6", "fecha": "2026-09-20", "autor": "Marco (Comercial)", "nota": "Cliente informa que decidió hacerlo con personal interno." }
   ],
-  "actividades": [
-    { "id": "A1", "rubroId": "R1", "indiceId": "I1", "descripcion": "Envío de confirmaciones bancarias a 5 instituciones", "responsableId": "C4", "fecha": "2026-11-10", "horas": 4, "estadoTecnico": "Revisado", "origen": "simulado" },
-    { "id": "A2", "rubroId": "R1", "indiceId": "I2", "descripcion": "Conciliación de saldos contables vs. estados de cuenta", "responsableId": "C4", "fecha": "2026-11-15", "horas": 6, "estadoTecnico": "Revisado", "origen": "simulado" },
-    { "id": "A3", "rubroId": "R2", "indiceId": "I3", "descripcion": "Circularización a 15 clientes principales", "responsableId": "C5", "fecha": "2026-11-25", "horas": 8, "estadoTecnico": "En revisión", "origen": "simulado" },
-    { "id": "A4", "rubroId": "R2", "indiceId": "I4", "descripcion": "Análisis de antigüedad de saldos y estimación de incobrables", "responsableId": "C5", "fecha": "2026-11-28", "horas": 5, "estadoTecnico": "En proceso", "origen": "simulado" },
-    { "id": "A5", "rubroId": "R3", "indiceId": "I5", "descripcion": "Observación de toma física de inventario en almacén", "responsableId": "C4", "fecha": "2026-11-30", "horas": 10, "estadoTecnico": "En proceso", "origen": "simulado" },
-    { "id": "A6", "rubroId": "R6", "indiceId": "I6", "descripcion": "Revisión de pólizas de baja de activo fijo", "responsableId": "C5", "fecha": "2026-11-20", "horas": 6, "estadoTecnico": "Observado", "origen": "simulado" },
-    { "id": "A7", "rubroId": "R10", "indiceId": "I7", "descripcion": "Seguimiento a confirmaciones de clientes pendientes", "responsableId": "C6", "fecha": "2026-12-01", "horas": 4, "estadoTecnico": "En revisión", "origen": "simulado" },
-    { "id": "A8", "rubroId": "R4", "indiceId": null, "descripcion": "Prueba de corte de ingresos del cuarto trimestre", "responsableId": "C6", "fecha": "2026-11-29", "horas": 7, "estadoTecnico": "Preparado", "origen": "simulado" },
-    { "id": "A9", "rubroId": "R8", "indiceId": null, "descripcion": "Revisión de movimientos de capital social", "responsableId": "C7", "fecha": "2026-11-27", "horas": 3, "estadoTecnico": "En proceso", "origen": "simulado" },
-    { "id": "A10", "rubroId": "R11", "indiceId": null, "descripcion": "Prueba analítica de ingresos vs. presupuesto", "responsableId": "C7", "fecha": "2026-12-02", "horas": 4, "estadoTecnico": "En proceso", "origen": "simulado" }
+  "pedidos": [
+    { "id": "P1", "cotizacionId": "C4", "clienteId": "CL3", "descripcion": "Soporte para equipo de bombeo", "importe": 68000, "fechaConfirmacion": "2026-10-26", "fechaCompromiso": "2026-12-10", "fechaEntregaReal": null, "estatus": "En producción", "origen": "simulado" },
+    { "id": "P2", "cotizacionId": "hist-1", "clienteId": "CL1", "descripcion": "Rejillas industriales (pedido anterior)", "importe": 92000, "fechaConfirmacion": "2026-09-15", "fechaCompromiso": "2026-11-05", "fechaEntregaReal": "2026-11-04", "estatus": "Entregado", "origen": "simulado" },
+    { "id": "P3", "cotizacionId": "hist-2", "clienteId": "CL5", "descripcion": "Maquinado de bujes de bronce (pedido anterior)", "importe": 54000, "fechaConfirmacion": "2026-10-01", "fechaCompromiso": "2026-11-28", "fechaEntregaReal": null, "estatus": "En producción", "origen": "simulado" },
+    { "id": "P4", "cotizacionId": "hist-3", "clienteId": "CL8", "descripcion": "Soportes de motor serie piloto (pedido anterior)", "importe": 38000, "fechaConfirmacion": "2026-08-20", "fechaCompromiso": "2026-10-15", "fechaEntregaReal": "2026-10-12", "estatus": "Entregado", "origen": "simulado" }
   ],
-  "registrosHoras": [
-    { "id": "H1", "colaboradorId": "C4", "actividadId": "A1", "fecha": "2026-11-10", "horas": 4, "origen": "simulado" },
-    { "id": "H2", "colaboradorId": "C4", "actividadId": "A2", "fecha": "2026-11-15", "horas": 6, "origen": "simulado" },
-    { "id": "H3", "colaboradorId": "C5", "actividadId": "A3", "fecha": "2026-11-25", "horas": 8, "origen": "simulado" },
-    { "id": "H4", "colaboradorId": "C5", "actividadId": "A4", "fecha": "2026-11-28", "horas": 5, "origen": "simulado" },
-    { "id": "H5", "colaboradorId": "C4", "actividadId": "A5", "fecha": "2026-11-30", "horas": 10, "origen": "simulado" },
-    { "id": "H6", "colaboradorId": "C5", "actividadId": "A6", "fecha": "2026-11-20", "horas": 6, "origen": "simulado" },
-    { "id": "H7", "colaboradorId": "C6", "actividadId": "A7", "fecha": "2026-12-01", "horas": 4, "origen": "simulado" },
-    { "id": "H8", "colaboradorId": "C6", "actividadId": "A8", "fecha": "2026-11-29", "horas": 7, "origen": "simulado" },
-    { "id": "H9", "colaboradorId": "C7", "actividadId": "A9", "fecha": "2026-11-27", "horas": 3, "origen": "simulado" },
-    { "id": "H10", "colaboradorId": "C7", "actividadId": "A10", "fecha": "2026-12-02", "horas": 4, "origen": "simulado" },
-    { "id": "H11", "colaboradorId": "C4", "actividadId": "A1", "fecha": "2026-12-01", "horas": 3, "origen": "simulado" },
-    { "id": "H12", "colaboradorId": "C5", "actividadId": "A3", "fecha": "2026-12-02", "horas": 2, "origen": "simulado" }
+  "ordenesProduccion": [
+    { "id": "OP1", "pedidoId": "P1", "etapa": "Corte", "responsable": "Raúl (Producción)", "fechaInicio": "2026-11-01", "fechaEstimada": "2026-11-20", "fechaReal": "2026-11-18", "estatus": "Completada", "origen": "simulado" },
+    { "id": "OP2", "pedidoId": "P1", "etapa": "Maquinado", "responsable": "Raúl (Producción)", "fechaInicio": "2026-11-19", "fechaEstimada": "2026-12-05", "fechaReal": null, "estatus": "En proceso", "origen": "simulado" },
+    { "id": "OP3", "pedidoId": "P1", "etapa": "Soldadura", "responsable": "Raúl (Producción)", "fechaInicio": "2026-12-01", "fechaEstimada": "2026-12-08", "fechaReal": null, "estatus": "En proceso", "origen": "simulado" },
+    { "id": "OP4", "pedidoId": "P3", "etapa": "Maquinado", "responsable": "Raúl (Producción)", "fechaInicio": "2026-10-05", "fechaEstimada": "2026-11-20", "fechaReal": null, "estatus": "Retrasada", "origen": "simulado" },
+    { "id": "OP5", "pedidoId": "P2", "etapa": "Empaque", "responsable": "Raúl (Producción)", "fechaInicio": "2026-10-28", "fechaEstimada": "2026-11-04", "fechaReal": "2026-11-04", "estatus": "Completada", "origen": "simulado" },
+    { "id": "OP6", "pedidoId": "P4", "etapa": "Acabado", "responsable": "Raúl (Producción)", "fechaInicio": "2026-10-05", "fechaEstimada": "2026-10-14", "fechaReal": "2026-10-12", "estatus": "Completada", "origen": "simulado" }
   ],
-  "observaciones": [
-    { "id": "O1", "rubroId": "R6", "descripcion": "Falta soporte documental de 2 bajas de activo fijo.", "autorId": "C2", "fecha": "2026-11-21", "estatus": "Pendiente" },
-    { "id": "O2", "rubroId": "R2", "descripcion": "Cliente no ha respondido circularización, se requiere procedimiento alternativo.", "autorId": "C2", "fecha": "2026-11-29", "estatus": "Pendiente" },
-    { "id": "O3", "rubroId": "R10", "descripcion": "Diferencia entre saldo contable y confirmación de cliente, pendiente de aclarar.", "autorId": "C3", "fecha": "2026-12-01", "estatus": "Pendiente" },
-    { "id": "O4", "rubroId": "R1", "descripcion": "Conciliación bancaria con partida en tránsito no identificada.", "autorId": "C2", "fecha": "2026-11-16", "estatus": "Atendida" }
+  "incidenciasProduccion": [
+    { "id": "IP1", "pedidoId": "P3", "tipo": "Material", "descripcion": "Retraso en entrega de bronce por el proveedor.", "fecha": "2026-11-10" },
+    { "id": "IP2", "pedidoId": "P3", "tipo": "Capacidad", "descripcion": "Máquina CNC en mantenimiento 3 días.", "fecha": "2026-11-15" },
+    { "id": "IP3", "pedidoId": "P1", "tipo": "Calidad", "descripcion": "Ajuste de tolerancia en primer corte de prueba.", "fecha": "2026-11-18" }
   ],
-  "revisiones": [
-    { "id": "RV1", "rubroId": "R1", "revisorId": "C2", "fecha": "2026-11-19", "resultado": "Aprobado" },
-    { "id": "RV2", "rubroId": "R7", "revisorId": "C2", "fecha": "2026-11-26", "resultado": "Aprobado" },
-    { "id": "RV3", "rubroId": "R6", "revisorId": "C2", "fecha": "2026-11-21", "resultado": "Con observaciones" },
-    { "id": "RV4", "rubroId": "R9", "revisorId": "C3", "fecha": "2026-11-08", "resultado": "Aprobado" }
+  "costos": [
+    { "id": "CO1", "pedidoId": "P1", "tipo": "Material", "monto": 22000 },
+    { "id": "CO2", "pedidoId": "P1", "tipo": "Mano de obra", "monto": 15000 },
+    { "id": "CO3", "pedidoId": "P1", "tipo": "Procesos", "monto": 6000 },
+    { "id": "CO4", "pedidoId": "P1", "tipo": "Servicios externos", "monto": 3000 },
+    { "id": "CO5", "pedidoId": "P1", "tipo": "Transporte", "monto": 2000 },
+    { "id": "CO6", "pedidoId": "P2", "tipo": "Material", "monto": 30000 },
+    { "id": "CO7", "pedidoId": "P2", "tipo": "Mano de obra", "monto": 20000 },
+    { "id": "CO8", "pedidoId": "P2", "tipo": "Procesos", "monto": 8000 },
+    { "id": "CO9", "pedidoId": "P2", "tipo": "Transporte", "monto": 4000 },
+    { "id": "CO10", "pedidoId": "P3", "tipo": "Material", "monto": 18000 },
+    { "id": "CO11", "pedidoId": "P3", "tipo": "Mano de obra", "monto": 14000 },
+    { "id": "CO12", "pedidoId": "P3", "tipo": "Procesos", "monto": 5000 },
+    { "id": "CO13", "pedidoId": "P3", "tipo": "Servicios externos", "monto": 2000 },
+    { "id": "CO14", "pedidoId": "P3", "tipo": "Transporte", "monto": 1500 },
+    { "id": "CO15", "pedidoId": "P4", "tipo": "Material", "monto": 12000 },
+    { "id": "CO16", "pedidoId": "P4", "tipo": "Mano de obra", "monto": 10000 },
+    { "id": "CO17", "pedidoId": "P4", "tipo": "Procesos", "monto": 4000 },
+    { "id": "CO18", "pedidoId": "P4", "tipo": "Transporte", "monto": 1000 }
   ],
-  "supervisiones": [
-    { "id": "SV1", "rubroId": "R7", "supervisorId": "C1", "fecha": "2026-11-27", "resultado": "Aprobado" },
-    { "id": "SV2", "rubroId": "R9", "supervisorId": "C1", "fecha": "2026-11-09", "resultado": "Aprobado" },
-    { "id": "SV3", "rubroId": "R12", "supervisorId": "C1", "fecha": "2026-10-24", "resultado": "Aprobado" }
+  "facturas": [
+    { "id": "F1", "folio": "DT-2026-0901", "pedidoId": "P2", "clienteId": "CL1", "fecha": "2026-11-05", "fechaVencimiento": "2026-11-20", "monto": 92000, "estatus": "Pagada", "origen": "simulado" },
+    { "id": "F2", "folio": "DT-2026-1001", "pedidoId": "P4", "clienteId": "CL8", "fecha": "2026-10-13", "fechaVencimiento": "2026-10-28", "monto": 38000, "estatus": "Pagada", "origen": "simulado" },
+    { "id": "F3", "folio": "DT-2026-1101", "pedidoId": "P1", "clienteId": "CL3", "fecha": "2026-11-20", "fechaVencimiento": "2026-12-05", "monto": 34000, "estatus": "Pendiente", "origen": "simulado" },
+    { "id": "F4", "folio": "DT-2026-0801", "pedidoId": "P3", "clienteId": "CL5", "fecha": "2026-10-02", "fechaVencimiento": "2026-10-17", "monto": 27000, "estatus": "Vencida", "origen": "simulado" },
+    { "id": "F5", "folio": "DT-2026-1102", "pedidoId": "P1", "clienteId": "CL3", "fecha": "2026-12-01", "fechaVencimiento": "2026-12-16", "monto": 34000, "estatus": "Pendiente", "origen": "simulado" }
+  ],
+  "cobros": [
+    { "id": "CB1", "facturaId": "F1", "fecha": "2026-11-18", "monto": 92000, "metodo": "Transferencia" },
+    { "id": "CB2", "facturaId": "F2", "fecha": "2026-10-26", "monto": 38000, "metodo": "Transferencia" }
+  ],
+  "cuentasPorPagar": [
+    { "id": "CP1", "proveedor": "Aceros del Bajío S.A.", "concepto": "Compra de lámina de acero inoxidable", "monto": 45000, "fechaVencimiento": "2026-12-10", "estatus": "Pendiente", "origen": "simulado" },
+    { "id": "CP2", "proveedor": "Maquinados de Precisión Celaya", "concepto": "Servicio de maquinado externo", "monto": 18000, "fechaVencimiento": "2026-11-25", "estatus": "Vencida", "origen": "simulado" },
+    { "id": "CP3", "proveedor": "Transportes Industriales del Bajío", "concepto": "Flete de materia prima", "monto": 6500, "fechaVencimiento": "2026-12-15", "estatus": "Pendiente", "origen": "simulado" },
+    { "id": "CP4", "proveedor": "Soldaduras Especializadas GTO", "concepto": "Servicio de soldadura certificada", "monto": 12000, "fechaVencimiento": "2026-11-30", "estatus": "Vencida", "origen": "simulado" },
+    { "id": "CP5", "proveedor": "Ferretería Industrial Celaya", "concepto": "Consumibles y herrajes", "monto": 3200, "fechaVencimiento": "2026-12-20", "estatus": "Pagada", "origen": "simulado" }
   ],
   "versiones": [
-    { "id": "v-1", "origen": "simulado", "contratoId": "R2", "etiqueta": "Plan alternativo de circularización — Cuentas por cobrar E1", "motivo": "El cliente no respondió, se propone un procedimiento alternativo (revisión de cobros posteriores).", "autor": "Diego (Auditor)", "rol": "auditor", "fecha": "2026-11-29", "estado": "pendiente", "delta_inversion": 0 },
-    { "id": "v-2", "origen": "simulado", "contratoId": "R6", "etiqueta": "Aprobación de ajuste — Activo fijo E3", "motivo": "Se identifican 2 bajas sin soporte, se propone un ajuste.", "autor": "Renata (Supervisor)", "rol": "supervisor", "fecha": "2026-11-22", "estado": "pendiente", "delta_inversion": 350000 },
-    { "id": "v-3", "origen": "simulado", "contratoId": "R1", "etiqueta": "Cierre de Caja y bancos — E1", "motivo": "Conciliaciones y confirmaciones completas, listo para cierre.", "autor": "Renata (Supervisor)", "rol": "supervisor", "fecha": "2026-11-19", "estado": "aprobada", "delta_inversion": 0 },
-    { "id": "v-4", "origen": "simulado", "contratoId": "E5", "etiqueta": "Cierre de encargo — Servicios Financieros Regionales", "motivo": "Dictamen concluido, todos los rubros supervisados.", "autor": "Marisol (Socia)", "rol": "socia", "fecha": "2026-10-28", "estado": "aprobada", "delta_inversion": 0 },
-    { "id": "v-5", "origen": "simulado", "contratoId": "R10", "etiqueta": "Ajuste por diferencia en confirmación de cliente — E6", "motivo": "Diferencia pendiente de aclarar con el cliente.", "autor": "Renata (Supervisor)", "rol": "supervisor", "fecha": "2026-12-01", "estado": "rechazada", "comentarioResolucion": "Se requiere evidencia adicional antes de registrar el ajuste.", "delta_inversion": 45000 },
-    { "id": "v-6", "origen": "simulado", "contratoId": "R3", "etiqueta": "Extensión de plazo — Inventarios E1", "motivo": "La toma física tomó más tiempo del previsto por conteo cíclico adicional.", "autor": "Diego (Auditor)", "rol": "auditor", "fecha": "2026-12-02", "estado": "pendiente", "delta_inversion": 0 }
+    { "id": "v-1", "origen": "simulado", "contratoId": "S1", "etiqueta": "Borrador técnico — Tolvas acero inoxidable", "motivo": "Primera versión del costeo preliminar, pendiente de validación técnica de Producción.", "autor": "Marco (Comercial)", "rol": "comercial", "fecha": "2026-11-15", "estado": "pendiente", "delta_inversion": 185000 },
+    { "id": "v-2", "origen": "simulado", "contratoId": "S2", "etiqueta": "Borrador técnico — Estructura silo de granos", "motivo": "Revisión de especificaciones estructurales antes de cotizar.", "autor": "Raúl (Producción)", "rol": "produccion", "fecha": "2026-11-22", "estado": "pendiente", "delta_inversion": 420000 },
+    { "id": "v-3", "origen": "simulado", "contratoId": "S3", "etiqueta": "Validación técnica — Flechas de transmisión", "motivo": "Confirmación de tolerancias y capacidad de maquinado disponible.", "autor": "Raúl (Producción)", "rol": "produccion", "fecha": "2026-11-26", "estado": "aprobada", "delta_inversion": 96000 },
+    { "id": "v-4", "origen": "simulado", "contratoId": "S5", "etiqueta": "Borrador técnico — Soporte de bombeo", "motivo": "Costeo preliminar aprobado, listo para cotizar.", "autor": "Raúl (Producción)", "rol": "produccion", "fecha": "2026-10-17", "estado": "aprobada", "delta_inversion": 68000 },
+    { "id": "v-5", "origen": "simulado", "contratoId": "S8", "etiqueta": "Revisión de capacidad — Pailería ampliación", "motivo": "Se evalúa si hay capacidad de producción disponible en el periodo solicitado.", "autor": "Raúl (Producción)", "rol": "produccion", "fecha": "2026-12-01", "estado": "rechazada", "comentarioResolucion": "Capacidad comprometida hasta enero, se propone fecha alterna al cliente.", "delta_inversion": 310000 },
+    { "id": "v-6", "origen": "simulado", "contratoId": "S7", "etiqueta": "Borrador técnico — Prototipos soporte de motor", "motivo": "Primera validación de aluminio 6061 disponible.", "autor": "Raúl (Producción)", "rol": "produccion", "fecha": "2026-11-08", "estado": "aprobada", "delta_inversion": 45000 }
   ]
 }

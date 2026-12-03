@@ -1,7 +1,7 @@
 import type { AuthRepository, Rol, Sesion } from '../../domain/auth/types';
 import { ROLES } from '../../domain/auth/types';
 
-const KEY = 'crowe:sesion';
+const KEY = 'datitech:sesion';
 
 const leer = (): Sesion | null => {
   try {
@@ -14,11 +14,11 @@ const guardar = (s: Sesion) => { try { localStorage.setItem(KEY, JSON.stringify(
 let actual = leer();
 
 // ponytail: login abierto para la demo — cualquier usuario/password entra, sin backend
-// real todavía. Si el texto escrito menciona un rol, se usa ese; si no, entra como socia
-// (acceso completo). Quitar este atajo en cuanto haya login real.
+// real todavía. Si el texto escrito menciona un rol, se usa ese; si no, entra como
+// dirección (acceso completo). Quitar este atajo en cuanto haya login real.
 const rolDeTexto = (texto: string): Rol => {
   const t = texto.trim().toLowerCase();
-  return ROLES.find(r => t.includes(r)) ?? 'socia';
+  return ROLES.find(r => t.includes(r)) ?? 'direccion';
 };
 
 export const authLocal: AuthRepository = {

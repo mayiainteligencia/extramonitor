@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react';
 
 export type Tema = 'claro' | 'oscuro';
-const KEY = 'crowe:tema';
+const KEY = 'datitech:tema';
 
 const inicial = (): Tema => {
   try {

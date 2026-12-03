@@ -1,33 +1,34 @@
 // Capa de datos única del front: mock.json + los cambios del usuario, guardados
 // en localStorage. Ningún componente importa mock.json directo — todos pasan
 // por los selectores de aquí, para que "Restablecer datos" se vea consistente
-// en toda la plataforma. Listo para swap a SGI/Auditor Legajo/Odoo/CONTPAQi real
-// sin tocar domain/ ni features/. El SGI nacional sigue siendo el sistema oficial
-// de horas — esta plataforma lo complementa, no lo sustituye.
+// en toda la plataforma. Listo para swap a ERP/CONTPAQ/Excel real sin tocar
+// domain/ ni features/.
 import { useSyncExternalStore } from 'react';
 import mockRaw from './mock.json';
-import type { MockData, Version, EstadoVersion, Rol, BitacoraEntry, EstadoTecnico } from '../../domain/planeacion/types';
+import type { MockData, Version, EstadoVersion, Rol, BitacoraEntry, EstadoCotizacion } from '../../domain/planeacion/types';
 import { ACTOR_POR_ROL } from '../../domain/planeacion/types';
 
 const mock = mockRaw as unknown as MockData;
 export { mock };
 
-const STORAGE_KEY = 'crowe:overrides';
+const STORAGE_KEY = 'datitech:overrides';
 
 export interface OverridesState {
   rol: Rol;
   bitacora: BitacoraEntry[];
   versionesExtra: Version[];
   versionEstados: Record<string, { estado: EstadoVersion; comentario?: string }>;
-  rubroEstadoOverrides: Record<string, EstadoTecnico>;
+  cotizacionEstadoOverrides: Record<string, EstadoCotizacion>;
+  cotizacionNotas: Record<string, string[]>;
 }
 
 const ESTADO_INICIAL: OverridesState = {
-  rol: 'socia',
+  rol: 'direccion',
   bitacora: [],
   versionesExtra: [],
   versionEstados: {},
-  rubroEstadoOverrides: {},
+  cotizacionEstadoOverrides: {},
+  cotizacionNotas: {},
 };
 
 import { ROLES } from '../../domain/auth/types';
@@ -37,7 +38,7 @@ function cargar(): OverridesState {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return ESTADO_INICIAL;
     const data = { ...ESTADO_INICIAL, ...JSON.parse(raw) };
-    if (!ROLES.includes(data.rol)) data.rol = 'socia';
+    if (!ROLES.includes(data.rol)) data.rol = 'direccion';
     return data;
   } catch {
     return ESTADO_INICIAL; // localStorage bloqueado o dato corrupto: arranca limpio
@@ -96,9 +97,9 @@ export function setRol(rol: Rol) {
   set({ rol });
 }
 
-// ── Versiones (papeles de trabajo / aprobaciones) — registro versionable genérico ──
-// Regla de control: la IA nunca aprueba conclusión técnica ni declara una revisión
-// concluida — toda versión requiere esta llamada explícita, hecha por una persona.
+// ── Borradores de cotización / revisión técnica (registro versionable genérico) ──
+// Regla de control: la IA no valida técnicamente ni compromete producción — toda
+// versión requiere esta llamada explícita, hecha por una persona autorizada.
 
 export function listaVersiones(o: OverridesState): Version[] {
   return [...mock.versiones, ...o.versionesExtra].map(v => {
@@ -153,16 +154,24 @@ export function restaurarVersion(id: string): Version {
   return version;
 }
 
-// ── Rubros: avance de estado técnico ──
-// Rojo del control de IA: declarar un rubro revisado/supervisado/cerrado es una
-// conclusión técnica — siempre requiere esta llamada explícita hecha por una persona.
+// ── Cotizaciones: avance de etapa y seguimiento ──
 
-export function getRubros(o: OverridesState) {
-  return mock.rubros.map(r => ({ ...r, estadoTecnico: o.rubroEstadoOverrides[r.id] ?? r.estadoTecnico }));
+export function getCotizaciones(o: OverridesState) {
+  return mock.cotizaciones.map(c => ({ ...c, etapa: o.cotizacionEstadoOverrides[c.id] ?? c.etapa }));
 }
 
-export function avanzarEstadoRubro(rubroId: string, nuevoEstado: EstadoTecnico) {
-  const r = mock.rubros.find(x => x.id === rubroId);
-  registrar(`${ACTOR_POR_ROL[estado.rol]} marcó "${r?.nombre ?? rubroId}" como ${nuevoEstado}, ${horaActual()}`);
-  set({ rubroEstadoOverrides: { ...estado.rubroEstadoOverrides, [rubroId]: nuevoEstado } });
+export function avanzarEtapaCotizacion(cotizacionId: string, nuevaEtapa: EstadoCotizacion) {
+  const c = mock.cotizaciones.find(x => x.id === cotizacionId);
+  registrar(`${ACTOR_POR_ROL[estado.rol]} movió la cotización "${c?.productoServicio ?? cotizacionId}" a ${nuevaEtapa}, ${horaActual()}`);
+  set({ cotizacionEstadoOverrides: { ...estado.cotizacionEstadoOverrides, [cotizacionId]: nuevaEtapa } });
+}
+
+export function getNotasCotizacion(o: OverridesState, cotizacionId: string): string[] {
+  return o.cotizacionNotas[cotizacionId] ?? [];
+}
+
+export function agregarNotaCotizacion(cotizacionId: string, nota: string) {
+  const prev = estado.cotizacionNotas[cotizacionId] ?? [];
+  registrar(`${ACTOR_POR_ROL[estado.rol]} agregó un seguimiento a la cotización ${cotizacionId}, ${horaActual()}`);
+  set({ cotizacionNotas: { ...estado.cotizacionNotas, [cotizacionId]: [nota, ...prev] } });
 }

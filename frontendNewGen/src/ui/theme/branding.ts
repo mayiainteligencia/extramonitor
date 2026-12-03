@@ -1,34 +1,33 @@
 // ÚNICO archivo de marca: cambia colores y tipografía aquí y toda la UI se actualiza.
 // El ítem activo del sidebar usa el color de fondo de la página (bg) para fundirse con ella.
-// Paleta de Crowe Gossler: azul rey oscuro, amarillo y blanco (logo en assets/croweLogo.png).
-// Texto sobre amarillo siempre oscuro (contraste) — el amarillo no se usa como fondo sólido de botones.
+// Paleta de DATITECH: blanco, azul claro y azul fuerte (logo en assets/datitechLogo.jpeg, fondo blanco sólido).
 // Si cambias la tipografía, importa su @fontsource en app/main.tsx.
 export const branding = {
-  nombre: "Crowe Gossler · Irapuato",
-  subtitulo: 'Gestión, Supervisión y Rentabilidad de Auditorías',
+  nombre: 'DATITECH',
+  subtitulo: 'Gestión Comercial, Cotizaciones y Rentabilidad Industrial',
   fuentes: {
     titulo: "'Poppins', sans-serif",
     cuerpo: "'Poppins', 'Inter', sans-serif",
   },
   // rojo/rojoHover se mantienen con estos nombres porque Shell.tsx (intocable) los referencia directo; aquí guardan el azul de marca.
-  marca: { rojo: '#12358F', rojoHover: '#4C7DFF', negro: '#FFC20E', blanco: '#FFFFFF' },
+  marca: { rojo: '#0B3FB3', rojoHover: '#4DA3FF', negro: '#8CC4FF', blanco: '#FFFFFF' },
   temas: {
-    // Claro: fondo blanco, acento azul rey oscuro, secundario amarillo, sidebar azul rey muy oscuro.
+    // Claro: fondo blanco, acento azul fuerte, secundario azul claro, sidebar azul fuerte oscuro.
     claro: {
-      bg: '#FFFFFF', surface: '#F7F8FA', surface2: '#EDEFF3',
-      text: '#121417', textMuted: '#5B6470', title: '#0A1F5C', border: 'rgba(10,31,92,0.14)',
-      accent: '#12358F', accentHover: '#0A2570', onAccent: '#FFFFFF',
-      sidebarBg: '#0A1F5C', sidebarText: 'rgba(255,255,255,0.78)', sidebarActiveText: '#FFC20E',
-      // Paleta de gráficas: alterna azules, amarillos y neutros/grises.
-      serie1: '#12358F', serie2: '#FFC20E', serie3: '#4C7DFF', serie4: '#5B6470', serie5: '#8FA8E0', serie6: '#121417',
+      bg: '#FFFFFF', surface: '#F5F8FF', surface2: '#E9F0FF',
+      text: '#121417', textMuted: '#5B6470', title: '#0A2A7A', border: 'rgba(10,42,122,0.14)',
+      accent: '#0B3FB3', accentHover: '#082E85', onAccent: '#FFFFFF',
+      sidebarBg: '#0A2A7A', sidebarText: 'rgba(255,255,255,0.78)', sidebarActiveText: '#4DA3FF',
+      // Paleta de gráficas: varía tono y luminosidad de azul para que las series se distingan.
+      serie1: '#0B3FB3', serie2: '#4DA3FF', serie3: '#0E7CC9', serie4: '#1F2D54', serie5: '#8FA3C4', serie6: '#121417',
     },
-    // Oscuro: fondo azul noche, superficies azul más claro, acento azul brillante, sidebar azul muy profundo.
+    // Oscuro: fondo azul noche, superficies azul más claro, acento azul claro, sidebar azul muy profundo.
     oscuro: {
-      bg: '#07123A', surface: '#0E1C4A', surface2: '#152656',
+      bg: '#071433', surface: '#0E1F4D', surface2: '#152A5E',
       text: '#FFFFFF', textMuted: 'rgba(255,255,255,0.62)', title: '#FFFFFF', border: 'rgba(255,255,255,0.14)',
-      accent: '#4C7DFF', accentHover: '#6E96FF', onAccent: '#FFFFFF',
-      sidebarBg: '#040B22', sidebarText: 'rgba(255,255,255,0.85)', sidebarActiveText: '#FFD23F',
-      serie1: '#4C7DFF', serie2: '#FFD23F', serie3: '#FFFFFF', serie4: '#9AA6C4', serie5: '#8FB0F5', serie6: '#2A3B6B',
+      accent: '#4DA3FF', accentHover: '#6EB6FF', onAccent: '#071433',
+      sidebarBg: '#040B22', sidebarText: 'rgba(255,255,255,0.85)', sidebarActiveText: '#8CC4FF',
+      serie1: '#4DA3FF', serie2: '#8CC4FF', serie3: '#FFFFFF', serie4: '#2A3B6B', serie5: '#0B3FB3', serie6: '#9AA6C4',
     },
   },
 } as const;

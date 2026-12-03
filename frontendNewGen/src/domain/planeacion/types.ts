@@ -2,132 +2,174 @@ import type { Rol } from '../auth/types';
 export type { Rol };
 
 // Formas de mock.json y del store. Cada registro relevante lleva `origen`:
-// 'real' (vendría de SGI/Auditor Legajo/Odoo/CONTPAQi ya conectado), 'importado'
-// (conciliado desde esos sistemas) o 'simulado' (dato de ejemplo para esta demo —
-// nunca un cliente, expediente ni colaborador real). El SGI nacional sigue siendo
-// el sistema oficial de horas; esta plataforma lo complementa, no lo sustituye.
+// 'real' (vendría del ERP/CONTPAQ/Excel ya conectado), 'importado' (conciliado
+// desde esas fuentes) o 'simulado' (dato de ejemplo para esta demo).
 export type Origen = 'real' | 'importado' | 'simulado';
 
-/** Única fuente de los estados técnicos — todo lo demás (rubros, actividades) los reusa. */
-export type EstadoTecnico = 'Pendiente' | 'En proceso' | 'Preparado' | 'En revisión' | 'Observado' | 'Revisado' | 'Supervisado' | 'Cerrado';
-
-export type TipoServicio = 'Auditoría financiera' | 'Revisión fiscal' | 'Consultoría' | 'Dictamen';
 export type EstatusCliente = 'Activo' | 'Inactivo';
 
-/** Clientes solo por clave interna o nombre ficticio — nunca un cliente real. */
 export interface Cliente {
-  id: string; // clave interna, p. ej. "CLI-014"
-  nombre: string; // ficticio
+  id: string;
+  nombre: string;
   sector: string;
   ciudad: string;
   estatus: EstatusCliente;
+  fechaAlta: string;
   origen: Origen;
 }
 
-export type EstatusEncargo = 'Activo' | 'Concluido';
+export interface Contacto {
+  nombre: string;
+  puesto: string;
+  telefono: string;
+  email: string;
+  clienteId: string;
+}
 
-export interface Encargo {
+export type EstatusSolicitud = 'Nueva' | 'En revisión técnica' | 'Cotizada';
+
+export interface Solicitud {
   id: string;
   clienteId: string;
-  tipoServicio: TipoServicio;
-  periodo: string; // "Ejercicio 2025"
-  socioId: string;
-  supervisorId: string;
-  fechaInicio: string;
-  fechaCompromiso: string;
-  fechaReal: string | null;
-  estatus: EstatusEncargo;
+  descripcion: string;
+  requerimientosTecnicos: string;
+  documentos: string[]; // nombres de archivo/plano, sin contenido real
+  fecha: string;
+  responsable: string;
+  estatus: EstatusSolicitud;
   origen: Origen;
 }
 
-export interface Equipo {
+export type EtapaOportunidad = 'Nueva' | 'Calificada' | 'Cotizando' | 'Negociación' | 'Ganada' | 'Perdida';
+
+export interface Oportunidad {
   id: string;
+  clienteId: string;
   nombre: string;
-  supervisorId: string;
+  canal: string;
+  responsable: string;
+  fechaAlta: string;
+  valorEstimado: number;
+  etapa: EtapaOportunidad;
+  motivoPerdida: string | null;
+  origen: Origen;
 }
 
-export interface Colaborador {
+/** Única fuente de los estados de cotización. */
+export type EstadoCotizacion = 'Pendiente' | 'Enviada' | 'En seguimiento' | 'En negociación' | 'Aceptada' | 'Rechazada';
+
+export interface Cotizacion {
   id: string;
-  nombre: string; // ficticio
-  rol: Rol;
-  equipoId: string;
-  horasDisponiblesSemana: number;
+  oportunidadId: string | null;
+  clienteId: string;
+  productoServicio: string;
+  importe: number;
+  fechaSolicitud: string;
+  fechaEnvio: string | null;
+  responsable: string;
+  etapa: EstadoCotizacion;
+  ultimoContacto: string | null;
+  proximaActividad: string | null;
+  resultado: string | null;
+  motivoPerdida: string | null;
+  origen: Origen;
 }
 
-export interface Rubro {
+export interface ActividadSeguimiento {
   id: string;
-  encargoId: string;
-  nombre: string; // "Caja y bancos", "Cuentas por cobrar"...
-  responsableId: string;
-  estadoTecnico: EstadoTecnico;
-  horasPresupuestadas: number;
-  horasRegistradas: number;
+  cotizacionId: string;
+  fecha: string;
+  autor: string;
+  nota: string;
+}
+
+export type EstatusPedido = 'Confirmado' | 'En producción' | 'Entregado' | 'Cancelado';
+
+export interface Pedido {
+  id: string;
+  cotizacionId: string;
+  clienteId: string;
+  descripcion: string;
+  importe: number;
+  fechaConfirmacion: string;
   fechaCompromiso: string;
+  fechaEntregaReal: string | null;
+  estatus: EstatusPedido;
+  origen: Origen;
+}
+
+export type EtapaProduccion = 'Corte' | 'Maquinado' | 'Soldadura' | 'Ensamble' | 'Acabado' | 'Empaque';
+export type EstatusOrden = 'En proceso' | 'Completada' | 'Retrasada';
+
+export interface OrdenProduccion {
+  id: string;
+  pedidoId: string;
+  etapa: EtapaProduccion;
+  responsable: string;
+  fechaInicio: string;
+  fechaEstimada: string;
   fechaReal: string | null;
+  estatus: EstatusOrden;
   origen: Origen;
 }
 
-export interface Indice {
-  id: string;
-  rubroId: string;
-  nombre: string; // subíndice del rubro
-  estadoTecnico: EstadoTecnico;
-}
+export type TipoIncidenciaProduccion = 'Retraso' | 'Material' | 'Calidad' | 'Capacidad';
 
-export interface Actividad {
+export interface IncidenciaProduccion {
   id: string;
-  rubroId: string;
-  indiceId: string | null;
+  pedidoId: string;
+  tipo: TipoIncidenciaProduccion;
   descripcion: string;
-  responsableId: string;
   fecha: string;
-  horas: number;
-  estadoTecnico: EstadoTecnico;
+}
+
+export type TipoCosto = 'Material' | 'Mano de obra' | 'Procesos' | 'Servicios externos' | 'Transporte';
+
+export interface Costo {
+  id: string;
+  pedidoId: string;
+  tipo: TipoCosto;
+  monto: number;
+}
+
+export type EstatusFactura = 'Pagada' | 'Pendiente' | 'Vencida';
+
+export interface Factura {
+  id: string;
+  folio: string;
+  pedidoId: string;
+  clienteId: string;
+  fecha: string;
+  fechaVencimiento: string;
+  monto: number;
+  estatus: EstatusFactura;
   origen: Origen;
 }
 
-export interface RegistroHoras {
+export interface Cobro {
   id: string;
-  colaboradorId: string;
-  actividadId: string;
+  facturaId: string;
   fecha: string;
-  horas: number;
+  monto: number;
+  metodo: 'Transferencia' | 'Cheque' | 'Efectivo';
+}
+
+export type EstatusCuentaPorPagar = 'Pagada' | 'Pendiente';
+
+export interface CuentaPorPagar {
+  id: string;
+  proveedor: string;
+  concepto: string;
+  monto: number;
+  fechaVencimiento: string;
+  estatus: EstatusCuentaPorPagar;
   origen: Origen;
-}
-
-export type EstatusObservacion = 'Pendiente' | 'Atendida';
-
-export interface Observacion {
-  id: string;
-  rubroId: string;
-  descripcion: string;
-  autorId: string;
-  fecha: string;
-  estatus: EstatusObservacion;
-}
-
-export type ResultadoRevision = 'Aprobado' | 'Con observaciones';
-
-export interface Revision {
-  id: string;
-  rubroId: string;
-  revisorId: string;
-  fecha: string;
-  resultado: ResultadoRevision;
-}
-
-export interface Supervision {
-  id: string;
-  rubroId: string;
-  supervisorId: string;
-  fecha: string;
-  resultado: ResultadoRevision;
 }
 
 export type EstadoVersion = 'pendiente' | 'aprobada' | 'rechazada';
 
-/** Registro versionable genérico (versión de papel de trabajo / aprobación): lo usan Ejecutiva y Calidad y trazabilidad.
- * `contratoId` aquí enlaza con el id de un Rubro o Encargo cuando la versión ya tiene un avance asociado. */
+/** Registro versionable genérico (borrador de cotización / revisión técnica): lo usa Cotizador industrial.
+ * `contratoId` enlaza con el id de una Solicitud o Cotización cuando el borrador ya tiene un avance asociado. */
 export interface Version {
   id: string;
   origen: Origen;
@@ -141,12 +183,12 @@ export interface Version {
   hora?: string;
   estado: EstadoVersion;
   comentarioResolucion?: string;
-  /** Horas u otro impacto que propone la versión — pinta la línea de tiempo. */
+  /** Importe que propone la versión — pinta la línea de tiempo. */
   delta_inversion?: number;
   restaurada_de?: string;
 }
 
-/** Una línea de la bitácora de actividad — "Renata (Supervisor) supervisó Caja y bancos, 14:32". */
+/** Una línea de la bitácora de actividad — "Laura (Dirección) aprobó la cotización X, 14:32". */
 export interface BitacoraEntry {
   id: string;
   fecha: string;
@@ -158,20 +200,22 @@ export interface BitacoraEntry {
 export interface MockData {
   meta: { generado_en: string; fuentes: string[] };
   clientes: Cliente[];
-  encargos: Encargo[];
-  equipos: Equipo[];
-  colaboradores: Colaborador[];
-  rubros: Rubro[];
-  indices: Indice[];
-  actividades: Actividad[];
-  registrosHoras: RegistroHoras[];
-  observaciones: Observacion[];
-  revisiones: Revision[];
-  supervisiones: Supervision[];
+  contactos: Contacto[];
+  solicitudes: Solicitud[];
+  oportunidades: Oportunidad[];
+  cotizaciones: Cotizacion[];
+  actividadesSeguimiento: ActividadSeguimiento[];
+  pedidos: Pedido[];
+  ordenesProduccion: OrdenProduccion[];
+  incidenciasProduccion: IncidenciaProduccion[];
+  costos: Costo[];
+  facturas: Factura[];
+  cobros: Cobro[];
+  cuentasPorPagar: CuentaPorPagar[];
   versiones: Version[];
 }
 
 export const ACTOR_POR_ROL: Record<Rol, string> = {
-  socia: 'Marisol (Socia)', supervisor: 'Renata (Supervisor)', auditor: 'Diego (Auditor)', sistemas: 'Héctor (Sistemas)',
+  direccion: 'Laura (Dirección)', comercial: 'Marco (Comercial)', administracion: 'Sofía (Administración)', produccion: 'Raúl (Producción)',
 };
-export const INICIALES_POR_ROL: Record<Rol, string> = { socia: 'MS', supervisor: 'RS', auditor: 'DA', sistemas: 'HS' };
+export const INICIALES_POR_ROL: Record<Rol, string> = { direccion: 'LD', comercial: 'MC', administracion: 'SA', produccion: 'RP' };

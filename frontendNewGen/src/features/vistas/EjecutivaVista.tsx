@@ -1,6 +1,6 @@
-import { AlertTriangle, CheckSquare, ClipboardList, FileWarning } from 'lucide-react';
-import { cumplimientoFechas, kpisHoras, kpisOperativos, observacionesPendientes, rubrosConSemaforo } from '../../application/planeacion/consultas';
-import { fmt } from '../../domain/comun/formato';
+import { AlertTriangle, BadgeDollarSign, CheckSquare, Percent } from 'lucide-react';
+import { cotizacionesConSemaforo, kpisComerciales, pedidosConSemaforo } from '../../application/planeacion/consultas';
+import { fmt, fmtMXNCorto } from '../../domain/comun/formato';
 import { LABEL_AUTORIZACION, LABEL_SEMAFORO, NIVEL_AUTORIZACION } from '../../domain/planeacion/metricas';
 import { listaVersiones, mock, setEstadoVersion, useOverrides } from '../../infrastructure/planeacion/store';
 import { BentoItem } from '../../ui/layouts/BentoGrid';
@@ -10,67 +10,61 @@ import { InsightsCard } from './compartido/InsightsCard';
 import { Kpis, type VistaProps } from './compartido/util';
 
 const tonoNivel = (n: 'verde' | 'amarillo' | 'rojo') => (n === 'verde' ? 'ok' : n === 'amarillo' ? 'pend' : 'alerta');
-const ESTADOS = ['Pendiente', 'En proceso', 'Preparado', 'En revisión', 'Observado', 'Revisado', 'Supervisado', 'Cerrado'] as const;
 
 export function EjecutivaVista({ subId, rol }: VistaProps) {
   const o = useOverrides();
   const toast = useToast();
-  const op = kpisOperativos(o);
+  const com = kpisComerciales(o);
   const pendientes = listaVersiones(o).filter(v => v.estado === 'pendiente');
 
-  if (subId === 'indicadores-rectores') {
-    const hrs = kpisHoras();
-    const cumple = cumplimientoFechas();
-    return (
-      <>
-        <Kpis items={[
-          { etiqueta: 'Horas presupuestadas', valor: fmt(hrs.presupuestadas) },
-          { etiqueta: 'Horas registradas', valor: fmt(hrs.registradas) },
-          { etiqueta: 'Desviación de horas', valor: `${hrs.desviacionPct >= 0 ? '+' : ''}${hrs.desviacionPct.toFixed(1)}%` },
-          { etiqueta: 'Cumplimiento de fechas', valor: `${cumple.pct.toFixed(0)}%`, sub: `${cumple.aTiempo}/${cumple.total} a tiempo` },
-        ]} />
-        <BentoItem size="full">
-          <Card titulo="Encargos" flush>
-            <DataTable keyOf={e => e.id} filas={mock.encargos} columnas={[
-              { titulo: 'Encargo', render: e => <b>{e.id}</b> },
-              { titulo: 'Cliente', render: e => mock.clientes.find(c => c.id === e.clienteId)?.nombre ?? e.clienteId },
-              { titulo: 'Tipo de servicio', render: e => e.tipoServicio },
-              { titulo: 'Periodo', render: e => e.periodo },
-              { titulo: 'Estatus', render: e => <Etiqueta tono={e.estatus === 'Activo' ? 'pend' : 'ok'}>{e.estatus}</Etiqueta> },
-            ]} />
-          </Card>
-        </BentoItem>
-      </>
-    );
-  }
+  if (subId === 'kpis-semanales') return (
+    <>
+      <Kpis items={[
+        { etiqueta: 'Cotizaciones emitidas', valor: fmt(com.cotizacionesEmitidas) },
+        { etiqueta: 'Aceptadas', valor: fmt(com.cotizacionesAceptadas) },
+        { etiqueta: 'Pendientes', valor: fmt(com.cotizacionesPendientes) },
+        { etiqueta: 'Tasa de conversión', valor: `${com.tasaConversion.toFixed(1)}%`, icono: <Percent size={20} /> },
+      ]} />
+      <BentoItem size="full">
+        <Card titulo="Cotizaciones de la semana" flush>
+          <DataTable keyOf={c => c.id} filas={mock.cotizaciones} columnas={[
+            { titulo: 'Cliente', render: c => mock.clientes.find(x => x.id === c.clienteId)?.nombre ?? c.clienteId },
+            { titulo: 'Producto/servicio', render: c => <b>{c.productoServicio}</b> },
+            { titulo: 'Importe', derecha: true, render: c => fmtMXNCorto(c.importe) },
+            { titulo: 'Etapa', render: c => <Etiqueta tono="pend">{c.etapa}</Etiqueta> },
+          ]} />
+        </Card>
+      </BentoItem>
+    </>
+  );
 
-  if (subId === 'alertas') {
-    const riesgo = rubrosConSemaforo(o).filter(r => r.semaforo !== 'verde');
-    const obs = observacionesPendientes();
+  if (subId === 'alertas-desviaciones') {
+    const riesgo = cotizacionesConSemaforo(o).filter(c => c.semaforo !== 'verde' && c.etapa !== 'Aceptada' && c.etapa !== 'Rechazada');
+    const pedidosRiesgo = pedidosConSemaforo().filter(p => p.semaforo !== 'verde');
     return (
       <>
         <Kpis items={[
-          { etiqueta: 'Rubros en riesgo', valor: fmt(riesgo.length), icono: <AlertTriangle size={20} /> },
-          { etiqueta: 'Observaciones pendientes', valor: fmt(obs.length), icono: <FileWarning size={20} /> },
-          { etiqueta: 'Encargos activos', valor: fmt(op.encargosActivos) },
+          { etiqueta: 'Cotizaciones en riesgo', valor: fmt(riesgo.length), icono: <AlertTriangle size={20} /> },
+          { etiqueta: 'Pedidos en riesgo', valor: fmt(pedidosRiesgo.length) },
+          { etiqueta: 'Oportunidades activas', valor: fmt(com.oportunidadesActivas) },
           { etiqueta: 'Aprobaciones pendientes', valor: fmt(pendientes.length) },
         ]} />
         <BentoItem size="lg">
-          <Card titulo="Rubros por fecha comprometida" flush>
-            <DataTable keyOf={r => r.id} vacio="Sin rubros en riesgo." filas={riesgo} columnas={[
-              { titulo: 'Rubro', render: r => <b>{r.nombre}</b> },
-              { titulo: 'Encargo', render: r => r.encargoId },
-              { titulo: 'Compromiso', render: r => r.fechaCompromiso },
-              { titulo: 'Semáforo', render: r => <Etiqueta tono={tonoNivel(r.semaforo)}>{LABEL_SEMAFORO[r.semaforo]}</Etiqueta> },
+          <Card titulo="Cotizaciones sin contacto reciente" flush>
+            <DataTable keyOf={c => c.id} vacio="Sin cotizaciones en riesgo." filas={riesgo} columnas={[
+              { titulo: 'Cliente', render: c => mock.clientes.find(x => x.id === c.clienteId)?.nombre ?? c.clienteId },
+              { titulo: 'Días sin contacto', derecha: true, render: c => fmt(c.diasSinContacto) },
+              { titulo: 'Semáforo', render: c => <Etiqueta tono={tonoNivel(c.semaforo)}>{LABEL_SEMAFORO[c.semaforo]}</Etiqueta> },
             ]} />
           </Card>
         </BentoItem>
         <BentoItem size="lg">
-          <Card titulo="Observaciones pendientes" flush>
-            <DataTable keyOf={x => x.id} vacio="Sin observaciones pendientes." filas={obs} columnas={[
-              { titulo: 'Rubro', render: x => mock.rubros.find(r => r.id === x.rubroId)?.nombre ?? x.rubroId },
-              { titulo: 'Descripción', render: x => x.descripcion },
-              { titulo: 'Fecha', render: x => x.fecha },
+          <Card titulo="Pedidos con fecha en riesgo" flush>
+            <DataTable keyOf={p => p.id} vacio="Sin pedidos en riesgo." filas={pedidosRiesgo} columnas={[
+              { titulo: 'Pedido', render: p => <b>{p.id}</b> },
+              { titulo: 'Cliente', render: p => mock.clientes.find(x => x.id === p.clienteId)?.nombre ?? p.clienteId },
+              { titulo: 'Compromiso', render: p => p.fechaCompromiso },
+              { titulo: 'Semáforo', render: p => <Etiqueta tono={tonoNivel(p.semaforo)}>{LABEL_SEMAFORO[p.semaforo]}</Etiqueta> },
             ]} />
           </Card>
         </BentoItem>
@@ -79,17 +73,17 @@ export function EjecutivaVista({ subId, rol }: VistaProps) {
   }
 
   if (subId === 'aprobaciones-pendientes') {
-    const nivel = NIVEL_AUTORIZACION.aprobacion_papel_trabajo;
+    const nivel = NIVEL_AUTORIZACION.validacion_tecnica_cotizacion;
     return (
       <>
         <Kpis items={[
           { etiqueta: 'Pendientes', valor: fmt(pendientes.length), icono: <CheckSquare size={20} /> },
+          { etiqueta: 'Impacto económico', valor: fmtMXNCorto(pendientes.reduce((s, v) => s + Math.abs(v.delta_inversion ?? 0), 0)) },
           { etiqueta: 'Autores', valor: fmt(new Set(pendientes.map(v => v.autor)).size) },
           { etiqueta: 'Nivel de autorización', valor: LABEL_AUTORIZACION[nivel] },
-          { etiqueta: 'Total de versiones', valor: fmt(listaVersiones(o).length) },
         ]} />
         <BentoItem size="strip">
-          <Aviso tipo="info">La IA no aprueba conclusión técnica ni declara una revisión concluida. Nivel: <Etiqueta tono={tonoNivel(nivel)}>{LABEL_AUTORIZACION[nivel]}</Etiqueta></Aviso>
+          <Aviso tipo="info">La IA no inventa cantidades, tolerancias ni costos. Nivel: <Etiqueta tono={tonoNivel(nivel)}>{LABEL_AUTORIZACION[nivel]}</Etiqueta></Aviso>
         </BentoItem>
         <BentoItem size="full">
           <Card titulo="Aprobaciones pendientes" flush>
@@ -112,15 +106,14 @@ export function EjecutivaVista({ subId, rol }: VistaProps) {
   }
 
   // resumen
-  const porEstado = ESTADOS.map(e => ({ estado: e, cantidad: mock.rubros.filter(r => r.estadoTecnico === e).length })).filter(e => e.cantidad > 0);
   return (
     <>
-      <BentoItem size="kpi"><KpiCard etiqueta="Encargos activos" valor={fmt(op.encargosActivos)} icono={<ClipboardList size={20} />} /></BentoItem>
-      <BentoItem size="kpi"><KpiCard etiqueta="Actividades revisadas" valor={fmt(op.actividadesRevisadas)} sub={`de ${fmt(op.actividadesRegistradas)}`} /></BentoItem>
-      <BentoItem size="kpi"><KpiCard etiqueta="Observaciones pendientes" valor={fmt(op.observacionesPendientes)} icono={<FileWarning size={20} />} /></BentoItem>
+      <BentoItem size="kpi"><KpiCard etiqueta="Valor cotizado" valor={fmtMXNCorto(com.valorCotizaciones)} icono={<BadgeDollarSign size={20} />} /></BentoItem>
+      <BentoItem size="kpi"><KpiCard etiqueta="Ventas confirmadas" valor={fmtMXNCorto(com.valorVentasConfirmadas)} /></BentoItem>
+      <BentoItem size="kpi"><KpiCard etiqueta="Tasa de conversión" valor={`${com.tasaConversion.toFixed(1)}%`} icono={<Percent size={20} />} /></BentoItem>
       <BentoItem size="kpi"><KpiCard etiqueta="Aprobaciones pendientes" valor={fmt(pendientes.length)} icono={<CheckSquare size={20} />} /></BentoItem>
       <BentoItem size="lg">
-        <Card titulo="Rubros por estado técnico"><DonutChart datos={porEstado.map(e => ({ nombre: e.estado, valor: e.cantidad }))} formato={v => `${v}`} /></Card>
+        <Card titulo="Cotizaciones por etapa"><DonutChart datos={Object.entries(mock.cotizaciones.reduce<Record<string, number>>((acc, c) => { acc[c.etapa] = (acc[c.etapa] ?? 0) + 1; return acc; }, {})).map(([nombre, valor]) => ({ nombre, valor }))} formato={v => `${v}`} /></Card>
       </BentoItem>
       <BentoItem size="lg"><InsightsCard rol={rol} /></BentoItem>
     </>

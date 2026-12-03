@@ -1,7 +1,7 @@
-// Reglas de semáforo — funciones puras, sin estado, para que Ejecutiva, Alertas y
-// Horas usen siempre el mismo criterio.
-// Regla de control: estas funciones son reglas verificables (fechas, estados), nunca
-// un juicio sobre la calidad técnica de la auditoría.
+// Reglas de semáforo — funciones puras, sin estado, para que Ejecutiva, Finanzas y
+// Pedidos y producción usen siempre el mismo criterio.
+// Regla de control: alertas por vencimiento o antigüedad son reglas convencionales,
+// no juicios ni predicciones — no hay datos históricos validados para eso.
 
 export type NivelSemaforo = 'verde' | 'amarillo' | 'rojo';
 
@@ -13,42 +13,43 @@ export function diasEntre(desdeISO: string, hastaISO: string = new Date().toISOS
   return Math.round((b - a) / 86_400_000);
 }
 
-/** Cumplimiento de fecha comprometida: verde si falta holgura, amarillo cerca, rojo vencida. */
-export function semaforoFecha(diasParaVencer: number): NivelSemaforo {
+/** Factura/cuenta por pagar vencida: verde si no hay días vencidos, amarillo 1–15, rojo > 15. */
+export function semaforoVencimiento(diasVencido: number): NivelSemaforo {
+  if (diasVencido <= 0) return 'verde';
+  if (diasVencido <= 15) return 'amarillo';
+  return 'rojo';
+}
+
+/** Antigüedad de una oportunidad/cotización sin contacto: verde ≤7 días, amarillo 8–15, rojo >15. */
+export function semaforoAntiguedad(diasSinContacto: number): NivelSemaforo {
+  if (diasSinContacto <= 7) return 'verde';
+  if (diasSinContacto <= 15) return 'amarillo';
+  return 'rojo';
+}
+
+/** Cumplimiento de fecha comprometida de un pedido: verde con holgura, amarillo cerca, rojo vencida. */
+export function semaforoFechaPedido(diasParaVencer: number): NivelSemaforo {
   if (diasParaVencer > 5) return 'verde';
   if (diasParaVencer >= 0) return 'amarillo';
   return 'rojo';
 }
 
-/** Desviación de horas (registradas vs. presupuestadas), en %: verde dentro de rango, amarillo leve, rojo fuera de rango. */
-export function semaforoDesviacionHoras(pctDesviacion: number): NivelSemaforo {
-  if (pctDesviacion <= 10) return 'verde';
-  if (pctDesviacion <= 25) return 'amarillo';
-  return 'rojo';
-}
-
-/** Carga de trabajo de un colaborador frente a sus horas disponibles: verde holgado, amarillo ajustado, rojo saturado. */
-export function semaforoCarga(pctUtilizacion: number): NivelSemaforo {
-  if (pctUtilizacion <= 85) return 'verde';
-  if (pctUtilizacion <= 100) return 'amarillo';
-  return 'rojo';
-}
-
 // ── Controles de IA: qué nivel de autorización requiere cada tipo de acción ──
-// Catálogo fijo, no calculado. La IA nunca aprueba conclusión técnica ni declara
-// una revisión concluida — solo resume y explica desviaciones sobre datos autorizados.
+// Catálogo fijo, no calculado. La IA no inventa cantidades, tolerancias,
+// especificaciones ni costos; los cálculos monetarios usan fórmulas verificables,
+// nunca un juicio de IA.
 
 export type AccionIA =
-  | 'resumen' | 'explicacion_desviacion' | 'organizacion'
-  | 'alerta_fecha' | 'alerta_estado'
-  | 'conclusion_tecnica_rubro' | 'cierre_revision' | 'aprobacion_papel_trabajo' | 'comunicacion_cliente';
+  | 'resumen' | 'organizacion' | 'alerta_vencimiento' | 'alerta_antiguedad'
+  | 'recomendacion_comercial' | 'mensaje_seguimiento'
+  | 'validacion_tecnica_cotizacion' | 'compromiso_produccion';
 
 export const NIVEL_AUTORIZACION: Record<AccionIA, NivelSemaforo> = {
-  resumen: 'verde', explicacion_desviacion: 'verde', organizacion: 'verde',
-  alerta_fecha: 'amarillo', alerta_estado: 'amarillo',
-  conclusion_tecnica_rubro: 'rojo', cierre_revision: 'rojo', aprobacion_papel_trabajo: 'rojo', comunicacion_cliente: 'rojo',
+  resumen: 'verde', organizacion: 'verde', alerta_vencimiento: 'verde', alerta_antiguedad: 'verde',
+  recomendacion_comercial: 'amarillo', mensaje_seguimiento: 'amarillo',
+  validacion_tecnica_cotizacion: 'rojo', compromiso_produccion: 'rojo',
 };
 
 export const LABEL_AUTORIZACION: Record<NivelSemaforo, string> = {
-  verde: 'Automático', amarillo: 'Regla verificable, requiere lectura', rojo: 'Requiere autorización humana',
+  verde: 'Automático (regla convencional)', amarillo: 'Borrador, requiere validación', rojo: 'Requiere autorización humana',
 };
