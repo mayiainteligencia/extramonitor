@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import fondo from '../../../assets/fondoLogin.jpeg';
-import logo from '../../../assets/datitechLogo.jpeg';
+import logo from '../../../assets/AnahuacLogo.jpg';
 import './AuthLayout.css';
 
 /** Fondo a pantalla completa; el contenido va a la izquierda con el logo centrado arriba. */
@@ -10,7 +10,7 @@ export function AuthLayout({ children }: { children: ReactNode }) {
       <section className="auth__panel">
         {/* El logo es JPEG con fondo blanco — contenedor blanco redondeado para que no se vea cortado contra el fondo. */}
         <span style={{ background: '#FFFFFF', borderRadius: 16, padding: '10px 16px', display: 'inline-flex' }}>
-          <img className="auth__logo" src={logo} alt="Datitech" style={{ margin: 0 }} />
+          <img className="auth__logo" src={logo} alt="Empaques de Hule Anáhuac" style={{ margin: 0 }} />
         </span>
         {children}
       </section>

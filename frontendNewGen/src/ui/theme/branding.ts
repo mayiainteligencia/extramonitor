@@ -1,33 +1,33 @@
 // ÚNICO archivo de marca: cambia colores y tipografía aquí y toda la UI se actualiza.
 // El ítem activo del sidebar usa el color de fondo de la página (bg) para fundirse con ella.
-// Paleta de DATITECH: blanco, azul claro y azul fuerte (logo en assets/datitechLogo.jpeg, fondo blanco sólido).
+// Paleta de Empaques de Hule Anáhuac: blanco y negro, minimalista (logo en assets/AnahuacLogo.jpg, fondo blanco sólido).
 // Si cambias la tipografía, importa su @fontsource en app/main.tsx.
 export const branding = {
-  nombre: 'DATITECH',
-  subtitulo: 'Gestión Comercial, Cotizaciones y Rentabilidad Industrial',
+  nombre: 'Empaques de Hule Anáhuac',
+  subtitulo: 'Inventarios, Consignaciones y Rentabilidad',
   fuentes: {
     titulo: "'Poppins', sans-serif",
     cuerpo: "'Poppins', 'Inter', sans-serif",
   },
-  // rojo/rojoHover se mantienen con estos nombres porque Shell.tsx (intocable) los referencia directo; aquí guardan el azul de marca.
-  marca: { rojo: '#0B3FB3', rojoHover: '#4DA3FF', negro: '#8CC4FF', blanco: '#FFFFFF' },
+  // rojo/rojoHover se mantienen con estos nombres porque Shell.tsx (intocable) los referencia directo; aquí guardan el negro/gris de marca.
+  marca: { rojo: '#111111', rojoHover: '#6B6B6B', negro: '#111111', blanco: '#FFFFFF' },
   temas: {
-    // Claro: fondo blanco, acento azul fuerte, secundario azul claro, sidebar azul fuerte oscuro.
+    // Claro: fondo blanco, acento negro, secundario gris, sidebar negra.
     claro: {
-      bg: '#FFFFFF', surface: '#F5F8FF', surface2: '#E9F0FF',
-      text: '#121417', textMuted: '#5B6470', title: '#0A2A7A', border: 'rgba(10,42,122,0.14)',
-      accent: '#0B3FB3', accentHover: '#082E85', onAccent: '#FFFFFF',
-      sidebarBg: '#0A2A7A', sidebarText: 'rgba(255,255,255,0.78)', sidebarActiveText: '#4DA3FF',
-      // Paleta de gráficas: varía tono y luminosidad de azul para que las series se distingan.
-      serie1: '#0B3FB3', serie2: '#4DA3FF', serie3: '#0E7CC9', serie4: '#1F2D54', serie5: '#8FA3C4', serie6: '#121417',
+      bg: '#FFFFFF', surface: '#FAFAFA', surface2: '#F0F0F0',
+      text: '#161616', textMuted: '#6B6B6B', title: '#111111', border: 'rgba(0,0,0,0.12)',
+      accent: '#111111', accentHover: '#2B2B2B', onAccent: '#FFFFFF',
+      sidebarBg: '#111111', sidebarText: 'rgba(255,255,255,0.78)', sidebarActiveText: '#FFFFFF',
+      // Paleta de gráficas: escala de grises con saltos de luminosidad bien separados.
+      serie1: '#111111', serie2: '#6B6B6B', serie3: '#3C3C3C', serie4: '#9A9A9A', serie5: '#555555', serie6: '#C4C4C4',
     },
-    // Oscuro: fondo azul noche, superficies azul más claro, acento azul claro, sidebar azul muy profundo.
+    // Oscuro: fondo negro, superficies gris muy oscuro, acento blanco, sidebar negra.
     oscuro: {
-      bg: '#071433', surface: '#0E1F4D', surface2: '#152A5E',
+      bg: '#0B0B0B', surface: '#161616', surface2: '#202020',
       text: '#FFFFFF', textMuted: 'rgba(255,255,255,0.62)', title: '#FFFFFF', border: 'rgba(255,255,255,0.14)',
-      accent: '#4DA3FF', accentHover: '#6EB6FF', onAccent: '#071433',
-      sidebarBg: '#040B22', sidebarText: 'rgba(255,255,255,0.85)', sidebarActiveText: '#8CC4FF',
-      serie1: '#4DA3FF', serie2: '#8CC4FF', serie3: '#FFFFFF', serie4: '#2A3B6B', serie5: '#0B3FB3', serie6: '#9AA6C4',
+      accent: '#FFFFFF', accentHover: '#D9D9D9', onAccent: '#0B0B0B',
+      sidebarBg: '#000000', sidebarText: 'rgba(255,255,255,0.85)', sidebarActiveText: '#FFFFFF',
+      serie1: '#FFFFFF', serie2: '#A3A3A3', serie3: '#D9D9D9', serie4: '#707070', serie5: '#8F8F8F', serie6: '#4A4A4A',
     },
   },
 } as const;

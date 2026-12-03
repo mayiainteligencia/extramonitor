@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { Menu, X, LayoutDashboard, ClipboardList, Workflow, CheckSquare, Wallet, BarChart3, Boxes, PanelLeftClose, PanelLeftOpen } from 'lucide-react';
-import logo from '../../../assets/datitechLogo.jpeg';
+import logo from '../../../assets/AnahuacLogo.jpg';
 import { IconButton, Panel } from '../widgets';
 import './DashboardLayout.css';
 
@@ -25,7 +25,7 @@ interface Props {
 }
 
 /** Sidebar de color de marca + tarjeta de cabecera + área de contenido. En móvil el sidebar es un cajón. */
-const KEY_COLAPSO = 'datitech:sidebar-colapsado';
+const KEY_COLAPSO = 'anahuac:sidebar-colapsado';
 
 export function DashboardLayout({ items, activo, titulo, onNavegar, buscador, acciones, subnav, pie, children }: Props) {
   const [abierto, setAbierto] = useState(false);
@@ -43,7 +43,7 @@ export function DashboardLayout({ items, activo, titulo, onNavegar, buscador, ac
         <div className="dash__brand">
           {/* El logo es JPEG con fondo blanco — contenedor blanco redondeado para que no se corte contra la sidebar oscura. */}
           <span style={{ background: '#FFFFFF', borderRadius: 10, padding: '6px 10px', display: 'inline-flex', overflow: 'hidden' }}>
-            <img src={logo} alt="Datitech" style={{ display: 'block' }} />
+            <img src={logo} alt="Empaques de Hule Anáhuac" style={{ display: 'block' }} />
           </span>
           <button className="dash__collapse" aria-label={colapsado ? 'Expandir menú' : 'Colapsar menú'} onClick={alternarColapso}>
             {colapsado ? <PanelLeftOpen size={20} /> : <PanelLeftClose size={20} />}

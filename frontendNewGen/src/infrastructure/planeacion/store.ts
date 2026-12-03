@@ -1,25 +1,24 @@
 // Capa de datos única del front: mock.json + los cambios del usuario, guardados
 // en localStorage. Ningún componente importa mock.json directo — todos pasan
 // por los selectores de aquí, para que "Restablecer datos" se vea consistente
-// en toda la plataforma. Listo para swap a ERP/CONTPAQ/Excel real sin tocar
-// domain/ ni features/.
+// en toda la plataforma. Listo para swap a Microsoft 365/facturación
+// electrónica/Excel real sin tocar domain/ ni features/.
 import { useSyncExternalStore } from 'react';
 import mockRaw from './mock.json';
-import type { MockData, Version, EstadoVersion, Rol, BitacoraEntry, EstadoCotizacion } from '../../domain/planeacion/types';
+import type { MockData, Version, EstadoVersion, Rol, BitacoraEntry, EstatusConsignacion } from '../../domain/planeacion/types';
 import { ACTOR_POR_ROL } from '../../domain/planeacion/types';
 
 const mock = mockRaw as unknown as MockData;
 export { mock };
 
-const STORAGE_KEY = 'datitech:overrides';
+const STORAGE_KEY = 'anahuac:overrides';
 
 export interface OverridesState {
   rol: Rol;
   bitacora: BitacoraEntry[];
   versionesExtra: Version[];
   versionEstados: Record<string, { estado: EstadoVersion; comentario?: string }>;
-  cotizacionEstadoOverrides: Record<string, EstadoCotizacion>;
-  cotizacionNotas: Record<string, string[]>;
+  consignacionEstadoOverrides: Record<string, EstatusConsignacion>;
 }
 
 const ESTADO_INICIAL: OverridesState = {
@@ -27,8 +26,7 @@ const ESTADO_INICIAL: OverridesState = {
   bitacora: [],
   versionesExtra: [],
   versionEstados: {},
-  cotizacionEstadoOverrides: {},
-  cotizacionNotas: {},
+  consignacionEstadoOverrides: {},
 };
 
 import { ROLES } from '../../domain/auth/types';
@@ -97,8 +95,8 @@ export function setRol(rol: Rol) {
   set({ rol });
 }
 
-// ── Borradores de cotización / revisión técnica (registro versionable genérico) ──
-// Regla de control: la IA no valida técnicamente ni compromete producción — toda
+// ── Documentos de calidad / revisiones técnicas (registro versionable genérico) ──
+// Regla de control: la IA no aprueba calidad ni formula por su cuenta — toda
 // versión requiere esta llamada explícita, hecha por una persona autorizada.
 
 export function listaVersiones(o: OverridesState): Version[] {
@@ -154,24 +152,13 @@ export function restaurarVersion(id: string): Version {
   return version;
 }
 
-// ── Cotizaciones: avance de etapa y seguimiento ──
+// ── Consignaciones: avance de estatus ──
 
-export function getCotizaciones(o: OverridesState) {
-  return mock.cotizaciones.map(c => ({ ...c, etapa: o.cotizacionEstadoOverrides[c.id] ?? c.etapa }));
+export function getConsignaciones(o: OverridesState) {
+  return mock.consignaciones.map(c => ({ ...c, estatus: o.consignacionEstadoOverrides[c.id] ?? c.estatus }));
 }
 
-export function avanzarEtapaCotizacion(cotizacionId: string, nuevaEtapa: EstadoCotizacion) {
-  const c = mock.cotizaciones.find(x => x.id === cotizacionId);
-  registrar(`${ACTOR_POR_ROL[estado.rol]} movió la cotización "${c?.productoServicio ?? cotizacionId}" a ${nuevaEtapa}, ${horaActual()}`);
-  set({ cotizacionEstadoOverrides: { ...estado.cotizacionEstadoOverrides, [cotizacionId]: nuevaEtapa } });
-}
-
-export function getNotasCotizacion(o: OverridesState, cotizacionId: string): string[] {
-  return o.cotizacionNotas[cotizacionId] ?? [];
-}
-
-export function agregarNotaCotizacion(cotizacionId: string, nota: string) {
-  const prev = estado.cotizacionNotas[cotizacionId] ?? [];
-  registrar(`${ACTOR_POR_ROL[estado.rol]} agregó un seguimiento a la cotización ${cotizacionId}, ${horaActual()}`);
-  set({ cotizacionNotas: { ...estado.cotizacionNotas, [cotizacionId]: [nota, ...prev] } });
+export function avanzarEstatusConsignacion(consignacionId: string, nuevoEstatus: EstatusConsignacion) {
+  registrar(`${ACTOR_POR_ROL[estado.rol]} movió la consignación ${consignacionId} a ${nuevoEstatus}, ${horaActual()}`);
+  set({ consignacionEstadoOverrides: { ...estado.consignacionEstadoOverrides, [consignacionId]: nuevoEstatus } });
 }

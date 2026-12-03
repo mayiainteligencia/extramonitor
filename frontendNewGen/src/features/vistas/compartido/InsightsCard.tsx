@@ -1,7 +1,7 @@
 import { Sparkles } from 'lucide-react';
 import type { Rol } from '../../../domain/auth/types';
-import { fmtMXN, fmtMXNCorto } from '../../../domain/comun/formato';
-import { cotizacionesConSemaforo, kpisComerciales, kpisFinancieros, pedidosConSemaforo } from '../../../application/planeacion/consultas';
+import { fmtMXNCorto } from '../../../domain/comun/formato';
+import { comprasConSemaforo, materialesCriticosEnRiesgo, noConformidadesConAntiguedad, rotacionInventario, valorInventarioResumen, ventasPorCliente } from '../../../application/planeacion/consultas';
 import { listaVersiones, useOverrides } from '../../../infrastructure/planeacion/store';
 import { Card } from '../../../ui/widgets';
 import { ConNegritas } from './util';
@@ -9,35 +9,35 @@ import { ConNegritas } from './util';
 /** "Lo que detectamos": frases por plantilla, cada una con la cifra que la respalda. */
 export function InsightsCard({ rol }: { rol: Rol }) {
   const o = useOverrides();
-  const com = kpisComerciales(o);
-  const fin = kpisFinancieros();
-  const riesgo = cotizacionesConSemaforo(o).filter(c => c.semaforo === 'rojo' && c.etapa !== 'Aceptada' && c.etapa !== 'Rechazada');
-  const pedidosRiesgo = pedidosConSemaforo().filter(p => p.semaforo !== 'verde');
+  const inv = valorInventarioResumen();
+  const { diasInventario } = rotacionInventario();
+  const criticos = materialesCriticosEnRiesgo();
+  const comprasRiesgo = comprasConSemaforo().filter(c => c.semaforo !== 'verde');
+  const noConformidades = noConformidadesConAntiguedad().filter(n => n.estatus !== 'Cerrada');
+  const ventasTop = [...ventasPorCliente()].sort((a, b) => b.importe - a.importe)[0];
   const ultima = [...listaVersiones(o)].sort((a, b) => (b.fecha + (b.hora ?? '')).localeCompare(a.fecha + (a.hora ?? '')))[0];
 
   const frases: Record<Rol, string[]> = {
     direccion: [
-      `Tasa de conversión: **${com.tasaConversion.toFixed(1)}%** (${com.cotizacionesAceptadas} de ${com.cotizacionesEmitidas} emitidas).`,
-      `Valor de ventas confirmadas: **${fmtMXNCorto(com.valorVentasConfirmadas)}** de ${fmtMXNCorto(com.valorCotizaciones)} cotizado.`,
-      pedidosRiesgo.length ? `**${pedidosRiesgo.length}** pedidos en riesgo de fecha.` : 'Ningún pedido está en riesgo de fecha.',
-      ultima ? `Último movimiento técnico: "${ultima.etiqueta}" (${ultima.estado}).` : 'Sin movimientos registrados todavía en esta sesión.',
+      `Inventario disponible: **${fmtMXNCorto(inv.disponible)}**, con **${fmtMXNCorto(inv.enConsignacion)}** en consignación con clientes.`,
+      criticos.length ? `**${criticos.length}** materiales críticos en riesgo de desabasto.` : 'Ningún material crítico está en riesgo.',
+      noConformidades.length ? `**${noConformidades.length}** no conformidades abiertas en calidad.` : 'Sin no conformidades abiertas.',
+      ultima ? `Último documento técnico: "${ultima.etiqueta}" (${ultima.estado}).` : 'Sin documentos técnicos registrados todavía en esta sesión.',
     ],
-    comercial: [
-      `**${com.oportunidadesActivas}** oportunidades activas en el pipeline.`,
-      riesgo.length ? `**${riesgo.length}** cotizaciones sin contacto hace más de 15 días.` : 'Todas las cotizaciones tienen contacto reciente.',
-      `Tiempo de respuesta promedio: **${com.tiempoRespuesta.toFixed(1)} días** entre solicitud y envío.`,
-      `Seguimientos efectuados: **${com.seguimientosEfectuados}**.`,
+    ventas: [
+      ventasTop ? `Cliente con mayor venta acumulada: **${ventasTop.cliente}** (${fmtMXNCorto(ventasTop.importe)}).` : 'Sin ventas registradas todavía.',
+      'Las solicitudes especiales y urgentes requieren validación de disponibilidad antes de cotizar.',
+      'Recuerda: el material en consignación no es venta definitiva hasta la conciliación y facturación.',
+    ],
+    operaciones: [
+      `Días de inventario estimados: **${diasInventario.toFixed(0)}**.`,
+      criticos.length ? `**${criticos.length}** materiales críticos por debajo o cerca del mínimo.` : 'Los materiales críticos están en nivel adecuado.',
+      comprasRiesgo.length ? `**${comprasRiesgo.length}** compras con fecha de entrega en riesgo.` : 'Ninguna compra está en riesgo de fecha.',
     ],
     administracion: [
-      `Por cobrar: **${fmtMXNCorto(fin.facturasPorCobrar)}**, de eso **${fmtMXN(fin.saldosVencidos)}** ya vencido.`,
-      `Cobros recibidos: **${fmtMXNCorto(fin.cobrosRecibidos)}**.`,
-      `Cuentas por pagar: **${fmtMXNCorto(fin.cuentasPorPagar)}**.`,
-      'Recuerda: una cotización aceptada no es efectivo disponible — solo el cobro de la factura lo es.',
-    ],
-    produccion: [
-      pedidosRiesgo.length ? `**${pedidosRiesgo.length}** pedidos con fecha comprometida en riesgo.` : 'Ningún pedido está en riesgo de fecha.',
-      'Producción confirma capacidad, materiales y fechas antes de comprometer un trabajo nuevo.',
-      ultima ? `Última revisión técnica: "${ultima.etiqueta}" (${ultima.estado}).` : 'Sin revisiones técnicas registradas todavía en esta sesión.',
+      `Valor de inventario disponible: **${fmtMXNCorto(inv.disponible)}**; en cuarentena: **${fmtMXNCorto(inv.enCuarentena)}**.`,
+      `Material en consignación con clientes: **${fmtMXNCorto(inv.enConsignacion)}** (titularidad jurídica propia, no es venta).`,
+      'El margen por proyecto queda "pend" hasta que exista costeo aprobado por Dirección.',
     ],
   };
 

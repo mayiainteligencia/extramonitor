@@ -84,7 +84,7 @@ export function DataTable<T>({ columnas, filas, keyOf, vacio = 'Sin datos.' }: {
 
 export const Select = (p: SelectHTMLAttributes<HTMLSelectElement>) => <select {...p} className={`sel ${p.className ?? ''}`} />;
 
-export const Etiqueta = ({ children, tono }: { children: ReactNode; tono?: 'real' | 'importado' | 'simulado' | 'ok' | 'alerta' | 'pend' }) => (
+export const Etiqueta = ({ children, tono }: { children: ReactNode; tono?: 'real' | 'importado' | 'simulado' | 'declarado' | 'ok' | 'alerta' | 'pend' }) => (
   <span className={`tag tag--${tono ?? 'simulado'}`}>{children}</span>
 );
 

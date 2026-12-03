@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Boton, Modal, useToast } from '../../../ui/widgets';
 
-/** Modal genérico para registrar un borrador de cotización/revisión técnica — lo usan Ejecutiva y Cotizador industrial.
+/** Modal genérico para registrar un borrador de documento de calidad/revisión técnica — lo usan Ejecutiva y Calidad.
  * La IA no inventa cantidades, tolerancias ni costos: todo borrador requiere validación técnica humana. */
 export function GuardarVersionModal({ onCerrar, onGuardar }: { onCerrar: () => void; onGuardar: (etiqueta: string, motivo: string) => void }) {
   const [etiqueta, setEtiqueta] = useState('');
@@ -16,7 +16,7 @@ export function GuardarVersionModal({ onCerrar, onGuardar }: { onCerrar: () => v
   };
   return (
     <Modal titulo="Nueva versión" onCerrar={onCerrar}>
-      <label className="fld">Etiqueta<input value={etiqueta} onChange={e => setEtiqueta(e.target.value)} placeholder="Borrador técnico — Tolvas de acero inoxidable" autoFocus /></label>
+      <label className="fld">Etiqueta<input value={etiqueta} onChange={e => setEtiqueta(e.target.value)} placeholder="Ficha técnica — Manguera industrial reforzada v3" autoFocus /></label>
       <label className="fld">Motivo<textarea value={motivo} onChange={e => setMotivo(e.target.value)} placeholder="¿Por qué se hace esta versión?" /></label>
       <Boton onClick={guardar} disabled={!valido}>Guardar versión pendiente</Boton>
     </Modal>
