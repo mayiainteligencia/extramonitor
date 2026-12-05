@@ -1,8 +1,6 @@
-// Reglas de semáforo — funciones puras, sin estado, para que Ejecutivo, Inventarios y Devoluciones
-// usen siempre el mismo criterio.
-// Regla de control: las alertas de la primera fase son por reglas y reportes de excepciones — la
-// IA detecta inconsistencias y emite alertas, pero no cierra automáticamente diferencias físicas
-// sin autorización.
+// Reglas de semáforo — funciones puras, sin estado, para que Ejecutivo, CRM y Proyectos usen
+// siempre el mismo criterio. El naranja de marca se parece al ámbar de alerta: el semáforo y las
+// alertas siempre llevan etiqueta de texto además del color.
 
 export type NivelSemaforo = 'verde' | 'amarillo' | 'rojo';
 
@@ -14,44 +12,44 @@ export function diasEntre(desdeISO: string, hastaISO: string = new Date().toISOS
   return Math.round((b - a) / 86_400_000);
 }
 
-/** Devolución esperada y no recibida: verde si no hay días vencidos, amarillo 1–3, rojo > 3 (el
- * equipo debe reintegrarse rápido para el siguiente evento). */
-export function semaforoDevolucion(diasVencido: number): NivelSemaforo {
-  if (diasVencido <= 0) return 'verde';
-  if (diasVencido <= 3) return 'amarillo';
+/** Oportunidad sin actividad reciente: verde ≤7 días, amarillo 8–15, rojo >15. */
+export function semaforoSeguimiento(diasSinActividad: number): NivelSemaforo {
+  if (diasSinActividad <= 7) return 'verde';
+  if (diasSinActividad <= 15) return 'amarillo';
   return 'rojo';
 }
 
-/** Mantenimiento o incidencia sin resolver: verde ≤7 días, amarillo 8–15, rojo >15. */
-export function semaforoAntiguedad(diasAbierta: number): NivelSemaforo {
-  if (diasAbierta <= 7) return 'verde';
-  if (diasAbierta <= 15) return 'amarillo';
-  return 'rojo';
-}
-
-/** Cumplimiento de fecha programada de un evento o mantenimiento: verde con holgura, amarillo cerca, rojo retrasado. */
-export function semaforoFechaProgramada(diasParaVencer: number): NivelSemaforo {
-  if (diasParaVencer > 2) return 'verde';
+/** Cumplimiento de fecha comprometida de un proyecto: verde con holgura, amarillo cerca, rojo retrasado. */
+export function semaforoFechaComprometida(diasParaVencer: number): NivelSemaforo {
+  if (diasParaVencer > 5) return 'verde';
   if (diasParaVencer >= 0) return 'amarillo';
   return 'rojo';
 }
 
+/** Desviación de costo real frente a lo presupuestado: verde ≤5%, amarillo 5–15%, rojo >15%. */
+export function semaforoDesviacion(desviacionPct: number): NivelSemaforo {
+  const abs = Math.abs(desviacionPct);
+  if (abs <= 5) return 'verde';
+  if (abs <= 15) return 'amarillo';
+  return 'rojo';
+}
+
 // ── Controles de IA: qué nivel de autorización requiere cada tipo de acción (semáforo MAYIA) ──
-// Catálogo fijo, no calculado. El personal valida y autoriza los movimientos de equipo; la IA no
-// confirma disponibilidad ni precios no verificados y trabaja con tarifas y condiciones
-// autorizadas. La IA no accede a información que exceda los permisos del usuario.
+// Catálogo fijo, no calculado. La IA prepara borradores y no envía cotizaciones ni respuestas a
+// clientes sin aprobación; no inventa precios, disponibilidad ni especificaciones — trabaja con
+// catálogos y condiciones autorizados.
 
 export type AccionIA =
-  | 'consulta' | 'reporte' | 'alerta_regla'
-  | 'recomendacion_asignacion' | 'recomendacion_mantenimiento' | 'recomendacion_reposicion'
-  | 'baja_activo' | 'ajuste_inventario' | 'compromiso_comercial' | 'inversion';
+  | 'consulta' | 'reporte' | 'alerta_regla' | 'clasificacion_documental'
+  | 'borrador_cotizacion' | 'borrador_respuesta' | 'segmentacion_priorizacion'
+  | 'calculo_estructural' | 'capacidad_carga' | 'especificacion_seguridad' | 'precios_condiciones' | 'compromiso_comercial' | 'asunto_legal_fiscal';
 
 export const NIVEL_AUTORIZACION: Record<AccionIA, NivelSemaforo> = {
-  consulta: 'verde', reporte: 'verde', alerta_regla: 'verde',
-  recomendacion_asignacion: 'amarillo', recomendacion_mantenimiento: 'amarillo', recomendacion_reposicion: 'amarillo',
-  baja_activo: 'rojo', ajuste_inventario: 'rojo', compromiso_comercial: 'rojo', inversion: 'rojo',
+  consulta: 'verde', reporte: 'verde', alerta_regla: 'verde', clasificacion_documental: 'verde',
+  borrador_cotizacion: 'amarillo', borrador_respuesta: 'amarillo', segmentacion_priorizacion: 'amarillo',
+  calculo_estructural: 'rojo', capacidad_carga: 'rojo', especificacion_seguridad: 'rojo', precios_condiciones: 'rojo', compromiso_comercial: 'rojo', asunto_legal_fiscal: 'rojo',
 };
 
 export const LABEL_AUTORIZACION: Record<NivelSemaforo, string> = {
-  verde: 'Automático (consulta, reporte o alerta por reglas)', amarillo: 'Recomendación, requiere supervisión', rojo: 'Requiere autorización humana',
+  verde: 'Automático (consulta, reporte o alerta por reglas)', amarillo: 'Borrador, requiere supervisión de personal autorizado', rojo: 'Requiere validación humana especializada',
 };

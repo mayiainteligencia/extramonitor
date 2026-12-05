@@ -1,97 +1,108 @@
-import { BadgeDollarSign, TrendingDown, Wallet } from 'lucide-react';
-import { costosPorEventoConDetalle, ingresosPorTipo, margenPorEvento, utilizacionDeActivos } from '../../application/planeacion/consultas';
+import { AlertTriangle, BadgeDollarSign, TrendingUp } from 'lucide-react';
+import { alertasDeVariaciones, costosPorProyectoConDetalle, desviacionesConSemaforo, margenPorLineaNegocio, presupuestoVsReal } from '../../application/planeacion/consultas';
 import { fmt, fmtMXNCorto } from '../../domain/comun/formato';
 import { BentoItem } from '../../ui/layouts/BentoGrid';
 import { BarChart } from '../../ui/charts/charts';
-import { Aviso, Card, DataTable } from '../../ui/widgets';
+import { Card, DataTable, Etiqueta } from '../../ui/widgets';
 import { Kpis, type VistaProps } from './compartido/util';
 
+const tonoNivel = (n: 'verde' | 'amarillo' | 'rojo') => (n === 'verde' ? 'ok' : n === 'amarillo' ? 'pend' : 'alerta');
+
 export function FinanzasVista({ subId }: VistaProps) {
-  const margenes = margenPorEvento();
+  const margenes = margenPorLineaNegocio();
+  const variaciones = alertasDeVariaciones();
 
   const cabecera = (
     <Kpis items={[
-      { etiqueta: 'Ingresos registrados', valor: fmtMXNCorto(ingresosPorTipo().reduce((s, i) => s + i.monto, 0)), icono: <Wallet size={20} /> },
-      { etiqueta: 'Costos por evento', valor: fmtMXNCorto(costosPorEventoConDetalle().reduce((s, c) => s + c.costos, 0)), icono: <BadgeDollarSign size={20} /> },
-      { etiqueta: 'Margen total', valor: fmtMXNCorto(margenes.reduce((s, m) => s + m.margen, 0)) },
-      { etiqueta: 'Capital comprometido', valor: 'pend', icono: <TrendingDown size={20} /> },
+      { etiqueta: 'Margen promedio', valor: `${(margenes.reduce((s, m) => s + m.margenPct, 0) / Math.max(margenes.length, 1)).toFixed(1)}%`, icono: <TrendingUp size={20} /> },
+      { etiqueta: 'Líneas de negocio', valor: fmt(margenes.length) },
+      { etiqueta: 'Variaciones relevantes', valor: fmt(variaciones.length), icono: <AlertTriangle size={20} /> },
+      { etiqueta: 'Costos registrados', valor: fmt(costosPorProyectoConDetalle().length), icono: <BadgeDollarSign size={20} /> },
     ]} />
   );
 
-  if (subId === 'costos-evento') return (
+  if (subId === 'presupuesto-real') {
+    const comparativo = presupuestoVsReal();
+    return (
+      <>
+        {cabecera}
+        <BentoItem size="full"><Card titulo="Presupuesto vs real"><BarChart data={comparativo.map(c => ({ label: c.proyectoId, valores: [c.presupuestado, c.real] }))} series={['Presupuestado', 'Real']} formato={fmtMXNCorto} /></Card></BentoItem>
+        <BentoItem size="full">
+          <Card titulo="Detalle por proyecto" flush>
+            <DataTable keyOf={c => c.proyectoId} filas={comparativo} columnas={[
+              { titulo: 'Cliente', render: c => <b>{c.cliente}</b> },
+              { titulo: 'Presupuestado', derecha: true, render: c => fmtMXNCorto(c.presupuestado) },
+              { titulo: 'Real', derecha: true, render: c => fmtMXNCorto(c.real) },
+            ]} />
+          </Card>
+        </BentoItem>
+      </>
+    );
+  }
+
+  if (subId === 'desviaciones') return (
     <>
       {cabecera}
       <BentoItem size="full">
-        <Card titulo="Costos por evento" flush>
-          <DataTable keyOf={c => c.eventoId} filas={costosPorEventoConDetalle()} columnas={[
+        <Card titulo="Desviaciones" flush>
+          <DataTable keyOf={c => c.id} filas={desviacionesConSemaforo()} columnas={[
             { titulo: 'Cliente', render: c => <b>{c.cliente}</b> },
-            { titulo: 'Costos', derecha: true, render: c => fmtMXNCorto(c.costos) },
+            { titulo: 'Tipo', render: c => c.tipo },
+            { titulo: 'Presupuestado', derecha: true, render: c => fmtMXNCorto(c.presupuestado) },
+            { titulo: 'Real', derecha: true, render: c => fmtMXNCorto(c.real) },
+            { titulo: 'Semáforo', render: c => <Etiqueta tono={tonoNivel(c.semaforo)}>{c.semaforo}</Etiqueta> },
           ]} />
         </Card>
       </BentoItem>
     </>
   );
 
-  if (subId === 'margen-evento') return (
+  if (subId === 'margen-linea-negocio') return (
+    <>
+      {cabecera}
+      <BentoItem size="full"><Card titulo="Margen por línea de negocio"><BarChart data={margenes.map(m => ({ label: m.lineaNegocio, valores: [m.margen] }))} formato={fmtMXNCorto} /></Card></BentoItem>
+      <BentoItem size="full">
+        <Card titulo="Detalle" flush>
+          <DataTable keyOf={m => m.lineaNegocio} filas={margenes} columnas={[
+            { titulo: 'Línea de negocio', render: m => <b>{m.lineaNegocio}</b> },
+            { titulo: 'Margen', derecha: true, render: m => fmtMXNCorto(m.margen) },
+            { titulo: 'Margen %', derecha: true, render: m => `${m.margenPct.toFixed(1)}%` },
+          ]} />
+        </Card>
+      </BentoItem>
+    </>
+  );
+
+  if (subId === 'alertas-variaciones') return (
     <>
       {cabecera}
       <BentoItem size="full">
-        <Card titulo="Margen de contribución por evento" flush>
-          <DataTable keyOf={m => m.eventoId} filas={margenes} columnas={[
-            { titulo: 'Cliente', render: m => <b>{m.cliente}</b> },
-            { titulo: 'Ingreso', derecha: true, render: m => fmtMXNCorto(m.ingreso) },
-            { titulo: 'Costos', derecha: true, render: m => fmtMXNCorto(m.costos) },
-            { titulo: 'Margen', derecha: true, render: m => fmtMXNCorto(m.margen) },
+        <Card titulo="Alertas de variaciones relevantes" flush>
+          <DataTable keyOf={c => c.id} vacio="Sin variaciones relevantes." filas={variaciones} columnas={[
+            { titulo: 'Cliente', render: c => <b>{c.cliente}</b> },
+            { titulo: 'Tipo', render: c => c.tipo },
+            { titulo: 'Desviación', derecha: true, render: c => `${c.desviacionPct.toFixed(1)}%` },
+            { titulo: 'Semáforo', render: c => <Etiqueta tono={tonoNivel(c.semaforo)}>{c.semaforo}</Etiqueta> },
           ]} />
         </Card>
       </BentoItem>
-      <BentoItem size="strip"><Aviso tipo="info">Margen de contribución (ingresos netos del evento − costos variables atribuibles) — no debe confundirse con la utilidad contable final.</Aviso></BentoItem>
     </>
   );
 
-  if (subId === 'rentabilidad-activo') return (
-    <>
-      <Kpis items={[{ etiqueta: 'Rentabilidad por activo y categoría', valor: 'pend', icono: <TrendingDown size={20} /> }]} />
-      <BentoItem size="strip"><Aviso tipo="info">Etapa posterior: sin línea base de capacidad instalada ni valor de inventario verificado todavía.</Aviso></BentoItem>
-    </>
-  );
-
-  if (subId === 'utilizacion-activos') return (
-    <>
-      {cabecera}
-      <BentoItem size="full"><Card titulo="Utilización de activos"><BarChart data={utilizacionDeActivos().map(u => ({ label: u.activo, valores: [u.movimientos] }))} formato={v => `${v}`} /></Card></BentoItem>
-    </>
-  );
-
-  if (subId === 'inversion-capital') return (
-    <>
-      <Kpis items={[{ etiqueta: 'Inversión en equipos y capital comprometido', valor: 'pend', icono: <Wallet size={20} /> }]} />
-      <BentoItem size="strip"><Aviso tipo="info">El diagnóstico no tiene valor de inventario ni capacidad instalada — sin base para calcular capital comprometido.</Aviso></BentoItem>
-    </>
-  );
-
-  if (subId === 'alternativas-inversion') return (
-    <>
-      <Kpis items={[{ etiqueta: 'Alternativas de inversión', valor: 'pend', icono: <TrendingDown size={20} /> }]} />
-      <BentoItem size="strip"><Aviso tipo="alerta">Comprar equipo nuevo, reparar, rentar temporalmente a un tercero o mantener la capacidad son escenarios de apoyo — la decisión permanece bajo autorización de Dirección.</Aviso></BentoItem>
-    </>
-  );
-
-  // ingresos por renta y por venta (por defecto)
-  const porTipo = ingresosPorTipo();
+  // costos por proyecto (por defecto)
   return (
     <>
       {cabecera}
-      <BentoItem size="full"><Card titulo="Ingresos por renta y por venta"><BarChart data={porTipo.map(t => ({ label: t.tipo, valores: [t.monto] }))} formato={fmtMXNCorto} /></Card></BentoItem>
       <BentoItem size="full">
-        <Card titulo="Detalle" flush>
-          <DataTable keyOf={t => t.tipo} filas={porTipo} columnas={[
-            { titulo: 'Tipo', render: t => <b>{t.tipo}</b> },
-            { titulo: 'Monto', derecha: true, render: t => fmtMXNCorto(t.monto) },
+        <Card titulo="Costos por proyecto" flush>
+          <DataTable keyOf={c => c.id} filas={costosPorProyectoConDetalle()} columnas={[
+            { titulo: 'Cliente', render: c => <b>{c.cliente}</b> },
+            { titulo: 'Tipo', render: c => c.tipo },
+            { titulo: 'Presupuestado', derecha: true, render: c => fmtMXNCorto(c.presupuestado) },
+            { titulo: 'Real', derecha: true, render: c => fmtMXNCorto(c.real) },
           ]} />
         </Card>
       </BentoItem>
-      <BentoItem size="strip"><Aviso tipo="info">Renta (el equipo regresa, utilización temporal) y venta (transferencia comercial, existencias y garantía) se administran de forma distinta — {fmt(porTipo.length)} tipos de ingreso registrados.</Aviso></BentoItem>
     </>
   );
 }

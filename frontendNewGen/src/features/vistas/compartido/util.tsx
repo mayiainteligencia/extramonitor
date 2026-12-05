@@ -1,12 +1,9 @@
 import { Fragment, type ReactNode } from 'react';
-import type { Origen } from '../../../domain/planeacion/types';
-import { Etiqueta, KpiCard } from '../../../ui/widgets';
+import { KpiCard } from '../../../ui/widgets';
 import { BentoItem } from '../../../ui/layouts/BentoGrid';
 import type { Rol } from '../../../domain/auth/types';
 
 export interface VistaProps { subId: string; rol: Rol; onNavegar: (destino: string) => void }
-
-export const OrigenTag = ({ origen }: { origen: Origen }) => <Etiqueta tono={origen}>{origen}</Etiqueta>;
 
 /** Texto con **negritas** sin usar HTML crudo. */
 export const ConNegritas = ({ texto }: { texto: string }): ReactNode =>

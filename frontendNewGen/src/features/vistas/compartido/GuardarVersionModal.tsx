@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { Boton, Modal, useToast } from '../../../ui/widgets';
 
-/** Modal genérico para registrar un borrador de autorización/decisión — lo usan Gestión de
- * eventos (cierre operativo) y Control de devoluciones (aprobaciones). La IA no cierra
- * diferencias físicas ni da de baja activos por su cuenta: toda autorización la conserva una
- * persona bajo supervisión humana. */
+/** Modal genérico para registrar un borrador de autorización/decisión — lo usan Cotizador
+ * técnico-comercial (revisiones y autorizaciones) y Proyectos e instalación (seguimiento por
+ * etapa). La IA no inventa precios ni condiciones contractuales: toda autorización la conserva
+ * una persona bajo validación humana especializada. */
 export function GuardarVersionModal({ onCerrar, onGuardar }: { onCerrar: () => void; onGuardar: (etiqueta: string, motivo: string) => void }) {
   const [etiqueta, setEtiqueta] = useState('');
   const [motivo, setMotivo] = useState('');
@@ -18,7 +18,7 @@ export function GuardarVersionModal({ onCerrar, onGuardar }: { onCerrar: () => v
   };
   return (
     <Modal titulo="Nueva versión" onCerrar={onCerrar}>
-      <label className="fld">Etiqueta<input value={etiqueta} onChange={e => setEtiqueta(e.target.value)} placeholder="Aprobación de ajuste por diferencia en devolución — DV1" autoFocus /></label>
+      <label className="fld">Etiqueta<input value={etiqueta} onChange={e => setEtiqueta(e.target.value)} placeholder="Autorización de cotización — COT3" autoFocus /></label>
       <label className="fld">Motivo<textarea value={motivo} onChange={e => setMotivo(e.target.value)} placeholder="¿Por qué se hace esta versión?" /></label>
       <Boton onClick={guardar} disabled={!valido}>Guardar versión pendiente</Boton>
     </Modal>

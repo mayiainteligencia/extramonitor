@@ -1,23 +1,19 @@
-import { AlertTriangle, ClipboardList, Wrench } from 'lucide-react';
-import { costosDeMantenimiento, historialTecnicoPorActivo, inspeccionesConDetalle, mantenimientoPreventivoProgramado, periodosFueraDeServicio, reparacionesEnProceso, reporteDeFallas } from '../../application/planeacion/consultas';
-import { fmt, fmtMXNCorto } from '../../domain/comun/formato';
-import { useOverrides } from '../../infrastructure/planeacion/store';
+import { Repeat, ShieldCheck, Wrench } from 'lucide-react';
+import { antecedentesDeServicio, instalacionesRegistradas, oportunidadesDeRecurrencia, serviciosPosterioresConDetalle } from '../../application/planeacion/consultas';
+import { fmt } from '../../domain/comun/formato';
 import { BentoItem } from '../../ui/layouts/BentoGrid';
 import { Card, DataTable, Etiqueta } from '../../ui/widgets';
 import { Kpis, type VistaProps } from './compartido/util';
 
-const tonoNivel = (n: 'verde' | 'amarillo' | 'rojo') => (n === 'verde' ? 'ok' : n === 'amarillo' ? 'pend' : 'alerta');
-
 export function MantenimientoVista({ subId }: VistaProps) {
-  const o = useOverrides();
-  const fallas = reporteDeFallas();
+  const servicios = serviciosPosterioresConDetalle();
 
   const cabecera = (
     <Kpis items={[
-      { etiqueta: 'Mantenimientos activos', valor: fmt(mantenimientoPreventivoProgramado().length + reparacionesEnProceso().length), icono: <Wrench size={20} /> },
-      { etiqueta: 'Fallas reportadas', valor: fmt(fallas.length), icono: <AlertTriangle size={20} /> },
-      { etiqueta: 'Fuera de servicio / mantenimiento', valor: fmt(periodosFueraDeServicio(o).length) },
-      { etiqueta: 'Costos registrados', valor: fmt(costosDeMantenimiento().length), icono: <ClipboardList size={20} /> },
+      { etiqueta: 'Instalaciones registradas', valor: fmt(instalacionesRegistradas().length), icono: <Wrench size={20} /> },
+      { etiqueta: 'Servicios programados', valor: fmt(servicios.filter(s => s.estatus === 'Programado').length) },
+      { etiqueta: 'Servicios realizados', valor: fmt(servicios.filter(s => s.estatus === 'Realizado').length), icono: <ShieldCheck size={20} /> },
+      { etiqueta: 'Clientes con recurrencia', valor: fmt(oportunidadesDeRecurrencia().length), icono: <Repeat size={20} /> },
     ]} />
   );
 
@@ -26,43 +22,10 @@ export function MantenimientoVista({ subId }: VistaProps) {
       {cabecera}
       <BentoItem size="full">
         <Card titulo="Inspecciones" flush>
-          <DataTable keyOf={i => i.id} filas={inspeccionesConDetalle()} columnas={[
-            { titulo: 'Activo', render: i => <b>{i.activo}</b> },
-            { titulo: 'Fecha', render: i => i.fecha },
-            { titulo: 'Resultado', render: i => <Etiqueta tono={i.resultado === 'Conforme' ? 'ok' : i.resultado === 'Con daño' ? 'alerta' : 'pend'}>{i.resultado}</Etiqueta> },
-          ]} />
-        </Card>
-      </BentoItem>
-    </>
-  );
-
-  if (subId === 'mantenimiento-preventivo') {
-    const preventivo = mantenimientoPreventivoProgramado();
-    return (
-      <>
-        {cabecera}
-        <BentoItem size="full">
-          <Card titulo="Mantenimiento preventivo" flush>
-            <DataTable keyOf={m => m.id} vacio="Sin mantenimiento preventivo programado." filas={preventivo} columnas={[
-              { titulo: 'Activo', render: m => <b>{m.activo}</b> },
-              { titulo: 'Fecha programada', render: m => m.fechaProgramada },
-              { titulo: 'Semáforo', render: m => <Etiqueta tono={tonoNivel(m.semaforo)}>{m.semaforo}</Etiqueta> },
-            ]} />
-          </Card>
-        </BentoItem>
-      </>
-    );
-  }
-
-  if (subId === 'reporte-fallas') return (
-    <>
-      {cabecera}
-      <BentoItem size="full">
-        <Card titulo="Reporte de fallas" flush>
-          <DataTable keyOf={f => f.id} vacio="Sin fallas reportadas." filas={fallas} columnas={[
-            { titulo: 'Activo', render: f => <b>{f.activo}</b> },
-            { titulo: 'Descripción', render: f => f.descripcion },
-            { titulo: 'Días abierta', derecha: true, render: f => fmt(f.diasAbierta) },
+          <DataTable keyOf={s => s.id} filas={servicios.filter(s => s.tipo === 'Inspección')} columnas={[
+            { titulo: 'Cliente', render: s => <b>{s.cliente}</b> },
+            { titulo: 'Fecha', render: s => s.fecha },
+            { titulo: 'Estatus', render: s => <Etiqueta tono={s.estatus === 'Realizado' ? 'ok' : 'pend'}>{s.estatus}</Etiqueta> },
           ]} />
         </Card>
       </BentoItem>
@@ -74,56 +37,70 @@ export function MantenimientoVista({ subId }: VistaProps) {
       {cabecera}
       <BentoItem size="full">
         <Card titulo="Reparaciones" flush>
-          <DataTable keyOf={m => m.id} vacio="Sin reparaciones en proceso." filas={reparacionesEnProceso()} columnas={[
-            { titulo: 'Activo', render: m => <b>{m.activo}</b> },
-            { titulo: 'Fecha programada', render: m => m.fechaProgramada },
-            { titulo: 'Estatus', render: m => <Etiqueta tono={m.estatus === 'Realizado' ? 'ok' : 'pend'}>{m.estatus}</Etiqueta> },
+          <DataTable keyOf={s => s.id} filas={servicios.filter(s => s.tipo === 'Reparación')} columnas={[
+            { titulo: 'Cliente', render: s => <b>{s.cliente}</b> },
+            { titulo: 'Fecha', render: s => s.fecha },
+            { titulo: 'Estatus', render: s => <Etiqueta tono={s.estatus === 'Realizado' ? 'ok' : 'pend'}>{s.estatus}</Etiqueta> },
           ]} />
         </Card>
       </BentoItem>
     </>
   );
 
-  if (subId === 'periodos-fuera-servicio') return (
+  if (subId === 'reconfiguraciones') return (
     <>
       {cabecera}
       <BentoItem size="full">
-        <Card titulo="Periodos fuera de servicio" flush>
-          <DataTable keyOf={a => a.id} vacio="Sin activos fuera de servicio." filas={periodosFueraDeServicio(o)} columnas={[
-            { titulo: 'Activo', render: a => <b>{a.nombre}</b> },
-            { titulo: 'Categoría', render: a => a.categoria },
-            { titulo: 'Estado', render: a => <Etiqueta tono="alerta">{a.estado}</Etiqueta> },
+        <Card titulo="Reconfiguraciones" flush>
+          <DataTable keyOf={s => s.id} filas={servicios.filter(s => s.tipo === 'Reconfiguración')} columnas={[
+            { titulo: 'Cliente', render: s => <b>{s.cliente}</b> },
+            { titulo: 'Fecha', render: s => s.fecha },
+            { titulo: 'Estatus', render: s => <Etiqueta tono={s.estatus === 'Realizado' ? 'ok' : 'pend'}>{s.estatus}</Etiqueta> },
           ]} />
         </Card>
       </BentoItem>
     </>
   );
 
-  if (subId === 'costos-mantenimiento') return (
+  if (subId === 'antecedentes-servicio') return (
     <>
       {cabecera}
       <BentoItem size="full">
-        <Card titulo="Costos de mantenimiento" flush>
-          <DataTable keyOf={m => m.id} filas={costosDeMantenimiento()} columnas={[
-            { titulo: 'Activo', render: m => <b>{m.activo}</b> },
-            { titulo: 'Tipo', render: m => m.tipo },
-            { titulo: 'Costo', derecha: true, render: m => fmtMXNCorto(m.costo ?? 0) },
+        <Card titulo="Antecedentes de servicio" flush>
+          <DataTable keyOf={a => a.cliente} filas={antecedentesDeServicio()} columnas={[
+            { titulo: 'Cliente', render: a => <b>{a.cliente}</b> },
+            { titulo: 'Servicios registrados', derecha: true, render: a => fmt(a.cantidad) },
           ]} />
         </Card>
       </BentoItem>
     </>
   );
 
-  // historial técnico (por defecto)
+  if (subId === 'oportunidades-recurrencia') return (
+    <>
+      {cabecera}
+      <BentoItem size="full">
+        <Card titulo="Oportunidades de recurrencia" flush>
+          <DataTable keyOf={c => c.cliente} filas={oportunidadesDeRecurrencia()} columnas={[
+            { titulo: 'Cliente', render: c => <b>{c.cliente}</b> },
+            { titulo: 'Proyectos y servicios', derecha: true, render: c => fmt(c.cantidad) },
+          ]} />
+        </Card>
+      </BentoItem>
+    </>
+  );
+
+  // instalaciones registradas (por defecto)
   return (
     <>
       {cabecera}
       <BentoItem size="full">
-        <Card titulo="Historial técnico" flush>
-          <DataTable keyOf={h => h.activo} filas={historialTecnicoPorActivo()} columnas={[
-            { titulo: 'Activo', render: h => <b>{h.activo}</b> },
-            { titulo: 'Mantenimientos', derecha: true, render: h => fmt(h.mantenimientos) },
-            { titulo: 'Inspecciones', derecha: true, render: h => fmt(h.inspecciones) },
+        <Card titulo="Instalaciones registradas" flush>
+          <DataTable keyOf={i => i.id} filas={instalacionesRegistradas()} columnas={[
+            { titulo: 'Cliente', render: i => <b>{i.cliente}</b> },
+            { titulo: 'Fecha', render: i => i.fecha },
+            { titulo: 'Dirección', render: i => i.direccion },
+            { titulo: 'Estatus', render: i => <Etiqueta tono={i.estatus === 'Concluida' ? 'ok' : 'pend'}>{i.estatus}</Etiqueta> },
           ]} />
         </Card>
       </BentoItem>

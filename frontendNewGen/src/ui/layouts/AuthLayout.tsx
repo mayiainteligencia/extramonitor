@@ -1,17 +1,17 @@
 import type { ReactNode } from 'react';
 import fondo from '../../../assets/fondoLogin.jpeg';
-import logo from '../../../assets/proaviGuanajuatoLogo.png';
 import './AuthLayout.css';
 
-/** Fondo a pantalla completa; el contenido va a la izquierda con el logo centrado arriba. */
+/** Fondo a pantalla completa; el contenido va a la izquierda con la marca arriba.
+ * RACKINSA no tiene logo: el nombre se renderiza como texto, más grande que en el sidebar, con el subtítulo debajo. */
 export function AuthLayout({ children }: { children: ReactNode }) {
   return (
     <main className="auth" data-theme="oscuro" style={{ backgroundImage: `url(${fondo})` }}>
       <section className="auth__panel">
-        {/* El logo está diseñado para fondo negro — contenedor negro redondeado, sin recolorear ni deformar. */}
-        <span style={{ background: '#000000', borderRadius: 16, padding: '10px 16px', display: 'inline-flex' }}>
-          <img className="auth__logo" src={logo} alt="PROAVI" style={{ margin: 0, objectFit: 'contain' }} />
-        </span>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+          <span style={{ fontFamily: 'var(--font-title)', fontSize: 30, fontWeight: 800, letterSpacing: '0.08em', color: '#FFFFFF' }}>RACKINSA</span>
+          <span style={{ fontFamily: 'var(--font-body)', fontSize: 13, color: 'var(--text-muted)' }}>Soluciones de almacenamiento industrial</span>
+        </div>
         {children}
       </section>
     </main>
