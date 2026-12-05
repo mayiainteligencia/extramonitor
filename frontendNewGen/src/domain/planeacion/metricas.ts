@@ -1,8 +1,7 @@
-// Reglas de semáforo — funciones puras, sin estado, para que Ejecutivo, Cartera y Siniestros
-// usen siempre el mismo criterio.
-// Regla de control: la alerta de renovación se resuelve con reglas (60 y 30 días antes), nunca
-// con una predicción — no hay retención histórica validada, comparación de tarifas de mercado ni
-// ROI con base disponible ("pend").
+// Reglas de semáforo — funciones puras, sin estado, para que Ejecutivo, Gestión comercial y
+// Proyectos y entregables usen siempre el mismo criterio.
+// Regla de control: las alertas de seguimiento por vencimiento son por reglas, nunca por
+// predicción — no hay línea base para horas ahorradas, ROI ni % de ahorro ("pend").
 
 export type NivelSemaforo = 'verde' | 'amarillo' | 'rojo';
 
@@ -14,21 +13,21 @@ export function diasEntre(desdeISO: string, hastaISO: string = new Date().toISOS
   return Math.round((b - a) / 86_400_000);
 }
 
-/** Alertas de renovación a 60 y 30 días antes del vencimiento de la póliza. */
-export function semaforoRenovacion(diasParaVencer: number): NivelSemaforo {
-  if (diasParaVencer <= 30) return 'rojo';
-  if (diasParaVencer <= 60) return 'amarillo';
-  return 'verde';
-}
-
-/** Expediente de siniestro o requisito sin resolver: verde ≤7 días, amarillo 8–15, rojo >15. */
-export function semaforoAntiguedad(diasAbierta: number): NivelSemaforo {
-  if (diasAbierta <= 7) return 'verde';
-  if (diasAbierta <= 15) return 'amarillo';
+/** Seguimiento comercial vencido: verde si no hay días vencidos, amarillo 1–15, rojo > 15. */
+export function semaforoSeguimiento(diasVencido: number): NivelSemaforo {
+  if (diasVencido <= 0) return 'verde';
+  if (diasVencido <= 15) return 'amarillo';
   return 'rojo';
 }
 
-/** Cobranza de comisión vencida: verde si no hay días vencidos, amarillo 1–15, rojo > 15. */
+/** Cumplimiento de fecha comprometida de un entregable: verde con holgura, amarillo cerca, rojo retrasado. */
+export function semaforoEntregable(diasParaVencer: number): NivelSemaforo {
+  if (diasParaVencer > 5) return 'verde';
+  if (diasParaVencer >= 0) return 'amarillo';
+  return 'rojo';
+}
+
+/** Cobranza de honorarios vencida: verde si no hay días vencidos, amarillo 1–15, rojo > 15. */
 export function semaforoVencimiento(diasVencido: number): NivelSemaforo {
   if (diasVencido <= 0) return 'verde';
   if (diasVencido <= 15) return 'amarillo';
@@ -36,22 +35,21 @@ export function semaforoVencimiento(diasVencido: number): NivelSemaforo {
 }
 
 // ── Controles de IA: qué nivel de autorización requiere cada tipo de acción (semáforo de decisiones MAYIA) ──
-// Catálogo fijo, no calculado. La IA no inventa coberturas ni omite exclusiones, no garantiza la
-// procedencia ni el pago de un siniestro, no presenta reclamaciones de forma autónoma y no emite
-// asesoría regulada ni decisiones contractuales — solo prepara borradores sujetos a autorización
-// humana. La conveniencia patrimonial final la determina la persona profesional autorizada.
+// Catálogo fijo, no calculado. La IA prepara borradores, resúmenes, recordatorios, evidencias e
+// indicadores; no envía propuestas ni mensajes por sí sola. Principio: automatizar solo procesos
+// con reglas claras — primero organizar el proceso y después automatizarlo.
 
 export type AccionIA =
-  | 'contenido_educativo' | 'plantillas' | 'resumen_documento_publico'
-  | 'extraccion_poliza' | 'comparativo' | 'alerta_renovacion'
-  | 'asesoria_patrimonial_individual' | 'determinacion_cobertura' | 'reclamacion_siniestro' | 'decision_financiera_juridica';
+  | 'borrador' | 'resumen' | 'organizacion'
+  | 'propuesta' | 'analisis_cliente' | 'documento_comercial'
+  | 'precios' | 'contratos' | 'envio_definitivo' | 'cifra_financiera';
 
 export const NIVEL_AUTORIZACION: Record<AccionIA, NivelSemaforo> = {
-  contenido_educativo: 'verde', plantillas: 'verde', resumen_documento_publico: 'verde',
-  extraccion_poliza: 'amarillo', comparativo: 'amarillo', alerta_renovacion: 'amarillo',
-  asesoria_patrimonial_individual: 'rojo', determinacion_cobertura: 'rojo', reclamacion_siniestro: 'rojo', decision_financiera_juridica: 'rojo',
+  borrador: 'verde', resumen: 'verde', organizacion: 'verde',
+  propuesta: 'amarillo', analisis_cliente: 'amarillo', documento_comercial: 'amarillo',
+  precios: 'rojo', contratos: 'rojo', envio_definitivo: 'rojo', cifra_financiera: 'rojo',
 };
 
 export const LABEL_AUTORIZACION: Record<NivelSemaforo, string> = {
-  verde: 'Automático (contenido educativo o plantilla)', amarillo: 'Requiere permisos, trazabilidad y revisión humana', rojo: 'Control profesional explícito',
+  verde: 'Automático (borrador, resumen u organización)', amarillo: 'Requiere validación de Dirección', rojo: 'Requiere autorización humana',
 };

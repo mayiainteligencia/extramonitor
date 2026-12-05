@@ -2,197 +2,192 @@ import type { Rol } from '../auth/types';
 export type { Rol };
 
 // Formas de mock.json y del store. Cada registro relevante lleva `origen`:
-// 'real' (vendría del software de cartera ya conectado), 'importado' (conciliado desde
-// cartera/documentos/Excel/correo/WhatsApp), 'simulado' (dato de ejemplo para esta demo) o
-// 'declarado' (cifra o meta que la empresa reporta de palabra, sin verificación — p. ej.
-// facturación mensual aproximada, cobranza a ~30 días, capital de trabajo, metas de crecimiento —
-// nunca se trata como dato verificado ni como resultado de la IA).
+// 'real' (vendría de Drive/correo/WhatsApp ya conectado), 'importado' (conciliado desde esas
+// fuentes), 'simulado' (dato de ejemplo para esta demo) o 'declarado' (cifra o compromiso que la
+// empresa reporta de palabra, sin verificación — p. ej. el compromiso de mapear el registro de
+// prospectos, responsable Norma Gómez, revisión 2 de diciembre de 2026 — nunca se trata como dato
+// verificado ni como algo ya ejecutado).
 export type Origen = 'real' | 'importado' | 'simulado' | 'declarado';
 
-/** Condición esencial del modelo: todo dato extraído de un documento se distingue como
- * información original, extraída por IA o validada por una persona — una cifra extraída de un
- * PDF no se considera confirmada hasta pasar los controles. Esta dimensión es independiente de
- * `Origen` (que describe de dónde viene el dato de la demo, no su grado de validación). */
-export type EstadoValidacionDato = 'original' | 'extraido_ia' | 'validado';
-
-export type TipoClienteNeosis = 'Persona física' | 'Persona moral' | 'Gobierno';
+export type TipoClienteNGomez = 'Persona' | 'Empresa' | 'Gobierno';
 export type EstatusCliente = 'Activo' | 'Inactivo';
 
 export interface Cliente {
   id: string;
   nombre: string;
-  tipo: TipoClienteNeosis;
+  tipo: TipoClienteNGomez;
   ciudad: string;
   estatus: EstatusCliente;
   fechaAlta: string;
   origen: Origen;
 }
 
-export type Ramo = 'Vida' | 'Gastos médicos' | 'Daños' | 'Autos';
-export type CanalProspecto = 'Referido' | 'Teléfono' | 'Correo' | 'WhatsApp' | 'Visita';
-export type EstatusProspecto = 'Nuevo' | 'En seguimiento' | 'Convertido' | 'Perdido';
+export type AreaServicio = 'Marketing' | 'Ventas' | 'Herramientas digitales' | 'IA aplicada' | 'Competencias laborales';
+export type EstatusSolicitud = 'Nueva' | 'En análisis' | 'Cerrada';
 
-export interface Prospecto {
-  id: string;
-  nombre: string;
-  ramo: Ramo;
-  canal: CanalProspecto;
-  fecha: string;
-  clienteId: string | null;
-  estatus: EstatusProspecto;
-  origen: Origen;
-}
-
-export type EstatusSolicitud = 'Nueva' | 'En cotización' | 'Cerrada';
-
-export interface SolicitudCotizacion {
+export interface Solicitud {
   id: string;
   clienteId: string;
-  ramo: Ramo;
+  area: AreaServicio;
   fecha: string;
   estatus: EstatusSolicitud;
   origen: Origen;
 }
 
-export interface Aseguradora {
+export type EstadoOportunidad = 'Nueva' | 'En análisis' | 'Propuesta enviada' | 'Negociación' | 'Ganada' | 'Perdida';
+
+/** Ficha de oportunidad: identificador único por oportunidad — el estado del proceso vive aquí,
+ * aunque los documentos puedan vivir en Drive. */
+export interface FichaOportunidad {
   id: string;
-  nombre: string;
-  ramos: Ramo[];
+  solicitudId: string;
+  clienteId: string;
+  contacto: string;
+  area: AreaServicio;
+  contexto: string;
+  responsable: string;
+  estado: EstadoOportunidad;
+  proximaAccion: string | null;
+  fecha: string;
   origen: Origen;
 }
 
-export type TipoDocumento = 'PDF de aseguradora' | 'Identificación' | 'Evidencia de siniestro' | 'Comparativo generado';
+export interface Necesidad {
+  id: string;
+  fichaId: string;
+  descripcion: string;
+  prioridad: 'Alta' | 'Media' | 'Baja';
+  origen: Origen;
+}
 
-/** Cada dato extraído muestra referencia al documento y página de origen (`paginaOrigen`). Los
- * expedientes mock son ficticios y anonimizados — ver aviso "datos anonimizados" en las vistas de
- * siniestros y cotizaciones. */
+export type EstatusSeguimiento = 'Pendiente' | 'Realizado' | 'Vencido';
+
+export interface Seguimiento {
+  id: string;
+  fichaId: string;
+  fecha: string;
+  responsable: string;
+  nota: string;
+  estatus: EstatusSeguimiento;
+  origen: Origen;
+}
+
+export type EstatusPropuesta = 'Borrador' | 'En revisión' | 'Enviada' | 'Aceptada' | 'Rechazada' | 'Vencida';
+
+export interface Propuesta {
+  id: string;
+  fichaId: string;
+  clienteId: string;
+  alcance: string;
+  entregablesPropuestos: string;
+  honorarios: number;
+  version: number;
+  estatus: EstatusPropuesta;
+  fecha: string;
+  origen: Origen;
+}
+
+export type ModalidadServicio = 'Alcance definido' | 'Recurrente' | 'Programa formativo';
+export type EstadoServicio = 'Por iniciar' | 'En ejecución' | 'Entregables pendientes' | 'En revisión' | 'Cerrado';
+
+export interface ServicioContratado {
+  id: string;
+  clienteId: string;
+  propuestaId: string | null;
+  area: AreaServicio;
+  modalidad: ModalidadServicio;
+  responsable: string;
+  fechaInicio: string;
+  fechaFinEstimada: string;
+  estado: EstadoServicio;
+  origen: Origen;
+}
+
+export interface Actividad {
+  id: string;
+  servicioId: string;
+  descripcion: string;
+  fecha: string;
+  responsable: string;
+  completada: boolean;
+  origen: Origen;
+}
+
+export type EstatusEntregable = 'Pendiente' | 'En revisión' | 'Entregado';
+
+export interface Entregable {
+  id: string;
+  servicioId: string;
+  nombre: string;
+  fechaCompromiso: string;
+  fechaEntrega: string | null;
+  estatus: EstatusEntregable;
+  origen: Origen;
+}
+
+export interface Evidencia {
+  id: string;
+  entregableId: string;
+  nombre: string;
+  fecha: string;
+  origen: Origen;
+}
+
+export type CategoriaDocumento = 'Metodología' | 'Presentación' | 'Material' | 'Caso autorizado' | 'Plantilla' | 'Documentación';
+export type NivelConfidencialidad = 'Público' | 'Interno' | 'Confidencial';
+export type EstatusDocumento = 'Borrador' | 'Vigente' | 'Obsoleto';
+
+/** Metadatos de gobierno documental: el documento puede vivir en Drive, pero su estado y
+ * trazabilidad viven aquí. */
 export interface Documento {
   id: string;
-  solicitudId: string | null;
-  polizaId: string | null;
-  siniestroId: string | null;
   nombre: string;
-  tipo: TipoDocumento;
-  paginaOrigen: number | null;
-  estadoValidacion: EstadoValidacionDato;
-  origen: Origen;
-}
-
-export interface CotizacionAseguradora {
-  id: string;
-  solicitudId: string;
-  aseguradoraId: string;
-  documentoId: string;
-  prima: number;
-  deducible: number;
-  coaseguroPct: number;
-  sumaAsegurada: number;
-  vigenciaMeses: number;
-  estadoValidacion: EstadoValidacionDato;
-  origen: Origen;
-}
-
-export interface Cobertura {
-  id: string;
-  cotizacionId: string;
-  nombre: string;
-  incluida: boolean;
-  exclusion: string | null;
-  origen: Origen;
-}
-
-export interface Comparativo {
-  id: string;
-  solicitudId: string;
-  generadoEn: string;
-  aprobadoPorDireccion: boolean;
-  origen: Origen;
-}
-
-export type EstatusPoliza = 'Activa' | 'Por vencer' | 'Vencida' | 'Cancelada';
-
-export interface Poliza {
-  id: string;
-  clienteId: string;
-  aseguradoraId: string;
-  ramo: Ramo;
-  numero: string;
-  prima: number;
-  comisionPct: number;
-  vigenciaInicio: string;
-  vigenciaFin: string;
-  estatus: EstatusPoliza;
-  origen: Origen;
-}
-
-export type EstadoRenovacion = 'Pendiente' | 'En gestión' | 'Renovada' | 'Perdida';
-
-/** La alerta de renovación se resuelve con reglas (60 y 30 días antes), nunca con una predicción. */
-export interface Renovacion {
-  id: string;
-  polizaId: string;
-  estado: EstadoRenovacion;
+  categoria: CategoriaDocumento;
+  fecha: string;
   responsable: string;
+  version: number;
+  estado: EstatusDocumento;
+  nivelConfidencialidad: NivelConfidencialidad;
+  autorizacionUso: boolean;
+  servicioId: string | null;
   origen: Origen;
 }
 
-export type TipoReclamacion = 'Gastos médicos' | 'Daños materiales' | 'Robo' | 'Responsabilidad civil' | 'Fallecimiento';
-export type EstadoSiniestro = 'Registrado' | 'Documentación pendiente' | 'En revisión' | 'En autorización' | 'Resuelto' | 'Cerrado';
+export type TipoCostoProyecto = 'Materiales' | 'Subcontratación' | 'Traslados' | 'Herramientas digitales';
 
-export interface Siniestro {
+export interface GastoProyecto {
   id: string;
-  polizaId: string;
+  servicioId: string;
+  tipo: TipoCostoProyecto;
+  monto: number;
+  origen: Origen;
+}
+
+export interface Honorario {
+  id: string;
+  servicioId: string;
   clienteId: string;
-  tipoReclamacion: TipoReclamacion;
-  fecha: string;
-  estado: EstadoSiniestro;
+  monto: number;
+  fechaPactada: string;
   origen: Origen;
 }
 
-export interface Requisito {
-  id: string;
-  siniestroId: string;
-  descripcion: string;
-  entregado: boolean;
-  origen: Origen;
-}
+export type EstatusCobro = 'Facturado' | 'Pagado' | 'Pendiente' | 'Vencido';
 
-export type TipoComision = 'Prevista' | 'Cobrada' | 'Pendiente';
-
-export interface Comision {
+export interface Cobro {
   id: string;
-  polizaId: string;
-  tipo: TipoComision;
+  honorarioId: string;
   monto: number;
   fecha: string;
-  origen: Origen;
-}
-
-export interface Pago {
-  id: string;
-  comisionId: string;
-  fecha: string;
-  monto: number;
-  origen: Origen;
-}
-
-export type MedioContacto = 'Teléfono' | 'Correo' | 'WhatsApp' | 'Visita';
-
-export interface Contacto {
-  id: string;
-  clienteId: string | null;
-  prospectoId: string | null;
-  fecha: string;
-  medio: MedioContacto;
-  nota: string;
+  estatus: EstatusCobro;
   origen: Origen;
 }
 
 export type EstadoVersion = 'pendiente' | 'aprobada' | 'rechazada';
 
-/** Registro versionable genérico (autorización/decisión en revisión): lo usa Multicotizador
- * inteligente (validación profesional) y Siniestros y expedientes (revisión y autorización
- * humana). `contratoId` enlaza con el id de una Solicitud, Comparativo o Siniestro cuando el
+/** Registro versionable genérico (autorización/decisión en revisión): lo usan Propuestas
+ * inteligentes (versiones y aprobaciones de Dirección) y Proyectos y entregables (cierre y
+ * resultados). `contratoId` enlaza con el id de una Propuesta o Servicio contratado cuando el
  * borrador ya tiene un avance asociado. */
 export interface Version {
   id: string;
@@ -212,7 +207,7 @@ export interface Version {
   restaurada_de?: string;
 }
 
-/** Una línea de la bitácora de actividad — "Mónica (Dirección) aprobó el comparativo X, 14:32". */
+/** Una línea de la bitácora de actividad — "Norma (Dirección) aprobó la propuesta X, 14:32". */
 export interface BitacoraEntry {
   id: string;
   fecha: string;
@@ -224,24 +219,23 @@ export interface BitacoraEntry {
 export interface MockData {
   meta: { generado_en: string; fuentes: string[] };
   clientes: Cliente[];
-  prospectos: Prospecto[];
-  solicitudes: SolicitudCotizacion[];
-  aseguradoras: Aseguradora[];
+  solicitudes: Solicitud[];
+  fichas: FichaOportunidad[];
+  necesidades: Necesidad[];
+  seguimientos: Seguimiento[];
+  propuestas: Propuesta[];
+  servicios: ServicioContratado[];
+  actividades: Actividad[];
+  entregables: Entregable[];
+  evidencias: Evidencia[];
   documentos: Documento[];
-  cotizacionesAseguradora: CotizacionAseguradora[];
-  coberturas: Cobertura[];
-  comparativos: Comparativo[];
-  polizas: Poliza[];
-  renovaciones: Renovacion[];
-  siniestros: Siniestro[];
-  requisitos: Requisito[];
-  comisiones: Comision[];
-  pagos: Pago[];
-  contactos: Contacto[];
+  gastos: GastoProyecto[];
+  honorarios: Honorario[];
+  cobros: Cobro[];
   versiones: Version[];
 }
 
 export const ACTOR_POR_ROL: Record<Rol, string> = {
-  direccion: 'Mónica Cabrera (Dirección)', ejecutiva: 'Liliana Lozornio (Ejecutiva)',
+  direccion: 'Norma Gómez (Dirección)', comercial: 'Comercial (designado por Dirección)', servicio: 'Servicio y entregables', contabilidad: 'Contadora externa',
 };
-export const INICIALES_POR_ROL: Record<Rol, string> = { direccion: 'MC', ejecutiva: 'LL' };
+export const INICIALES_POR_ROL: Record<Rol, string> = { direccion: 'NG', comercial: 'CD', servicio: 'SE', contabilidad: 'CE' };

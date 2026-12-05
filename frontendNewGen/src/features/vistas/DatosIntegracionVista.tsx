@@ -1,75 +1,54 @@
-import { Database, Lock, Search, ShieldAlert } from 'lucide-react';
-import { catalogoClientesPolizas, clientesDuplicados, documentosTodos } from '../../application/planeacion/consultas';
+import { Database, Lock, ShieldAlert } from 'lucide-react';
+import { calidadDatos, fuentesDatos, gobiernoDocumental } from '../../application/planeacion/consultas';
 import { fmt } from '../../domain/comun/formato';
-import { NOMBRE_ROL, ROLES } from '../../domain/auth/types';
-import { SECCIONES_POR_ROL } from '../../domain/navegacion/secciones';
 import { BentoItem } from '../../ui/layouts/BentoGrid';
 import { Aviso, Card, DataTable, Etiqueta } from '../../ui/widgets';
 import { Kpis, type VistaProps } from './compartido/util';
 
+const REGLAS_RECOMENDADAS = [
+  'Respetar la confidencialidad de clientes y participantes.',
+  'Evitar compartir información sensible innecesaria.',
+  'Mantener versiones de documentos, nunca sobrescribir sin registro.',
+  'Verificar fuentes antes de usar un documento como referencia.',
+  'Proteger credenciales de acceso a Drive, correo y WhatsApp.',
+  'Mantener respaldos periódicos.',
+  'Registrar decisiones relevantes en la bitácora de actividad.',
+];
+
 const CONTROLES_SEGURIDAD = [
-  { control: 'Permisos por función', estado: 'declarado' as const },
-  { control: 'Autenticación de doble factor (MFA)', estado: 'pend' as const },
+  { control: 'Autenticación de doble factor (MFA)', estado: 'declarado' as const },
   { control: 'Respaldos periódicos', estado: 'declarado' as const },
-  { control: 'Bitácoras de actividad', estado: 'declarado' as const },
-  { control: 'Exportación de información (sin dependencia de proveedor)', estado: 'pend' as const },
+  { control: 'Exportación de registros en formatos accesibles', estado: 'pend' as const },
 ];
 
 export function DatosIntegracionVista({ subId }: VistaProps) {
-  const clientes = catalogoClientesPolizas();
-  const duplicados = clientesDuplicados();
+  const fuentes = fuentesDatos();
+  const documentos = gobiernoDocumental();
+  const calidad = calidadDatos();
 
   const cabecera = (
     <Kpis items={[
-      { etiqueta: 'Clientes', valor: fmt(clientes.length), icono: <Database size={20} /> },
-      { etiqueta: 'Documentos', valor: fmt(documentosTodos().length) },
-      { etiqueta: 'Discrepancias detectadas', valor: fmt(duplicados.length), icono: <ShieldAlert size={20} /> },
-      { etiqueta: 'Confiabilidad de datos', valor: '~90%', icono: <Lock size={20} /> },
+      { etiqueta: 'Fuentes activas', valor: fmt(fuentes.length), icono: <Database size={20} /> },
+      { etiqueta: 'Documentos', valor: fmt(documentos.length) },
+      { etiqueta: 'Alertas de calidad', valor: fmt(calidad.seguimientosVencidos + calidad.documentosSinClasificar), icono: <ShieldAlert size={20} /> },
+      { etiqueta: 'Seguridad y respaldos', valor: 'declarado', icono: <Lock size={20} /> },
     ]} />
   );
 
-  if (subId === 'documentos') return (
+  if (subId === 'gobierno-documental') return (
     <>
       {cabecera}
       <BentoItem size="full">
-        <Card titulo="Documentos" flush>
-          <DataTable keyOf={d => d.id} filas={documentosTodos()} columnas={[
+        <Card titulo="Gobierno documental" flush>
+          <DataTable keyOf={d => d.id} filas={documentos} columnas={[
             { titulo: 'Documento', render: d => <b>{d.nombre}</b> },
-            { titulo: 'Tipo', render: d => d.tipo },
-            { titulo: 'Validación', render: d => <Etiqueta tono={d.estadoValidacion === 'validado' ? 'ok' : 'pend'}>{d.estadoValidacion}</Etiqueta> },
+            { titulo: 'Categoría', render: d => d.categoria },
+            { titulo: 'Responsable', render: d => d.responsable },
+            { titulo: 'Confidencialidad', render: d => d.nivelConfidencialidad },
+            { titulo: 'Autorizado', render: d => <Etiqueta tono={d.autorizacionUso ? 'ok' : 'alerta'}>{d.autorizacionUso ? 'Sí' : 'No'}</Etiqueta> },
           ]} />
         </Card>
       </BentoItem>
-    </>
-  );
-
-  if (subId === 'permisos') return (
-    <>
-      {cabecera}
-      <BentoItem size="strip"><Aviso tipo="info">Protección de información de clientes, pólizas, siniestros y condiciones comerciales por rol — equipo pequeño: solo Dirección y Ejecutiva.</Aviso></BentoItem>
-      <BentoItem size="full">
-        <Card titulo="Permisos por rol" flush>
-          <DataTable keyOf={r => r} filas={ROLES} columnas={[
-            { titulo: 'Rol', render: r => <b>{NOMBRE_ROL[r]}</b> },
-            { titulo: 'Secciones visibles', derecha: true, render: r => fmt(SECCIONES_POR_ROL[r].length) },
-          ]} />
-        </Card>
-      </BentoItem>
-      <BentoItem size="full">
-        <Card titulo="Seguridad y portabilidad" flush>
-          <DataTable keyOf={c => c.control} filas={CONTROLES_SEGURIDAD} columnas={[
-            { titulo: 'Control', render: c => <b>{c.control}</b> },
-            { titulo: 'Estado', render: c => <Etiqueta tono={c.estado}>{c.estado}</Etiqueta> },
-          ]} />
-        </Card>
-      </BentoItem>
-    </>
-  );
-
-  if (subId === 'busqueda-inteligente') return (
-    <>
-      <Kpis items={[{ etiqueta: 'Búsqueda inteligente', valor: 'pend', icono: <Search size={20} /> }]} />
-      <BentoItem size="strip"><Aviso tipo="info">La búsqueda inteligente sobre el catálogo único de clientes y pólizas es etapa posterior, sin promesas de cobertura ni certeza de resultados.</Aviso></BentoItem>
     </>
   );
 
@@ -77,33 +56,52 @@ export function DatosIntegracionVista({ subId }: VistaProps) {
     <>
       {cabecera}
       <BentoItem size="strip">
-        <Aviso tipo="alerta">La confiabilidad "~90%" es declarada por Dirección, no auditada. Los catálogos sin unificar (clientes identificados por nombre y póliza) y los duplicados se muestran como alertas, sin resolverlos automáticamente.</Aviso>
+        <Aviso tipo="alerta">Registros con campos mínimos faltantes, seguimientos vencidos y documentos sin clasificar se muestran como alertas, sin resolverlos automáticamente.</Aviso>
       </BentoItem>
       <BentoItem size="full">
-        <Card titulo="Clientes duplicados entre fuentes" flush>
-          <DataTable keyOf={d => d.nombre} vacio="Sin duplicados detectados por el momento." filas={duplicados} columnas={[
-            { titulo: 'Cliente', render: d => <b>{d.nombre}</b> },
-            { titulo: 'Veces encontrado', derecha: true, render: d => fmt(d.veces) },
+        <Card titulo="Documentos sin clasificar o sin autorización de uso" flush>
+          <DataTable keyOf={d => d.id} vacio="Sin documentos pendientes de clasificar." filas={documentos.filter(d => d.estado === 'Borrador' || !d.autorizacionUso)} columnas={[
+            { titulo: 'Documento', render: d => <b>{d.nombre}</b> },
+            { titulo: 'Estado', render: d => <Etiqueta tono="pend">{d.estado}</Etiqueta> },
           ]} />
         </Card>
       </BentoItem>
     </>
   );
 
-  // catálogo único de clientes y pólizas (por defecto)
+  if (subId === 'seguridad-respaldos') return (
+    <>
+      {cabecera}
+      <BentoItem size="strip"><Aviso tipo="info">MFA y respaldos como estado declarado, sin afirmar que estén verificados. La exportación de registros evita dependencia de una sola herramienta.</Aviso></BentoItem>
+      <BentoItem size="lg">
+        <Card titulo="Seguridad y respaldos" flush>
+          <DataTable keyOf={c => c.control} filas={CONTROLES_SEGURIDAD} columnas={[
+            { titulo: 'Control', render: c => <b>{c.control}</b> },
+            { titulo: 'Estado', render: c => <Etiqueta tono={c.estado}>{c.estado}</Etiqueta> },
+          ]} />
+        </Card>
+      </BentoItem>
+      <BentoItem size="lg">
+        <Card titulo="Reglas recomendadas" flush>
+          <DataTable keyOf={r => r} filas={REGLAS_RECOMENDADAS} columnas={[{ titulo: 'Regla', render: r => r }]} />
+        </Card>
+      </BentoItem>
+    </>
+  );
+
+  // fuentes (por defecto)
   return (
     <>
       {cabecera}
       <BentoItem size="full">
-        <Card titulo="Catálogo único de clientes y pólizas" flush>
-          <DataTable keyOf={c => c.id} filas={clientes} columnas={[
-            { titulo: 'Cliente', render: c => <b>{c.nombre}</b> },
-            { titulo: 'Tipo', render: c => c.tipo },
-            { titulo: 'Pólizas', derecha: true, render: c => fmt(c.polizas) },
-            { titulo: 'Estatus', render: c => <Etiqueta tono={c.estatus === 'Activo' ? 'ok' : 'pend'}>{c.estatus}</Etiqueta> },
+        <Card titulo="Fuentes" flush>
+          <DataTable keyOf={f => f.nombre} filas={fuentes} columnas={[
+            { titulo: 'Fuente', render: f => <b>{f.nombre}</b> },
+            { titulo: 'Estado', render: f => <Etiqueta tono={f.estado.startsWith('Conectada') ? 'ok' : 'pend'}>{f.estado}</Etiqueta> },
           ]} />
         </Card>
       </BentoItem>
+      <BentoItem size="strip"><Aviso tipo="info">No hay CRM, ERP ni integración contable: la contabilidad la lleva una contadora externa. No se asumen licencias ni capacidades de Google Workspace contratadas.</Aviso></BentoItem>
     </>
   );
 }

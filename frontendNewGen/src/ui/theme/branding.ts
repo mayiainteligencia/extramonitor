@@ -1,36 +1,36 @@
 // ÚNICO archivo de marca: cambia colores y tipografía aquí y toda la UI se actualiza.
 // El ítem activo del sidebar usa el color de fondo de la página (bg) para fundirse con ella.
-// Paleta de NEOSIS: azules oscuros, amarillo y blanco (logo en assets/neosisLogo.jpeg, fondo blanco sólido).
-// El amarillo es solo acento de marca (indicadores, bordes, chips) — nunca color de texto sobre
-// fondo blanco; el semáforo verde/amarillo/rojo siempre lleva etiqueta de texto además del color
-// para no confundirse con el amarillo de marca.
+// Paleta de NGómez 4.0: verde azulado + coral + arena (sin logo — el nombre se muestra como texto,
+// con "4.0" en el color de acento, ver AuthLayout.tsx y DashboardLayout.tsx).
+// Los estados semánticos (ok/alerta/pend, semáforo) conservan sus colores propios — el semáforo
+// siempre lleva etiqueta de texto además del color para no confundirse con el coral/verde de marca.
 // Si cambias la tipografía, importa su @fontsource en app/main.tsx.
 export const branding = {
-  nombre: 'NEOSIS',
-  subtitulo: 'Asesoría patrimonial, multicotización y renovaciones',
+  nombre: 'NGómez 4.0',
+  subtitulo: 'Consultoría, clientes y productividad',
   fuentes: {
     titulo: "'Poppins', sans-serif",
     cuerpo: "'Poppins', 'Inter', sans-serif",
   },
-  // rojo/rojoHover se mantienen con estos nombres porque Shell.tsx (intocable) los referencia directo; aquí guardan el azul de marca.
-  marca: { rojo: '#0B2A6B', rojoHover: '#071A44', negro: '#071A44', blanco: '#FFFFFF' },
+  // rojo/rojoHover se mantienen con estos nombres porque Shell.tsx (intocable) los referencia directo; aquí guardan el coral de marca.
+  marca: { rojo: '#E8634A', rojoHover: '#D4543C', negro: '#0A2B29', blanco: '#FFFDF9' },
   temas: {
-    // Claro: fondo blanco, acento azul oscuro, secundario amarillo, sidebar azul muy oscuro.
+    // Claro: fondo blanco cálido, acento verde azulado profundo, secundario coral, sidebar verde azulado casi negro.
     claro: {
-      bg: '#FFFFFF', surface: '#F6F8FC', surface2: '#ECF1FA',
-      text: '#121826', textMuted: '#5B6578', title: '#071A44', border: 'rgba(7,26,68,0.14)',
-      accent: '#0B2A6B', accentHover: '#071A44', onAccent: '#FFFFFF',
-      sidebarBg: '#071A44', sidebarText: 'rgba(255,255,255,0.78)', sidebarActiveText: '#FFFFFF',
-      // Paleta de gráficas: alterna azul oscuro, amarillo, azul medio, ámbar oscuro, azul claro y gris azulado.
-      serie1: '#0B2A6B', serie2: '#F2B705', serie3: '#3F6FD8', serie4: '#B8860B', serie5: '#8FB2EE', serie6: '#9AA7C2',
+      bg: '#FFFDF9', surface: '#F6F1E7', surface2: '#EFE7D6',
+      text: '#1B1F1E', textMuted: '#5C6360', title: '#0A2B29', border: 'rgba(10,43,41,0.14)',
+      accent: '#0F6B63', accentHover: '#0B5450', onAccent: '#FFFFFF',
+      sidebarBg: '#0A2B29', sidebarText: 'rgba(255,255,255,0.78)', sidebarActiveText: '#FFFFFF',
+      // Paleta de gráficas: verde azulado, coral, arena/dorado apagado, verde azulado claro, ciruela y gris verdoso.
+      serie1: '#0F6B63', serie2: '#E8634A', serie3: '#C9A96A', serie4: '#3FB8AA', serie5: '#7A3E65', serie6: '#8A9A94',
     },
-    // Oscuro: fondo azul casi negro, superficies azul oscuro, acento azul medio, sidebar azul muy oscuro.
+    // Oscuro: fondo verde azulado casi negro, superficies oscuras, acento verde azulado claro, secundario coral claro.
     oscuro: {
-      bg: '#050B1C', surface: '#0C1A3D', surface2: '#122750',
-      text: '#F1F4FB', textMuted: 'rgba(241,244,251,0.64)', title: '#FFFFFF', border: 'rgba(63,111,216,0.2)',
-      accent: '#3F6FD8', accentHover: '#5C87E8', onAccent: '#FFFFFF',
-      sidebarBg: '#050B1C', sidebarText: 'rgba(255,255,255,0.85)', sidebarActiveText: '#FFFFFF',
-      serie1: '#3F6FD8', serie2: '#FFC933', serie3: '#8FB2EE', serie4: '#D9A526', serie5: '#2E4F96', serie6: '#6E7B9C',
+      bg: '#07191A', surface: '#0F2C2D', surface2: '#163B3C',
+      text: '#F2F6F4', textMuted: 'rgba(242,246,244,0.64)', title: '#FFFFFF', border: 'rgba(63,184,170,0.2)',
+      accent: '#3FB8AA', accentHover: '#5CC9BC', onAccent: '#07191A',
+      sidebarBg: '#051211', sidebarText: 'rgba(255,255,255,0.85)', sidebarActiveText: '#FFFFFF',
+      serie1: '#3FB8AA', serie2: '#FF8A70', serie3: '#D9BF8C', serie4: '#0F6B63', serie5: '#9C6A8C', serie6: '#6E7E78',
     },
   },
 } as const;

@@ -1,24 +1,25 @@
 // Capa de datos única del front: mock.json + los cambios del usuario, guardados
 // en localStorage. Ningún componente importa mock.json directo — todos pasan
 // por los selectores de aquí, para que "Restablecer datos" se vea consistente
-// en toda la plataforma. Listo para swap al software de cartera real sin tocar
+// en toda la plataforma. Listo para swap a Drive/correo real sin tocar
 // domain/ ni features/.
 import { useSyncExternalStore } from 'react';
 import mockRaw from './mock.json';
-import type { MockData, Version, EstadoVersion, Rol, BitacoraEntry, EstadoSiniestro } from '../../domain/planeacion/types';
+import type { MockData, Version, EstadoVersion, Rol, BitacoraEntry, EstadoServicio, EstadoOportunidad } from '../../domain/planeacion/types';
 import { ACTOR_POR_ROL } from '../../domain/planeacion/types';
 
 const mock = mockRaw as unknown as MockData;
 export { mock };
 
-const STORAGE_KEY = 'neosis:overrides';
+const STORAGE_KEY = 'ngomez:overrides';
 
 export interface OverridesState {
   rol: Rol;
   bitacora: BitacoraEntry[];
   versionesExtra: Version[];
   versionEstados: Record<string, { estado: EstadoVersion; comentario?: string }>;
-  siniestroEstadoOverrides: Record<string, EstadoSiniestro>;
+  servicioEstadoOverrides: Record<string, EstadoServicio>;
+  fichaEstadoOverrides: Record<string, EstadoOportunidad>;
 }
 
 const ESTADO_INICIAL: OverridesState = {
@@ -26,7 +27,8 @@ const ESTADO_INICIAL: OverridesState = {
   bitacora: [],
   versionesExtra: [],
   versionEstados: {},
-  siniestroEstadoOverrides: {},
+  servicioEstadoOverrides: {},
+  fichaEstadoOverrides: {},
 };
 
 import { ROLES } from '../../domain/auth/types';
@@ -96,7 +98,7 @@ export function setRol(rol: Rol) {
 }
 
 // ── Autorizaciones / decisiones (registro versionable genérico) ──
-// Regla de control: la IA no aprueba comparativos ni siniestros por su cuenta — toda versión
+// Regla de control: la IA no aprueba propuestas ni cierra proyectos por su cuenta — toda versión
 // requiere esta llamada explícita, hecha por una persona autorizada.
 
 export function listaVersiones(o: OverridesState): Version[] {
@@ -152,13 +154,24 @@ export function restaurarVersion(id: string): Version {
   return version;
 }
 
-// ── Siniestros: avance de estado ──
+// ── Servicios contratados: avance de estado ──
 
-export function getSiniestros(o: OverridesState) {
-  return mock.siniestros.map(s => ({ ...s, estado: o.siniestroEstadoOverrides[s.id] ?? s.estado }));
+export function getServicios(o: OverridesState) {
+  return mock.servicios.map(s => ({ ...s, estado: o.servicioEstadoOverrides[s.id] ?? s.estado }));
 }
 
-export function avanzarEstadoSiniestro(siniestroId: string, nuevoEstado: EstadoSiniestro) {
-  registrar(`${ACTOR_POR_ROL[estado.rol]} movió el siniestro ${siniestroId} a ${nuevoEstado}, ${horaActual()}`);
-  set({ siniestroEstadoOverrides: { ...estado.siniestroEstadoOverrides, [siniestroId]: nuevoEstado } });
+export function avanzarEstadoServicio(servicioId: string, nuevoEstado: EstadoServicio) {
+  registrar(`${ACTOR_POR_ROL[estado.rol]} movió el servicio ${servicioId} a ${nuevoEstado}, ${horaActual()}`);
+  set({ servicioEstadoOverrides: { ...estado.servicioEstadoOverrides, [servicioId]: nuevoEstado } });
+}
+
+// ── Fichas de oportunidad: avance de estado ──
+
+export function getFichas(o: OverridesState) {
+  return mock.fichas.map(f => ({ ...f, estado: o.fichaEstadoOverrides[f.id] ?? f.estado }));
+}
+
+export function avanzarEstadoFicha(fichaId: string, nuevoEstado: EstadoOportunidad) {
+  registrar(`${ACTOR_POR_ROL[estado.rol]} movió la oportunidad ${fichaId} a ${nuevoEstado}, ${horaActual()}`);
+  set({ fichaEstadoOverrides: { ...estado.fichaEstadoOverrides, [fichaId]: nuevoEstado } });
 }

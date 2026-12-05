@@ -1,6 +1,5 @@
 import { useState, type ReactNode } from 'react';
 import { Menu, X, LayoutDashboard, ClipboardList, Workflow, CheckSquare, Wallet, BarChart3, Boxes, PanelLeftClose, PanelLeftOpen } from 'lucide-react';
-import logo from '../../../assets/neosisLogo.jpeg';
 import { IconButton, Panel } from '../widgets';
 import './DashboardLayout.css';
 
@@ -25,7 +24,7 @@ interface Props {
 }
 
 /** Sidebar de color de marca + tarjeta de cabecera + área de contenido. En móvil el sidebar es un cajón. */
-const KEY_COLAPSO = 'neosis:sidebar-colapsado';
+const KEY_COLAPSO = 'ngomez:sidebar-colapsado';
 
 export function DashboardLayout({ items, activo, titulo, onNavegar, buscador, acciones, subnav, pie, children }: Props) {
   const [abierto, setAbierto] = useState(false);
@@ -41,9 +40,9 @@ export function DashboardLayout({ items, activo, titulo, onNavegar, buscador, ac
       <div className={`dash__scrim ${abierto ? 'is-open' : ''}`} onClick={() => setAbierto(false)} />
       <aside className={`dash__side ${abierto ? 'is-open' : ''}`}>
         <div className="dash__brand">
-          {/* El logo es JPEG con fondo blanco sólido — contenedor blanco redondeado para que no se corte contra la sidebar oscura. */}
-          <span style={{ background: '#FFFFFF', borderRadius: 10, padding: '6px 10px', display: 'inline-flex', overflow: 'hidden' }}>
-            <img src={logo} alt="NEOSIS" style={{ display: 'block' }} />
+          {/* NGómez 4.0 no tiene logo: wordmark en texto, con "4.0" en el color de acento. */}
+          <span style={{ fontFamily: 'var(--font-title)', fontSize: 17, fontWeight: 600, color: '#FFFFFF', padding: '6px 2px' }}>
+            NGómez <span style={{ color: 'var(--accent)' }}>4.0</span>
           </span>
           <button className="dash__collapse" aria-label={colapsado ? 'Expandir menú' : 'Colapsar menú'} onClick={alternarColapso}>
             {colapsado ? <PanelLeftOpen size={20} /> : <PanelLeftClose size={20} />}

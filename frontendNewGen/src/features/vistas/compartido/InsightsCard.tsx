@@ -1,7 +1,7 @@
 import { Sparkles } from 'lucide-react';
 import type { Rol } from '../../../domain/auth/types';
 import { fmtMXNCorto } from '../../../domain/comun/formato';
-import { documentosFaltantesPorSiniestro, finanzasResumen, renovacionesConSemaforo, siniestrosConDetalle } from '../../../application/planeacion/consultas';
+import { alertasEjecutivo, calidadDatos, cobrosConSemaforo, seguimientosConSemaforo, ventasResumen } from '../../../application/planeacion/consultas';
 import { listaVersiones, useOverrides } from '../../../infrastructure/planeacion/store';
 import { Card } from '../../../ui/widgets';
 import { ConNegritas } from './util';
@@ -9,23 +9,30 @@ import { ConNegritas } from './util';
 /** "Lo que detectamos": frases por plantilla, cada una con la cifra que la respalda. */
 export function InsightsCard({ rol }: { rol: Rol }) {
   const o = useOverrides();
-  const renovaciones = renovacionesConSemaforo();
-  const siniestros = siniestrosConDetalle(o);
-  const { cobradas, pendientes } = finanzasResumen();
-  const faltantes = documentosFaltantesPorSiniestro();
+  const { seguimientosRiesgo, entregablesRiesgo } = alertasEjecutivo(o);
+  const cobros = cobrosConSemaforo();
+  const calidad = calidadDatos();
   const ultima = [...listaVersiones(o)].sort((a, b) => (b.fecha + (b.hora ?? '')).localeCompare(a.fecha + (a.hora ?? '')))[0];
 
   const frases: Record<Rol, string[]> = {
     direccion: [
-      `**${renovaciones.filter(r => r.semaforo !== 'verde' && r.estatus !== 'Cancelada').length}** pólizas requieren atención de renovación (alertas a 60 y 30 días).`,
-      `Comisiones cobradas: **${fmtMXNCorto(cobradas)}**; pendientes: **${fmtMXNCorto(pendientes)}**.`,
-      siniestros.filter(s => s.estado !== 'Cerrado').length ? `**${siniestros.filter(s => s.estado !== 'Cerrado').length}** expedientes de siniestro siguen abiertos.` : 'Sin expedientes de siniestro abiertos.',
+      `Ventas de propuestas aceptadas: **${fmtMXNCorto(ventasResumen().ventas)}**.`,
+      seguimientosRiesgo.length ? `**${seguimientosRiesgo.length}** seguimientos requieren atención por vencimiento.` : 'Sin seguimientos vencidos.',
+      entregablesRiesgo.length ? `**${entregablesRiesgo.length}** entregables están en riesgo de retraso.` : 'Sin entregables en riesgo.',
       ultima ? `Última decisión registrada: "${ultima.etiqueta}" (${ultima.estado}).` : 'Sin decisiones registradas todavía en esta sesión.',
     ],
-    ejecutiva: [
-      faltantes.length ? `**${faltantes.length}** expedientes tienen documentos faltantes.` : 'Todos los expedientes tienen su documentación completa.',
-      'Cada dato extraído de un PDF muestra referencia al documento y página de origen — no se considera confirmado hasta pasar los controles.',
-      'Recuerda: el precio más bajo no es necesariamente la mejor alternativa en un comparativo.',
+    comercial: [
+      seguimientosConSemaforo().filter(s => s.semaforo === 'rojo').length ? `**${seguimientosConSemaforo().filter(s => s.semaforo === 'rojo').length}** seguimientos están vencidos.` : 'Sin seguimientos vencidos.',
+      'Las propuestas quedan como borrador hasta la aprobación de Dirección — la IA no las envía por sí sola.',
+    ],
+    servicio: [
+      entregablesRiesgo.length ? `**${entregablesRiesgo.length}** entregables están en riesgo de retraso.` : 'Sin entregables en riesgo.',
+      'Las evidencias y documentos de esta demo son ficticios, sin información real de clientes ni participantes.',
+    ],
+    contabilidad: [
+      `Cobranza vencida: **${cobros.filter(c => c.semaforo === 'rojo').length}** cobros en riesgo.`,
+      'Las cifras financieras están sujetas a validación — ninguna se presenta como confirmada sin tu revisión.',
+      calidad.seguimientosVencidos || calidad.documentosSinClasificar ? `Hay **${calidad.seguimientosVencidos + calidad.documentosSinClasificar}** alertas de calidad de datos abiertas.` : 'Sin alertas de calidad de datos abiertas.',
     ],
   };
 

@@ -1,16 +1,15 @@
 import type { ReactNode } from 'react';
 import fondo from '../../../assets/fondoLogin.jpeg';
-import logo from '../../../assets/neosisLogo.jpeg';
 import './AuthLayout.css';
 
-/** Fondo a pantalla completa; el contenido va a la izquierda con el logo centrado arriba. */
+/** Fondo a pantalla completa; el contenido va a la izquierda con la marca en texto arriba.
+ * NGómez 4.0 no tiene logo: se usa el nombre como wordmark, con "4.0" en el color de acento. */
 export function AuthLayout({ children }: { children: ReactNode }) {
   return (
     <main className="auth" data-theme="oscuro" style={{ backgroundImage: `url(${fondo})` }}>
       <section className="auth__panel">
-        {/* El logo es JPEG con fondo blanco sólido — contenedor blanco redondeado para que no se vea cortado contra el fondo oscuro. */}
-        <span style={{ background: '#FFFFFF', borderRadius: 16, padding: '10px 16px', display: 'inline-flex' }}>
-          <img className="auth__logo" src={logo} alt="NEOSIS" style={{ margin: 0 }} />
+        <span style={{ fontFamily: 'var(--font-title)', fontSize: 22, fontWeight: 600, color: '#FFFFFF' }}>
+          NGómez <span style={{ color: 'var(--accent)' }}>4.0</span>
         </span>
         {children}
       </section>
