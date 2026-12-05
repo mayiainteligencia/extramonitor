@@ -1,7 +1,7 @@
 import type { AuthRepository, Rol, Sesion } from '../../domain/auth/types';
 import { ROLES } from '../../domain/auth/types';
 
-const KEY = 'ngomez:sesion';
+const KEY = 'precicell:sesion';
 
 const leer = (): Sesion | null => {
   try {

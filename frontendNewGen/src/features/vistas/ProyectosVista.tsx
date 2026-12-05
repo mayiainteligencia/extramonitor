@@ -1,148 +1,145 @@
-import { AlertTriangle, CalendarClock, ClipboardCheck, FileCheck } from 'lucide-react';
-import type { EstadoServicio } from '../../domain/planeacion/types';
-import { actividadesConDetalle, cierreYResultados, documentosPorServicio, entregablesConSemaforo, evidenciasPorEntregable, serviciosConDetalle } from '../../application/planeacion/consultas';
+import { AlertTriangle, FileText, ShieldCheck, Wrench } from 'lucide-react';
+import type { EstadoProyecto } from '../../domain/planeacion/types';
+import { documentosTecnicosPorProyecto, etapasYResponsables, fechasComprometidasConSemaforo, incidenciasConDetalle, proyectosConDetalle } from '../../application/planeacion/consultas';
 import { fmt } from '../../domain/comun/formato';
-import { avanzarEstadoServicio, listaVersiones, useOverrides } from '../../infrastructure/planeacion/store';
+import { avanzarEstadoProyecto, listaVersiones, useOverrides } from '../../infrastructure/planeacion/store';
 import { BentoItem } from '../../ui/layouts/BentoGrid';
 import { Aviso, Card, DataTable, Etiqueta } from '../../ui/widgets';
 import { LineaTiempo } from './compartido/LineaTiempo';
 import { Kpis, type VistaProps } from './compartido/util';
 
-const ESTADOS: EstadoServicio[] = ['Por iniciar', 'En ejecución', 'Entregables pendientes', 'En revisión', 'Cerrado'];
+const ESTADOS: EstadoProyecto[] = ['Pedido confirmado', 'En ingeniería', 'En producción', 'Calidad y calibración', 'Entrega e instalación', 'Seguimiento', 'Cerrado'];
 const tonoNivel = (n: 'verde' | 'amarillo' | 'rojo') => (n === 'verde' ? 'ok' : n === 'amarillo' ? 'pend' : 'alerta');
 
 export function ProyectosVista({ subId }: VistaProps) {
   const o = useOverrides();
-  const servicios = serviciosConDetalle(o);
-  const entregables = entregablesConSemaforo();
+  const proyectos = proyectosConDetalle(o);
+  const incidencias = incidenciasConDetalle();
 
   const cabecera = (
     <Kpis items={[
-      { etiqueta: 'Servicios activos', valor: fmt(servicios.filter(s => s.estado !== 'Cerrado').length), icono: <ClipboardCheck size={20} /> },
-      { etiqueta: 'Entregables pendientes', valor: fmt(entregables.filter(e => e.estatus !== 'Entregado').length), icono: <CalendarClock size={20} /> },
-      { etiqueta: 'En riesgo de retraso', valor: fmt(entregables.filter(e => e.semaforo !== 'verde').length), icono: <AlertTriangle size={20} /> },
-      { etiqueta: 'Entregados', valor: fmt(entregables.filter(e => e.estatus === 'Entregado').length), icono: <FileCheck size={20} /> },
+      { etiqueta: 'Proyectos activos', valor: fmt(proyectos.filter(p => p.estado !== 'Cerrado').length), icono: <Wrench size={20} /> },
+      { etiqueta: 'En producción', valor: fmt(proyectos.filter(p => p.estado === 'En producción').length) },
+      { etiqueta: 'Incidencias abiertas', valor: fmt(incidencias.filter(i => i.estatus !== 'Resuelta').length), icono: <AlertTriangle size={20} /> },
+      { etiqueta: 'Cerrados', valor: fmt(proyectos.filter(p => p.estado === 'Cerrado').length), icono: <ShieldCheck size={20} /> },
     ]} />
   );
 
-  if (subId === 'actividades-calendario') return (
+  if (subId === 'ordenes-produccion') return (
     <>
       {cabecera}
       <BentoItem size="full">
-        <Card titulo="Actividades y calendario" flush>
-          <DataTable keyOf={a => a.id} filas={actividadesConDetalle()} columnas={[
-            { titulo: 'Cliente', render: a => <b>{a.cliente}</b> },
-            { titulo: 'Actividad', render: a => a.descripcion },
-            { titulo: 'Fecha', render: a => a.fecha },
-            { titulo: 'Completada', render: a => <Etiqueta tono={a.completada ? 'ok' : 'pend'}>{a.completada ? 'Sí' : 'No'}</Etiqueta> },
+        <Card titulo="Órdenes de producción" flush>
+          <DataTable keyOf={p => p.id} filas={proyectos.filter(p => p.estado === 'En ingeniería' || p.estado === 'En producción')} columnas={[
+            { titulo: 'Proyecto', render: p => <b>{p.id}</b> },
+            { titulo: 'Cliente', render: p => p.cliente },
+            { titulo: 'Tipo de báscula', render: p => p.tipoBascula },
+            { titulo: 'Estado', render: p => <Etiqueta tono="pend">{p.estado}</Etiqueta> },
           ]} />
         </Card>
       </BentoItem>
     </>
   );
 
-  if (subId === 'entregables') return (
+  if (subId === 'etapas-responsables') return (
     <>
       {cabecera}
       <BentoItem size="full">
-        <Card titulo="Entregables" flush>
-          <DataTable keyOf={e => e.id} filas={entregables} columnas={[
-            { titulo: 'Cliente', render: e => <b>{e.cliente}</b> },
-            { titulo: 'Entregable', render: e => e.nombre },
-            { titulo: 'Compromiso', render: e => e.fechaCompromiso },
-            { titulo: 'Semáforo', render: e => <Etiqueta tono={tonoNivel(e.semaforo)}>{e.estatus}</Etiqueta> },
+        <Card titulo="Etapas y responsables" flush>
+          <DataTable keyOf={p => p.id} filas={etapasYResponsables(o)} columnas={[
+            { titulo: 'Proyecto', render: p => <b>{p.id}</b> },
+            { titulo: 'Comercial', render: p => p.responsableComercial },
+            { titulo: 'Producción', render: p => p.responsableProduccion },
+            { titulo: 'Instalación', render: p => p.responsableInstalacion },
           ]} />
         </Card>
       </BentoItem>
     </>
   );
 
-  if (subId === 'evidencias') return (
+  if (subId === 'fechas-comprometidas') return (
     <>
       {cabecera}
       <BentoItem size="full">
-        <Card titulo="Evidencias" flush>
-          <DataTable keyOf={e => e.id} vacio="Sin evidencias registradas." filas={evidenciasPorEntregable()} columnas={[
-            { titulo: 'Entregable', render: e => e.entregable },
-            { titulo: 'Evidencia', render: e => <b>{e.nombre}</b> },
-            { titulo: 'Fecha', render: e => e.fecha },
+        <Card titulo="Fechas comprometidas" flush>
+          <DataTable keyOf={p => p.id} filas={fechasComprometidasConSemaforo(o)} columnas={[
+            { titulo: 'Cliente', render: p => <b>{p.cliente}</b> },
+            { titulo: 'Fecha comprometida', render: p => p.fechaComprometida },
+            { titulo: 'Días para vencer', derecha: true, render: p => fmt(p.diasParaVencer) },
+            { titulo: 'Semáforo', render: p => <Etiqueta tono={tonoNivel(p.semaforo)}>{p.semaforo}</Etiqueta> },
           ]} />
         </Card>
       </BentoItem>
     </>
   );
 
-  if (subId === 'documentos') return (
+  if (subId === 'alertas-vencidas') return (
     <>
       {cabecera}
       <BentoItem size="full">
-        <Card titulo="Documentos" flush>
-          <DataTable keyOf={d => d.id} vacio="Sin documentos asociados a servicios." filas={documentosPorServicio()} columnas={[
-            { titulo: 'Cliente', render: d => <b>{d.cliente}</b> },
-            { titulo: 'Documento', render: d => d.nombre },
-            { titulo: 'Categoría', render: d => d.categoria },
-            { titulo: 'Estado', render: d => <Etiqueta tono={d.estado === 'Vigente' ? 'ok' : 'pend'}>{d.estado}</Etiqueta> },
+        <Card titulo="Alertas de actividades vencidas" flush>
+          <DataTable keyOf={p => p.id} vacio="Sin actividades vencidas." filas={fechasComprometidasConSemaforo(o).filter(p => p.semaforo === 'rojo')} columnas={[
+            { titulo: 'Cliente', render: p => <b>{p.cliente}</b> },
+            { titulo: 'Fecha comprometida', render: p => p.fechaComprometida },
           ]} />
         </Card>
       </BentoItem>
     </>
   );
 
-  if (subId === 'estado') return (
+  if (subId === 'incidencias') return (
     <>
       {cabecera}
       <BentoItem size="full">
-        <Card titulo="Estado — mover de estado" flush>
-          <DataTable keyOf={s => s.id} filas={servicios} columnas={[
-            { titulo: 'Cliente', render: s => <b>{s.cliente}</b> },
-            { titulo: 'Área', render: s => s.area },
-            { titulo: 'Estado', render: s => (
+        <Card titulo="Incidencias" flush>
+          <DataTable keyOf={i => i.id} filas={incidencias} columnas={[
+            { titulo: 'Cliente', render: i => <b>{i.cliente}</b> },
+            { titulo: 'Tipo', render: i => i.tipo },
+            { titulo: 'Descripción', render: i => i.descripcion },
+            { titulo: 'Estatus', render: i => <Etiqueta tono={i.estatus === 'Resuelta' ? 'ok' : i.semaforo === 'rojo' ? 'alerta' : 'pend'}>{i.estatus}</Etiqueta> },
+          ]} />
+        </Card>
+      </BentoItem>
+    </>
+  );
+
+  if (subId === 'documentos-tecnicos') return (
+    <>
+      {cabecera}
+      <BentoItem size="full">
+        <Card titulo="Documentos técnicos" flush>
+          <DataTable keyOf={d => d.id} filas={documentosTecnicosPorProyecto()} columnas={[
+            { titulo: 'Proyecto', render: d => d.proyecto },
+            { titulo: 'Documento', render: d => <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}><FileText size={14} />{d.documento}</div> },
+            { titulo: 'Completo', render: d => <Etiqueta tono={d.completa ? 'ok' : 'pend'}>{d.completa ? 'Sí' : 'Pendiente'}</Etiqueta> },
+          ]} />
+        </Card>
+      </BentoItem>
+    </>
+  );
+
+  // estado del proyecto (por defecto) — también permite mover de estado
+  const versiones = listaVersiones(o);
+  return (
+    <>
+      {cabecera}
+      <BentoItem size="strip"><Aviso tipo="info">La plataforma permite reconstruir qué recomendó la IA y quién autorizó la decisión final en cada etapa del proyecto.</Aviso></BentoItem>
+      <BentoItem size="full">
+        <Card titulo="Estado del proyecto — mover de estado" flush>
+          <DataTable keyOf={p => p.id} filas={proyectos} columnas={[
+            { titulo: 'Proyecto', render: p => <b>{p.id}</b> },
+            { titulo: 'Cliente', render: p => p.cliente },
+            { titulo: 'Estado', render: p => (
               <div className="chips">
                 {ESTADOS.map(e => (
-                  <button key={e} className={`chip ${s.estado === e ? 'is-on' : ''}`} onClick={() => avanzarEstadoServicio(s.id, e)}>{e}</button>
+                  <button key={e} className={`chip ${p.estado === e ? 'is-on' : ''}`} onClick={() => avanzarEstadoProyecto(p.id, e)}>{e}</button>
                 ))}
               </div>
             ) },
           ]} />
         </Card>
       </BentoItem>
-    </>
-  );
-
-  if (subId === 'cierre-resultados') {
-    const versiones = listaVersiones(o);
-    return (
-      <>
-        {cabecera}
-        <BentoItem size="strip"><Aviso tipo="alerta">El cierre de un servicio requiere autorización humana; los compromisos definitivos de entrega no se liberan por recomendación de IA.</Aviso></BentoItem>
-        <BentoItem size="full"><Card titulo="Historial de decisiones"><LineaTiempo versiones={versiones} /></Card></BentoItem>
-        <BentoItem size="full">
-          <Card titulo="Servicios en cierre" flush>
-            <DataTable keyOf={s => s.id} vacio="Sin servicios en proceso de cierre." filas={cierreYResultados(o)} columnas={[
-              { titulo: 'Cliente', render: s => <b>{s.cliente}</b> },
-              { titulo: 'Estado', render: s => <Etiqueta tono="pend">{s.estado}</Etiqueta> },
-            ]} />
-          </Card>
-        </BentoItem>
-      </>
-    );
-  }
-
-  // servicios contratados (por defecto)
-  return (
-    <>
-      {cabecera}
-      <BentoItem size="full">
-        <Card titulo="Servicios contratados" flush>
-          <DataTable keyOf={s => s.id} filas={servicios} columnas={[
-            { titulo: 'Cliente', render: s => <b>{s.cliente}</b> },
-            { titulo: 'Área', render: s => s.area },
-            { titulo: 'Modalidad', render: s => s.modalidad },
-            { titulo: 'Responsable', render: s => s.responsable },
-            { titulo: 'Estado', render: s => <Etiqueta tono={s.estado === 'Cerrado' ? 'ok' : 'pend'}>{s.estado}</Etiqueta> },
-          ]} />
-        </Card>
-      </BentoItem>
+      <BentoItem size="full"><Card titulo="Historial de decisiones"><LineaTiempo versiones={versiones} /></Card></BentoItem>
     </>
   );
 }

@@ -8,56 +8,65 @@
   "clientes": [
     {
       "id": "CL1",
-      "nombre": "Persona P-001",
-      "tipo": "Persona",
+      "nombre": "Agroindustrias del Bajío SA",
+      "tipo": "Empresa",
       "ciudad": "Celaya, Gto.",
       "estatus": "Activo",
-      "fechaAlta": "2024-02-10",
+      "fechaAlta": "2021-03-12",
       "origen": "simulado"
     },
     {
       "id": "CL2",
-      "nombre": "Distribuidora del Centro SA",
+      "nombre": "Transportes y Logística Celaya",
       "tipo": "Empresa",
       "ciudad": "Celaya, Gto.",
       "estatus": "Activo",
-      "fechaAlta": "2023-06-15",
+      "fechaAlta": "2020-08-05",
       "origen": "simulado"
     },
     {
       "id": "CL3",
-      "nombre": "Instituto Municipal de referencia (demo)",
+      "nombre": "Municipio de referencia (demo)",
       "tipo": "Gobierno",
       "ciudad": "Celaya, Gto.",
       "estatus": "Activo",
-      "fechaAlta": "2024-09-01",
+      "fechaAlta": "2023-05-18",
       "origen": "simulado"
     },
     {
       "id": "CL4",
-      "nombre": "Manufacturas del Bajío SA",
-      "tipo": "Empresa",
-      "ciudad": "Celaya, Gto.",
+      "nombre": "Distribuidora Industrial Bajío SA",
+      "tipo": "Distribuidor",
+      "ciudad": "Irapuato, Gto.",
       "estatus": "Activo",
-      "fechaAlta": "2022-11-20",
+      "fechaAlta": "2019-11-22",
       "origen": "simulado"
     },
     {
       "id": "CL5",
-      "nombre": "Persona P-002",
-      "tipo": "Persona",
-      "ciudad": "Celaya, Gto.",
+      "nombre": "Manufacturas Metálicas del Centro",
+      "tipo": "Empresa",
+      "ciudad": "Querétaro, Qro.",
       "estatus": "Activo",
-      "fechaAlta": "2025-03-05",
+      "fechaAlta": "2022-06-30",
       "origen": "simulado"
     },
     {
       "id": "CL6",
-      "nombre": "Comercializadora Regional SA",
+      "nombre": "Recicladora del Bajío SA",
       "tipo": "Empresa",
-      "ciudad": "Querétaro, Qro.",
+      "ciudad": "Salamanca, Gto.",
+      "estatus": "Activo",
+      "fechaAlta": "2024-02-14",
+      "origen": "simulado"
+    },
+    {
+      "id": "CL7",
+      "nombre": "Granos y Semillas Celaya",
+      "tipo": "Empresa",
+      "ciudad": "Celaya, Gto.",
       "estatus": "Inactivo",
-      "fechaAlta": "2021-05-18",
+      "fechaAlta": "2018-09-10",
       "origen": "simulado"
     }
   ],
@@ -65,7 +74,7 @@
     {
       "id": "SOL1",
       "clienteId": "CL1",
-      "area": "Ventas",
+      "canal": "Wintook",
       "fecha": "2026-11-18",
       "estatus": "Cerrada",
       "origen": "simulado"
@@ -73,15 +82,15 @@
     {
       "id": "SOL2",
       "clienteId": "CL2",
-      "area": "Herramientas digitales",
-      "fecha": "2026-11-24",
-      "estatus": "En análisis",
+      "canal": "Teléfono",
+      "fecha": "2026-11-22",
+      "estatus": "En calificación",
       "origen": "simulado"
     },
     {
       "id": "SOL3",
       "clienteId": "CL3",
-      "area": "Competencias laborales",
+      "canal": "Wintook",
       "fecha": "2026-11-27",
       "estatus": "Nueva",
       "origen": "simulado"
@@ -89,7 +98,7 @@
     {
       "id": "SOL4",
       "clienteId": "CL4",
-      "area": "IA aplicada",
+      "canal": "Referido",
       "fecha": "2026-10-05",
       "estatus": "Cerrada",
       "origen": "simulado"
@@ -97,200 +106,706 @@
     {
       "id": "SOL5",
       "clienteId": "CL5",
-      "area": "Marketing",
+      "canal": "Wintook",
       "fecha": "2026-11-29",
       "estatus": "Nueva",
       "origen": "simulado"
+    },
+    {
+      "id": "SOL6",
+      "clienteId": "CL6",
+      "canal": "Visita",
+      "fecha": "2026-09-14",
+      "estatus": "Cerrada",
+      "origen": "simulado"
+    },
+    {
+      "id": "SOL7",
+      "clienteId": "CL7",
+      "canal": "Correo",
+      "fecha": "2026-07-20",
+      "estatus": "Cerrada",
+      "origen": "simulado"
     }
   ],
-  "fichas": [
+  "oportunidades": [
     {
-      "id": "FO1",
+      "id": "OP1",
       "solicitudId": "SOL1",
       "clienteId": "CL1",
-      "contacto": "Contacto P-001",
-      "area": "Ventas",
-      "contexto": "Capacitación en técnicas de venta consultiva.",
-      "responsable": "Norma Gómez (Dirección)",
+      "lineaNegocio": "Fabricación especial",
+      "responsable": "Comercial",
       "estado": "Ganada",
-      "proximaAccion": null,
+      "causaPerdida": null,
       "fecha": "2026-11-18",
       "origen": "simulado"
     },
     {
-      "id": "FO2",
+      "id": "OP2",
       "solicitudId": "SOL2",
       "clienteId": "CL2",
-      "contacto": "Contacto Distribuidora",
-      "area": "Herramientas digitales",
-      "contexto": "Adopción de herramientas digitales para el equipo comercial.",
-      "responsable": "Norma Gómez (Dirección)",
-      "estado": "Negociación",
-      "proximaAccion": "Enviar propuesta ajustada",
-      "fecha": "2026-11-24",
+      "lineaNegocio": "Báscula de línea",
+      "responsable": "Comercial",
+      "estado": "En cotización",
+      "causaPerdida": null,
+      "fecha": "2026-11-22",
       "origen": "simulado"
     },
     {
-      "id": "FO3",
+      "id": "OP3",
       "solicitudId": "SOL3",
       "clienteId": "CL3",
-      "contacto": "Contacto Instituto",
-      "area": "Competencias laborales",
-      "contexto": "Programa formativo de competencias laborales para personal municipal.",
-      "responsable": "Comercial (designado por Dirección)",
-      "estado": "En análisis",
-      "proximaAccion": "Diagnóstico de necesidad",
+      "lineaNegocio": "Fabricación especial",
+      "responsable": "Dirección",
+      "estado": "Calificada",
+      "causaPerdida": null,
       "fecha": "2026-11-27",
       "origen": "simulado"
     },
     {
-      "id": "FO4",
+      "id": "OP4",
       "solicitudId": "SOL4",
       "clienteId": "CL4",
-      "contacto": "Contacto Manufacturas",
-      "area": "IA aplicada",
-      "contexto": "Mentoría en IA aplicada para mandos medios.",
-      "responsable": "Norma Gómez (Dirección)",
+      "lineaNegocio": "Báscula de línea",
+      "responsable": "Comercial",
       "estado": "Ganada",
-      "proximaAccion": null,
+      "causaPerdida": null,
       "fecha": "2026-10-05",
       "origen": "simulado"
     },
     {
-      "id": "FO5",
+      "id": "OP5",
       "solicitudId": "SOL5",
       "clienteId": "CL5",
-      "contacto": "Contacto P-002",
-      "area": "Marketing",
-      "contexto": "Consultoría de marketing digital para negocio independiente.",
-      "responsable": "Comercial (designado por Dirección)",
-      "estado": "Nueva",
-      "proximaAccion": "Primera llamada de diagnóstico",
+      "lineaNegocio": "Renta",
+      "responsable": "Comercial",
+      "estado": "Negociación",
+      "causaPerdida": null,
       "fecha": "2026-11-29",
       "origen": "simulado"
     },
     {
-      "id": "FO6",
-      "solicitudId": "SOL4",
+      "id": "OP6",
+      "solicitudId": "SOL6",
       "clienteId": "CL6",
-      "contacto": "Contacto Regional (perdido)",
-      "area": "Ventas",
-      "contexto": "Propuesta de capacitación en ventas no concretada.",
-      "responsable": "Norma Gómez (Dirección)",
+      "lineaNegocio": "Fabricación especial",
+      "responsable": "Comercial",
       "estado": "Perdida",
-      "proximaAccion": null,
-      "fecha": "2026-08-12",
+      "causaPerdida": "Tiempo de entrega",
+      "fecha": "2026-09-14",
+      "origen": "simulado"
+    },
+    {
+      "id": "OP7",
+      "solicitudId": "SOL7",
+      "clienteId": "CL7",
+      "lineaNegocio": "Báscula de línea",
+      "responsable": "Comercial",
+      "estado": "Perdida",
+      "causaPerdida": "Precio",
+      "fecha": "2026-07-20",
+      "origen": "simulado"
+    },
+    {
+      "id": "OP8",
+      "solicitudId": "SOL1",
+      "clienteId": "CL1",
+      "lineaNegocio": "Mantenimiento y servicio",
+      "responsable": "Comercial",
+      "estado": "Ganada",
+      "causaPerdida": null,
+      "fecha": "2026-08-01",
       "origen": "simulado"
     }
   ],
-  "necesidades": [
+  "especificaciones": [
     {
-      "id": "NE1",
-      "fichaId": "FO2",
-      "descripcion": "Estandarizar el uso de CRM ligero y herramientas de seguimiento.",
-      "prioridad": "Alta",
+      "id": "ES1",
+      "oportunidadId": "OP1",
+      "descripcion": "Báscula camionera 80 ton, plataforma de concreto.",
+      "tipoBascula": "Camionera",
+      "completa": true,
       "origen": "simulado"
     },
     {
-      "id": "NE2",
-      "fichaId": "FO3",
-      "descripcion": "Actualizar competencias digitales básicas del personal.",
-      "prioridad": "Media",
+      "id": "ES2",
+      "oportunidadId": "OP2",
+      "descripcion": "Báscula de piso 1 ton para almacén.",
+      "tipoBascula": "De piso",
+      "completa": true,
       "origen": "simulado"
     },
     {
-      "id": "NE3",
-      "fichaId": "FO5",
-      "descripcion": "Definir estrategia de contenido en redes sociales.",
-      "prioridad": "Alta",
+      "id": "ES3",
+      "oportunidadId": "OP3",
+      "descripcion": "Báscula especial para control de residuos municipales.",
+      "tipoBascula": "Especial a medida",
+      "completa": false,
+      "origen": "simulado"
+    },
+    {
+      "id": "ES4",
+      "oportunidadId": "OP4",
+      "descripcion": "Báscula de piso industrial 2 ton.",
+      "tipoBascula": "De piso",
+      "completa": true,
+      "origen": "simulado"
+    },
+    {
+      "id": "ES5",
+      "oportunidadId": "OP5",
+      "descripcion": "Báscula contadora para inventario de refacciones.",
+      "tipoBascula": "Contadora",
+      "completa": true,
+      "origen": "simulado"
+    },
+    {
+      "id": "ES6",
+      "oportunidadId": "OP6",
+      "descripcion": "Báscula camionera 60 ton para reciclaje.",
+      "tipoBascula": "Camionera",
+      "completa": false,
       "origen": "simulado"
     }
   ],
-  "seguimientos": [
+  "materiales": [
     {
-      "id": "SG1",
-      "fichaId": "FO2",
-      "fecha": "2026-11-26",
-      "responsable": "Norma Gómez (Dirección)",
-      "nota": "Llamada de seguimiento a la propuesta enviada.",
-      "estatus": "Realizado",
+      "id": "M1",
+      "nombre": "Acero estructural A-36",
+      "unidad": "kg",
+      "costoVigente": 28.5,
+      "fechaVigencia": "2026-12-15",
+      "critico": true,
       "origen": "simulado"
     },
     {
-      "id": "SG2",
-      "fichaId": "FO3",
-      "fecha": "2026-11-20",
-      "responsable": "Comercial (designado por Dirección)",
-      "nota": "Agendar diagnóstico con el instituto.",
-      "estatus": "Vencido",
+      "id": "M2",
+      "nombre": "Celdas de carga industriales",
+      "unidad": "pza",
+      "costoVigente": 3200,
+      "fechaVigencia": "2026-12-20",
+      "critico": true,
       "origen": "simulado"
     },
     {
-      "id": "SG3",
-      "fichaId": "FO5",
-      "fecha": "2026-12-02",
-      "responsable": "Comercial (designado por Dirección)",
-      "nota": "Primera llamada de diagnóstico programada.",
-      "estatus": "Pendiente",
+      "id": "M3",
+      "nombre": "Indicador digital de pesaje",
+      "unidad": "pza",
+      "costoVigente": 8900,
+      "fechaVigencia": "2027-01-10",
+      "critico": true,
       "origen": "simulado"
     },
     {
-      "id": "SG4",
-      "fichaId": "FO6",
-      "fecha": "2026-08-20",
-      "responsable": "Norma Gómez (Dirección)",
-      "nota": "Sin respuesta del cliente tras dos intentos.",
-      "estatus": "Vencido",
+      "id": "M4",
+      "nombre": "Perfil tubular estructural",
+      "unidad": "kg",
+      "costoVigente": 31.2,
+      "fechaVigencia": "2026-11-30",
+      "critico": false,
+      "origen": "simulado"
+    },
+    {
+      "id": "M5",
+      "nombre": "Pintura industrial anticorrosiva",
+      "unidad": "lt",
+      "costoVigente": 185,
+      "fechaVigencia": "2026-12-05",
+      "critico": false,
+      "origen": "simulado"
+    },
+    {
+      "id": "M6",
+      "nombre": "Cable de señal apantallado",
+      "unidad": "m",
+      "costoVigente": 42,
+      "fechaVigencia": "2026-10-20",
+      "critico": false,
+      "origen": "simulado"
+    },
+    {
+      "id": "M7",
+      "nombre": "Concreto para plataforma",
+      "unidad": "m3",
+      "costoVigente": 1650,
+      "fechaVigencia": "2026-12-28",
+      "critico": false,
+      "origen": "simulado"
+    },
+    {
+      "id": "M8",
+      "nombre": "Electrodo de soldadura",
+      "unidad": "kg",
+      "costoVigente": 95,
+      "fechaVigencia": "2026-09-30",
+      "critico": false,
       "origen": "simulado"
     }
   ],
-  "propuestas": [
+  "listasMateriales": [
+    {
+      "id": "LM1",
+      "cotizacionId": "COT1",
+      "materialId": "M1",
+      "cantidad": 3200,
+      "origen": "simulado"
+    },
+    {
+      "id": "LM2",
+      "cotizacionId": "COT1",
+      "materialId": "M2",
+      "cantidad": 4,
+      "origen": "simulado"
+    },
+    {
+      "id": "LM3",
+      "cotizacionId": "COT1",
+      "materialId": "M3",
+      "cantidad": 1,
+      "origen": "simulado"
+    },
+    {
+      "id": "LM4",
+      "cotizacionId": "COT1",
+      "materialId": "M7",
+      "cantidad": 18,
+      "origen": "simulado"
+    },
+    {
+      "id": "LM5",
+      "cotizacionId": "COT4",
+      "materialId": "M4",
+      "cantidad": 450,
+      "origen": "simulado"
+    },
+    {
+      "id": "LM6",
+      "cotizacionId": "COT4",
+      "materialId": "M2",
+      "cantidad": 1,
+      "origen": "simulado"
+    },
+    {
+      "id": "LM7",
+      "cotizacionId": "COT4",
+      "materialId": "M3",
+      "cantidad": 1,
+      "origen": "simulado"
+    }
+  ],
+  "proveedores": [
     {
       "id": "PR1",
-      "fichaId": "FO1",
-      "clienteId": "CL1",
-      "alcance": "Taller de ventas consultivas, 2 sesiones.",
-      "entregablesPropuestos": "Manual del participante, grabación de sesiones.",
-      "honorarios": 8500,
-      "version": 2,
-      "estatus": "Aceptada",
-      "fecha": "2026-11-17",
+      "nombre": "Aceros del Bajío SA",
+      "materiales": [
+        "M1",
+        "M4"
+      ],
+      "tiempoEntregaDias": 7,
+      "cumplimientoPct": 92,
       "origen": "simulado"
     },
     {
       "id": "PR2",
-      "fichaId": "FO2",
-      "clienteId": "CL2",
-      "alcance": "Implementación de herramientas digitales de seguimiento comercial.",
-      "entregablesPropuestos": "Plan de adopción, plantillas de seguimiento.",
-      "honorarios": 22000,
-      "version": 1,
-      "estatus": "En revisión",
-      "fecha": "2026-11-24",
+      "nombre": "Celdas y Electrónica Industrial",
+      "materiales": [
+        "M2",
+        "M3",
+        "M6"
+      ],
+      "tiempoEntregaDias": 12,
+      "cumplimientoPct": 85,
       "origen": "simulado"
     },
     {
       "id": "PR3",
-      "fichaId": "FO4",
-      "clienteId": "CL4",
-      "alcance": "Programa de mentoría en IA aplicada, 4 sesiones.",
-      "entregablesPropuestos": "Guía de casos de uso, sesiones grabadas.",
-      "honorarios": 35000,
-      "version": 3,
-      "estatus": "Aceptada",
-      "fecha": "2026-10-03",
+      "nombre": "Pinturas y Recubrimientos SA",
+      "materiales": [
+        "M5"
+      ],
+      "tiempoEntregaDias": 4,
+      "cumplimientoPct": 97,
       "origen": "simulado"
     },
     {
       "id": "PR4",
-      "fichaId": "FO6",
-      "clienteId": "CL6",
-      "alcance": "Capacitación en ventas, propuesta no concretada.",
-      "entregablesPropuestos": "Manual del participante.",
-      "honorarios": 9000,
+      "nombre": "Concretos Celaya",
+      "materiales": [
+        "M7"
+      ],
+      "tiempoEntregaDias": 3,
+      "cumplimientoPct": 95,
+      "origen": "simulado"
+    },
+    {
+      "id": "PR5",
+      "nombre": "Suministros de Soldadura del Centro",
+      "materiales": [
+        "M8"
+      ],
+      "tiempoEntregaDias": 5,
+      "cumplimientoPct": 90,
+      "origen": "simulado"
+    }
+  ],
+  "cotizaciones": [
+    {
+      "id": "COT1",
+      "oportunidadId": "OP1",
+      "clienteId": "CL1",
+      "lineaNegocio": "Fabricación especial",
+      "tipoBascula": "Camionera",
+      "precio": 385000,
+      "margenPrevistoPct": 22,
+      "version": 2,
+      "aprobacionTecnica": true,
+      "aprobacionFinanciera": true,
+      "aprobacionComercial": true,
+      "estatus": "Aceptada",
+      "fecha": "2026-11-19",
+      "origen": "simulado"
+    },
+    {
+      "id": "COT2",
+      "oportunidadId": "OP2",
+      "clienteId": "CL2",
+      "lineaNegocio": "Báscula de línea",
+      "tipoBascula": "De piso",
+      "precio": 42000,
+      "margenPrevistoPct": 28,
       "version": 1,
+      "aprobacionTecnica": true,
+      "aprobacionFinanciera": false,
+      "aprobacionComercial": false,
+      "estatus": "En revisión",
+      "fecha": "2026-11-23",
+      "origen": "simulado"
+    },
+    {
+      "id": "COT3",
+      "oportunidadId": "OP3",
+      "clienteId": "CL3",
+      "lineaNegocio": "Fabricación especial",
+      "tipoBascula": "Especial a medida",
+      "precio": 520000,
+      "margenPrevistoPct": 18,
+      "version": 1,
+      "aprobacionTecnica": false,
+      "aprobacionFinanciera": false,
+      "aprobacionComercial": false,
+      "estatus": "Borrador",
+      "fecha": "2026-11-28",
+      "origen": "simulado"
+    },
+    {
+      "id": "COT4",
+      "oportunidadId": "OP4",
+      "clienteId": "CL4",
+      "lineaNegocio": "Báscula de línea",
+      "tipoBascula": "De piso",
+      "precio": 68000,
+      "margenPrevistoPct": 25,
+      "version": 3,
+      "aprobacionTecnica": true,
+      "aprobacionFinanciera": true,
+      "aprobacionComercial": true,
+      "estatus": "Aceptada",
+      "fecha": "2026-10-06",
+      "origen": "simulado"
+    },
+    {
+      "id": "COT5",
+      "oportunidadId": "OP5",
+      "clienteId": "CL5",
+      "lineaNegocio": "Renta",
+      "tipoBascula": "Contadora",
+      "precio": 9500,
+      "margenPrevistoPct": 35,
+      "version": 1,
+      "aprobacionTecnica": true,
+      "aprobacionFinanciera": true,
+      "aprobacionComercial": false,
+      "estatus": "Enviada",
+      "fecha": "2026-11-29",
+      "origen": "simulado"
+    },
+    {
+      "id": "COT6",
+      "oportunidadId": "OP6",
+      "clienteId": "CL6",
+      "lineaNegocio": "Fabricación especial",
+      "tipoBascula": "Camionera",
+      "precio": 340000,
+      "margenPrevistoPct": 20,
+      "version": 1,
+      "aprobacionTecnica": true,
+      "aprobacionFinanciera": true,
+      "aprobacionComercial": true,
       "estatus": "Rechazada",
-      "fecha": "2026-08-10",
+      "fecha": "2026-09-15",
+      "origen": "simulado"
+    },
+    {
+      "id": "COT7",
+      "oportunidadId": "OP7",
+      "clienteId": "CL7",
+      "lineaNegocio": "Báscula de línea",
+      "tipoBascula": "De piso",
+      "precio": 39000,
+      "margenPrevistoPct": 22,
+      "version": 1,
+      "aprobacionTecnica": true,
+      "aprobacionFinanciera": true,
+      "aprobacionComercial": true,
+      "estatus": "Vencida",
+      "fecha": "2026-07-21",
+      "origen": "simulado"
+    },
+    {
+      "id": "COT8",
+      "oportunidadId": "OP8",
+      "clienteId": "CL1",
+      "lineaNegocio": "Mantenimiento y servicio",
+      "tipoBascula": "Camionera",
+      "precio": 18500,
+      "margenPrevistoPct": 40,
+      "version": 1,
+      "aprobacionTecnica": true,
+      "aprobacionFinanciera": true,
+      "aprobacionComercial": true,
+      "estatus": "Aceptada",
+      "fecha": "2026-08-02",
+      "origen": "simulado"
+    }
+  ],
+  "proyectos": [
+    {
+      "id": "PY1",
+      "cotizacionId": "COT1",
+      "clienteId": "CL1",
+      "lineaNegocio": "Fabricación especial",
+      "tipoBascula": "Camionera",
+      "responsableComercial": "Comercial",
+      "responsableProduccion": "Ingeniería y producción",
+      "responsableInstalacion": "Calidad e instalación",
+      "fechaComprometida": "2026-12-15",
+      "fechaCierreReal": null,
+      "estado": "En producción",
+      "origen": "simulado"
+    },
+    {
+      "id": "PY2",
+      "cotizacionId": "COT4",
+      "clienteId": "CL4",
+      "lineaNegocio": "Báscula de línea",
+      "tipoBascula": "De piso",
+      "responsableComercial": "Comercial",
+      "responsableProduccion": "Ingeniería y producción",
+      "responsableInstalacion": "Calidad e instalación",
+      "fechaComprometida": "2026-10-20",
+      "fechaCierreReal": "2026-10-19",
+      "estado": "Cerrado",
+      "origen": "simulado"
+    },
+    {
+      "id": "PY3",
+      "cotizacionId": "COT8",
+      "clienteId": "CL1",
+      "lineaNegocio": "Mantenimiento y servicio",
+      "tipoBascula": "Camionera",
+      "responsableComercial": "Comercial",
+      "responsableProduccion": "Calidad e instalación",
+      "responsableInstalacion": "Calidad e instalación",
+      "fechaComprometida": "2026-08-10",
+      "fechaCierreReal": "2026-08-09",
+      "estado": "Cerrado",
+      "origen": "simulado"
+    },
+    {
+      "id": "PY4",
+      "cotizacionId": "COT5",
+      "clienteId": "CL5",
+      "lineaNegocio": "Renta",
+      "tipoBascula": "Contadora",
+      "responsableComercial": "Comercial",
+      "responsableProduccion": "Ingeniería y producción",
+      "responsableInstalacion": "Calidad e instalación",
+      "fechaComprometida": "2026-12-06",
+      "fechaCierreReal": null,
+      "estado": "Pedido confirmado",
+      "origen": "simulado"
+    }
+  ],
+  "costosReales": [
+    {
+      "id": "CR1",
+      "proyectoId": "PY1",
+      "tipo": "Material directo",
+      "monto": 96000,
+      "origen": "simulado"
+    },
+    {
+      "id": "CR2",
+      "proyectoId": "PY1",
+      "tipo": "Merma y desperdicio",
+      "monto": 4200,
+      "origen": "simulado"
+    },
+    {
+      "id": "CR3",
+      "proyectoId": "PY1",
+      "tipo": "Mano de obra directa",
+      "monto": 32000,
+      "origen": "simulado"
+    },
+    {
+      "id": "CR4",
+      "proyectoId": "PY1",
+      "tipo": "Transporte e instalación",
+      "monto": 18000,
+      "origen": "simulado"
+    },
+    {
+      "id": "CR5",
+      "proyectoId": "PY2",
+      "tipo": "Material directo",
+      "monto": 21000,
+      "origen": "simulado"
+    },
+    {
+      "id": "CR6",
+      "proyectoId": "PY2",
+      "tipo": "Mano de obra directa",
+      "monto": 9500,
+      "origen": "simulado"
+    },
+    {
+      "id": "CR7",
+      "proyectoId": "PY2",
+      "tipo": "Costos indirectos asignables",
+      "monto": 3200,
+      "origen": "simulado"
+    },
+    {
+      "id": "CR8",
+      "proyectoId": "PY3",
+      "tipo": "Mano de obra directa",
+      "monto": 6500,
+      "origen": "simulado"
+    }
+  ],
+  "mermas": [
+    {
+      "id": "ME1",
+      "proyectoId": "PY1",
+      "materialId": "M1",
+      "cantidadMerma": 180,
+      "porcentaje": 5.6,
+      "origen": "simulado"
+    },
+    {
+      "id": "ME2",
+      "proyectoId": "PY2",
+      "materialId": "M4",
+      "cantidadMerma": 15,
+      "porcentaje": 3.3,
+      "origen": "simulado"
+    }
+  ],
+  "incidencias": [
+    {
+      "id": "INC1",
+      "proyectoId": "PY1",
+      "tipo": "Proveedor",
+      "descripcion": "Retraso en la entrega de celdas de carga.",
+      "fecha": "2026-11-26",
+      "estatus": "En acción",
+      "origen": "simulado"
+    },
+    {
+      "id": "INC2",
+      "proyectoId": "PY2",
+      "tipo": "Instalación",
+      "descripcion": "Ajuste de nivelación en sitio del cliente.",
+      "fecha": "2026-10-18",
+      "estatus": "Resuelta",
+      "origen": "simulado"
+    },
+    {
+      "id": "INC3",
+      "proyectoId": "PY4",
+      "tipo": "Producción",
+      "descripcion": "Pendiente de confirmar disponibilidad de báscula contadora.",
+      "fecha": "2026-11-30",
+      "estatus": "Abierta",
+      "origen": "simulado"
+    }
+  ],
+  "controlesCalidad": [
+    {
+      "id": "CC1",
+      "proyectoId": "PY1",
+      "tipo": "Evidencia de calidad",
+      "resultado": "Pendiente",
+      "fecha": "2026-12-10",
+      "responsable": "Calidad e instalación",
+      "origen": "simulado"
+    },
+    {
+      "id": "CC2",
+      "proyectoId": "PY2",
+      "tipo": "Calibración",
+      "resultado": "Conforme",
+      "fecha": "2026-10-19",
+      "responsable": "Calidad e instalación",
+      "origen": "simulado"
+    },
+    {
+      "id": "CC3",
+      "proyectoId": "PY3",
+      "tipo": "Calibración",
+      "resultado": "Conforme",
+      "fecha": "2026-08-09",
+      "responsable": "Calidad e instalación",
+      "origen": "simulado"
+    },
+    {
+      "id": "CC4",
+      "proyectoId": "PY4",
+      "tipo": "Evidencia de calidad",
+      "resultado": "Pendiente",
+      "fecha": "2026-12-05",
+      "responsable": "Calidad e instalación",
+      "origen": "simulado"
+    }
+  ],
+  "entregas": [
+    {
+      "id": "EN1",
+      "proyectoId": "PY2",
+      "fecha": "2026-10-19",
+      "estatus": "Puesta en marcha",
+      "origen": "simulado"
+    },
+    {
+      "id": "EN2",
+      "proyectoId": "PY3",
+      "fecha": "2026-08-09",
+      "estatus": "Puesta en marcha",
+      "origen": "simulado"
+    },
+    {
+      "id": "EN3",
+      "proyectoId": "PY1",
+      "fecha": "2026-12-16",
+      "estatus": "Programada",
+      "origen": "simulado"
+    },
+    {
+      "id": "EN4",
+      "proyectoId": "PY4",
+      "fecha": "2026-12-07",
+      "estatus": "Programada",
       "origen": "simulado"
     }
   ],
@@ -298,299 +813,160 @@
     {
       "id": "SV1",
       "clienteId": "CL1",
-      "propuestaId": "PR1",
-      "area": "Ventas",
-      "modalidad": "Alcance definido",
-      "responsable": "Norma Gómez (Dirección)",
-      "fechaInicio": "2026-11-20",
-      "fechaFinEstimada": "2026-12-04",
-      "estado": "En ejecución",
+      "tipo": "Mantenimiento preventivo",
+      "fechaProgramada": "2026-12-20",
+      "fechaRealizada": null,
+      "estatus": "Programado",
       "origen": "simulado"
     },
     {
       "id": "SV2",
       "clienteId": "CL4",
-      "propuestaId": "PR3",
-      "area": "IA aplicada",
-      "modalidad": "Programa formativo",
-      "responsable": "Norma Gómez (Dirección)",
-      "fechaInicio": "2026-10-10",
-      "fechaFinEstimada": "2026-12-10",
-      "estado": "Entregables pendientes",
+      "tipo": "Calibración de servicio",
+      "fechaProgramada": "2026-11-15",
+      "fechaRealizada": "2026-11-15",
+      "estatus": "Realizado",
       "origen": "simulado"
     },
     {
       "id": "SV3",
       "clienteId": "CL2",
-      "propuestaId": null,
-      "area": "Herramientas digitales",
-      "modalidad": "Recurrente",
-      "responsable": "Servicio y entregables",
-      "fechaInicio": "2026-09-01",
-      "fechaFinEstimada": "2027-03-01",
-      "estado": "Por iniciar",
-      "origen": "simulado"
-    }
-  ],
-  "actividades": [
-    {
-      "id": "AC1",
-      "servicioId": "SV1",
-      "descripcion": "Sesión 1: fundamentos de venta consultiva.",
-      "fecha": "2026-11-21",
-      "responsable": "Norma Gómez (Dirección)",
-      "completada": true,
-      "origen": "simulado"
-    },
-    {
-      "id": "AC2",
-      "servicioId": "SV1",
-      "descripcion": "Sesión 2: manejo de objeciones.",
-      "fecha": "2026-12-03",
-      "responsable": "Norma Gómez (Dirección)",
-      "completada": false,
-      "origen": "simulado"
-    },
-    {
-      "id": "AC3",
-      "servicioId": "SV2",
-      "descripcion": "Sesión 3: casos de uso de IA en manufactura.",
-      "fecha": "2026-11-25",
-      "responsable": "Norma Gómez (Dirección)",
-      "completada": true,
-      "origen": "simulado"
-    },
-    {
-      "id": "AC4",
-      "servicioId": "SV2",
-      "descripcion": "Sesión 4: cierre y evaluación del programa.",
-      "fecha": "2026-12-08",
-      "responsable": "Norma Gómez (Dirección)",
-      "completada": false,
-      "origen": "simulado"
-    }
-  ],
-  "entregables": [
-    {
-      "id": "EN1",
-      "servicioId": "SV1",
-      "nombre": "Manual del participante — ventas consultivas",
-      "fechaCompromiso": "2026-11-20",
-      "fechaEntrega": "2026-11-20",
-      "estatus": "Entregado",
-      "origen": "simulado"
-    },
-    {
-      "id": "EN2",
-      "servicioId": "SV1",
-      "nombre": "Grabación de sesiones",
-      "fechaCompromiso": "2026-12-05",
-      "fechaEntrega": null,
-      "estatus": "Pendiente",
-      "origen": "simulado"
-    },
-    {
-      "id": "EN3",
-      "servicioId": "SV2",
-      "nombre": "Guía de casos de uso de IA aplicada",
-      "fechaCompromiso": "2026-11-28",
-      "fechaEntrega": null,
-      "estatus": "En revisión",
-      "origen": "simulado"
-    },
-    {
-      "id": "EN4",
-      "servicioId": "SV2",
-      "nombre": "Informe de cierre del programa",
-      "fechaCompromiso": "2026-12-10",
-      "fechaEntrega": null,
-      "estatus": "Pendiente",
-      "origen": "simulado"
-    }
-  ],
-  "evidencias": [
-    {
-      "id": "EV1",
-      "entregableId": "EN1",
-      "nombre": "Lista de asistencia — sesión 1 (anonimizada)",
-      "fecha": "2026-11-21",
-      "origen": "simulado"
-    },
-    {
-      "id": "EV2",
-      "entregableId": "EN3",
-      "nombre": "Borrador de guía de casos de uso",
-      "fecha": "2026-11-26",
-      "origen": "simulado"
-    }
-  ],
-  "documentos": [
-    {
-      "id": "DOC1",
-      "nombre": "Metodología de venta consultiva v2",
-      "categoria": "Metodología",
-      "fecha": "2026-06-10",
-      "responsable": "Norma Gómez (Dirección)",
-      "version": 2,
-      "estado": "Vigente",
-      "nivelConfidencialidad": "Interno",
-      "autorizacionUso": true,
-      "servicioId": "SV1",
-      "origen": "simulado"
-    },
-    {
-      "id": "DOC2",
-      "nombre": "Presentación — IA aplicada en manufactura",
-      "categoria": "Presentación",
-      "fecha": "2026-09-15",
-      "responsable": "Norma Gómez (Dirección)",
-      "version": 1,
-      "estado": "Vigente",
-      "nivelConfidencialidad": "Interno",
-      "autorizacionUso": true,
-      "servicioId": "SV2",
-      "origen": "simulado"
-    },
-    {
-      "id": "DOC3",
-      "nombre": "Caso autorizado — cliente anonimizado A",
-      "categoria": "Caso autorizado",
-      "fecha": "2025-11-01",
-      "responsable": "Norma Gómez (Dirección)",
-      "version": 1,
-      "estado": "Vigente",
-      "nivelConfidencialidad": "Confidencial",
-      "autorizacionUso": true,
-      "servicioId": null,
-      "origen": "simulado"
-    },
-    {
-      "id": "DOC4",
-      "nombre": "Plantilla de propuesta — alcance definido",
-      "categoria": "Plantilla",
-      "fecha": "2026-01-20",
-      "responsable": "Norma Gómez (Dirección)",
-      "version": 3,
-      "estado": "Vigente",
-      "nivelConfidencialidad": "Público",
-      "autorizacionUso": true,
-      "servicioId": null,
-      "origen": "simulado"
-    },
-    {
-      "id": "DOC5",
-      "nombre": "Borrador de material — competencias laborales",
-      "categoria": "Material",
-      "fecha": "2026-11-15",
-      "responsable": "Comercial (designado por Dirección)",
-      "version": 1,
-      "estado": "Borrador",
-      "nivelConfidencialidad": "Interno",
-      "autorizacionUso": false,
-      "servicioId": null,
-      "origen": "simulado"
-    },
-    {
-      "id": "DOC6",
-      "nombre": "Documentación de proceso — registro de prospectos",
-      "categoria": "Documentación",
-      "fecha": "2024-03-01",
-      "responsable": "Norma Gómez (Dirección)",
-      "version": 1,
-      "estado": "Obsoleto",
-      "nivelConfidencialidad": "Interno",
-      "autorizacionUso": true,
-      "servicioId": null,
-      "origen": "simulado"
-    }
-  ],
-  "gastos": [
-    {
-      "id": "GA1",
-      "servicioId": "SV1",
-      "tipo": "Materiales",
-      "monto": 650,
-      "origen": "simulado"
-    },
-    {
-      "id": "GA2",
-      "servicioId": "SV1",
-      "tipo": "Traslados",
-      "monto": 300,
-      "origen": "simulado"
-    },
-    {
-      "id": "GA3",
-      "servicioId": "SV2",
-      "tipo": "Herramientas digitales",
-      "monto": 1200,
-      "origen": "simulado"
-    },
-    {
-      "id": "GA4",
-      "servicioId": "SV2",
-      "tipo": "Subcontratación",
-      "monto": 2800,
-      "origen": "simulado"
-    }
-  ],
-  "honorarios": [
-    {
-      "id": "HO1",
-      "servicioId": "SV1",
-      "clienteId": "CL1",
-      "monto": 8500,
-      "fechaPactada": "2026-12-04",
-      "origen": "simulado"
-    },
-    {
-      "id": "HO2",
-      "servicioId": "SV2",
-      "clienteId": "CL4",
-      "monto": 35000,
-      "fechaPactada": "2026-12-10",
-      "origen": "simulado"
-    },
-    {
-      "id": "HO3",
-      "servicioId": "SV3",
-      "clienteId": "CL2",
-      "monto": 22000,
-      "fechaPactada": "2026-09-15",
-      "origen": "simulado"
-    }
-  ],
-  "cobros": [
-    {
-      "id": "CO1",
-      "honorarioId": "HO1",
-      "monto": 4250,
-      "fecha": "2026-11-20",
-      "estatus": "Pagado",
-      "origen": "simulado"
-    },
-    {
-      "id": "CO2",
-      "honorarioId": "HO2",
-      "monto": 17500,
-      "fecha": "2026-10-10",
-      "estatus": "Pagado",
-      "origen": "simulado"
-    },
-    {
-      "id": "CO3",
-      "honorarioId": "HO2",
-      "monto": 17500,
-      "fecha": "2026-12-10",
-      "estatus": "Pendiente",
-      "origen": "simulado"
-    },
-    {
-      "id": "CO4",
-      "honorarioId": "HO3",
-      "monto": 22000,
-      "fecha": "2026-09-15",
+      "tipo": "Mantenimiento correctivo",
+      "fechaProgramada": "2026-11-10",
+      "fechaRealizada": null,
       "estatus": "Vencido",
+      "origen": "simulado"
+    },
+    {
+      "id": "SV4",
+      "clienteId": "CL5",
+      "tipo": "Mantenimiento preventivo",
+      "fechaProgramada": "2027-01-10",
+      "fechaRealizada": null,
+      "estatus": "Programado",
+      "origen": "simulado"
+    }
+  ],
+  "rentas": [
+    {
+      "id": "RT1",
+      "clienteId": "CL5",
+      "tipoBascula": "Contadora",
+      "fechaInicio": "2026-12-01",
+      "fechaFin": "2027-02-01",
+      "montoMensual": 9500,
+      "estatus": "Activa",
+      "origen": "simulado"
+    },
+    {
+      "id": "RT2",
+      "clienteId": "CL6",
+      "tipoBascula": "Contadora",
+      "fechaInicio": "2026-06-01",
+      "fechaFin": "2026-12-10",
+      "montoMensual": 8800,
+      "estatus": "Por vencer",
+      "origen": "simulado"
+    },
+    {
+      "id": "RT3",
+      "clienteId": "CL2",
+      "tipoBascula": "Contadora",
+      "fechaInicio": "2026-01-01",
+      "fechaFin": "2026-07-01",
+      "montoMensual": 8500,
+      "estatus": "Vencida",
+      "origen": "simulado"
+    }
+  ],
+  "cuentasPorCobrar": [
+    {
+      "id": "CXC1",
+      "clienteId": "CL1",
+      "proyectoId": "PY1",
+      "monto": 385000,
+      "plazoDias": 30,
+      "fechaEmision": "2026-11-20",
+      "fechaVencimiento": "2026-12-20",
+      "estatus": "Vigente",
+      "origen": "simulado"
+    },
+    {
+      "id": "CXC2",
+      "clienteId": "CL4",
+      "proyectoId": "PY2",
+      "monto": 68000,
+      "plazoDias": 15,
+      "fechaEmision": "2026-10-19",
+      "fechaVencimiento": "2026-11-03",
+      "estatus": "Pagada",
+      "origen": "simulado"
+    },
+    {
+      "id": "CXC3",
+      "clienteId": "CL1",
+      "proyectoId": "PY3",
+      "monto": 18500,
+      "plazoDias": 15,
+      "fechaEmision": "2026-08-09",
+      "fechaVencimiento": "2026-08-24",
+      "estatus": "Pagada",
+      "origen": "simulado"
+    },
+    {
+      "id": "CXC4",
+      "clienteId": "CL6",
+      "proyectoId": null,
+      "monto": 8800,
+      "plazoDias": 30,
+      "fechaEmision": "2026-11-01",
+      "fechaVencimiento": "2026-12-01",
+      "estatus": "Por vencer",
+      "origen": "simulado"
+    },
+    {
+      "id": "CXC5",
+      "clienteId": "CL2",
+      "proyectoId": null,
+      "monto": 8500,
+      "plazoDias": 60,
+      "fechaEmision": "2026-06-01",
+      "fechaVencimiento": "2026-07-31",
+      "estatus": "Vencida",
+      "origen": "simulado"
+    }
+  ],
+  "pagosProgramados": [
+    {
+      "id": "PG1",
+      "proveedorId": "PR1",
+      "monto": 91200,
+      "fechaCompromiso": "2026-12-08",
+      "estatus": "Programado",
+      "origen": "simulado"
+    },
+    {
+      "id": "PG2",
+      "proveedorId": "PR2",
+      "monto": 16400,
+      "fechaCompromiso": "2026-11-30",
+      "estatus": "Vencido",
+      "origen": "simulado"
+    },
+    {
+      "id": "PG3",
+      "proveedorId": "PR4",
+      "monto": 29700,
+      "fechaCompromiso": "2026-12-01",
+      "estatus": "Pagado",
+      "origen": "simulado"
+    },
+    {
+      "id": "PG4",
+      "proveedorId": "PR3",
+      "monto": 3700,
+      "fechaCompromiso": "2026-12-12",
+      "estatus": "Programado",
       "origen": "simulado"
     }
   ],
@@ -598,64 +974,64 @@
     {
       "id": "v-1",
       "origen": "simulado",
-      "contratoId": "PR2",
-      "etiqueta": "Aprobación de propuesta — Distribuidora del Centro",
-      "motivo": "Propuesta de herramientas digitales en revisión por Dirección antes de reenviarse.",
-      "autor": "Norma Gómez (Dirección)",
+      "contratoId": "COT2",
+      "etiqueta": "Aprobación financiera pendiente — COT2",
+      "motivo": "Cotización técnicamente aprobada, pendiente de validar margen con Finanzas.",
+      "autor": "Dirección",
       "rol": "direccion",
-      "fecha": "2026-11-25",
-      "hora": "11:30",
+      "fecha": "2026-11-23",
+      "hora": "10:40",
       "estado": "pendiente",
-      "delta_inversion": 22000
+      "delta_inversion": 42000
     },
     {
       "id": "v-2",
       "origen": "simulado",
-      "contratoId": "PR1",
-      "etiqueta": "Aprobación de propuesta — taller de ventas consultivas",
-      "motivo": "Segunda versión de la propuesta, ajustada en alcance.",
-      "autor": "Norma Gómez (Dirección)",
+      "contratoId": "COT1",
+      "etiqueta": "Aprobación comercial — COT1 versión 2",
+      "motivo": "Ajuste de alcance tras retroalimentación del cliente.",
+      "autor": "Dirección",
       "rol": "direccion",
-      "fecha": "2026-11-17",
-      "hora": "09:50",
+      "fecha": "2026-11-19",
+      "hora": "15:20",
       "estado": "aprobada",
-      "delta_inversion": 8500
+      "delta_inversion": 385000
     },
     {
       "id": "v-3",
       "origen": "simulado",
-      "contratoId": "PR4",
-      "etiqueta": "Rechazo de propuesta — Comercializadora Regional",
-      "motivo": "El cliente no confirmó presupuesto dentro del plazo ofrecido.",
-      "autor": "Norma Gómez (Dirección)",
-      "rol": "direccion",
-      "fecha": "2026-08-15",
-      "hora": "15:00",
-      "estado": "rechazada",
-      "comentarioResolucion": "Se cierra la oportunidad como perdida por falta de presupuesto."
+      "contratoId": "PY1",
+      "etiqueta": "Autorización de reprogramación por retraso de proveedor — PY1",
+      "motivo": "Retraso en la entrega de celdas de carga afecta la fecha comprometida.",
+      "autor": "Ingeniería y producción",
+      "rol": "ingenieria",
+      "fecha": "2026-11-26",
+      "hora": "11:05",
+      "estado": "pendiente"
     },
     {
       "id": "v-4",
       "origen": "simulado",
-      "contratoId": "SV2",
-      "etiqueta": "Cierre y resultados del programa de IA aplicada",
-      "motivo": "El programa está por concluir; se solicita autorización para el informe de cierre.",
-      "autor": "Norma Gómez (Dirección)",
+      "contratoId": "COT6",
+      "etiqueta": "Rechazo de cotización — COT6",
+      "motivo": "El cliente eligió otro proveedor por tiempo de entrega.",
+      "autor": "Dirección",
       "rol": "direccion",
-      "fecha": "2026-12-01",
-      "hora": "10:15",
-      "estado": "pendiente"
+      "fecha": "2026-09-16",
+      "hora": "09:30",
+      "estado": "rechazada",
+      "comentarioResolucion": "Se documenta la pérdida con causa 'Tiempo de entrega'."
     },
     {
       "id": "v-5",
       "origen": "declarado",
       "contratoId": null,
-      "etiqueta": "Compromiso declarado: mapear registro de prospectos y control de entregables",
-      "motivo": "Compromiso de Dirección, responsable Norma Gómez, con revisión propuesta el 2 de diciembre de 2026.",
-      "autor": "Norma Gómez (Dirección)",
+      "etiqueta": "Crecimiento de ingresos declarado 2025–2026",
+      "motivo": "Cifra reportada por la empresa: crecimiento de ingresos de 1.32% entre 2025 y 2026.",
+      "autor": "Dirección",
       "rol": "direccion",
       "fecha": "2026-11-29",
-      "hora": "10:00",
+      "hora": "09:00",
       "estado": "pendiente"
     }
   ]

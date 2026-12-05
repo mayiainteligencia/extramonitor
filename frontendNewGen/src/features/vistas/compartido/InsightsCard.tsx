@@ -1,7 +1,7 @@
 import { Sparkles } from 'lucide-react';
 import type { Rol } from '../../../domain/auth/types';
 import { fmtMXNCorto } from '../../../domain/comun/formato';
-import { alertasEjecutivo, calidadDatos, cobrosConSemaforo, seguimientosConSemaforo, ventasResumen } from '../../../application/planeacion/consultas';
+import { alertasDeMargen, alertasDeRetraso, cuentasPorCobrarConSemaforo, materialesCriticosEnRiesgo, seguimientoYAlertasComerciales } from '../../../application/planeacion/consultas';
 import { listaVersiones, useOverrides } from '../../../infrastructure/planeacion/store';
 import { Card } from '../../../ui/widgets';
 import { ConNegritas } from './util';
@@ -9,30 +9,38 @@ import { ConNegritas } from './util';
 /** "Lo que detectamos": frases por plantilla, cada una con la cifra que la respalda. */
 export function InsightsCard({ rol }: { rol: Rol }) {
   const o = useOverrides();
-  const { seguimientosRiesgo, entregablesRiesgo } = alertasEjecutivo(o);
-  const cobros = cobrosConSemaforo();
-  const calidad = calidadDatos();
+  const cxc = cuentasPorCobrarConSemaforo();
+  const margenRiesgo = alertasDeMargen();
+  const criticos = materialesCriticosEnRiesgo();
+  const seguimiento = seguimientoYAlertasComerciales();
   const ultima = [...listaVersiones(o)].sort((a, b) => (b.fecha + (b.hora ?? '')).localeCompare(a.fecha + (a.hora ?? '')))[0];
 
   const frases: Record<Rol, string[]> = {
     direccion: [
-      `Ventas de propuestas aceptadas: **${fmtMXNCorto(ventasResumen().ventas)}**.`,
-      seguimientosRiesgo.length ? `**${seguimientosRiesgo.length}** seguimientos requieren atención por vencimiento.` : 'Sin seguimientos vencidos.',
-      entregablesRiesgo.length ? `**${entregablesRiesgo.length}** entregables están en riesgo de retraso.` : 'Sin entregables en riesgo.',
+      margenRiesgo.length ? `**${margenRiesgo.length}** proyectos tienen el margen real por debajo de lo previsto.` : 'Todos los proyectos mantienen su margen previsto.',
+      `Cuentas por cobrar vencidas: **${cxc.filter(c => c.semaforo === 'rojo').length}**.`,
+      criticos.length ? `**${criticos.length}** materiales críticos están en riesgo de desabasto.` : 'Sin materiales críticos en riesgo.',
       ultima ? `Última decisión registrada: "${ultima.etiqueta}" (${ultima.estado}).` : 'Sin decisiones registradas todavía en esta sesión.',
     ],
     comercial: [
-      seguimientosConSemaforo().filter(s => s.semaforo === 'rojo').length ? `**${seguimientosConSemaforo().filter(s => s.semaforo === 'rojo').length}** seguimientos están vencidos.` : 'Sin seguimientos vencidos.',
-      'Las propuestas quedan como borrador hasta la aprobación de Dirección — la IA no las envía por sí sola.',
+      seguimiento.filter(s => s.semaforo !== 'verde').length ? `**${seguimiento.filter(s => s.semaforo !== 'verde').length}** oportunidades requieren seguimiento.` : 'Sin oportunidades en riesgo de seguimiento.',
+      'Cada cotización muestra velocidad, margen y autorización juntos — cotizar rápido sin controlar costos no mejora la rentabilidad.',
     ],
-    servicio: [
-      entregablesRiesgo.length ? `**${entregablesRiesgo.length}** entregables están en riesgo de retraso.` : 'Sin entregables en riesgo.',
-      'Las evidencias y documentos de esta demo son ficticios, sin información real de clientes ni participantes.',
+    ingenieria: [
+      criticos.length ? `**${criticos.length}** materiales críticos están en riesgo.` : 'Sin materiales críticos en riesgo.',
+      'La estimación de costos usa reglas verificables, no la IA.',
     ],
-    contabilidad: [
-      `Cobranza vencida: **${cobros.filter(c => c.semaforo === 'rojo').length}** cobros en riesgo.`,
-      'Las cifras financieras están sujetas a validación — ninguna se presenta como confirmada sin tu revisión.',
-      calidad.seguimientosVencidos || calidad.documentosSinClasificar ? `Hay **${calidad.seguimientosVencidos + calidad.documentosSinClasificar}** alertas de calidad de datos abiertas.` : 'Sin alertas de calidad de datos abiertas.',
+    compras: [
+      `**${alertasDeRetraso().length}** proveedores están por debajo del cumplimiento esperado.`,
+      'Los cambios relevantes de costo se muestran como alerta, sin ajustar cotizaciones automáticamente.',
+    ],
+    finanzas: [
+      `Cuentas por cobrar vencidas: **${cxc.filter(c => c.semaforo === 'rojo').length}**.`,
+      'Las decisiones de crédito y pagos no se automatizan — la Dirección las conserva.',
+    ],
+    calidad: [
+      'Los resultados de calibración y conformidad metrológica requieren autorización humana explícita.',
+      'El registro digital apoya el control documental; no certifica por sí solo condiciones conformes.',
     ],
   };
 

@@ -1,7 +1,7 @@
-export type Rol = 'direccion' | 'comercial' | 'servicio' | 'contabilidad';
-export const ROLES: Rol[] = ['direccion', 'comercial', 'servicio', 'contabilidad'];
+export type Rol = 'direccion' | 'comercial' | 'ingenieria' | 'compras' | 'finanzas' | 'calidad';
+export const ROLES: Rol[] = ['direccion', 'comercial', 'ingenieria', 'compras', 'finanzas', 'calidad'];
 export const NOMBRE_ROL: Record<Rol, string> = {
-  direccion: 'Dirección', comercial: 'Comercial', servicio: 'Servicio y entregables', contabilidad: 'Contabilidad externa',
+  direccion: 'Dirección', comercial: 'Comercial', ingenieria: 'Ingeniería y producción', compras: 'Compras', finanzas: 'Finanzas', calidad: 'Calidad e instalación',
 };
 
 export interface Sesion { usuario: string; rol: Rol }

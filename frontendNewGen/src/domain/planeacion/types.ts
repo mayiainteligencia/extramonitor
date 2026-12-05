@@ -2,193 +2,249 @@ import type { Rol } from '../auth/types';
 export type { Rol };
 
 // Formas de mock.json y del store. Cada registro relevante lleva `origen`:
-// 'real' (vendría de Drive/correo/WhatsApp ya conectado), 'importado' (conciliado desde esas
-// fuentes), 'simulado' (dato de ejemplo para esta demo) o 'declarado' (cifra o compromiso que la
-// empresa reporta de palabra, sin verificación — p. ej. el compromiso de mapear el registro de
-// prospectos, responsable Norma Gómez, revisión 2 de diciembre de 2026 — nunca se trata como dato
-// verificado ni como algo ya ejecutado).
+// 'real' (vendría de Microsip/manufactura/Wintook ya conectado), 'importado' (conciliado desde
+// esas fuentes), 'simulado' (dato de ejemplo para esta demo) o 'declarado' (cifra que la empresa
+// reporta de palabra, sin verificación — p. ej. el crecimiento de ingresos 1.32% entre 2025 y
+// 2026, los 20 días hábiles de fabricación de báscula camionera, o los tiempos de ejemplo de
+// etapas de fabricación especial — nunca se trata como dato verificado ni como plazo estándar).
 export type Origen = 'real' | 'importado' | 'simulado' | 'declarado';
 
-export type TipoClienteNGomez = 'Persona' | 'Empresa' | 'Gobierno';
+/** Líneas de negocio con estructura de costos distinta — no deben mezclarse en un mismo cálculo. */
+export type LineaNegocio = 'Báscula de línea' | 'Fabricación especial' | 'Mantenimiento y servicio' | 'Renta';
+export type TipoBascula = 'Camionera' | 'De piso' | 'Contadora' | 'Grúa' | 'Plataforma industrial' | 'Especial a medida';
+
+export type TipoClientePrecicell = 'Empresa' | 'Gobierno' | 'Distribuidor';
 export type EstatusCliente = 'Activo' | 'Inactivo';
 
 export interface Cliente {
   id: string;
   nombre: string;
-  tipo: TipoClienteNGomez;
+  tipo: TipoClientePrecicell;
   ciudad: string;
   estatus: EstatusCliente;
   fechaAlta: string;
   origen: Origen;
 }
 
-export type AreaServicio = 'Marketing' | 'Ventas' | 'Herramientas digitales' | 'IA aplicada' | 'Competencias laborales';
-export type EstatusSolicitud = 'Nueva' | 'En análisis' | 'Cerrada';
+export type CanalCaptacion = 'Wintook' | 'Teléfono' | 'Referido' | 'Visita' | 'Correo';
+export type EstatusSolicitud = 'Nueva' | 'En calificación' | 'Cerrada';
 
-export interface Solicitud {
+export interface SolicitudComercial {
   id: string;
   clienteId: string;
-  area: AreaServicio;
+  canal: CanalCaptacion;
   fecha: string;
   estatus: EstatusSolicitud;
   origen: Origen;
 }
 
-export type EstadoOportunidad = 'Nueva' | 'En análisis' | 'Propuesta enviada' | 'Negociación' | 'Ganada' | 'Perdida';
+export type EstadoOportunidad = 'Nueva' | 'Calificada' | 'En cotización' | 'Negociación' | 'Ganada' | 'Perdida';
+export type CausaPerdida = 'Precio' | 'Tiempo de entrega' | 'Especificación no cubierta' | 'Elegió otro proveedor' | 'Proyecto cancelado';
 
-/** Ficha de oportunidad: identificador único por oportunidad — el estado del proceso vive aquí,
- * aunque los documentos puedan vivir en Drive. */
-export interface FichaOportunidad {
+/** Oportunidad: identificador único — el estado del proceso comercial vive aquí. */
+export interface Oportunidad {
   id: string;
   solicitudId: string;
   clienteId: string;
-  contacto: string;
-  area: AreaServicio;
-  contexto: string;
+  lineaNegocio: LineaNegocio;
   responsable: string;
   estado: EstadoOportunidad;
-  proximaAccion: string | null;
+  causaPerdida: CausaPerdida | null;
   fecha: string;
   origen: Origen;
 }
 
-export interface Necesidad {
+export interface Especificacion {
   id: string;
-  fichaId: string;
+  oportunidadId: string;
   descripcion: string;
-  prioridad: 'Alta' | 'Media' | 'Baja';
+  tipoBascula: TipoBascula;
+  completa: boolean;
   origen: Origen;
 }
 
-export type EstatusSeguimiento = 'Pendiente' | 'Realizado' | 'Vencido';
-
-export interface Seguimiento {
+export interface Material {
   id: string;
-  fichaId: string;
-  fecha: string;
-  responsable: string;
-  nota: string;
-  estatus: EstatusSeguimiento;
+  nombre: string;
+  unidad: string;
+  costoVigente: number;
+  fechaVigencia: string;
+  critico: boolean;
   origen: Origen;
 }
 
-export type EstatusPropuesta = 'Borrador' | 'En revisión' | 'Enviada' | 'Aceptada' | 'Rechazada' | 'Vencida';
-
-export interface Propuesta {
+export interface ListaMaterial {
   id: string;
-  fichaId: string;
+  cotizacionId: string;
+  materialId: string;
+  cantidad: number;
+  origen: Origen;
+}
+
+export interface Proveedor {
+  id: string;
+  nombre: string;
+  materiales: string[];
+  tiempoEntregaDias: number;
+  cumplimientoPct: number;
+  origen: Origen;
+}
+
+export type EstatusCotizacion = 'Borrador' | 'En revisión' | 'Aprobada' | 'Enviada' | 'Aceptada' | 'Rechazada' | 'Vencida';
+
+/** La cotización separa las tres aprobaciones (técnica, financiera y comercial) — ninguna la
+ * otorga la IA; el margen autorizado y las condiciones contractuales quedan bajo supervisión humana. */
+export interface Cotizacion {
+  id: string;
+  oportunidadId: string;
   clienteId: string;
-  alcance: string;
-  entregablesPropuestos: string;
-  honorarios: number;
+  lineaNegocio: LineaNegocio;
+  tipoBascula: TipoBascula;
+  precio: number;
+  margenPrevistoPct: number;
   version: number;
-  estatus: EstatusPropuesta;
+  aprobacionTecnica: boolean;
+  aprobacionFinanciera: boolean;
+  aprobacionComercial: boolean;
+  estatus: EstatusCotizacion;
   fecha: string;
   origen: Origen;
 }
 
-export type ModalidadServicio = 'Alcance definido' | 'Recurrente' | 'Programa formativo';
-export type EstadoServicio = 'Por iniciar' | 'En ejecución' | 'Entregables pendientes' | 'En revisión' | 'Cerrado';
+export type EstadoProyecto = 'Pedido confirmado' | 'En ingeniería' | 'En producción' | 'Calidad y calibración' | 'Entrega e instalación' | 'Seguimiento' | 'Cerrado';
 
-export interface ServicioContratado {
+/** El proyecto recorre las 12 etapas del ciclo (captación → ... → seguimiento) colapsadas en
+ * estados operativos — un mismo identificador de oportunidad/proyecto se sigue de principio a fin. */
+export interface Proyecto {
+  id: string;
+  cotizacionId: string;
+  clienteId: string;
+  lineaNegocio: LineaNegocio;
+  tipoBascula: TipoBascula;
+  responsableComercial: string;
+  responsableProduccion: string;
+  responsableInstalacion: string;
+  fechaComprometida: string;
+  fechaCierreReal: string | null;
+  estado: EstadoProyecto;
+  origen: Origen;
+}
+
+export type TipoCostoReal = 'Material directo' | 'Merma y desperdicio' | 'Mano de obra directa' | 'Costos variables de producción' | 'Transporte e instalación' | 'Costos indirectos asignables';
+
+export interface CostoReal {
+  id: string;
+  proyectoId: string;
+  tipo: TipoCostoReal;
+  monto: number;
+  origen: Origen;
+}
+
+export interface Merma {
+  id: string;
+  proyectoId: string;
+  materialId: string;
+  cantidadMerma: number;
+  porcentaje: number;
+  origen: Origen;
+}
+
+export type TipoIncidencia = 'Producción' | 'Calidad' | 'Instalación' | 'Proveedor';
+export type EstatusIncidencia = 'Abierta' | 'En acción' | 'Resuelta';
+
+export interface Incidencia {
+  id: string;
+  proyectoId: string;
+  tipo: TipoIncidencia;
+  descripcion: string;
+  fecha: string;
+  estatus: EstatusIncidencia;
+  origen: Origen;
+}
+
+export type TipoControlCalidad = 'Evidencia de calidad' | 'Calibración';
+
+/** Los instrumentos de pesaje pueden estar sujetos a requisitos técnicos y metrológicos
+ * (referencia NOM-010-SCFI-1994); la IA no aprueba por sí sola conformidad metrológica ni
+ * resultados de calibración. */
+export interface ControlCalidad {
+  id: string;
+  proyectoId: string;
+  tipo: TipoControlCalidad;
+  resultado: 'Conforme' | 'No conforme' | 'Pendiente';
+  fecha: string;
+  responsable: string;
+  origen: Origen;
+}
+
+export type EstatusEntregaInstalacion = 'Programada' | 'Entregada' | 'Instalada' | 'Puesta en marcha';
+
+export interface EntregaInstalacion {
+  id: string;
+  proyectoId: string;
+  fecha: string;
+  estatus: EstatusEntregaInstalacion;
+  origen: Origen;
+}
+
+export type TipoServicio = 'Mantenimiento preventivo' | 'Mantenimiento correctivo' | 'Calibración de servicio';
+export type EstatusServicio = 'Programado' | 'Realizado' | 'Vencido';
+
+export interface ServicioMantenimiento {
   id: string;
   clienteId: string;
-  propuestaId: string | null;
-  area: AreaServicio;
-  modalidad: ModalidadServicio;
-  responsable: string;
+  tipo: TipoServicio;
+  fechaProgramada: string;
+  fechaRealizada: string | null;
+  estatus: EstatusServicio;
+  origen: Origen;
+}
+
+export type EstatusRenta = 'Activa' | 'Por vencer' | 'Vencida' | 'Cerrada';
+
+export interface Renta {
+  id: string;
+  clienteId: string;
+  tipoBascula: TipoBascula;
   fechaInicio: string;
-  fechaFinEstimada: string;
-  estado: EstadoServicio;
+  fechaFin: string;
+  montoMensual: number;
+  estatus: EstatusRenta;
   origen: Origen;
 }
 
-export interface Actividad {
+export type PlazoCliente = 15 | 30 | 60;
+export type EstatusCuentaPorCobrar = 'Vigente' | 'Por vencer' | 'Vencida' | 'Pagada';
+
+export interface CuentaPorCobrar {
   id: string;
-  servicioId: string;
-  descripcion: string;
-  fecha: string;
-  responsable: string;
-  completada: boolean;
-  origen: Origen;
-}
-
-export type EstatusEntregable = 'Pendiente' | 'En revisión' | 'Entregado';
-
-export interface Entregable {
-  id: string;
-  servicioId: string;
-  nombre: string;
-  fechaCompromiso: string;
-  fechaEntrega: string | null;
-  estatus: EstatusEntregable;
-  origen: Origen;
-}
-
-export interface Evidencia {
-  id: string;
-  entregableId: string;
-  nombre: string;
-  fecha: string;
-  origen: Origen;
-}
-
-export type CategoriaDocumento = 'Metodología' | 'Presentación' | 'Material' | 'Caso autorizado' | 'Plantilla' | 'Documentación';
-export type NivelConfidencialidad = 'Público' | 'Interno' | 'Confidencial';
-export type EstatusDocumento = 'Borrador' | 'Vigente' | 'Obsoleto';
-
-/** Metadatos de gobierno documental: el documento puede vivir en Drive, pero su estado y
- * trazabilidad viven aquí. */
-export interface Documento {
-  id: string;
-  nombre: string;
-  categoria: CategoriaDocumento;
-  fecha: string;
-  responsable: string;
-  version: number;
-  estado: EstatusDocumento;
-  nivelConfidencialidad: NivelConfidencialidad;
-  autorizacionUso: boolean;
-  servicioId: string | null;
-  origen: Origen;
-}
-
-export type TipoCostoProyecto = 'Materiales' | 'Subcontratación' | 'Traslados' | 'Herramientas digitales';
-
-export interface GastoProyecto {
-  id: string;
-  servicioId: string;
-  tipo: TipoCostoProyecto;
-  monto: number;
-  origen: Origen;
-}
-
-export interface Honorario {
-  id: string;
-  servicioId: string;
   clienteId: string;
+  proyectoId: string | null;
   monto: number;
-  fechaPactada: string;
+  plazoDias: PlazoCliente;
+  fechaEmision: string;
+  fechaVencimiento: string;
+  estatus: EstatusCuentaPorCobrar;
   origen: Origen;
 }
 
-export type EstatusCobro = 'Facturado' | 'Pagado' | 'Pendiente' | 'Vencido';
+export type EstatusPagoProgramado = 'Programado' | 'Pagado' | 'Vencido';
 
-export interface Cobro {
+export interface PagoProgramado {
   id: string;
-  honorarioId: string;
+  proveedorId: string;
   monto: number;
-  fecha: string;
-  estatus: EstatusCobro;
+  fechaCompromiso: string;
+  estatus: EstatusPagoProgramado;
   origen: Origen;
 }
 
 export type EstadoVersion = 'pendiente' | 'aprobada' | 'rechazada';
 
-/** Registro versionable genérico (autorización/decisión en revisión): lo usan Propuestas
- * inteligentes (versiones y aprobaciones de Dirección) y Proyectos y entregables (cierre y
- * resultados). `contratoId` enlaza con el id de una Propuesta o Servicio contratado cuando el
- * borrador ya tiene un avance asociado. */
+/** Registro versionable genérico (autorización/decisión en revisión): lo usan Cotización
+ * técnico-comercial (versiones y aprobación) y Proyectos y producción (incidencias y cierre). La
+ * plataforma permite reconstruir qué información se usó, qué recomendó la IA y quién autorizó la
+ * decisión final. `contratoId` enlaza con el id de una Cotización o Proyecto. */
 export interface Version {
   id: string;
   origen: Origen;
@@ -207,7 +263,7 @@ export interface Version {
   restaurada_de?: string;
 }
 
-/** Una línea de la bitácora de actividad — "Norma (Dirección) aprobó la propuesta X, 14:32". */
+/** Una línea de la bitácora de actividad — "Dirección aprobó la cotización X, 14:32". */
 export interface BitacoraEntry {
   id: string;
   fecha: string;
@@ -219,23 +275,27 @@ export interface BitacoraEntry {
 export interface MockData {
   meta: { generado_en: string; fuentes: string[] };
   clientes: Cliente[];
-  solicitudes: Solicitud[];
-  fichas: FichaOportunidad[];
-  necesidades: Necesidad[];
-  seguimientos: Seguimiento[];
-  propuestas: Propuesta[];
-  servicios: ServicioContratado[];
-  actividades: Actividad[];
-  entregables: Entregable[];
-  evidencias: Evidencia[];
-  documentos: Documento[];
-  gastos: GastoProyecto[];
-  honorarios: Honorario[];
-  cobros: Cobro[];
+  solicitudes: SolicitudComercial[];
+  oportunidades: Oportunidad[];
+  especificaciones: Especificacion[];
+  materiales: Material[];
+  listasMateriales: ListaMaterial[];
+  proveedores: Proveedor[];
+  cotizaciones: Cotizacion[];
+  proyectos: Proyecto[];
+  costosReales: CostoReal[];
+  mermas: Merma[];
+  incidencias: Incidencia[];
+  controlesCalidad: ControlCalidad[];
+  entregas: EntregaInstalacion[];
+  servicios: ServicioMantenimiento[];
+  rentas: Renta[];
+  cuentasPorCobrar: CuentaPorCobrar[];
+  pagosProgramados: PagoProgramado[];
   versiones: Version[];
 }
 
 export const ACTOR_POR_ROL: Record<Rol, string> = {
-  direccion: 'Norma Gómez (Dirección)', comercial: 'Comercial (designado por Dirección)', servicio: 'Servicio y entregables', contabilidad: 'Contadora externa',
+  direccion: 'Dirección', comercial: 'Comercial', ingenieria: 'Ingeniería y producción', compras: 'Compras', finanzas: 'Finanzas', calidad: 'Calidad e instalación',
 };
-export const INICIALES_POR_ROL: Record<Rol, string> = { direccion: 'NG', comercial: 'CD', servicio: 'SE', contabilidad: 'CE' };
+export const INICIALES_POR_ROL: Record<Rol, string> = { direccion: 'DI', comercial: 'CO', ingenieria: 'IP', compras: 'CP', finanzas: 'FI', calidad: 'CI' };

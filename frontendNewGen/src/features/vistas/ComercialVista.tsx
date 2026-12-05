@@ -1,79 +1,71 @@
-import { AlertTriangle, Briefcase, CalendarClock, Users } from 'lucide-react';
-import type { EstadoOportunidad } from '../../domain/planeacion/types';
-import { fichasConDetalle, historialComercial, necesidadesPorFicha, oportunidadesPorEstado, responsablesYProximasAcciones, seguimientosRealizadosYVencidos, solicitudesConDetalle } from '../../application/planeacion/consultas';
-import { fmt } from '../../domain/comun/formato';
-import { avanzarEstadoFicha, useOverrides } from '../../infrastructure/planeacion/store';
+import { AlertTriangle, Search, TrendingDown, Users } from 'lucide-react';
+import { captacionPorCanal, causasDePerdida, gestionCotizaciones, historialComunicaciones, oportunidadesConDetalle, seguimientoYAlertasComerciales, tasaConversionComercial } from '../../application/planeacion/consultas';
+import { fmt, fmtMXNCorto } from '../../domain/comun/formato';
+import { mock, useOverrides } from '../../infrastructure/planeacion/store';
 import { BentoItem } from '../../ui/layouts/BentoGrid';
 import { DonutChart } from '../../ui/charts/charts';
-import { Card, DataTable, Etiqueta } from '../../ui/widgets';
+import { Aviso, Card, DataTable, Etiqueta } from '../../ui/widgets';
 import { Kpis, type VistaProps } from './compartido/util';
 
-const ESTADOS: EstadoOportunidad[] = ['Nueva', 'En análisis', 'Propuesta enviada', 'Negociación', 'Ganada', 'Perdida'];
 const tonoEstado = (e: string) => (e === 'Ganada' ? 'ok' : e === 'Perdida' ? 'alerta' : 'pend');
 const tonoNivel = (n: 'verde' | 'amarillo' | 'rojo') => (n === 'verde' ? 'ok' : n === 'amarillo' ? 'pend' : 'alerta');
 
 export function ComercialVista({ subId }: VistaProps) {
   const o = useOverrides();
-  const fichas = fichasConDetalle(o);
+  const oportunidades = oportunidadesConDetalle();
 
   const cabecera = (
     <Kpis items={[
-      { etiqueta: 'Solicitudes abiertas', valor: fmt(solicitudesConDetalle().filter(s => s.estatus !== 'Cerrada').length), icono: <Briefcase size={20} /> },
-      { etiqueta: 'Oportunidades activas', valor: fmt(fichas.filter(f => f.estado !== 'Ganada' && f.estado !== 'Perdida').length), icono: <Users size={20} /> },
-      { etiqueta: 'Próximas acciones', valor: fmt(responsablesYProximasAcciones(o).length), icono: <CalendarClock size={20} /> },
-      { etiqueta: 'Seguimientos vencidos', valor: fmt(seguimientosRealizadosYVencidos().filter(s => s.semaforo === 'rojo').length), icono: <AlertTriangle size={20} /> },
+      { etiqueta: 'Clientes activos', valor: fmt(mock.clientes.filter(c => c.estatus === 'Activo').length), icono: <Users size={20} /> },
+      { etiqueta: 'Oportunidades activas', valor: fmt(oportunidades.filter(op => op.estado !== 'Ganada' && op.estado !== 'Perdida').length) },
+      { etiqueta: 'Tasa de conversión', valor: `${tasaConversionComercial().toFixed(0)}%` },
+      { etiqueta: 'En riesgo de seguimiento', valor: fmt(seguimientoYAlertasComerciales().filter(s => s.semaforo !== 'verde').length), icono: <AlertTriangle size={20} /> },
     ]} />
   );
 
-  if (subId === 'ficha-cliente') return (
+  if (subId === 'registro-oportunidades') return (
     <>
       {cabecera}
       <BentoItem size="full">
-        <Card titulo="Ficha de cliente / oportunidad" flush>
-          <DataTable keyOf={f => f.id} filas={fichas} columnas={[
-            { titulo: 'Oportunidad', render: f => <b>{f.id}</b> },
-            { titulo: 'Cliente', render: f => f.cliente },
-            { titulo: 'Contacto', render: f => f.contacto },
-            { titulo: 'Área', render: f => f.area },
-            { titulo: 'Estado', render: f => <Etiqueta tono={tonoEstado(f.estado)}>{f.estado}</Etiqueta> },
+        <Card titulo="Registro unificado de oportunidades" flush>
+          <DataTable keyOf={op => op.id} filas={oportunidades} columnas={[
+            { titulo: 'Oportunidad', render: op => <b>{op.id}</b> },
+            { titulo: 'Cliente', render: op => op.cliente },
+            { titulo: 'Línea', render: op => op.lineaNegocio },
+            { titulo: 'Estado', render: op => <Etiqueta tono={tonoEstado(op.estado)}>{op.estado}</Etiqueta> },
           ]} />
         </Card>
       </BentoItem>
     </>
   );
 
-  if (subId === 'necesidades') return (
+  if (subId === 'clientes-contactos') return (
     <>
       {cabecera}
       <BentoItem size="full">
-        <Card titulo="Necesidades" flush>
-          <DataTable keyOf={n => n.id} filas={necesidadesPorFicha()} columnas={[
-            { titulo: 'Cliente', render: n => <b>{n.cliente}</b> },
-            { titulo: 'Necesidad', render: n => n.descripcion },
-            { titulo: 'Prioridad', render: n => <Etiqueta tono={n.prioridad === 'Alta' ? 'alerta' : n.prioridad === 'Media' ? 'pend' : 'ok'}>{n.prioridad}</Etiqueta> },
+        <Card titulo="Clientes y contactos" flush>
+          <DataTable keyOf={c => c.id} filas={mock.clientes} columnas={[
+            { titulo: 'Cliente', render: c => <b>{c.nombre}</b> },
+            { titulo: 'Tipo', render: c => c.tipo },
+            { titulo: 'Ciudad', render: c => c.ciudad },
+            { titulo: 'Estatus', render: c => <Etiqueta tono={c.estatus === 'Activo' ? 'ok' : 'pend'}>{c.estatus}</Etiqueta> },
           ]} />
         </Card>
       </BentoItem>
     </>
   );
 
-  if (subId === 'oportunidades-estados') {
-    const porEstado = oportunidadesPorEstado(o);
+  if (subId === 'seguimiento-alertas') {
+    const seguimiento = seguimientoYAlertasComerciales();
     return (
       <>
         {cabecera}
-        <BentoItem size="lg"><Card titulo="Oportunidades por estado"><DonutChart datos={porEstado.map(e => ({ nombre: e.estado, valor: e.cantidad }))} formato={v => `${v}`} /></Card></BentoItem>
-        <BentoItem size="lg">
-          <Card titulo="Mover de estado" flush>
-            <DataTable keyOf={f => f.id} filas={fichas} columnas={[
-              { titulo: 'Oportunidad', render: f => <b>{f.id}</b> },
-              { titulo: 'Estado', render: f => (
-                <div className="chips">
-                  {ESTADOS.map(e => (
-                    <button key={e} className={`chip ${f.estado === e ? 'is-on' : ''}`} onClick={() => avanzarEstadoFicha(f.id, e)}>{e}</button>
-                  ))}
-                </div>
-              ) },
+        <BentoItem size="full">
+          <Card titulo="Seguimiento y alertas" flush>
+            <DataTable keyOf={s => s.id} vacio="Sin oportunidades con seguimiento pendiente." filas={seguimiento} columnas={[
+              { titulo: 'Cliente', render: s => <b>{s.cliente}</b> },
+              { titulo: 'Días sin cierre', derecha: true, render: s => fmt(s.diasSinCierre) },
+              { titulo: 'Semáforo', render: s => <Etiqueta tono={tonoNivel(s.semaforo)}>{s.semaforo}</Etiqueta> },
             ]} />
           </Card>
         </BentoItem>
@@ -81,64 +73,76 @@ export function ComercialVista({ subId }: VistaProps) {
     );
   }
 
-  if (subId === 'responsables-acciones') return (
+  if (subId === 'gestion-cotizaciones') return (
     <>
       {cabecera}
       <BentoItem size="full">
-        <Card titulo="Responsables y próximas acciones" flush>
-          <DataTable keyOf={f => f.id} vacio="Sin próximas acciones pendientes." filas={responsablesYProximasAcciones(o)} columnas={[
-            { titulo: 'Cliente', render: f => <b>{f.cliente}</b> },
-            { titulo: 'Responsable', render: f => f.responsable },
-            { titulo: 'Próxima acción', render: f => f.proximaAccion },
+        <Card titulo="Gestión de cotizaciones" flush>
+          <DataTable keyOf={c => c.id} filas={gestionCotizaciones(o)} columnas={[
+            { titulo: 'Cliente', render: c => <b>{c.cliente}</b> },
+            { titulo: 'Precio', derecha: true, render: c => fmtMXNCorto(c.precio) },
+            { titulo: 'Estatus', render: c => <Etiqueta tono={c.estatus === 'Aceptada' ? 'ok' : c.estatus === 'Rechazada' || c.estatus === 'Vencida' ? 'alerta' : 'pend'}>{c.estatus}</Etiqueta> },
           ]} />
         </Card>
       </BentoItem>
     </>
   );
 
-  if (subId === 'seguimientos-realizados-vencidos') return (
+  if (subId === 'historial-comunicaciones') return (
     <>
       {cabecera}
       <BentoItem size="full">
-        <Card titulo="Seguimientos realizados y vencidos" flush>
-          <DataTable keyOf={s => s.id} filas={seguimientosRealizadosYVencidos()} columnas={[
-            { titulo: 'Cliente', render: s => <b>{s.cliente}</b> },
-            { titulo: 'Fecha', render: s => s.fecha },
-            { titulo: 'Nota', render: s => s.nota },
-            { titulo: 'Estatus', render: s => <Etiqueta tono={tonoNivel(s.semaforo)}>{s.estatus}</Etiqueta> },
+        <Card titulo="Historial de comunicaciones" flush>
+          <DataTable keyOf={op => op.id} filas={historialComunicaciones()} columnas={[
+            { titulo: 'Cliente', render: op => <b>{op.cliente}</b> },
+            { titulo: 'Fecha', render: op => op.fecha },
+            { titulo: 'Estado', render: op => <Etiqueta tono={tonoEstado(op.estado)}>{op.estado}</Etiqueta> },
           ]} />
         </Card>
       </BentoItem>
     </>
   );
 
-  if (subId === 'historial-comercial') return (
+  if (subId === 'conversion') return (
+    <Kpis items={[{ etiqueta: 'Tasa de conversión comercial', valor: `${tasaConversionComercial().toFixed(0)}%` }]} />
+  );
+
+  if (subId === 'causas-perdida') {
+    const causas = causasDePerdida();
+    return (
+      <>
+        <Kpis items={[{ etiqueta: 'Oportunidades perdidas', valor: fmt(mock.oportunidades.filter(op => op.estado === 'Perdida').length), icono: <TrendingDown size={20} /> }]} />
+        <BentoItem size="lg"><Card titulo="Causas de pérdida"><DonutChart datos={causas.map(c => ({ nombre: c.causa, valor: c.cantidad }))} formato={v => `${v}`} /></Card></BentoItem>
+        <BentoItem size="lg">
+          <Card titulo="Detalle" flush>
+            <DataTable keyOf={c => c.causa} filas={causas} columnas={[
+              { titulo: 'Causa', render: c => <b>{c.causa}</b> },
+              { titulo: 'Oportunidades', derecha: true, render: c => fmt(c.cantidad) },
+            ]} />
+          </Card>
+        </BentoItem>
+      </>
+    );
+  }
+
+  if (subId === 'prospeccion-industrial') return (
     <>
-      {cabecera}
-      <BentoItem size="full">
-        <Card titulo="Historial comercial" flush>
-          <DataTable keyOf={f => f.id} filas={historialComercial(o)} columnas={[
-            { titulo: 'Cliente', render: f => <b>{f.cliente}</b> },
-            { titulo: 'Área', render: f => f.area },
-            { titulo: 'Fecha', render: f => f.fecha },
-            { titulo: 'Estado', render: f => <Etiqueta tono={tonoEstado(f.estado)}>{f.estado}</Etiqueta> },
-          ]} />
-        </Card>
-      </BentoItem>
+      <Kpis items={[{ etiqueta: 'Prospección industrial', valor: 'pend', icono: <Search size={20} /> }]} />
+      <BentoItem size="strip"><Aviso tipo="info">Etapa posterior: la prospección industrial solo usará información pública legítima, sin promesas de resultados.</Aviso></BentoItem>
     </>
   );
 
-  // solicitudes (por defecto)
+  // captación multicanal (por defecto)
+  const porCanal = captacionPorCanal();
   return (
     <>
       {cabecera}
-      <BentoItem size="full">
-        <Card titulo="Solicitudes" flush>
-          <DataTable keyOf={s => s.id} filas={solicitudesConDetalle()} columnas={[
-            { titulo: 'Cliente', render: s => <b>{s.cliente}</b> },
-            { titulo: 'Área', render: s => s.area },
-            { titulo: 'Fecha', render: s => s.fecha },
-            { titulo: 'Estatus', render: s => <Etiqueta tono={s.estatus === 'Cerrada' ? 'ok' : 'pend'}>{s.estatus}</Etiqueta> },
+      <BentoItem size="lg"><Card titulo="Captación por canal"><DonutChart datos={porCanal.map(c => ({ nombre: c.canal, valor: c.cantidad }))} formato={v => `${v}`} /></Card></BentoItem>
+      <BentoItem size="lg">
+        <Card titulo="Solicitudes recibidas" flush>
+          <DataTable keyOf={c => c.canal} filas={porCanal} columnas={[
+            { titulo: 'Canal', render: c => <b>{c.canal}</b> },
+            { titulo: 'Solicitudes', derecha: true, render: c => fmt(c.cantidad) },
           ]} />
         </Card>
       </BentoItem>
