@@ -1,117 +1,129 @@
-import { AlertTriangle, Boxes, ClipboardList, Users } from 'lucide-react';
-import { alertasYCausas, entregaATiempoVigente, indicadorRector, incidenciasConDetalle, pedidosConRiesgo, resumenClientes, resumenInventarios } from '../../application/planeacion/consultas';
-import { fmt } from '../../domain/comun/formato';
-import { LABEL_RIESGO } from '../../domain/planeacion/metricas';
+import { AlertTriangle, BadgeDollarSign, ClipboardList, ShieldAlert } from 'lucide-react';
+import { alertasEjecutivo, crecimientoComercialResumen, finanzasResumen, indicadoresRectores, renovacionesConSemaforo, siniestrosConDetalle } from '../../application/planeacion/consultas';
+import { fmt, fmtMXNCorto } from '../../domain/comun/formato';
 import { useOverrides } from '../../infrastructure/planeacion/store';
 import { BentoItem } from '../../ui/layouts/BentoGrid';
 import { Aviso, Card, DataTable, Etiqueta } from '../../ui/widgets';
 import { Kpis, type VistaProps } from './compartido/util';
 
-const tonoRiesgo = (n: 'verde' | 'amarillo' | 'rojo' | 'vencido') => (n === 'verde' ? 'ok' : n === 'amarillo' ? 'pend' : 'alerta');
+const tonoNivel = (n: 'verde' | 'amarillo' | 'rojo') => (n === 'verde' ? 'ok' : n === 'amarillo' ? 'pend' : 'alerta');
 
 export function EjecutivaVista({ subId }: VistaProps) {
   const o = useOverrides();
-  const pedidos = pedidosConRiesgo(o);
-  const incidencias = incidenciasConDetalle();
+  const renovaciones = renovacionesConSemaforo();
+  const siniestros = siniestrosConDetalle(o);
 
   const cabecera = (
     <Kpis items={[
-      { etiqueta: 'Pedidos abiertos', valor: fmt(pedidos.filter(p => p.estado !== 'Cerrado').length), icono: <ClipboardList size={20} /> },
-      { etiqueta: 'Pedidos en riesgo', valor: fmt(pedidos.filter(p => p.riesgo === 'rojo' || p.riesgo === 'vencido').length), icono: <AlertTriangle size={20} /> },
-      { etiqueta: 'Clientes activos', valor: fmt(resumenClientes().filter(c => c.estatus === 'Activo').length), icono: <Users size={20} /> },
-      { etiqueta: 'Productos en riesgo de faltante', valor: fmt(resumenInventarios().filter(p => p.semaforo !== 'verde').length), icono: <Boxes size={20} /> },
+      { etiqueta: 'Pólizas activas', valor: fmt(renovaciones.filter(r => r.estatus === 'Activa' || r.estatus === 'Por vencer').length), icono: <ClipboardList size={20} /> },
+      { etiqueta: 'Renovaciones en riesgo', valor: fmt(renovaciones.filter(r => r.semaforo !== 'verde').length), icono: <AlertTriangle size={20} /> },
+      { etiqueta: 'Siniestros abiertos', valor: fmt(siniestros.filter(s => s.estado !== 'Cerrado').length), icono: <ShieldAlert size={20} /> },
+      { etiqueta: 'Comisiones cobradas', valor: fmtMXNCorto(finanzasResumen().cobradas), icono: <BadgeDollarSign size={20} /> },
     ]} />
   );
 
-  if (subId === 'indicador-rector') {
-    const { pct, total, aTiempo } = indicadorRector();
-    const vigente = entregaATiempoVigente();
+  if (subId === 'indicadores-rectores') {
+    const { promedioDias, pctMenos24h, tasaCierre } = indicadoresRectores();
     return (
       <>
         <Kpis items={[
-          { etiqueta: '% entregados completos en fecha originalmente comprometida', valor: `${pct.toFixed(0)}%`, sub: `${fmt(aTiempo)} de ${fmt(total)} pedidos cerrados` },
-          { etiqueta: '% a tiempo según fecha vigente autorizada', valor: `${vigente.toFixed(0)}%` },
+          { etiqueta: 'Tiempo de entrega de cotización', valor: `${promedioDias.toFixed(1)} días` },
+          { etiqueta: '% entregadas en menos de 24 h', valor: `${pctMenos24h.toFixed(0)}%` },
+          { etiqueta: 'Tasa de cierre de ventas nuevas', valor: `${tasaCierre.toFixed(0)}%` },
+          { etiqueta: 'Exactitud de extracción documental', valor: 'pend' },
         ]} />
-        <BentoItem size="strip"><Aviso tipo="info">La plataforma nunca modifica la fecha prometida automáticamente para ocultar un incumplimiento: todo cambio queda autorizado y documentado en el historial.</Aviso></BentoItem>
+        <BentoItem size="strip"><Aviso tipo="info">El tiempo de armado actual es de 3–4 días (cifra <Etiqueta tono="pend">declarado</Etiqueta>, reportada por Dirección). La meta de cotizar en menos de 24 horas es una aspiración, no un pronóstico.</Aviso></BentoItem>
       </>
     );
   }
 
-  if (subId === 'pedidos-riesgo') return (
+  if (subId === 'crecimiento-comercial') {
+    const { prospectosRecibidos, polizasNuevas } = crecimientoComercialResumen();
+    return (
+      <>
+        <Kpis items={[
+          { etiqueta: 'Prospectos recibidos', valor: fmt(prospectosRecibidos) },
+          { etiqueta: 'Pólizas nuevas', valor: fmt(polizasNuevas) },
+          { etiqueta: 'Facturación mensual', valor: fmtMXNCorto(70000) },
+        ]} />
+        <BentoItem size="strip"><Aviso tipo="info">Facturación mensual aproximada: <Etiqueta tono="pend">declarado</Etiqueta> por Dirección (~$70,000 MXN), no verificada contra el sistema de cartera.</Aviso></BentoItem>
+      </>
+    );
+  }
+
+  if (subId === 'renovaciones') return (
     <>
       {cabecera}
       <BentoItem size="full">
-        <Card titulo="Pedidos en riesgo" flush>
-          <DataTable keyOf={p => p.id} vacio="Sin pedidos en riesgo." filas={pedidos.filter(p => p.riesgo !== 'verde')} columnas={[
-            { titulo: 'Pedido', render: p => <b>{p.id}</b> },
-            { titulo: 'Cliente', render: p => p.cliente },
-            { titulo: 'Estado', render: p => p.estado },
-            { titulo: 'Riesgo', render: p => <Etiqueta tono={tonoRiesgo(p.riesgo)}>{LABEL_RIESGO[p.riesgo]}</Etiqueta> },
+        <Card titulo="Renovaciones" flush>
+          <DataTable keyOf={p => p.id} filas={renovaciones} columnas={[
+            { titulo: 'Cliente', render: p => <b>{p.cliente}</b> },
+            { titulo: 'Póliza', render: p => p.numero },
+            { titulo: 'Vence', render: p => p.vigenciaFin },
+            { titulo: 'Semáforo', render: p => <Etiqueta tono={tonoNivel(p.semaforo)}>{p.semaforo}</Etiqueta> },
           ]} />
         </Card>
       </BentoItem>
     </>
   );
 
-  if (subId === 'incidencias') return (
+  if (subId === 'siniestros') return (
     <>
       {cabecera}
       <BentoItem size="full">
-        <Card titulo="Incidencias" flush>
-          <DataTable keyOf={i => i.id} vacio="Sin incidencias abiertas." filas={incidencias.filter(i => i.estatus !== 'Resuelta')} columnas={[
-            { titulo: 'Pedido', render: i => i.pedidoId },
-            { titulo: 'Cliente', render: i => i.cliente },
-            { titulo: 'Tipo', render: i => i.tipo },
-            { titulo: 'Días abierta', derecha: true, render: i => fmt(i.diasAbierta) },
+        <Card titulo="Siniestros" flush>
+          <DataTable keyOf={s => s.id} filas={siniestros} columnas={[
+            { titulo: 'Cliente', render: s => <b>{s.cliente}</b> },
+            { titulo: 'Tipo', render: s => s.tipoReclamacion },
+            { titulo: 'Estado', render: s => s.estado },
+            { titulo: 'Semáforo', render: s => <Etiqueta tono={tonoNivel(s.semaforo)}>{s.semaforo}</Etiqueta> },
           ]} />
         </Card>
       </BentoItem>
     </>
   );
 
-  if (subId === 'clientes') return (
-    <>
-      {cabecera}
-      <BentoItem size="full">
-        <Card titulo="Clientes" flush>
-          <DataTable keyOf={c => c.id} filas={resumenClientes()} columnas={[
-            { titulo: 'Cliente', render: c => <b>{c.nombre}</b> },
-            { titulo: 'Tipo', render: c => c.tipo },
-            { titulo: 'Pedidos', derecha: true, render: c => fmt(c.pedidos) },
-            { titulo: 'Estatus', render: c => <Etiqueta tono={c.estatus === 'Activo' ? 'ok' : 'pend'}>{c.estatus}</Etiqueta> },
-          ]} />
-        </Card>
-      </BentoItem>
-    </>
-  );
+  if (subId === 'finanzas') {
+    const { cobradas, pendientes, previstas } = finanzasResumen();
+    return (
+      <Kpis items={[
+        { etiqueta: 'Comisiones cobradas', valor: fmtMXNCorto(cobradas) },
+        { etiqueta: 'Comisiones pendientes', valor: fmtMXNCorto(pendientes) },
+        { etiqueta: 'Comisiones previstas', valor: fmtMXNCorto(previstas) },
+      ]} />
+    );
+  }
 
-  if (subId === 'inventarios') return (
+  if (subId === 'productividad') return (
     <>
-      {cabecera}
-      <BentoItem size="full">
-        <Card titulo="Inventarios" flush>
-          <DataTable keyOf={p => p.id} filas={resumenInventarios()} columnas={[
-            { titulo: 'Producto', render: p => <b>{p.nombre}</b> },
-            { titulo: 'Stock', derecha: true, render: p => fmt(p.stock) },
-            { titulo: 'Semáforo', render: p => <Etiqueta tono={p.semaforo === 'verde' ? 'ok' : p.semaforo === 'amarillo' ? 'pend' : 'alerta'}>{p.semaforo}</Etiqueta> },
-          ]} />
-        </Card>
-      </BentoItem>
+      <Kpis items={[
+        { etiqueta: 'Horas administrativas liberadas', valor: 'pend' },
+        { etiqueta: 'Reducción de tiempo de armado', valor: 'pend' },
+      ]} />
+      <BentoItem size="strip"><Aviso tipo="info">Meta declarada: reducir al menos 60% el tiempo de armado de cotizaciones. Se muestra como aspiración, no como resultado medido.</Aviso></BentoItem>
     </>
   );
 
   if (subId === 'alertas') {
-    const alertas = alertasYCausas(o);
+    const { renovacionesRiesgo, siniestrosAbiertos } = alertasEjecutivo(o);
     return (
       <>
         {cabecera}
-        <BentoItem size="full">
-          <Card titulo="Alertas" flush>
-            <DataTable keyOf={p => p.id} vacio="Sin alertas activas." filas={alertas} columnas={[
-              { titulo: 'Pedido', render: p => <b>{p.id}</b> },
-              { titulo: 'Cliente', render: p => p.cliente },
-              { titulo: 'Causa', render: p => p.causa },
-              { titulo: 'Riesgo', render: p => <Etiqueta tono={tonoRiesgo(p.riesgo)}>{LABEL_RIESGO[p.riesgo]}</Etiqueta> },
+        <BentoItem size="lg">
+          <Card titulo="Renovaciones en riesgo" flush>
+            <DataTable keyOf={p => p.id} vacio="Sin renovaciones en riesgo." filas={renovacionesRiesgo} columnas={[
+              { titulo: 'Cliente', render: p => <b>{p.cliente}</b> },
+              { titulo: 'Vence', render: p => p.vigenciaFin },
+              { titulo: 'Semáforo', render: p => <Etiqueta tono={tonoNivel(p.semaforo)}>{p.semaforo}</Etiqueta> },
+            ]} />
+          </Card>
+        </BentoItem>
+        <BentoItem size="lg">
+          <Card titulo="Siniestros que requieren atención" flush>
+            <DataTable keyOf={s => s.id} vacio="Sin siniestros en riesgo." filas={siniestrosAbiertos} columnas={[
+              { titulo: 'Cliente', render: s => <b>{s.cliente}</b> },
+              { titulo: 'Días abierto', derecha: true, render: s => fmt(s.diasAbierta) },
+              { titulo: 'Semáforo', render: s => <Etiqueta tono={tonoNivel(s.semaforo)}>{s.semaforo}</Etiqueta> },
             ]} />
           </Card>
         </BentoItem>
@@ -124,12 +136,12 @@ export function EjecutivaVista({ subId }: VistaProps) {
     <>
       {cabecera}
       <BentoItem size="full">
-        <Card titulo="Pedidos por estado" flush>
-          <DataTable keyOf={p => p.id} filas={pedidos} columnas={[
-            { titulo: 'Pedido', render: p => <b>{p.id}</b> },
-            { titulo: 'Cliente', render: p => p.cliente },
-            { titulo: 'Estado', render: p => p.estado },
-            { titulo: 'Riesgo', render: p => <Etiqueta tono={tonoRiesgo(p.riesgo)}>{LABEL_RIESGO[p.riesgo]}</Etiqueta> },
+        <Card titulo="Pólizas por ramo" flush>
+          <DataTable keyOf={p => p.id} filas={renovaciones} columnas={[
+            { titulo: 'Cliente', render: p => <b>{p.cliente}</b> },
+            { titulo: 'Ramo', render: p => p.ramo },
+            { titulo: 'Aseguradora', render: p => p.aseguradora },
+            { titulo: 'Estatus', render: p => <Etiqueta tono={p.estatus === 'Activa' ? 'ok' : p.estatus === 'Por vencer' ? 'pend' : 'alerta'}>{p.estatus}</Etiqueta> },
           ]} />
         </Card>
       </BentoItem>

@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generado_en": "2026-12-04",
+    "generado_en": "2026-12-05",
     "fuentes": [
       "simulado"
     ]
@@ -8,752 +8,706 @@
   "clientes": [
     {
       "id": "CL1",
-      "nombre": "Automotriz Silao Parts",
-      "tipo": "Empresa",
-      "ciudad": "Silao, Gto.",
+      "nombre": "Cliente PF-001",
+      "tipo": "Persona física",
+      "ciudad": "León, Gto.",
       "estatus": "Activo",
-      "fechaAlta": "2021-05-12",
+      "fechaAlta": "2021-04-12",
       "origen": "simulado"
     },
     {
       "id": "CL2",
-      "nombre": "Distribuidora Industrial del Bajío",
-      "tipo": "Distribuidor",
+      "nombre": "Comercializadora del Bajío SA",
+      "tipo": "Persona moral",
       "ciudad": "León, Gto.",
       "estatus": "Activo",
-      "fechaAlta": "2022-08-20",
+      "fechaAlta": "2020-09-03",
       "origen": "simulado"
     },
     {
       "id": "CL3",
-      "nombre": "Maquiladora Puerto Interior",
-      "tipo": "Empresa",
+      "nombre": "Cliente PF-002",
+      "tipo": "Persona física",
       "ciudad": "Silao, Gto.",
       "estatus": "Activo",
-      "fechaAlta": "2020-11-03",
+      "fechaAlta": "2022-11-20",
       "origen": "simulado"
     },
     {
       "id": "CL4",
-      "nombre": "Suministros EPP Centro",
-      "tipo": "Distribuidor",
-      "ciudad": "Celaya, Gto.",
+      "nombre": "Municipio de referencia (demo)",
+      "tipo": "Gobierno",
+      "ciudad": "León, Gto.",
       "estatus": "Activo",
-      "fechaAlta": "2023-03-15",
+      "fechaAlta": "2023-02-14",
       "origen": "simulado"
     },
     {
       "id": "CL5",
-      "nombre": "Ensambladora Guanajuato",
-      "tipo": "Empresa",
-      "ciudad": "Silao, Gto.",
+      "nombre": "Transportes Industriales SA",
+      "tipo": "Persona moral",
+      "ciudad": "León, Gto.",
       "estatus": "Activo",
-      "fechaAlta": "2019-09-28",
+      "fechaAlta": "2019-06-08",
       "origen": "simulado"
     },
     {
       "id": "CL6",
-      "nombre": "Grupo Logístico Irapuato",
-      "tipo": "Empresa",
-      "ciudad": "Irapuato, Gto.",
+      "nombre": "Cliente PF-003",
+      "tipo": "Persona física",
+      "ciudad": "León, Gto.",
       "estatus": "Inactivo",
-      "fechaAlta": "2018-02-10",
+      "fechaAlta": "2018-03-22",
       "origen": "simulado"
     },
     {
       "id": "CL7",
-      "nombre": "Construcciones del Bajío",
-      "tipo": "Empresa",
-      "ciudad": "León, Gto.",
+      "nombre": "Cliente PF-004",
+      "tipo": "Persona física",
+      "ciudad": "Irapuato, Gto.",
       "estatus": "Activo",
-      "fechaAlta": "2024-01-18",
-      "origen": "simulado"
-    },
-    {
-      "id": "CL8",
-      "nombre": "Proveedora Industrial Querétaro",
-      "tipo": "Distribuidor",
-      "ciudad": "Querétaro, Qro.",
-      "estatus": "Activo",
-      "fechaAlta": "2023-07-02",
+      "fechaAlta": "2024-05-01",
       "origen": "simulado"
     }
   ],
-  "pedidos": [
-    {
-      "id": "PED1",
-      "clienteId": "CL1",
-      "tipo": "Convencional",
-      "fechaRecibido": "2026-11-20",
-      "fechaPrometida": "2026-11-27",
-      "fechaEstimada": "2026-11-27",
-      "responsable": "Marco (Comercial)",
-      "estado": "Entregado",
-      "origen": "simulado"
-    },
-    {
-      "id": "PED2",
-      "clienteId": "CL2",
-      "tipo": "Convencional",
-      "fechaRecibido": "2026-11-24",
-      "fechaPrometida": "2026-12-01",
-      "fechaEstimada": "2026-12-03",
-      "responsable": "Raúl (Logística)",
-      "estado": "Pendiente de inventario",
-      "origen": "simulado"
-    },
-    {
-      "id": "PED3",
-      "clienteId": "CL3",
-      "tipo": "Proyecto especial",
-      "fechaRecibido": "2026-11-10",
-      "fechaPrometida": "2026-12-05",
-      "fechaEstimada": "2026-12-05",
-      "responsable": "Marco (Comercial)",
-      "estado": "En preparación",
-      "origen": "simulado"
-    },
-    {
-      "id": "PED4",
-      "clienteId": "CL4",
-      "tipo": "Convencional",
-      "fechaRecibido": "2026-11-26",
-      "fechaPrometida": "2026-12-02",
-      "fechaEstimada": "2026-12-02",
-      "responsable": "Raúl (Logística)",
-      "estado": "Listo para despacho",
-      "origen": "simulado"
-    },
-    {
-      "id": "PED5",
-      "clienteId": "CL5",
-      "tipo": "Convencional",
-      "fechaRecibido": "2026-11-15",
-      "fechaPrometida": "2026-11-22",
-      "fechaEstimada": "2026-11-24",
-      "responsable": "Raúl (Logística)",
-      "estado": "En incidencia",
-      "origen": "simulado"
-    },
-    {
-      "id": "PED6",
-      "clienteId": "CL7",
-      "tipo": "Convencional",
-      "fechaRecibido": "2026-11-28",
-      "fechaPrometida": "2026-12-04",
-      "fechaEstimada": "2026-12-04",
-      "responsable": "Marco (Comercial)",
-      "estado": "En tránsito",
-      "origen": "simulado"
-    },
-    {
-      "id": "PED7",
-      "clienteId": "CL8",
-      "tipo": "Convencional",
-      "fechaRecibido": "2026-11-18",
-      "fechaPrometida": "2026-11-25",
-      "fechaEstimada": "2026-11-25",
-      "responsable": "Raúl (Logística)",
-      "estado": "Entrega parcial",
-      "origen": "simulado"
-    },
-    {
-      "id": "PED8",
-      "clienteId": "CL1",
-      "tipo": "Convencional",
-      "fechaRecibido": "2026-11-29",
-      "fechaPrometida": "2026-12-06",
-      "fechaEstimada": "2026-12-06",
-      "responsable": "Marco (Comercial)",
-      "estado": "En validación",
-      "origen": "simulado"
-    },
-    {
-      "id": "PED9",
-      "clienteId": "CL3",
-      "tipo": "Proyecto especial",
-      "fechaRecibido": "2026-11-05",
-      "fechaPrometida": "2026-11-29",
-      "fechaEstimada": "2026-12-02",
-      "responsable": "Raúl (Logística)",
-      "estado": "Confirmado",
-      "origen": "simulado"
-    },
-    {
-      "id": "PED10",
-      "clienteId": "CL4",
-      "tipo": "Convencional",
-      "fechaRecibido": "2026-11-02",
-      "fechaPrometida": "2026-11-09",
-      "fechaEstimada": "2026-11-09",
-      "responsable": "Marco (Comercial)",
-      "estado": "Cerrado",
-      "origen": "simulado"
-    },
-    {
-      "id": "PED11",
-      "clienteId": "CL5",
-      "tipo": "Convencional",
-      "fechaRecibido": "2026-10-20",
-      "fechaPrometida": "2026-10-27",
-      "fechaEstimada": "2026-10-27",
-      "responsable": "Raúl (Logística)",
-      "estado": "Cerrado",
-      "origen": "simulado"
-    },
-    {
-      "id": "PED12",
-      "clienteId": "CL2",
-      "tipo": "Convencional",
-      "fechaRecibido": "2026-09-15",
-      "fechaPrometida": "2026-09-22",
-      "fechaEstimada": "2026-09-22",
-      "responsable": "Marco (Comercial)",
-      "estado": "Cerrado",
-      "origen": "simulado"
-    }
-  ],
-  "partidas": [
-    {
-      "id": "PT1",
-      "pedidoId": "PED1",
-      "productoId": "P1",
-      "cantidad": 50,
-      "origen": "simulado"
-    },
-    {
-      "id": "PT2",
-      "pedidoId": "PED1",
-      "productoId": "P7",
-      "cantidad": 50,
-      "origen": "simulado"
-    },
-    {
-      "id": "PT3",
-      "pedidoId": "PED2",
-      "productoId": "P2",
-      "cantidad": 300,
-      "origen": "simulado"
-    },
-    {
-      "id": "PT4",
-      "pedidoId": "PED2",
-      "productoId": "P6",
-      "cantidad": 200,
-      "origen": "simulado"
-    },
-    {
-      "id": "PT5",
-      "pedidoId": "PED3",
-      "productoId": "P5",
-      "cantidad": 20,
-      "origen": "simulado"
-    },
-    {
-      "id": "PT6",
-      "pedidoId": "PED3",
-      "productoId": "P8",
-      "cantidad": 10,
-      "origen": "simulado"
-    },
-    {
-      "id": "PT7",
-      "pedidoId": "PED4",
-      "productoId": "P3",
-      "cantidad": 60,
-      "origen": "simulado"
-    },
-    {
-      "id": "PT8",
-      "pedidoId": "PED4",
-      "productoId": "P4",
-      "cantidad": 30,
-      "origen": "simulado"
-    },
-    {
-      "id": "PT9",
-      "pedidoId": "PED5",
-      "productoId": "P1",
-      "cantidad": 40,
-      "origen": "simulado"
-    },
-    {
-      "id": "PT10",
-      "pedidoId": "PED5",
-      "productoId": "P6",
-      "cantidad": 150,
-      "origen": "simulado"
-    },
-    {
-      "id": "PT11",
-      "pedidoId": "PED6",
-      "productoId": "P7",
-      "cantidad": 100,
-      "origen": "simulado"
-    },
-    {
-      "id": "PT12",
-      "pedidoId": "PED6",
-      "productoId": "P2",
-      "cantidad": 80,
-      "origen": "simulado"
-    },
-    {
-      "id": "PT13",
-      "pedidoId": "PED7",
-      "productoId": "P4",
-      "cantidad": 25,
-      "origen": "simulado"
-    },
-    {
-      "id": "PT14",
-      "pedidoId": "PED7",
-      "productoId": "P3",
-      "cantidad": 40,
-      "origen": "simulado"
-    },
-    {
-      "id": "PT15",
-      "pedidoId": "PED8",
-      "productoId": "P1",
-      "cantidad": 60,
-      "origen": "simulado"
-    },
-    {
-      "id": "PT16",
-      "pedidoId": "PED9",
-      "productoId": "P5",
-      "cantidad": 15,
-      "origen": "simulado"
-    },
-    {
-      "id": "PT17",
-      "pedidoId": "PED9",
-      "productoId": "P8",
-      "cantidad": 6,
-      "origen": "simulado"
-    }
-  ],
-  "productos": [
-    {
-      "id": "P1",
-      "nombre": "Casco de seguridad tipo I",
-      "codigo": "EPP-1001",
-      "categoria": "Protección de cabeza",
-      "precio": 185,
-      "stock": 320,
-      "stockMinimo": 100,
-      "critico": false,
-      "origen": "simulado"
-    },
-    {
-      "id": "P2",
-      "nombre": "Respirador N95 industrial",
-      "codigo": "EPP-1002",
-      "categoria": "Protección respiratoria",
-      "precio": 32,
-      "stock": 140,
-      "stockMinimo": 200,
-      "critico": true,
-      "origen": "simulado"
-    },
-    {
-      "id": "P3",
-      "nombre": "Guantes anticorte nivel 5",
-      "codigo": "EPP-1003",
-      "categoria": "Protección de manos",
-      "precio": 95,
-      "stock": 60,
-      "stockMinimo": 80,
-      "critico": true,
-      "origen": "simulado"
-    },
-    {
-      "id": "P4",
-      "nombre": "Botas dieléctricas con casquillo",
-      "codigo": "EPP-1004",
-      "categoria": "Protección de pies",
-      "precio": 780,
-      "stock": 85,
-      "stockMinimo": 40,
-      "critico": false,
-      "origen": "simulado"
-    },
-    {
-      "id": "P5",
-      "nombre": "Arnés de cuerpo completo",
-      "codigo": "EPP-1005",
-      "categoria": "Protección de caídas",
-      "precio": 1450,
-      "stock": 22,
-      "stockMinimo": 15,
-      "critico": true,
-      "origen": "simulado"
-    },
-    {
-      "id": "P6",
-      "nombre": "Overol desechable tipo 5/6",
-      "codigo": "EPP-1006",
-      "categoria": "Ropa de trabajo",
-      "precio": 58,
-      "stock": 500,
-      "stockMinimo": 150,
-      "critico": false,
-      "origen": "simulado"
-    },
-    {
-      "id": "P7",
-      "nombre": "Lentes de seguridad antiempañantes",
-      "codigo": "EPP-1007",
-      "categoria": "Protección de cabeza",
-      "precio": 48,
-      "stock": 210,
-      "stockMinimo": 100,
-      "critico": false,
-      "origen": "simulado"
-    },
-    {
-      "id": "P8",
-      "nombre": "Línea de vida retráctil",
-      "codigo": "EPP-1008",
-      "categoria": "Protección de caídas",
-      "precio": 2100,
-      "stock": 8,
-      "stockMinimo": 10,
-      "critico": true,
-      "origen": "simulado"
-    }
-  ],
-  "proveedores": [
+  "prospectos": [
     {
       "id": "PR1",
-      "nombre": "3M Industrial México",
-      "productos": [
-        "P1",
-        "P2",
-        "P7"
-      ],
-      "tiempoEntregaDias": 7,
+      "nombre": "Prospecto Vida 01",
+      "ramo": "Vida",
+      "canal": "Referido",
+      "fecha": "2026-11-20",
+      "clienteId": null,
+      "estatus": "En seguimiento",
       "origen": "simulado"
     },
     {
       "id": "PR2",
-      "nombre": "Honeywell Safety",
-      "productos": [
-        "P3",
-        "P5",
-        "P8"
-      ],
-      "tiempoEntregaDias": 12,
+      "nombre": "Prospecto GMM 01",
+      "ramo": "Gastos médicos",
+      "canal": "WhatsApp",
+      "fecha": "2026-11-25",
+      "clienteId": null,
+      "estatus": "Nuevo",
       "origen": "simulado"
     },
     {
       "id": "PR3",
-      "nombre": "Dielectricos del Bajío",
-      "productos": [
-        "P4"
-      ],
-      "tiempoEntregaDias": 9,
+      "nombre": "Comercializadora del Bajío SA",
+      "ramo": "Daños",
+      "canal": "Visita",
+      "fecha": "2026-09-10",
+      "clienteId": "CL2",
+      "estatus": "Convertido",
       "origen": "simulado"
     },
     {
       "id": "PR4",
-      "nombre": "Textiles Protectores SA",
-      "productos": [
-        "P6"
-      ],
-      "tiempoEntregaDias": 5,
-      "origen": "simulado"
-    }
-  ],
-  "ordenesCompra": [
-    {
-      "id": "OC1",
-      "productoId": "P2",
-      "proveedorId": "PR1",
-      "cantidad": 500,
-      "fechaSolicitud": "2026-11-22",
-      "fechaEntregaEstimada": "2026-11-29",
-      "fechaEntregaReal": null,
-      "estatus": "Confirmada",
-      "origen": "simulado"
-    },
-    {
-      "id": "OC2",
-      "productoId": "P3",
-      "proveedorId": "PR2",
-      "cantidad": 200,
-      "fechaSolicitud": "2026-11-20",
-      "fechaEntregaEstimada": "2026-12-02",
-      "fechaEntregaReal": null,
-      "estatus": "Retrasada",
-      "origen": "simulado"
-    },
-    {
-      "id": "OC3",
-      "productoId": "P5",
-      "proveedorId": "PR2",
-      "cantidad": 40,
-      "fechaSolicitud": "2026-11-15",
-      "fechaEntregaEstimada": "2026-11-27",
-      "fechaEntregaReal": "2026-11-27",
-      "estatus": "Recibida",
-      "origen": "simulado"
-    },
-    {
-      "id": "OC4",
-      "productoId": "P8",
-      "proveedorId": "PR2",
-      "cantidad": 20,
-      "fechaSolicitud": "2026-11-18",
-      "fechaEntregaEstimada": "2026-11-30",
-      "fechaEntregaReal": null,
-      "estatus": "Confirmada",
-      "origen": "simulado"
-    },
-    {
-      "id": "OC5",
-      "productoId": "P4",
-      "proveedorId": "PR3",
-      "cantidad": 60,
-      "fechaSolicitud": "2026-11-25",
-      "fechaEntregaEstimada": "2026-12-04",
-      "fechaEntregaReal": null,
-      "estatus": "Solicitada",
-      "origen": "simulado"
-    }
-  ],
-  "inventarioComprometido": [
-    {
-      "id": "IC1",
-      "productoId": "P2",
-      "pedidoId": "PED2",
-      "cantidad": 300,
-      "origen": "simulado"
-    },
-    {
-      "id": "IC2",
-      "productoId": "P5",
-      "pedidoId": "PED3",
-      "cantidad": 20,
-      "origen": "simulado"
-    },
-    {
-      "id": "IC3",
-      "productoId": "P3",
-      "pedidoId": "PED4",
-      "cantidad": 60,
-      "origen": "simulado"
-    },
-    {
-      "id": "IC4",
-      "productoId": "P8",
-      "pedidoId": "PED9",
-      "cantidad": 6,
-      "origen": "simulado"
-    }
-  ],
-  "entregas": [
-    {
-      "id": "E1",
-      "pedidoId": "PED1",
-      "fecha": "2026-11-27",
-      "estatus": "Confirmada",
-      "cantidadEntregada": 100,
-      "cantidadTotal": 100,
-      "origen": "simulado"
-    },
-    {
-      "id": "E2",
-      "pedidoId": "PED7",
-      "fecha": "2026-11-25",
-      "estatus": "Parcial",
-      "cantidadEntregada": 40,
-      "cantidadTotal": 65,
-      "origen": "simulado"
-    },
-    {
-      "id": "E3",
-      "pedidoId": "PED10",
-      "fecha": "2026-11-09",
-      "estatus": "Confirmada",
-      "cantidadEntregada": 60,
-      "cantidadTotal": 60,
-      "origen": "simulado"
-    },
-    {
-      "id": "E4",
-      "pedidoId": "PED11",
-      "fecha": "2026-10-27",
-      "estatus": "Confirmada",
-      "cantidadEntregada": 190,
-      "cantidadTotal": 190,
-      "origen": "simulado"
-    },
-    {
-      "id": "E5",
-      "pedidoId": "PED6",
-      "fecha": "2026-12-04",
-      "estatus": "Programada",
-      "cantidadEntregada": 0,
-      "cantidadTotal": 180,
-      "origen": "simulado"
-    }
-  ],
-  "incidencias": [
-    {
-      "id": "INC1",
-      "pedidoId": "PED5",
-      "tipo": "Transporte",
-      "descripcion": "Retraso de la unidad de transporte por bloqueo carretero.",
-      "fecha": "2026-11-21",
-      "estatus": "En acción",
-      "costoRegistrado": 1800,
-      "origen": "simulado"
-    },
-    {
-      "id": "INC2",
-      "pedidoId": "PED7",
-      "tipo": "Faltante de inventario",
-      "descripcion": "Faltante parcial de guantes anticorte al momento del despacho.",
-      "fecha": "2026-11-24",
-      "estatus": "Resuelta",
-      "costoRegistrado": null,
-      "origen": "simulado"
-    },
-    {
-      "id": "INC3",
-      "pedidoId": "PED9",
-      "tipo": "Recepción de proveedor",
-      "descripcion": "Retraso en la recepción de arneses por parte del proveedor.",
-      "fecha": "2026-11-26",
-      "estatus": "Abierta",
-      "costoRegistrado": null,
-      "origen": "simulado"
-    },
-    {
-      "id": "INC4",
-      "pedidoId": "PED2",
-      "tipo": "Documentación",
-      "descripcion": "Documentación de pedimento incompleta para liberar el pedido.",
-      "fecha": "2026-11-27",
-      "estatus": "En acción",
-      "costoRegistrado": null,
-      "origen": "simulado"
-    }
-  ],
-  "acciones": [
-    {
-      "id": "AC1",
-      "incidenciaId": "INC1",
-      "descripcion": "Reasignar ruta alterna de transporte.",
-      "responsable": "Raúl (Logística)",
-      "fecha": "2026-11-21",
-      "estatus": "Completada",
-      "origen": "simulado"
-    },
-    {
-      "id": "AC2",
-      "incidenciaId": "INC3",
-      "descripcion": "Dar seguimiento telefónico con el proveedor Honeywell Safety.",
-      "responsable": "Sofía (Almacén y compras)",
-      "fecha": "2026-11-27",
-      "estatus": "En proceso",
-      "origen": "simulado"
-    },
-    {
-      "id": "AC3",
-      "incidenciaId": "INC4",
-      "descripcion": "Solicitar documentación faltante al cliente.",
-      "responsable": "Marco (Comercial)",
+      "nombre": "Prospecto Autos 01",
+      "ramo": "Autos",
+      "canal": "Teléfono",
       "fecha": "2026-11-28",
-      "estatus": "En proceso",
-      "origen": "simulado"
-    }
-  ],
-  "facturas": [
-    {
-      "id": "FAC1",
-      "pedidoId": "PED1",
-      "clienteId": "CL1",
-      "importe": 11650,
-      "fechaEmision": "2026-11-28",
-      "fechaVencimiento": "2026-12-28",
-      "estatus": "Enviada",
+      "clienteId": null,
+      "estatus": "En seguimiento",
       "origen": "simulado"
     },
     {
-      "id": "FAC2",
-      "pedidoId": "PED10",
-      "clienteId": "CL4",
-      "importe": 3480,
-      "fechaEmision": "2026-11-10",
-      "fechaVencimiento": "2026-12-10",
-      "estatus": "Pagada",
+      "id": "PR5",
+      "nombre": "Prospecto Vida 02",
+      "ramo": "Vida",
+      "canal": "Correo",
+      "fecha": "2026-08-15",
+      "clienteId": null,
+      "estatus": "Perdido",
       "origen": "simulado"
     },
     {
-      "id": "FAC3",
-      "pedidoId": "PED11",
+      "id": "PR6",
+      "nombre": "Transportes Industriales SA",
+      "ramo": "Daños",
+      "canal": "Referido",
+      "fecha": "2026-06-02",
       "clienteId": "CL5",
-      "importe": 21600,
-      "fechaEmision": "2026-10-28",
-      "fechaVencimiento": "2026-11-27",
-      "estatus": "Pagada",
-      "origen": "simulado"
-    },
-    {
-      "id": "FAC4",
-      "pedidoId": "PED12",
-      "clienteId": "CL2",
-      "importe": 8900,
-      "fechaEmision": "2026-09-16",
-      "fechaVencimiento": "2026-10-16",
-      "estatus": "Rechazada",
+      "estatus": "Convertido",
       "origen": "simulado"
     }
   ],
-  "costosLogisticos": [
+  "solicitudes": [
     {
-      "id": "C1",
-      "pedidoId": "PED1",
-      "tipo": "Flete",
-      "monto": 850,
+      "id": "SOL1",
+      "clienteId": "CL1",
+      "ramo": "Vida",
+      "fecha": "2026-11-18",
+      "estatus": "Cerrada",
       "origen": "simulado"
     },
     {
-      "id": "C2",
-      "pedidoId": "PED5",
-      "tipo": "Entrega extraordinaria",
-      "monto": 1800,
+      "id": "SOL2",
+      "clienteId": "CL2",
+      "ramo": "Daños",
+      "fecha": "2026-11-22",
+      "estatus": "En cotización",
       "origen": "simulado"
     },
     {
-      "id": "C3",
-      "pedidoId": "PED7",
-      "tipo": "Reprogramación",
-      "monto": 600,
+      "id": "SOL3",
+      "clienteId": "CL3",
+      "ramo": "Gastos médicos",
+      "fecha": "2026-11-27",
+      "estatus": "Nueva",
       "origen": "simulado"
     },
     {
-      "id": "C4",
-      "pedidoId": "PED9",
-      "tipo": "Almacenaje",
-      "monto": 950,
+      "id": "SOL4",
+      "clienteId": "CL4",
+      "ramo": "Daños",
+      "fecha": "2026-11-05",
+      "estatus": "Cerrada",
       "origen": "simulado"
     },
     {
-      "id": "C5",
-      "pedidoId": "PED10",
-      "tipo": "Flete",
-      "monto": 420,
+      "id": "SOL5",
+      "clienteId": "CL5",
+      "ramo": "Autos",
+      "fecha": "2026-10-10",
+      "estatus": "Cerrada",
+      "origen": "simulado"
+    }
+  ],
+  "aseguradoras": [
+    {
+      "id": "AS1",
+      "nombre": "Aseguradora A (demo)",
+      "ramos": [
+        "Vida",
+        "Gastos médicos"
+      ],
       "origen": "simulado"
     },
     {
-      "id": "C6",
-      "pedidoId": "PED11",
-      "tipo": "Maniobras",
-      "monto": 700,
+      "id": "AS2",
+      "nombre": "Aseguradora B (demo)",
+      "ramos": [
+        "Autos",
+        "Daños"
+      ],
+      "origen": "simulado"
+    },
+    {
+      "id": "AS3",
+      "nombre": "Aseguradora C (demo)",
+      "ramos": [
+        "Gastos médicos",
+        "Vida",
+        "Daños"
+      ],
+      "origen": "simulado"
+    }
+  ],
+  "documentos": [
+    {
+      "id": "DOC1",
+      "solicitudId": "SOL1",
+      "polizaId": null,
+      "siniestroId": null,
+      "nombre": "Cotización Aseguradora A — Vida.pdf",
+      "tipo": "PDF de aseguradora",
+      "paginaOrigen": 3,
+      "estadoValidacion": "validado",
+      "origen": "simulado"
+    },
+    {
+      "id": "DOC2",
+      "solicitudId": "SOL2",
+      "polizaId": null,
+      "siniestroId": null,
+      "nombre": "Cotización Aseguradora B — Daños.pdf",
+      "tipo": "PDF de aseguradora",
+      "paginaOrigen": 2,
+      "estadoValidacion": "extraido_ia",
+      "origen": "simulado"
+    },
+    {
+      "id": "DOC3",
+      "solicitudId": "SOL2",
+      "polizaId": null,
+      "siniestroId": null,
+      "nombre": "Cotización Aseguradora C — Daños.pdf",
+      "tipo": "PDF de aseguradora",
+      "paginaOrigen": 4,
+      "estadoValidacion": "extraido_ia",
+      "origen": "simulado"
+    },
+    {
+      "id": "DOC4",
+      "solicitudId": "SOL3",
+      "polizaId": null,
+      "siniestroId": null,
+      "nombre": "Cotización Aseguradora A — GMM.pdf",
+      "tipo": "PDF de aseguradora",
+      "paginaOrigen": 1,
+      "estadoValidacion": "original",
+      "origen": "simulado"
+    },
+    {
+      "id": "DOC5",
+      "solicitudId": null,
+      "polizaId": null,
+      "siniestroId": "SIN1",
+      "nombre": "Evidencia de siniestro — identificación.pdf",
+      "tipo": "Evidencia de siniestro",
+      "paginaOrigen": null,
+      "estadoValidacion": "original",
+      "origen": "simulado"
+    },
+    {
+      "id": "DOC6",
+      "solicitudId": null,
+      "polizaId": null,
+      "siniestroId": "SIN2",
+      "nombre": "Evidencia de siniestro — reporte médico (anonimizado).pdf",
+      "tipo": "Evidencia de siniestro",
+      "paginaOrigen": null,
+      "estadoValidacion": "validado",
+      "origen": "simulado"
+    }
+  ],
+  "cotizacionesAseguradora": [
+    {
+      "id": "COTA1",
+      "solicitudId": "SOL1",
+      "aseguradoraId": "AS1",
+      "documentoId": "DOC1",
+      "prima": 18500,
+      "deducible": 0,
+      "coaseguroPct": 0,
+      "sumaAsegurada": 1500000,
+      "vigenciaMeses": 12,
+      "estadoValidacion": "validado",
+      "origen": "simulado"
+    },
+    {
+      "id": "COTA2",
+      "solicitudId": "SOL2",
+      "aseguradoraId": "AS2",
+      "documentoId": "DOC2",
+      "prima": 42000,
+      "deducible": 15000,
+      "coaseguroPct": 10,
+      "sumaAsegurada": 2800000,
+      "vigenciaMeses": 12,
+      "estadoValidacion": "extraido_ia",
+      "origen": "simulado"
+    },
+    {
+      "id": "COTA3",
+      "solicitudId": "SOL2",
+      "aseguradoraId": "AS3",
+      "documentoId": "DOC3",
+      "prima": 38500,
+      "deducible": 20000,
+      "coaseguroPct": 5,
+      "sumaAsegurada": 2800000,
+      "vigenciaMeses": 12,
+      "estadoValidacion": "extraido_ia",
+      "origen": "simulado"
+    },
+    {
+      "id": "COTA4",
+      "solicitudId": "SOL3",
+      "aseguradoraId": "AS1",
+      "documentoId": "DOC4",
+      "prima": 26800,
+      "deducible": 8500,
+      "coaseguroPct": 10,
+      "sumaAsegurada": 4000000,
+      "vigenciaMeses": 12,
+      "estadoValidacion": "original",
+      "origen": "simulado"
+    }
+  ],
+  "coberturas": [
+    {
+      "id": "COB1",
+      "cotizacionId": "COTA1",
+      "nombre": "Fallecimiento accidental",
+      "incluida": true,
+      "exclusion": null,
+      "origen": "simulado"
+    },
+    {
+      "id": "COB2",
+      "cotizacionId": "COTA1",
+      "nombre": "Invalidez total y permanente",
+      "incluida": true,
+      "exclusion": null,
+      "origen": "simulado"
+    },
+    {
+      "id": "COB3",
+      "cotizacionId": "COTA2",
+      "nombre": "Responsabilidad civil",
+      "incluida": true,
+      "exclusion": null,
+      "origen": "simulado"
+    },
+    {
+      "id": "COB4",
+      "cotizacionId": "COTA2",
+      "nombre": "Daños por inundación",
+      "incluida": false,
+      "exclusion": "Excluido por zona de riesgo declarada.",
+      "origen": "simulado"
+    },
+    {
+      "id": "COB5",
+      "cotizacionId": "COTA3",
+      "nombre": "Responsabilidad civil",
+      "incluida": true,
+      "exclusion": null,
+      "origen": "simulado"
+    },
+    {
+      "id": "COB6",
+      "cotizacionId": "COTA3",
+      "nombre": "Daños por inundación",
+      "incluida": true,
+      "exclusion": null,
+      "origen": "simulado"
+    },
+    {
+      "id": "COB7",
+      "cotizacionId": "COTA4",
+      "nombre": "Maternidad",
+      "incluida": true,
+      "exclusion": null,
+      "origen": "simulado"
+    },
+    {
+      "id": "COB8",
+      "cotizacionId": "COTA4",
+      "nombre": "Padecimientos preexistentes",
+      "incluida": false,
+      "exclusion": "Excluido por declaración de salud inicial.",
+      "origen": "simulado"
+    }
+  ],
+  "comparativos": [
+    {
+      "id": "CMP1",
+      "solicitudId": "SOL1",
+      "generadoEn": "2026-11-19",
+      "aprobadoPorDireccion": true,
+      "origen": "simulado"
+    },
+    {
+      "id": "CMP2",
+      "solicitudId": "SOL2",
+      "generadoEn": "2026-11-23",
+      "aprobadoPorDireccion": false,
+      "origen": "simulado"
+    }
+  ],
+  "polizas": [
+    {
+      "id": "POL1",
+      "clienteId": "CL1",
+      "aseguradoraId": "AS1",
+      "ramo": "Vida",
+      "numero": "VID-10045",
+      "prima": 18500,
+      "comisionPct": 20,
+      "vigenciaInicio": "2025-12-01",
+      "vigenciaFin": "2026-12-01",
+      "estatus": "Por vencer",
+      "origen": "simulado"
+    },
+    {
+      "id": "POL2",
+      "clienteId": "CL4",
+      "aseguradoraId": "AS2",
+      "ramo": "Daños",
+      "numero": "DAN-20088",
+      "prima": 31000,
+      "comisionPct": 15,
+      "vigenciaInicio": "2026-01-10",
+      "vigenciaFin": "2027-01-10",
+      "estatus": "Activa",
+      "origen": "simulado"
+    },
+    {
+      "id": "POL3",
+      "clienteId": "CL5",
+      "aseguradoraId": "AS3",
+      "ramo": "Autos",
+      "numero": "AUT-30512",
+      "prima": 15200,
+      "comisionPct": 18,
+      "vigenciaInicio": "2025-12-15",
+      "vigenciaFin": "2026-12-15",
+      "estatus": "Por vencer",
+      "origen": "simulado"
+    },
+    {
+      "id": "POL4",
+      "clienteId": "CL2",
+      "aseguradoraId": "AS3",
+      "ramo": "Gastos médicos",
+      "numero": "GMM-40019",
+      "prima": 27800,
+      "comisionPct": 22,
+      "vigenciaInicio": "2025-10-01",
+      "vigenciaFin": "2026-10-01",
+      "estatus": "Vencida",
+      "origen": "simulado"
+    },
+    {
+      "id": "POL5",
+      "clienteId": "CL6",
+      "aseguradoraId": "AS1",
+      "ramo": "Vida",
+      "numero": "VID-10033",
+      "prima": 12000,
+      "comisionPct": 20,
+      "vigenciaInicio": "2024-12-01",
+      "vigenciaFin": "2025-12-01",
+      "estatus": "Cancelada",
+      "origen": "simulado"
+    },
+    {
+      "id": "POL6",
+      "clienteId": "CL7",
+      "aseguradoraId": "AS2",
+      "ramo": "Autos",
+      "numero": "AUT-30601",
+      "prima": 16500,
+      "comisionPct": 18,
+      "vigenciaInicio": "2026-06-01",
+      "vigenciaFin": "2027-06-01",
+      "estatus": "Activa",
+      "origen": "simulado"
+    }
+  ],
+  "renovaciones": [
+    {
+      "id": "REN1",
+      "polizaId": "POL1",
+      "estado": "En gestión",
+      "responsable": "Liliana Lozornio (Ejecutiva)",
+      "origen": "simulado"
+    },
+    {
+      "id": "REN2",
+      "polizaId": "POL3",
+      "estado": "Pendiente",
+      "responsable": "Liliana Lozornio (Ejecutiva)",
+      "origen": "simulado"
+    },
+    {
+      "id": "REN3",
+      "polizaId": "POL4",
+      "estado": "Perdida",
+      "responsable": "Mónica Cabrera (Dirección)",
+      "origen": "simulado"
+    },
+    {
+      "id": "REN4",
+      "polizaId": "POL2",
+      "estado": "Renovada",
+      "responsable": "Liliana Lozornio (Ejecutiva)",
+      "origen": "simulado"
+    }
+  ],
+  "siniestros": [
+    {
+      "id": "SIN1",
+      "polizaId": "POL3",
+      "clienteId": "CL5",
+      "tipoReclamacion": "Daños materiales",
+      "fecha": "2026-11-15",
+      "estado": "En revisión",
+      "origen": "simulado"
+    },
+    {
+      "id": "SIN2",
+      "polizaId": "POL4",
+      "clienteId": "CL2",
+      "tipoReclamacion": "Gastos médicos",
+      "fecha": "2026-11-22",
+      "estado": "Documentación pendiente",
+      "origen": "simulado"
+    },
+    {
+      "id": "SIN3",
+      "polizaId": "POL6",
+      "clienteId": "CL7",
+      "tipoReclamacion": "Robo",
+      "fecha": "2026-11-28",
+      "estado": "Registrado",
+      "origen": "simulado"
+    },
+    {
+      "id": "SIN4",
+      "polizaId": "POL2",
+      "clienteId": "CL4",
+      "tipoReclamacion": "Daños materiales",
+      "fecha": "2026-09-10",
+      "estado": "Cerrado",
+      "origen": "simulado"
+    }
+  ],
+  "requisitos": [
+    {
+      "id": "REQ1",
+      "siniestroId": "SIN1",
+      "descripcion": "Reporte de ajustador",
+      "entregado": true,
+      "origen": "simulado"
+    },
+    {
+      "id": "REQ2",
+      "siniestroId": "SIN1",
+      "descripcion": "Fotografías del daño",
+      "entregado": true,
+      "origen": "simulado"
+    },
+    {
+      "id": "REQ3",
+      "siniestroId": "SIN2",
+      "descripcion": "Identificación oficial",
+      "entregado": true,
+      "origen": "simulado"
+    },
+    {
+      "id": "REQ4",
+      "siniestroId": "SIN2",
+      "descripcion": "Facturas médicas originales",
+      "entregado": false,
+      "origen": "simulado"
+    },
+    {
+      "id": "REQ5",
+      "siniestroId": "SIN3",
+      "descripcion": "Denuncia ante autoridad",
+      "entregado": false,
+      "origen": "simulado"
+    },
+    {
+      "id": "REQ6",
+      "siniestroId": "SIN3",
+      "descripcion": "Tarjeta de circulación",
+      "entregado": true,
+      "origen": "simulado"
+    }
+  ],
+  "comisiones": [
+    {
+      "id": "COM1",
+      "polizaId": "POL1",
+      "tipo": "Cobrada",
+      "monto": 3700,
+      "fecha": "2025-12-05",
+      "origen": "simulado"
+    },
+    {
+      "id": "COM2",
+      "polizaId": "POL2",
+      "tipo": "Cobrada",
+      "monto": 4650,
+      "fecha": "2026-01-15",
+      "origen": "simulado"
+    },
+    {
+      "id": "COM3",
+      "polizaId": "POL3",
+      "tipo": "Pendiente",
+      "monto": 2736,
+      "fecha": "2025-12-20",
+      "origen": "simulado"
+    },
+    {
+      "id": "COM4",
+      "polizaId": "POL4",
+      "tipo": "Pendiente",
+      "monto": 6116,
+      "fecha": "2025-10-10",
+      "origen": "simulado"
+    },
+    {
+      "id": "COM5",
+      "polizaId": "POL6",
+      "tipo": "Cobrada",
+      "monto": 2970,
+      "fecha": "2026-06-10",
+      "origen": "simulado"
+    },
+    {
+      "id": "COM6",
+      "polizaId": "POL1",
+      "tipo": "Prevista",
+      "monto": 3700,
+      "fecha": "2026-12-01",
+      "origen": "simulado"
+    }
+  ],
+  "pagos": [
+    {
+      "id": "PAG1",
+      "comisionId": "COM1",
+      "fecha": "2025-12-10",
+      "monto": 3700,
+      "origen": "simulado"
+    },
+    {
+      "id": "PAG2",
+      "comisionId": "COM2",
+      "fecha": "2026-01-20",
+      "monto": 4650,
+      "origen": "simulado"
+    },
+    {
+      "id": "PAG3",
+      "comisionId": "COM5",
+      "fecha": "2026-06-18",
+      "monto": 2970,
+      "origen": "simulado"
+    }
+  ],
+  "contactos": [
+    {
+      "id": "CT1",
+      "clienteId": "CL1",
+      "prospectoId": null,
+      "fecha": "2026-11-20",
+      "medio": "WhatsApp",
+      "nota": "Se avisó próxima renovación de póliza de vida.",
+      "origen": "simulado"
+    },
+    {
+      "id": "CT2",
+      "clienteId": null,
+      "prospectoId": "PR1",
+      "fecha": "2026-11-22",
+      "medio": "Teléfono",
+      "nota": "Seguimiento de interés en seguro de vida.",
+      "origen": "simulado"
+    },
+    {
+      "id": "CT3",
+      "clienteId": "CL5",
+      "prospectoId": null,
+      "fecha": "2026-11-10",
+      "medio": "Correo",
+      "nota": "Envío de evidencia para siniestro de daños.",
+      "origen": "simulado"
+    },
+    {
+      "id": "CT4",
+      "clienteId": null,
+      "prospectoId": "PR2",
+      "fecha": "2026-11-26",
+      "medio": "WhatsApp",
+      "nota": "Solicitud de cotización de gastos médicos mayores.",
       "origen": "simulado"
     }
   ],
@@ -761,60 +715,58 @@
     {
       "id": "v-1",
       "origen": "simulado",
-      "contratoId": "PED2",
-      "etiqueta": "Autorización de cambio de fecha prometida — PED2",
-      "motivo": "Retraso de proveedor obliga a revisar el compromiso con el cliente.",
-      "autor": "Margarita Mendiola (Dirección)",
+      "contratoId": "CMP2",
+      "etiqueta": "Validación profesional del comparativo — SOL2",
+      "motivo": "Comparativo generado por el multicotizador, pendiente de aprobación antes de enviarse al cliente.",
+      "autor": "Mónica Cabrera (Dirección)",
       "rol": "direccion",
-      "fecha": "2026-11-27",
-      "hora": "11:20",
+      "fecha": "2026-11-23",
+      "hora": "11:00",
       "estado": "pendiente"
     },
     {
       "id": "v-2",
       "origen": "simulado",
-      "contratoId": "INC1",
-      "etiqueta": "Autorización de ruta alterna de transporte — PED5",
-      "motivo": "Bloqueo carretero detectado durante el tránsito del pedido.",
-      "autor": "Raúl (Logística)",
-      "rol": "logistica",
-      "fecha": "2026-11-21",
-      "hora": "09:10",
-      "estado": "aprobada",
-      "delta_inversion": 1800
+      "contratoId": "SIN2",
+      "etiqueta": "Autorización de borrador de comunicación — siniestro SIN2",
+      "motivo": "Borrador para solicitar al cliente las facturas médicas originales faltantes.",
+      "autor": "Liliana Lozornio (Ejecutiva)",
+      "rol": "ejecutiva",
+      "fecha": "2026-11-24",
+      "hora": "09:30",
+      "estado": "aprobada"
     },
     {
       "id": "v-3",
       "origen": "simulado",
-      "contratoId": "PED9",
-      "etiqueta": "Rechazo de cancelación de proyecto especial — PED9",
-      "motivo": "El cliente solicitó cancelar, pero el proyecto ya tiene inventario comprometido.",
-      "autor": "Margarita Mendiola (Dirección)",
+      "contratoId": "SIN1",
+      "etiqueta": "Revisión y autorización — siniestro SIN1",
+      "motivo": "El expediente tiene todos los requisitos entregados; se solicita autorización para avanzar a resolución.",
+      "autor": "Mónica Cabrera (Dirección)",
       "rol": "direccion",
-      "fecha": "2026-11-28",
-      "hora": "16:45",
-      "estado": "rechazada",
-      "comentarioResolucion": "No se autoriza cancelación con inventario ya comprometido; se ofrece reprogramación."
+      "fecha": "2026-11-16",
+      "hora": "16:20",
+      "estado": "pendiente"
     },
     {
       "id": "v-4",
       "origen": "simulado",
-      "contratoId": "INC4",
-      "etiqueta": "Autorización de liberación documental — PED2",
-      "motivo": "Documentación de pedimento pendiente de completar.",
-      "autor": "Sofía (Almacén y compras)",
-      "rol": "almacen",
-      "fecha": "2026-11-27",
-      "hora": "14:00",
-      "estado": "pendiente"
+      "contratoId": "CMP1",
+      "etiqueta": "Validación profesional del comparativo — SOL1",
+      "motivo": "Comparativo de vida revisado y aprobado antes de entregarse al cliente.",
+      "autor": "Mónica Cabrera (Dirección)",
+      "rol": "direccion",
+      "fecha": "2026-11-19",
+      "hora": "14:15",
+      "estado": "aprobada"
     },
     {
       "id": "v-5",
       "origen": "declarado",
       "contratoId": null,
-      "etiqueta": "Revisión con cliente piloto y reporte de avance — 2026-12-08",
-      "motivo": "Compromiso declarado por Dirección para validar la plataforma con un cliente piloto.",
-      "autor": "Margarita Mendiola (Dirección)",
+      "etiqueta": "Meta declarada: cotizar en menos de 24 horas",
+      "motivo": "Meta de Dirección para reducir el tiempo de armado de cotizaciones al menos 60%.",
+      "autor": "Mónica Cabrera (Dirección)",
       "rol": "direccion",
       "fecha": "2026-11-29",
       "hora": "10:00",

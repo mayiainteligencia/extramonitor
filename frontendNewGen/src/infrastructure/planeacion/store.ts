@@ -1,24 +1,24 @@
 // Capa de datos única del front: mock.json + los cambios del usuario, guardados
 // en localStorage. Ningún componente importa mock.json directo — todos pasan
 // por los selectores de aquí, para que "Restablecer datos" se vea consistente
-// en toda la plataforma. Listo para swap a SAP Business One/COI/NOI reales sin
-// tocar domain/ ni features/.
+// en toda la plataforma. Listo para swap al software de cartera real sin tocar
+// domain/ ni features/.
 import { useSyncExternalStore } from 'react';
 import mockRaw from './mock.json';
-import type { MockData, Version, EstadoVersion, Rol, BitacoraEntry, EstadoPedido } from '../../domain/planeacion/types';
+import type { MockData, Version, EstadoVersion, Rol, BitacoraEntry, EstadoSiniestro } from '../../domain/planeacion/types';
 import { ACTOR_POR_ROL } from '../../domain/planeacion/types';
 
 const mock = mockRaw as unknown as MockData;
 export { mock };
 
-const STORAGE_KEY = 'munseg:overrides';
+const STORAGE_KEY = 'neosis:overrides';
 
 export interface OverridesState {
   rol: Rol;
   bitacora: BitacoraEntry[];
   versionesExtra: Version[];
   versionEstados: Record<string, { estado: EstadoVersion; comentario?: string }>;
-  pedidoEstadoOverrides: Record<string, EstadoPedido>;
+  siniestroEstadoOverrides: Record<string, EstadoSiniestro>;
 }
 
 const ESTADO_INICIAL: OverridesState = {
@@ -26,7 +26,7 @@ const ESTADO_INICIAL: OverridesState = {
   bitacora: [],
   versionesExtra: [],
   versionEstados: {},
-  pedidoEstadoOverrides: {},
+  siniestroEstadoOverrides: {},
 };
 
 import { ROLES } from '../../domain/auth/types';
@@ -96,8 +96,8 @@ export function setRol(rol: Rol) {
 }
 
 // ── Autorizaciones / decisiones (registro versionable genérico) ──
-// Regla de control: la IA no cambia la fecha prometida, no cancela ni decide precios por su
-// cuenta — toda decisión requiere esta llamada explícita, hecha por una persona autorizada.
+// Regla de control: la IA no aprueba comparativos ni siniestros por su cuenta — toda versión
+// requiere esta llamada explícita, hecha por una persona autorizada.
 
 export function listaVersiones(o: OverridesState): Version[] {
   return [...mock.versiones, ...o.versionesExtra].map(v => {
@@ -152,13 +152,13 @@ export function restaurarVersion(id: string): Version {
   return version;
 }
 
-// ── Pedidos: avance de estado ──
+// ── Siniestros: avance de estado ──
 
-export function getPedidos(o: OverridesState) {
-  return mock.pedidos.map(p => ({ ...p, estado: o.pedidoEstadoOverrides[p.id] ?? p.estado }));
+export function getSiniestros(o: OverridesState) {
+  return mock.siniestros.map(s => ({ ...s, estado: o.siniestroEstadoOverrides[s.id] ?? s.estado }));
 }
 
-export function avanzarEstadoPedido(pedidoId: string, nuevoEstado: EstadoPedido) {
-  registrar(`${ACTOR_POR_ROL[estado.rol]} movió el pedido ${pedidoId} a ${nuevoEstado}, ${horaActual()}`);
-  set({ pedidoEstadoOverrides: { ...estado.pedidoEstadoOverrides, [pedidoId]: nuevoEstado } });
+export function avanzarEstadoSiniestro(siniestroId: string, nuevoEstado: EstadoSiniestro) {
+  registrar(`${ACTOR_POR_ROL[estado.rol]} movió el siniestro ${siniestroId} a ${nuevoEstado}, ${horaActual()}`);
+  set({ siniestroEstadoOverrides: { ...estado.siniestroEstadoOverrides, [siniestroId]: nuevoEstado } });
 }

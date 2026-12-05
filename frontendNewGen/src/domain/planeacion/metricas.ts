@@ -1,84 +1,57 @@
-import type { EstadoPedido } from './types';
-
-// Reglas de semáforo — funciones puras, sin estado, para que Ejecutivo, Pedidos, Inteligencia
-// anticipativa y Logística usen siempre el mismo criterio.
-// Se calcula con fechas y estados verificables (reglas); no se muestra probabilidad estadística,
-// porque no hay modelo de riesgo predictivo validado ("pend").
+// Reglas de semáforo — funciones puras, sin estado, para que Ejecutivo, Cartera y Siniestros
+// usen siempre el mismo criterio.
+// Regla de control: la alerta de renovación se resuelve con reglas (60 y 30 días antes), nunca
+// con una predicción — no hay retención histórica validada, comparación de tarifas de mercado ni
+// ROI con base disponible ("pend").
 
 export type NivelSemaforo = 'verde' | 'amarillo' | 'rojo';
-/** Semáforo de riesgo del pedido: 4 niveles, con "vencido" como caso aparte de "rojo". */
-export type NivelRiesgoPedido = 'verde' | 'amarillo' | 'rojo' | 'vencido';
 
 export const COLOR_SEMAFORO: Record<NivelSemaforo, string> = { verde: '#10B981', amarillo: '#F59E0B', rojo: '#EF4444' };
 export const LABEL_SEMAFORO: Record<NivelSemaforo, string> = { verde: 'Al corriente', amarillo: 'Atención', rojo: 'Riesgo' };
-
-export const LABEL_RIESGO: Record<NivelRiesgoPedido, string> = {
-  verde: 'En tiempo', amarillo: 'En observación', rojo: 'En riesgo', vencido: 'Vencido',
-};
 
 export function diasEntre(desdeISO: string, hastaISO: string = new Date().toISOString().slice(0, 10)): number {
   const a = new Date(desdeISO).getTime(), b = new Date(hastaISO).getTime();
   return Math.round((b - a) / 86_400_000);
 }
 
-const ESTADOS_CERRADOS: EstadoPedido[] = ['Entregado', 'Cerrado'];
-const ESTADOS_RIESGO_ALTO: EstadoPedido[] = ['En incidencia', 'Pendiente de inventario'];
-
-/** Semáforo de riesgo de un pedido frente a su fecha prometida — basado en reglas verificables
- * (estado + fecha), nunca en una probabilidad estimada. */
-export function semaforoPedido(estado: EstadoPedido, diasParaFechaPrometida: number): NivelRiesgoPedido {
-  if (ESTADOS_CERRADOS.includes(estado)) return 'verde';
-  if (diasParaFechaPrometida < 0) return 'vencido';
-  if (ESTADOS_RIESGO_ALTO.includes(estado)) return 'rojo';
-  if (diasParaFechaPrometida <= 2) return 'amarillo';
+/** Alertas de renovación a 60 y 30 días antes del vencimiento de la póliza. */
+export function semaforoRenovacion(diasParaVencer: number): NivelSemaforo {
+  if (diasParaVencer <= 30) return 'rojo';
+  if (diasParaVencer <= 60) return 'amarillo';
   return 'verde';
 }
 
-/** Factura u obligación vencida: verde si no hay días vencidos, amarillo 1–15, rojo > 15. */
-export function semaforoVencimiento(diasVencido: number): NivelSemaforo {
-  if (diasVencido <= 0) return 'verde';
-  if (diasVencido <= 15) return 'amarillo';
-  return 'rojo';
-}
-
-/** Incidencia o acción sin resolver: verde ≤7 días, amarillo 8–15, rojo >15. */
+/** Expediente de siniestro o requisito sin resolver: verde ≤7 días, amarillo 8–15, rojo >15. */
 export function semaforoAntiguedad(diasAbierta: number): NivelSemaforo {
   if (diasAbierta <= 7) return 'verde';
   if (diasAbierta <= 15) return 'amarillo';
   return 'rojo';
 }
 
-/** Existencia de un producto frente a su mínimo: verde en rango, amarillo cerca del mínimo,
- * rojo por debajo del mínimo (riesgo de faltante). */
-export function semaforoStock(stock: number, minimo: number): NivelSemaforo {
-  if (stock < minimo) return 'rojo';
-  if (stock < minimo * 1.2) return 'amarillo';
-  return 'verde';
-}
-
-/** Cumplimiento de fecha estimada de entrega de una orden de compra: verde con holgura, amarillo cerca, rojo retrasada. */
-export function semaforoFechaCompra(diasParaVencer: number): NivelSemaforo {
-  if (diasParaVencer > 5) return 'verde';
-  if (diasParaVencer >= 0) return 'amarillo';
+/** Cobranza de comisión vencida: verde si no hay días vencidos, amarillo 1–15, rojo > 15. */
+export function semaforoVencimiento(diasVencido: number): NivelSemaforo {
+  if (diasVencido <= 0) return 'verde';
+  if (diasVencido <= 15) return 'amarillo';
   return 'rojo';
 }
 
 // ── Controles de IA: qué nivel de autorización requiere cada tipo de acción (semáforo de decisiones MAYIA) ──
-// Catálogo fijo, no calculado. La IA no inventa fechas, existencias ni compromisos. La primera
-// fase es visibilidad y alertas por reglas (SSAC 1–2); predicción de riesgo de retraso (SSAC 3) y
-// recomendaciones (SSAC 4) quedan como etapa posterior marcada "pend".
+// Catálogo fijo, no calculado. La IA no inventa coberturas ni omite exclusiones, no garantiza la
+// procedencia ni el pago de un siniestro, no presenta reclamaciones de forma autónoma y no emite
+// asesoría regulada ni decisiones contractuales — solo prepara borradores sujetos a autorización
+// humana. La conveniencia patrimonial final la determina la persona profesional autorizada.
 
 export type AccionIA =
-  | 'resumen' | 'organizacion' | 'alerta_regla'
-  | 'priorizacion_acciones' | 'recomendacion_abastecimiento' | 'accion_logistica'
-  | 'cambio_compromiso_contractual' | 'cancelacion' | 'precios' | 'decision_economica';
+  | 'contenido_educativo' | 'plantillas' | 'resumen_documento_publico'
+  | 'extraccion_poliza' | 'comparativo' | 'alerta_renovacion'
+  | 'asesoria_patrimonial_individual' | 'determinacion_cobertura' | 'reclamacion_siniestro' | 'decision_financiera_juridica';
 
 export const NIVEL_AUTORIZACION: Record<AccionIA, NivelSemaforo> = {
-  resumen: 'verde', organizacion: 'verde', alerta_regla: 'verde',
-  priorizacion_acciones: 'amarillo', recomendacion_abastecimiento: 'amarillo', accion_logistica: 'amarillo',
-  cambio_compromiso_contractual: 'rojo', cancelacion: 'rojo', precios: 'rojo', decision_economica: 'rojo',
+  contenido_educativo: 'verde', plantillas: 'verde', resumen_documento_publico: 'verde',
+  extraccion_poliza: 'amarillo', comparativo: 'amarillo', alerta_renovacion: 'amarillo',
+  asesoria_patrimonial_individual: 'rojo', determinacion_cobertura: 'rojo', reclamacion_siniestro: 'rojo', decision_financiera_juridica: 'rojo',
 };
 
 export const LABEL_AUTORIZACION: Record<NivelSemaforo, string> = {
-  verde: 'Automático (consulta, reporte o alerta por reglas)', amarillo: 'Recomendación, requiere revisión de Logística', rojo: 'Requiere autorización humana',
+  verde: 'Automático (contenido educativo o plantilla)', amarillo: 'Requiere permisos, trazabilidad y revisión humana', rojo: 'Control profesional explícito',
 };

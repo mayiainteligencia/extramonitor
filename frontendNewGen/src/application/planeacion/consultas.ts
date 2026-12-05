@@ -1,288 +1,245 @@
 // Agregaciones de solo lectura sobre el store: lo que las vistas pintan, calculado en un solo lugar.
-import { diasEntre, semaforoAntiguedad, semaforoFechaCompra, semaforoPedido, semaforoStock, semaforoVencimiento } from '../../domain/planeacion/metricas';
-import { getPedidos, mock, type OverridesState } from '../../infrastructure/planeacion/store';
+import { diasEntre, semaforoAntiguedad, semaforoRenovacion, semaforoVencimiento } from '../../domain/planeacion/metricas';
+import { getSiniestros, mock, type OverridesState } from '../../infrastructure/planeacion/store';
 
 const HOY = () => new Date().toISOString().slice(0, 10);
 
 const nombreCliente = (id: string) => mock.clientes.find(c => c.id === id)?.nombre ?? id;
-const nombreProducto = (id: string) => mock.productos.find(p => p.id === id)?.nombre ?? id;
-const nombreProveedor = (id: string) => mock.proveedores.find(p => p.id === id)?.nombre ?? id;
-
-// ── Pedidos (base compartida) ──
-
-export function pedidosConRiesgo(o: OverridesState) {
-  const hoy = HOY();
-  return getPedidos(o).map(p => {
-    const dias = diasEntre(hoy, p.fechaPrometida);
-    return { ...p, cliente: nombreCliente(p.clienteId), diasParaFecha: dias, riesgo: semaforoPedido(p.estado, dias) };
-  });
-}
-
-function costosPedido(pedidoId: string): number {
-  return mock.costosLogisticos.filter(c => c.pedidoId === pedidoId).reduce((s, c) => s + c.monto, 0);
-}
-
-function ingresoPedido(pedidoId: string): number {
-  return mock.facturas.filter(f => f.pedidoId === pedidoId).reduce((s, f) => s + f.importe, 0);
-}
+const nombreAseguradora = (id: string) => mock.aseguradoras.find(a => a.id === id)?.nombre ?? id;
 
 // ── Dashboard ejecutivo ──
 
-/** Indicador rector: % de pedidos entregados completos y en la fecha ORIGINALMENTE comprometida
- * (no la fecha vigente, aunque haya sido autorizada a cambiar). */
-export function indicadorRector() {
-  const entregados = mock.pedidos.filter(p => p.estado === 'Entregado' || p.estado === 'Cerrado');
-  const aTiempo = entregados.filter(p => {
-    const entrega = mock.entregas.find(e => e.pedidoId === p.id && e.estatus === 'Confirmada');
-    return entrega && entrega.fecha <= p.fechaPrometida && entrega.cantidadEntregada >= entrega.cantidadTotal;
-  });
-  return { pct: entregados.length > 0 ? (aTiempo.length / entregados.length) * 100 : 0, total: entregados.length, aTiempo: aTiempo.length };
+export function indicadoresRectores() {
+  const cerradas = mock.solicitudes.filter(s => s.estatus === 'Cerrada');
+  const cotizacionesPorSolicitud = (id: string) => mock.cotizacionesAseguradora.filter(c => c.solicitudId === id);
+  const tiempos = cerradas.map(s => {
+    const cots = cotizacionesPorSolicitud(s.id);
+    if (!cots.length) return null;
+    return diasEntre(s.fecha, mock.comparativos.find(c => c.solicitudId === s.id)?.generadoEn ?? s.fecha);
+  }).filter((d): d is number => d !== null);
+  const promedioDias = tiempos.length ? tiempos.reduce((a, b) => a + b, 0) / tiempos.length : 0;
+  const menos24h = tiempos.filter(d => d <= 1).length;
+  const pctMenos24h = tiempos.length ? (menos24h / tiempos.length) * 100 : 0;
+  const prospectosConvertidos = mock.prospectos.filter(p => p.estatus === 'Convertido').length;
+  const tasaCierre = mock.prospectos.length ? (prospectosConvertidos / mock.prospectos.length) * 100 : 0;
+  return { promedioDias, pctMenos24h, tasaCierre };
 }
 
-/** Entrega a tiempo conforme a la fecha VIGENTE autorizada (se muestra aparte, nunca mezclada con el indicador rector). */
-export function entregaATiempoVigente() {
-  const entregados = mock.pedidos.filter(p => p.estado === 'Entregado' || p.estado === 'Cerrado');
-  const aTiempo = entregados.filter(p => {
-    const entrega = mock.entregas.find(e => e.pedidoId === p.id && e.estatus === 'Confirmada');
-    return entrega && entrega.fecha <= p.fechaEstimada;
-  });
-  return entregados.length > 0 ? (aTiempo.length / entregados.length) * 100 : 0;
+export function crecimientoComercialResumen() {
+  const porEstatus: Record<string, number> = {};
+  mock.solicitudes.forEach(s => { porEstatus[s.estatus] = (porEstatus[s.estatus] ?? 0) + 1; });
+  return { prospectosRecibidos: mock.prospectos.length, solicitudesPorEstatus: porEstatus, polizasNuevas: mock.polizas.filter(p => p.estatus === 'Activa').length };
 }
 
-export function resumenClientes() {
-  return mock.clientes.map(c => ({ ...c, pedidos: mock.pedidos.filter(p => p.clienteId === c.id).length }));
-}
-
-export function resumenInventarios() {
-  return mock.productos.map(p => ({ ...p, semaforo: semaforoStock(p.stock, p.stockMinimo) }));
-}
-
-// ── Seguimiento de pedidos ──
-
-export function pedidosPorEstado(o: OverridesState) {
-  const pedidos = pedidosConRiesgo(o);
-  const acc: Record<string, number> = {};
-  pedidos.forEach(p => { acc[p.estado] = (acc[p.estado] ?? 0) + 1; });
-  return Object.entries(acc).map(([estado, cantidad]) => ({ estado, cantidad }));
-}
-
-export function entregasProximas(o: OverridesState) {
-  return pedidosConRiesgo(o).filter(p => p.diasParaFecha >= 0 && p.diasParaFecha <= 5 && p.estado !== 'Entregado' && p.estado !== 'Cerrado');
-}
-
-export function entregasAtrasadas(o: OverridesState) {
-  return pedidosConRiesgo(o).filter(p => p.riesgo === 'vencido');
-}
-
-export function entregasParciales() {
-  return mock.entregas.filter(e => e.estatus === 'Parcial').map(e => {
-    const pedido = mock.pedidos.find(p => p.id === e.pedidoId);
-    return { ...e, cliente: pedido ? nombreCliente(pedido.clienteId) : '—' };
+export function renovacionesConSemaforo() {
+  const hoy = HOY();
+  return mock.polizas.map(p => {
+    const dias = diasEntre(hoy, p.vigenciaFin);
+    const renovacion = mock.renovaciones.find(r => r.polizaId === p.id);
+    return {
+      ...p, cliente: nombreCliente(p.clienteId), aseguradora: nombreAseguradora(p.aseguradoraId),
+      diasParaVencer: dias, semaforo: p.estatus === 'Vencida' || p.estatus === 'Cancelada' ? 'rojo' as const : semaforoRenovacion(dias),
+      estadoRenovacion: renovacion?.estado ?? 'Pendiente', responsable: renovacion?.responsable ?? '—',
+    };
   });
 }
 
-export function historialSeguimiento(o: OverridesState) {
-  return o.bitacora.slice(0, 50);
+export function siniestrosConDetalle(o: OverridesState) {
+  return getSiniestros(o).map(s => {
+    const dias = diasEntre(s.fecha);
+    return { ...s, cliente: nombreCliente(s.clienteId), diasAbierta: dias, semaforo: s.estado === 'Cerrado' || s.estado === 'Resuelto' ? 'verde' as const : semaforoAntiguedad(dias) };
+  });
 }
 
-// ── Inteligencia anticipativa ──
-
-export function semaforoPedidos(o: OverridesState) {
-  return pedidosConRiesgo(o);
+export function finanzasResumen() {
+  const cobradas = mock.comisiones.filter(c => c.tipo === 'Cobrada').reduce((s, c) => s + c.monto, 0);
+  const pendientes = mock.comisiones.filter(c => c.tipo === 'Pendiente').reduce((s, c) => s + c.monto, 0);
+  const previstas = mock.comisiones.filter(c => c.tipo === 'Prevista').reduce((s, c) => s + c.monto, 0);
+  return { cobradas, pendientes, previstas };
 }
 
-export function alertasYCausas(o: OverridesState) {
-  return pedidosConRiesgo(o).filter(p => p.riesgo !== 'verde').map(p => ({
-    ...p,
-    causa: p.estado === 'Pendiente de inventario' ? 'Inventario insuficiente' : p.estado === 'En incidencia' ? 'Incidencia logística abierta' : p.riesgo === 'vencido' ? 'Fecha comprometida transcurrida' : 'Fecha próxima sin confirmación completa',
+export function alertasEjecutivo(o: OverridesState) {
+  const renovacionesRiesgo = renovacionesConSemaforo().filter(r => r.semaforo !== 'verde');
+  const siniestrosAbiertos = siniestrosConDetalle(o).filter(s => s.semaforo !== 'verde');
+  return { renovacionesRiesgo, siniestrosAbiertos };
+}
+
+// ── Multicotizador inteligente ──
+
+export function solicitudesConDetalle() {
+  return mock.solicitudes.map(s => ({ ...s, cliente: nombreCliente(s.clienteId) }));
+}
+
+export function documentosConDetalle() {
+  return mock.documentos.map(d => ({
+    ...d,
+    solicitud: d.solicitudId,
+    siniestro: d.siniestroId,
   }));
 }
 
-export function priorizacionAcciones(o: OverridesState) {
-  const orden: Record<string, number> = { vencido: 0, rojo: 1, amarillo: 2, verde: 3 };
-  return [...alertasYCausas(o)].sort((a, b) => orden[a.riesgo] - orden[b.riesgo]);
-}
-
-export function historialAccionesConDetalle() {
-  return mock.acciones.map(a => {
-    const inc = mock.incidencias.find(i => i.id === a.incidenciaId);
-    return { ...a, pedido: inc?.pedidoId ?? '—' };
-  });
-}
-
-// ── Inventarios y disponibilidad ──
-
-export function existenciasConSemaforo() {
-  return mock.productos.map(p => ({ ...p, semaforo: semaforoStock(p.stock, p.stockMinimo) }));
-}
-
-export function inventarioComprometidoConDetalle() {
-  return mock.inventarioComprometido.map(i => ({ ...i, producto: nombreProducto(i.productoId), pedido: i.pedidoId }));
-}
-
-export function faltantes() {
-  return existenciasConSemaforo().filter(p => p.semaforo === 'rojo');
-}
-
-export function abastecimientoPendiente() {
-  const hoy = HOY();
-  return mock.ordenesCompra.filter(o => o.estatus !== 'Recibida').map(o => {
-    const dias = diasEntre(hoy, o.fechaEntregaEstimada);
-    return { ...o, producto: nombreProducto(o.productoId), proveedor: nombreProveedor(o.proveedorId), diasParaVencer: dias, semaforo: semaforoFechaCompra(dias) };
-  });
-}
-
-export function productosCriticos() {
-  return existenciasConSemaforo().filter(p => p.critico);
-}
-
-export function disponibilidadPorPedidoProducto(o: OverridesState) {
-  return getPedidos(o).flatMap(p =>
-    mock.partidas.filter(pt => pt.pedidoId === p.id).map(pt => {
-      const prod = mock.productos.find(x => x.id === pt.productoId);
-      return { pedidoId: p.id, cliente: nombreCliente(p.clienteId), producto: prod?.nombre ?? pt.productoId, cantidad: pt.cantidad, disponible: (prod?.stock ?? 0) >= pt.cantidad };
-    }),
-  );
-}
-
-export function alertasInventario() {
-  return existenciasConSemaforo().filter(p => p.semaforo !== 'verde');
-}
-
-export function reposicionYProveedores() {
-  return existenciasConSemaforo().filter(p => p.semaforo !== 'verde').map(p => ({
-    producto: p.nombre, stock: p.stock, minimo: p.stockMinimo,
-    proveedor: mock.proveedores.find(pr => pr.productos.includes(p.id))?.nombre ?? '—',
+export function cotizacionesAseguradoraConDetalle() {
+  return mock.cotizacionesAseguradora.map(c => ({
+    ...c,
+    aseguradora: nombreAseguradora(c.aseguradoraId),
+    documento: mock.documentos.find(d => d.id === c.documentoId)?.nombre ?? c.documentoId,
   }));
 }
 
-// ── Logística y entregas ──
-
-export function pedidosEnEstado(o: OverridesState, estado: string) {
-  return getPedidos(o).filter(p => p.estado === estado).map(p => ({ ...p, cliente: nombreCliente(p.clienteId) }));
+export function comparadorPorSolicitud(solicitudId: string) {
+  return cotizacionesAseguradoraConDetalle().filter(c => c.solicitudId === solicitudId);
 }
 
-export function confirmacionesEntrega() {
-  return mock.entregas.map(e => {
-    const pedido = mock.pedidos.find(p => p.id === e.pedidoId);
-    return { ...e, cliente: pedido ? nombreCliente(pedido.clienteId) : '—' };
+export function diferenciasCoberturaYExclusiones() {
+  return mock.coberturas.map(c => ({
+    ...c,
+    cotizacion: mock.cotizacionesAseguradora.find(x => x.id === c.cotizacionId),
+  }));
+}
+
+export function comparativosConDetalle() {
+  return mock.comparativos.map(c => {
+    const sol = mock.solicitudes.find(s => s.id === c.solicitudId);
+    return { ...c, cliente: sol ? nombreCliente(sol.clienteId) : '—' };
   });
 }
 
-export function incidenciasConDetalle() {
-  return mock.incidencias.map(i => {
-    const pedido = mock.pedidos.find(p => p.id === i.pedidoId);
-    const dias = diasEntre(i.fecha);
-    return { ...i, cliente: pedido ? nombreCliente(pedido.clienteId) : '—', diasAbierta: dias, semaforo: i.estatus === 'Resuelta' ? 'verde' as const : semaforoAntiguedad(dias) };
+export function documentosPendientesValidacion() {
+  return documentosConDetalle().filter(d => d.estadoValidacion !== 'validado');
+}
+
+// ── Cartera y renovaciones ──
+
+export function clientesConPolizas() {
+  return mock.clientes.map(c => ({ ...c, polizas: mock.polizas.filter(p => p.clienteId === c.id).length }));
+}
+
+export function polizasConDetalle() {
+  return renovacionesConSemaforo();
+}
+
+export function aseguradorasYRamos() {
+  return mock.aseguradoras;
+}
+
+export function calendarioVencimientos() {
+  return renovacionesConSemaforo().filter(p => p.estatus !== 'Cancelada').sort((a, b) => a.vigenciaFin.localeCompare(b.vigenciaFin));
+}
+
+export function historialContacto() {
+  return mock.contactos.map(c => ({
+    ...c,
+    nombre: c.clienteId ? nombreCliente(c.clienteId) : (mock.prospectos.find(p => p.id === c.prospectoId)?.nombre ?? '—'),
+  }));
+}
+
+export function oportunidadesVentaCruzada() {
+  const ramosPorCliente: Record<string, Set<string>> = {};
+  mock.polizas.forEach(p => {
+    ramosPorCliente[p.clienteId] ??= new Set();
+    ramosPorCliente[p.clienteId].add(p.ramo);
+  });
+  const todosLosRamos = ['Vida', 'Gastos médicos', 'Daños', 'Autos'];
+  return mock.clientes.filter(c => c.estatus === 'Activo').map(c => {
+    const ramosActuales = ramosPorCliente[c.id] ?? new Set();
+    return { cliente: c.nombre, ramosActuales: Array.from(ramosActuales), ramosFaltantes: todosLosRamos.filter(r => !ramosActuales.has(r)) };
+  }).filter(c => c.ramosActuales.length > 0 && c.ramosFaltantes.length > 0);
+}
+
+export function retencionCartera() {
+  const renovadas = mock.renovaciones.filter(r => r.estado === 'Renovada').length;
+  const total = mock.renovaciones.length;
+  return total > 0 ? (renovadas / total) * 100 : 0;
+}
+
+// ── Siniestros y expedientes ──
+
+export function requisitosPorSiniestro(siniestroId: string) {
+  return mock.requisitos.filter(r => r.siniestroId === siniestroId);
+}
+
+export function documentosFaltantesPorSiniestro() {
+  return mock.siniestros.map(s => ({
+    siniestro: s.id,
+    cliente: nombreCliente(s.clienteId),
+    faltantes: mock.requisitos.filter(r => r.siniestroId === s.id && !r.entregado).length,
+  })).filter(s => s.faltantes > 0);
+}
+
+export function condicionesContractualesPorSiniestro() {
+  return mock.siniestros.map(s => {
+    const poliza = mock.polizas.find(p => p.id === s.polizaId);
+    const coberturas = poliza ? mock.coberturas.filter(c => mock.cotizacionesAseguradora.some(ca => ca.id === c.cotizacionId)) : [];
+    return { siniestro: s.id, poliza: poliza?.numero ?? '—', ramo: poliza?.ramo ?? '—', coberturas };
   });
 }
 
-export function accionesYResponsables() {
-  return historialAccionesConDetalle();
+// ── Comercial y seguimiento ──
+
+export function prospectosConDetalle() {
+  return mock.prospectos;
 }
 
-// ── Comercial y clientes ──
-
-export function pedidosPorCliente(o: OverridesState) {
-  return mock.clientes.map(c => ({ cliente: c.nombre, pedidos: getPedidos(o).filter(p => p.clienteId === c.id).length }));
+export function cotizacionesSolicitadasEntregadas() {
+  return solicitudesConDetalle();
 }
 
-export function cumplimientoPorCuenta(o: OverridesState) {
-  return mock.clientes.map(c => {
-    const pedidosCliente = getPedidos(o).filter(p => p.clienteId === c.id);
-    const cerrados = pedidosCliente.filter(p => p.estado === 'Cerrado' || p.estado === 'Entregado');
-    const conIncidencia = pedidosCliente.filter(p => mock.incidencias.some(i => i.pedidoId === p.id));
-    return { cliente: c.nombre, pedidos: pedidosCliente.length, cerrados: cerrados.length, conIncidencia: conIncidencia.length };
-  }).filter(c => c.pedidos > 0);
+export function oportunidadesComerciales() {
+  return mock.prospectos.filter(p => p.estatus === 'En seguimiento' || p.estatus === 'Nuevo');
 }
 
-export function incidenciasRecurrentesPorCliente() {
+export function historialPorRamo() {
   const acc: Record<string, number> = {};
-  mock.incidencias.forEach(i => {
-    const pedido = mock.pedidos.find(p => p.id === i.pedidoId);
-    if (!pedido) return;
-    const cliente = nombreCliente(pedido.clienteId);
-    acc[cliente] = (acc[cliente] ?? 0) + 1;
-  });
-  return Object.entries(acc).filter(([, n]) => n > 1).map(([cliente, incidencias]) => ({ cliente, incidencias }));
+  mock.polizas.forEach(p => { acc[p.ramo] = (acc[p.ramo] ?? 0) + 1; });
+  return Object.entries(acc).map(([ramo, cantidad]) => ({ ramo, cantidad }));
 }
 
-export function clientesConPedidosEnRiesgo(o: OverridesState) {
-  const riesgosos = pedidosConRiesgo(o).filter(p => p.riesgo !== 'verde');
-  const acc: Record<string, number> = {};
-  riesgosos.forEach(p => { acc[p.cliente] = (acc[p.cliente] ?? 0) + 1; });
-  return Object.entries(acc).map(([cliente, pedidos]) => ({ cliente, pedidos }));
+export function continuidadComercial() {
+  return mock.clientes.map(c => ({ cliente: c.nombre, polizas: mock.polizas.filter(p => p.clienteId === c.id).length })).filter(c => c.polizas > 0);
 }
 
-export function historialYFrecuenciaCompra() {
-  return mock.clientes.map(c => ({ cliente: c.nombre, pedidos: mock.pedidos.filter(p => p.clienteId === c.id).length }));
+export function indicadoresComerciales() {
+  const { tasaCierre } = indicadoresRectores();
+  return { tasaCierre, prospectosActivos: mock.prospectos.filter(p => p.estatus === 'Nuevo' || p.estatus === 'En seguimiento').length };
 }
 
-export function recurrencia() {
-  return historialYFrecuenciaCompra().map(c => ({ ...c, recurrente: c.pedidos > 1 }));
+// ── Finanzas y comisiones ──
+
+export function comisionesConDetalle() {
+  return mock.comisiones.map(c => ({ ...c, poliza: mock.polizas.find(p => p.id === c.polizaId)?.numero ?? c.polizaId, cliente: nombreCliente(mock.polizas.find(p => p.id === c.polizaId)?.clienteId ?? '') }));
 }
 
-export function proyectosEspeciales(o: OverridesState) {
-  return getPedidos(o).filter(p => p.tipo === 'Proyecto especial').map(p => ({ ...p, cliente: nombreCliente(p.clienteId) }));
+export function conciliacionPagos() {
+  return mock.pagos.map(p => ({ ...p, comision: mock.comisiones.find(c => c.id === p.comisionId)?.polizaId ?? p.comisionId }));
 }
 
-// ── Finanzas y rentabilidad ──
-
-export function pedidosEIngresos() {
-  return mock.pedidos.map(p => ({ pedido: p.id, cliente: nombreCliente(p.clienteId), ingreso: ingresoPedido(p.id) })).filter(p => p.ingreso > 0);
-}
-
-export function costosLogisticosPorTipo() {
-  const acc: Record<string, number> = {};
-  mock.costosLogisticos.forEach(c => { acc[c.tipo] = (acc[c.tipo] ?? 0) + c.monto; });
-  return Object.entries(acc).map(([tipo, monto]) => ({ tipo, monto }));
-}
-
-export function entregasExtraordinariasYReprogramaciones() {
-  return mock.costosLogisticos.filter(c => c.tipo === 'Entrega extraordinaria' || c.tipo === 'Reprogramación').map(c => ({ ...c, pedido: c.pedidoId }));
-}
-
-export function margenPorPedido() {
-  return mock.pedidos.map(p => {
-    const ingreso = ingresoPedido(p.id);
-    const costos = costosPedido(p.id);
-    return { pedido: p.id, cliente: nombreCliente(p.clienteId), ingreso, costos, margen: ingreso - costos };
-  }).filter(p => p.ingreso > 0);
-}
-
-export function facturacionYCobranza() {
+export function vencimientosCobranza() {
   const hoy = HOY();
-  return mock.facturas.map(f => {
-    const dias = diasEntre(f.fechaVencimiento, hoy);
-    return { ...f, cliente: nombreCliente(f.clienteId), diasVencido: dias, semaforo: f.estatus === 'Pagada' ? 'verde' as const : semaforoVencimiento(dias) };
+  return mock.comisiones.filter(c => c.tipo === 'Pendiente').map(c => {
+    const poliza = mock.polizas.find(p => p.id === c.polizaId);
+    const dias = diasEntre(c.fecha, hoy);
+    return { ...c, aseguradora: poliza ? nombreAseguradora(poliza.aseguradoraId) : '—', ramo: poliza?.ramo ?? '—', diasVencido: dias, semaforo: semaforoVencimiento(dias) };
   });
 }
 
-export function controlDocumentosEstados(o: OverridesState) {
-  return getPedidos(o).map(p => ({ ...p, cliente: nombreCliente(p.clienteId), factura: mock.facturas.find(f => f.pedidoId === p.id)?.estatus ?? 'Sin factura' }));
+export function ingresosPorRamo() {
+  const acc: Record<string, number> = {};
+  mock.polizas.forEach(p => { acc[p.ramo] = (acc[p.ramo] ?? 0) + p.prima * (p.comisionPct / 100); });
+  return Object.entries(acc).map(([ramo, monto]) => ({ ramo, monto }));
 }
 
-// ── Datos e integración ──
+// ── Base de clientes y conocimiento ──
 
-export function fuentesDatos() {
-  return [
-    { nombre: 'SAP Business One', estado: 'Conectada (adaptador SAP B1)' as const },
-    { nombre: 'COI', estado: 'Conciliando' as const },
-    { nombre: 'NOI', estado: 'Conciliando' as const },
-    { nombre: 'Correo y registros logísticos autorizados', estado: 'Conciliando' as const },
-  ];
+export function catalogoClientesPolizas() {
+  return clientesConPolizas();
+}
+
+export function documentosTodos() {
+  return documentosConDetalle();
 }
 
 export function clientesDuplicados() {
   const acc: Record<string, number> = {};
   mock.clientes.forEach(c => { const k = c.nombre.trim().toLowerCase(); acc[k] = (acc[k] ?? 0) + 1; });
   return Object.entries(acc).filter(([, n]) => n > 1).map(([nombre, veces]) => ({ nombre, veces }));
-}
-
-export function calidadDatos() {
-  return {
-    duplicados: clientesDuplicados(),
-    pedidosSinResponsable: mock.pedidos.filter(p => !p.responsable),
-    productosSinCategoria: mock.productos.filter(p => !p.categoria),
-  };
 }

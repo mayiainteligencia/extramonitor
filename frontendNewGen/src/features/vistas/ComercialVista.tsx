@@ -1,94 +1,83 @@
-import { AlertTriangle, Repeat, Star, Users } from 'lucide-react';
-import { clientesConPedidosEnRiesgo, cumplimientoPorCuenta, historialYFrecuenciaCompra, incidenciasRecurrentesPorCliente, pedidosPorCliente, proyectosEspeciales, recurrencia } from '../../application/planeacion/consultas';
+import { CheckCircle2, Repeat, TrendingUp, Users } from 'lucide-react';
+import { continuidadComercial, cotizacionesSolicitadasEntregadas, historialPorRamo, indicadoresComerciales, oportunidadesComerciales, prospectosConDetalle } from '../../application/planeacion/consultas';
 import { fmt } from '../../domain/comun/formato';
-import { listaVersiones, useOverrides } from '../../infrastructure/planeacion/store';
+import { Card, DataTable, Etiqueta } from '../../ui/widgets';
 import { BentoItem } from '../../ui/layouts/BentoGrid';
-import { Aviso, Card, DataTable, Etiqueta } from '../../ui/widgets';
-import { LineaTiempo } from './compartido/LineaTiempo';
+import { DonutChart } from '../../ui/charts/charts';
 import { Kpis, type VistaProps } from './compartido/util';
 
+const tonoProspecto = (e: string) => (e === 'Convertido' ? 'ok' : e === 'Perdido' ? 'alerta' : 'pend');
+
 export function ComercialVista({ subId }: VistaProps) {
-  const o = useOverrides();
-  const porCliente = pedidosPorCliente(o);
+  const prospectos = prospectosConDetalle();
 
   const cabecera = (
     <Kpis items={[
-      { etiqueta: 'Clientes con pedidos', valor: fmt(porCliente.filter(c => c.pedidos > 0).length), icono: <Users size={20} /> },
-      { etiqueta: 'Clientes con pedidos en riesgo', valor: fmt(clientesConPedidosEnRiesgo(o).length), icono: <AlertTriangle size={20} /> },
-      { etiqueta: 'Incidencias recurrentes', valor: fmt(incidenciasRecurrentesPorCliente().length) },
-      { etiqueta: 'Proyectos especiales', valor: fmt(proyectosEspeciales(o).length), icono: <Star size={20} /> },
+      { etiqueta: 'Prospectos activos', valor: fmt(oportunidadesComerciales().length), icono: <Users size={20} /> },
+      { etiqueta: 'Convertidos', valor: fmt(prospectos.filter(p => p.estatus === 'Convertido').length), icono: <CheckCircle2 size={20} /> },
+      { etiqueta: 'Clientes con continuidad', valor: fmt(continuidadComercial().filter(c => c.polizas > 1).length), icono: <Repeat size={20} /> },
+      { etiqueta: 'Tasa de cierre', valor: `${indicadoresComerciales().tasaCierre.toFixed(0)}%`, icono: <TrendingUp size={20} /> },
     ]} />
   );
 
-  if (subId === 'cumplimiento-cuenta') return (
+  if (subId === 'cotizaciones-solicitadas-entregadas') return (
     <>
       {cabecera}
       <BentoItem size="full">
-        <Card titulo="Cumplimiento por cuenta" flush>
-          <DataTable keyOf={c => c.cliente} filas={cumplimientoPorCuenta(o)} columnas={[
-            { titulo: 'Cliente', render: c => <b>{c.cliente}</b> },
-            { titulo: 'Pedidos', derecha: true, render: c => fmt(c.pedidos) },
-            { titulo: 'Cerrados', derecha: true, render: c => fmt(c.cerrados) },
-            { titulo: 'Con incidencia', derecha: true, render: c => fmt(c.conIncidencia) },
+        <Card titulo="Cotizaciones solicitadas y entregadas" flush>
+          <DataTable keyOf={s => s.id} filas={cotizacionesSolicitadasEntregadas()} columnas={[
+            { titulo: 'Cliente', render: s => <b>{s.cliente}</b> },
+            { titulo: 'Ramo', render: s => s.ramo },
+            { titulo: 'Fecha', render: s => s.fecha },
+            { titulo: 'Estatus', render: s => <Etiqueta tono={s.estatus === 'Cerrada' ? 'ok' : 'pend'}>{s.estatus}</Etiqueta> },
           ]} />
         </Card>
       </BentoItem>
     </>
   );
 
-  if (subId === 'incidencias-recurrentes') return (
+  if (subId === 'seguimiento') return (
     <>
       {cabecera}
       <BentoItem size="full">
-        <Card titulo="Incidencias recurrentes" flush>
-          <DataTable keyOf={c => c.cliente} vacio="Sin clientes con incidencias recurrentes." filas={incidenciasRecurrentesPorCliente()} columnas={[
-            { titulo: 'Cliente', render: c => <b>{c.cliente}</b> },
-            { titulo: 'Incidencias', derecha: true, render: c => fmt(c.incidencias) },
+        <Card titulo="Seguimiento" flush>
+          <DataTable keyOf={p => p.id} filas={prospectos} columnas={[
+            { titulo: 'Prospecto', render: p => <b>{p.nombre}</b> },
+            { titulo: 'Canal', render: p => p.canal },
+            { titulo: 'Fecha', render: p => p.fecha },
+            { titulo: 'Estatus', render: p => <Etiqueta tono={tonoProspecto(p.estatus)}>{p.estatus}</Etiqueta> },
           ]} />
         </Card>
       </BentoItem>
     </>
   );
 
-  if (subId === 'clientes-riesgo') return (
+  if (subId === 'oportunidades') return (
     <>
       {cabecera}
       <BentoItem size="full">
-        <Card titulo="Clientes con pedidos en riesgo" flush>
-          <DataTable keyOf={c => c.cliente} vacio="Sin clientes con pedidos en riesgo." filas={clientesConPedidosEnRiesgo(o)} columnas={[
-            { titulo: 'Cliente', render: c => <b>{c.cliente}</b> },
-            { titulo: 'Pedidos en riesgo', derecha: true, render: c => fmt(c.pedidos) },
+        <Card titulo="Oportunidades" flush>
+          <DataTable keyOf={p => p.id} vacio="Sin oportunidades abiertas." filas={oportunidadesComerciales()} columnas={[
+            { titulo: 'Prospecto', render: p => <b>{p.nombre}</b> },
+            { titulo: 'Ramo', render: p => p.ramo },
+            { titulo: 'Canal', render: p => p.canal },
           ]} />
         </Card>
       </BentoItem>
     </>
   );
 
-  if (subId === 'historial-frecuencia') return (
-    <>
-      {cabecera}
-      <BentoItem size="full">
-        <Card titulo="Historial y frecuencia de compra" flush>
-          <DataTable keyOf={c => c.cliente} filas={historialYFrecuenciaCompra()} columnas={[
-            { titulo: 'Cliente', render: c => <b>{c.cliente}</b> },
-            { titulo: 'Pedidos', derecha: true, render: c => fmt(c.pedidos) },
-          ]} />
-        </Card>
-      </BentoItem>
-    </>
-  );
-
-  if (subId === 'recurrencia') {
-    const clientes = recurrencia();
+  if (subId === 'historial-ramo') {
+    const porRamo = historialPorRamo();
     return (
       <>
-        <Kpis items={[{ etiqueta: 'Clientes recurrentes', valor: fmt(clientes.filter(c => c.recurrente).length), icono: <Repeat size={20} /> }]} />
-        <BentoItem size="full">
-          <Card titulo="Recurrencia" flush>
-            <DataTable keyOf={c => c.cliente} filas={clientes.filter(c => c.pedidos > 0)} columnas={[
-              { titulo: 'Cliente', render: c => <b>{c.cliente}</b> },
-              { titulo: 'Pedidos', derecha: true, render: c => fmt(c.pedidos) },
-              { titulo: 'Recurrente', render: c => <Etiqueta tono={c.recurrente ? 'ok' : 'pend'}>{c.recurrente ? 'Sí' : 'No'}</Etiqueta> },
+        {cabecera}
+        <BentoItem size="lg"><Card titulo="Pólizas por ramo"><DonutChart datos={porRamo.map(r => ({ nombre: r.ramo, valor: r.cantidad }))} formato={v => `${v}`} /></Card></BentoItem>
+        <BentoItem size="lg">
+          <Card titulo="Detalle por ramo" flush>
+            <DataTable keyOf={r => r.ramo} filas={porRamo} columnas={[
+              { titulo: 'Ramo', render: r => <b>{r.ramo}</b> },
+              { titulo: 'Pólizas', derecha: true, render: r => fmt(r.cantidad) },
             ]} />
           </Card>
         </BentoItem>
@@ -96,43 +85,42 @@ export function ComercialVista({ subId }: VistaProps) {
     );
   }
 
-  if (subId === 'compromisos') {
-    const versiones = listaVersiones(o);
-    return (
-      <>
-        {cabecera}
-        <BentoItem size="strip"><Aviso tipo="alerta">Los cambios a compromisos contractuales con el cliente requieren autorización humana y quedan documentados en el historial.</Aviso></BentoItem>
-        <BentoItem size="full"><Card titulo="Compromisos"><LineaTiempo versiones={versiones} /></Card></BentoItem>
-      </>
-    );
-  }
-
-  if (subId === 'proyectos-especiales') return (
+  if (subId === 'continuidad-comercial') return (
     <>
       {cabecera}
-      <BentoItem size="strip"><Aviso tipo="info">Los proyectos especiales tienen condiciones distintas a un pedido convencional y no recorren necesariamente las mismas etapas.</Aviso></BentoItem>
       <BentoItem size="full">
-        <Card titulo="Proyectos especiales" flush>
-          <DataTable keyOf={p => p.id} vacio="Sin proyectos especiales activos." filas={proyectosEspeciales(o)} columnas={[
-            { titulo: 'Pedido', render: p => <b>{p.id}</b> },
-            { titulo: 'Cliente', render: p => p.cliente },
-            { titulo: 'Estado', render: p => p.estado },
-            { titulo: 'Fecha prometida', render: p => p.fechaPrometida },
+        <Card titulo="Continuidad comercial" flush>
+          <DataTable keyOf={c => c.cliente} filas={continuidadComercial()} columnas={[
+            { titulo: 'Cliente', render: c => <b>{c.cliente}</b> },
+            { titulo: 'Pólizas', derecha: true, render: c => fmt(c.polizas) },
           ]} />
         </Card>
       </BentoItem>
     </>
   );
 
-  // pedidos por cliente (por defecto)
+  if (subId === 'indicadores-comerciales') {
+    const { tasaCierre, prospectosActivos } = indicadoresComerciales();
+    return (
+      <Kpis items={[
+        { etiqueta: 'Tasa de cierre', valor: `${tasaCierre.toFixed(0)}%` },
+        { etiqueta: 'Prospectos activos', valor: fmt(prospectosActivos) },
+      ]} />
+    );
+  }
+
+  // prospectos (por defecto)
   return (
     <>
       {cabecera}
       <BentoItem size="full">
-        <Card titulo="Pedidos por cliente" flush>
-          <DataTable keyOf={c => c.cliente} filas={porCliente} columnas={[
-            { titulo: 'Cliente', render: c => <b>{c.cliente}</b> },
-            { titulo: 'Pedidos', derecha: true, render: c => fmt(c.pedidos) },
+        <Card titulo="Prospectos" flush>
+          <DataTable keyOf={p => p.id} filas={prospectos} columnas={[
+            { titulo: 'Prospecto', render: p => <b>{p.nombre}</b> },
+            { titulo: 'Ramo', render: p => p.ramo },
+            { titulo: 'Canal', render: p => p.canal },
+            { titulo: 'Fecha', render: p => p.fecha },
+            { titulo: 'Estatus', render: p => <Etiqueta tono={tonoProspecto(p.estatus)}>{p.estatus}</Etiqueta> },
           ]} />
         </Card>
       </BentoItem>
