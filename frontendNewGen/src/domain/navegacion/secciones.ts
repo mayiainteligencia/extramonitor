@@ -4,38 +4,40 @@ import { norm } from '../comun/texto';
 export interface SubSeccion { id: string; titulo: string }
 export type IconoSeccion = 'inicio' | 'plan' | 'flow' | 'check' | 'dinero' | 'grafica' | 'widgets';
 export interface Seccion { id: string; titulo: string; alias: string[]; icono: IconoSeccion; subsecciones: SubSeccion[] }
-/** Cualquier lugar al que se puede navegar: una sección ('ordenes') o una subsección ('ordenes:diagnostico-tecnico'). */
+/** Cualquier lugar al que se puede navegar: una sección ('logistica') o una subsección ('logistica:despacho'). */
 export interface Destino { id: string; titulo: string; alias: string[] }
 
 const sub = (id: string, titulo: string): SubSeccion => ({ id, titulo });
 
 const S: Record<string, Seccion> = {
   ejecutivo: { id: 'ejecutivo', titulo: 'Dashboard ejecutivo', alias: ['direccion', 'resumen', 'inicio'], icono: 'inicio',
-    subsecciones: [sub('resumen', 'Resumen'), sub('indicadores-rectores', 'Indicadores rectores'), sub('alertas', 'Alertas'), sub('pendientes-autorizacion', 'Pendientes de autorización')] },
-  crm: { id: 'crm', titulo: 'CRM inteligente', alias: ['leads', 'prospectos', 'seguimiento'], icono: 'grafica',
-    subsecciones: [sub('leads-solicitudes', 'Leads y solicitudes'), sub('clasificacion-canal', 'Clasificación y canal de origen'), sub('historial-contacto', 'Historial de contacto'), sub('proximas-actividades', 'Próximas actividades'), sub('alertas-seguimiento', 'Alertas de seguimiento'), sub('conversion', 'Conversión'), sub('clientes-recurrentes', 'Clientes recurrentes y recompra')] },
-  cotizador: { id: 'cotizador', titulo: 'Cotizador visual', alias: ['catalogo', 'refacciones', 'llantas'], icono: 'plan',
-    subsecciones: [sub('registro-solicitud', 'Registro de solicitud'), sub('catalogo-visual', 'Catálogo visual'), sub('identificacion-asistida', 'Identificación asistida'), sub('verificacion-compatibilidad', 'Verificación técnica de compatibilidad'), sub('disponibilidad-alternativas', 'Disponibilidad y alternativas'), sub('costeo-precio', 'Costeo y precio'), sub('generador-cotizacion', 'Generador de cotización'), sub('control-versiones', 'Control de versiones y autorizaciones')] },
-  ordenes: { id: 'ordenes', titulo: 'Órdenes y servicio técnico', alias: ['diagnostico', 'trabajos adicionales', 'evidencias'], icono: 'flow',
-    subsecciones: [sub('ordenes-abiertas-concluidas', 'Órdenes abiertas y concluidas'), sub('registro-equipo-cliente', 'Registro de equipo y cliente'), sub('diagnostico-tecnico', 'Diagnóstico técnico'), sub('actividades-responsables', 'Actividades y responsables'), sub('refacciones-requeridas', 'Refacciones requeridas'), sub('evidencias-fotograficas', 'Evidencias fotográficas'), sub('trabajos-adicionales', 'Trabajos adicionales y cotizaciones complementarias'), sub('cierre-autorizacion', 'Cierre y autorización')] },
-  inventarios: { id: 'inventarios', titulo: 'Inventarios y compras', alias: ['existencias', 'faltantes', 'reposicion'], icono: 'check',
-    subsecciones: [sub('catalogo-productos', 'Catálogo de productos'), sub('existencias', 'Existencias'), sub('comprometidos', 'Productos comprometidos'), sub('faltantes', 'Faltantes'), sub('movimientos', 'Movimientos'), sub('reposicion', 'Reposición'), sub('alertas', 'Alertas'), sub('rotacion-valor', 'Rotación y valor de inventario')] },
-  renta: { id: 'renta', titulo: 'Renta y mantenimiento', alias: ['montacargas', 'contratos', 'mantenimiento preventivo'], icono: 'flow',
-    subsecciones: [sub('catalogo-montacargas', 'Catálogo de montacargas y estado del equipo'), sub('disponibilidad-reservaciones', 'Disponibilidad y reservaciones'), sub('contratos-periodos', 'Contratos y periodos de renta'), sub('entregas-devoluciones', 'Entregas y devoluciones'), sub('mantenimiento-preventivo', 'Mantenimiento preventivo'), sub('historial-servicio', 'Historial de servicio'), sub('alertas-calendario', 'Alertas por calendario'), sub('rentabilidad-equipo', 'Rentabilidad por equipo')] },
-  facturacion: { id: 'facturacion', titulo: 'Facturación y rentabilidad', alias: ['cobranza', 'margenes', 'cfdi'], icono: 'dinero',
-    subsecciones: [sub('pendientes-facturacion', 'Pendientes de facturación'), sub('validacion-documental', 'Validación documental'), sub('importes-costos-orden', 'Importes y costos por orden'), sub('cobranza', 'Cobranza'), sub('margenes-servicio-linea', 'Márgenes por servicio / línea de negocio'), sub('comparativos', 'Comparativos')] },
-  datos: { id: 'datos', titulo: 'Datos e integración', alias: ['crm', 'contabilidad', 'whatsapp', 'seguridad'], icono: 'grafica',
-    subsecciones: [sub('fuentes', 'Fuentes'), sub('catalogos-datos-maestros', 'Catálogos y datos maestros'), sub('calidad-datos', 'Calidad de datos'), sub('seguridad-accesos', 'Seguridad y accesos')] },
+    subsecciones: [sub('resumen', 'Resumen'), sub('indicador-rector', 'Indicador rector'), sub('pedidos-riesgo', 'Pedidos en riesgo'), sub('incidencias', 'Incidencias'), sub('clientes', 'Clientes'), sub('inventarios', 'Inventarios'), sub('alertas', 'Alertas')] },
+  pedidos: { id: 'pedidos', titulo: 'Seguimiento de pedidos', alias: ['ordenes', 'entregas', 'estado del pedido'], icono: 'flow',
+    subsecciones: [sub('pedidos-abiertos', 'Pedidos abiertos'), sub('pedidos-por-estado', 'Pedidos por estado'), sub('entregas-proximas', 'Entregas próximas'), sub('entregas-atrasadas', 'Entregas atrasadas'), sub('entregas-parciales', 'Entregas parciales'), sub('historial-seguimiento', 'Historial de seguimiento')] },
+  inteligencia: { id: 'inteligencia', titulo: 'Inteligencia anticipativa', alias: ['semaforo de riesgo', 'alertas', 'priorizacion'], icono: 'plan',
+    subsecciones: [sub('semaforo-riesgo', 'Semáforo de riesgo'), sub('reglas-riesgo', 'Reglas de riesgo'), sub('alertas-causas', 'Alertas y causas'), sub('priorizacion-acciones', 'Priorización de acciones'), sub('decision-responsables', 'Decisión humana y responsables'), sub('historial-acciones', 'Historial de acciones'), sub('precision-anticipacion', 'Precisión y anticipación de alertas')] },
+  inventarios: { id: 'inventarios', titulo: 'Inventarios y disponibilidad', alias: ['existencias', 'faltantes', 'reposicion'], icono: 'check',
+    subsecciones: [sub('existencias', 'Existencias'), sub('comprometido', 'Inventario comprometido'), sub('faltantes', 'Faltantes'), sub('abastecimiento-pendiente', 'Abastecimiento pendiente y órdenes de compra'), sub('productos-criticos', 'Productos críticos'), sub('disponibilidad-pedido-producto', 'Disponibilidad por pedido y producto'), sub('alertas', 'Alertas'), sub('reposicion-proveedores', 'Reposición y proveedores')] },
+  logistica: { id: 'logistica', titulo: 'Logística y entregas', alias: ['despacho', 'transporte', 'confirmacion de entrega'], icono: 'flow',
+    subsecciones: [sub('preparacion', 'Preparación'), sub('despacho', 'Despacho'), sub('transporte', 'Transporte'), sub('confirmacion-entrega', 'Confirmación de entrega'), sub('incidencias', 'Incidencias'), sub('acciones-responsables', 'Acciones y responsables')] },
+  comercial: { id: 'comercial', titulo: 'Comercial y clientes', alias: ['cuentas', 'proyectos especiales', 'recurrencia'], icono: 'grafica',
+    subsecciones: [sub('pedidos-cliente', 'Pedidos por cliente'), sub('cumplimiento-cuenta', 'Cumplimiento por cuenta'), sub('incidencias-recurrentes', 'Incidencias recurrentes'), sub('clientes-riesgo', 'Clientes con pedidos en riesgo'), sub('historial-frecuencia', 'Historial y frecuencia de compra'), sub('recurrencia', 'Recurrencia'), sub('compromisos', 'Compromisos'), sub('proyectos-especiales', 'Proyectos especiales')] },
+  finanzas: { id: 'finanzas', titulo: 'Finanzas y rentabilidad', alias: ['margenes', 'cobranza', 'capital de trabajo'], icono: 'dinero',
+    subsecciones: [sub('pedidos-ingresos', 'Pedidos e ingresos'), sub('costos-logisticos', 'Costos logísticos'), sub('entregas-extraordinarias', 'Entregas extraordinarias y reprogramaciones'), sub('margen-pedido', 'Margen de contribución por pedido'), sub('capital-comprometido', 'Capital comprometido y capital de trabajo'), sub('facturacion-cobranza', 'Facturación y cobranza'), sub('control-documentos', 'Control de documentos y estados del pedido')] },
+  vending: { id: 'vending', titulo: 'Suministro automatizado (vending)', alias: ['vending', 'consumo', 'reposicion automatica'], icono: 'check',
+    subsecciones: [sub('consumo-historico', 'Consumo histórico'), sub('reposicion', 'Reposición'), sub('alertas', 'Alertas'), sub('pedidos-recurrentes', 'Pedidos recurrentes')] },
+  datos: { id: 'datos', titulo: 'Datos e integración', alias: ['sap business one', 'coi', 'noi', 'accesos'], icono: 'grafica',
+    subsecciones: [sub('fuentes', 'Fuentes'), sub('consolidacion-normalizacion', 'Consolidación y normalización'), sub('calidad-datos', 'Calidad de datos'), sub('accesos-permisos', 'Accesos y permisos')] },
   widgets: { id: 'widgets', titulo: 'Widgets', alias: ['galeria', 'graficas'], icono: 'widgets', subsecciones: [] },
 };
 
 /** Visibilidad de cada sección por rol, igual a la notación [Rol, Rol] del encargo. */
 export const SECCIONES_POR_ROL: Record<Rol, Seccion[]> = {
-  direccion: ['ejecutivo', 'crm', 'cotizador', 'ordenes', 'inventarios', 'renta', 'facturacion', 'datos', 'widgets'].map(k => S[k]),
-  comercial: ['crm', 'cotizador', 'ordenes', 'renta', 'widgets'].map(k => S[k]),
-  servicio: ['ordenes', 'renta', 'widgets'].map(k => S[k]),
-  inventarios: ['cotizador', 'inventarios', 'widgets'].map(k => S[k]),
-  administracion: ['facturacion', 'datos', 'widgets'].map(k => S[k]),
+  direccion: ['ejecutivo', 'pedidos', 'inteligencia', 'inventarios', 'logistica', 'comercial', 'finanzas', 'vending', 'datos', 'widgets'].map(k => S[k]),
+  comercial: ['pedidos', 'comercial', 'vending', 'widgets'].map(k => S[k]),
+  almacen: ['inventarios', 'logistica', 'vending', 'widgets'].map(k => S[k]),
+  logistica: ['pedidos', 'inteligencia', 'inventarios', 'logistica', 'widgets'].map(k => S[k]),
+  administracion: ['finanzas', 'datos', 'widgets'].map(k => S[k]),
 };
 
 /** Secciones + subsecciones aplanadas, para el buscador y el asistente. */

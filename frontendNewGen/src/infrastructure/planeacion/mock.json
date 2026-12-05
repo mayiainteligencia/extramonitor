@@ -8,1144 +8,752 @@
   "clientes": [
     {
       "id": "CL1",
-      "nombre": "Transportes del Bajío",
+      "nombre": "Automotriz Silao Parts",
       "tipo": "Empresa",
-      "ciudad": "Celaya, Gto.",
+      "ciudad": "Silao, Gto.",
       "estatus": "Activo",
-      "fechaAlta": "2022-03-10",
+      "fechaAlta": "2021-05-12",
       "origen": "simulado"
     },
     {
       "id": "CL2",
-      "nombre": "Juan Pérez Ramírez",
-      "tipo": "Consumidor final",
-      "ciudad": "Celaya, Gto.",
+      "nombre": "Distribuidora Industrial del Bajío",
+      "tipo": "Distribuidor",
+      "ciudad": "León, Gto.",
       "estatus": "Activo",
-      "fechaAlta": "2024-06-02",
+      "fechaAlta": "2022-08-20",
       "origen": "simulado"
     },
     {
       "id": "CL3",
-      "nombre": "Agroindustrias Celaya",
+      "nombre": "Maquiladora Puerto Interior",
       "tipo": "Empresa",
-      "ciudad": "Celaya, Gto.",
+      "ciudad": "Silao, Gto.",
       "estatus": "Activo",
-      "fechaAlta": "2021-11-18",
+      "fechaAlta": "2020-11-03",
       "origen": "simulado"
     },
     {
       "id": "CL4",
-      "nombre": "Bodegas del Centro",
-      "tipo": "Empresa",
-      "ciudad": "Salamanca, Gto.",
+      "nombre": "Suministros EPP Centro",
+      "tipo": "Distribuidor",
+      "ciudad": "Celaya, Gto.",
       "estatus": "Activo",
-      "fechaAlta": "2023-02-24",
+      "fechaAlta": "2023-03-15",
       "origen": "simulado"
     },
     {
       "id": "CL5",
-      "nombre": "María Hernández Luna",
-      "tipo": "Consumidor final",
-      "ciudad": "Celaya, Gto.",
+      "nombre": "Ensambladora Guanajuato",
+      "tipo": "Empresa",
+      "ciudad": "Silao, Gto.",
       "estatus": "Activo",
-      "fechaAlta": "2025-01-09",
+      "fechaAlta": "2019-09-28",
       "origen": "simulado"
     },
     {
       "id": "CL6",
-      "nombre": "Logística Irapuato",
+      "nombre": "Grupo Logístico Irapuato",
       "tipo": "Empresa",
       "ciudad": "Irapuato, Gto.",
       "estatus": "Inactivo",
-      "fechaAlta": "2020-07-14",
+      "fechaAlta": "2018-02-10",
       "origen": "simulado"
     },
     {
       "id": "CL7",
-      "nombre": "Distribuidora La Noria",
+      "nombre": "Construcciones del Bajío",
       "tipo": "Empresa",
-      "ciudad": "Celaya, Gto.",
+      "ciudad": "León, Gto.",
       "estatus": "Activo",
-      "fechaAlta": "2024-09-30",
+      "fechaAlta": "2024-01-18",
+      "origen": "simulado"
+    },
+    {
+      "id": "CL8",
+      "nombre": "Proveedora Industrial Querétaro",
+      "tipo": "Distribuidor",
+      "ciudad": "Querétaro, Qro.",
+      "estatus": "Activo",
+      "fechaAlta": "2023-07-02",
       "origen": "simulado"
     }
   ],
-  "leads": [
+  "pedidos": [
     {
-      "id": "LD1",
-      "nombre": "Constructora Vega",
-      "clienteId": null,
-      "canalOrigen": "WhatsApp",
-      "clasificacion": "Calificado",
-      "fecha": "2026-11-20",
-      "proximaActividad": "Llamada de seguimiento 2026-12-08",
-      "estatus": "Abierto",
-      "origen": "simulado"
-    },
-    {
-      "id": "LD2",
-      "nombre": "Transportes del Bajío",
+      "id": "PED1",
       "clienteId": "CL1",
-      "canalOrigen": "Referido",
-      "clasificacion": "Calificado",
-      "fecha": "2026-10-05",
-      "proximaActividad": null,
-      "estatus": "Convertido",
+      "tipo": "Convencional",
+      "fechaRecibido": "2026-11-20",
+      "fechaPrometida": "2026-11-27",
+      "fechaEstimada": "2026-11-27",
+      "responsable": "Marco (Comercial)",
+      "estado": "Entregado",
       "origen": "simulado"
     },
     {
-      "id": "LD3",
-      "nombre": "Almacenes Rodríguez",
-      "clienteId": null,
-      "canalOrigen": "Sitio web",
-      "clasificacion": "Nuevo",
-      "fecha": "2026-11-28",
-      "proximaActividad": "Enviar catálogo de llantas",
-      "estatus": "Abierto",
-      "origen": "simulado"
-    },
-    {
-      "id": "LD4",
-      "nombre": "Juan Pérez Ramírez",
+      "id": "PED2",
       "clienteId": "CL2",
-      "canalOrigen": "Visita",
-      "clasificacion": "Calificado",
-      "fecha": "2026-09-12",
-      "proximaActividad": null,
-      "estatus": "Convertido",
+      "tipo": "Convencional",
+      "fechaRecibido": "2026-11-24",
+      "fechaPrometida": "2026-12-01",
+      "fechaEstimada": "2026-12-03",
+      "responsable": "Raúl (Logística)",
+      "estado": "Pendiente de inventario",
       "origen": "simulado"
     },
     {
-      "id": "LD5",
-      "nombre": "Packing Celaya",
-      "clienteId": null,
-      "canalOrigen": "Teléfono",
-      "clasificacion": "Descartado",
-      "fecha": "2026-08-20",
-      "proximaActividad": null,
-      "estatus": "Perdido",
-      "origen": "simulado"
-    },
-    {
-      "id": "LD6",
-      "nombre": "Distribuidora La Noria",
-      "clienteId": "CL7",
-      "canalOrigen": "WhatsApp",
-      "clasificacion": "Calificado",
-      "fecha": "2026-11-02",
-      "proximaActividad": null,
-      "estatus": "Convertido",
-      "origen": "simulado"
-    },
-    {
-      "id": "LD7",
-      "nombre": "Grupo Agrícola del Bajío",
-      "clienteId": null,
-      "canalOrigen": "Referido",
-      "clasificacion": "Nuevo",
-      "fecha": "2026-11-30",
-      "proximaActividad": "Visita técnica 2026-12-10",
-      "estatus": "Abierto",
-      "origen": "simulado"
-    }
-  ],
-  "equipos": [
-    {
-      "id": "EQ1",
-      "clienteId": "CL1",
-      "marca": "Toyota",
-      "modelo": "8FGU25",
-      "serie": "TY-88214",
-      "tipoCombustible": "Gas LP",
-      "horasUso": 4200,
-      "origen": "simulado"
-    },
-    {
-      "id": "EQ2",
+      "id": "PED3",
       "clienteId": "CL3",
-      "marca": "Hyster",
-      "modelo": "H50FT",
-      "serie": "HY-30221",
-      "tipoCombustible": "Diésel",
-      "horasUso": 7800,
+      "tipo": "Proyecto especial",
+      "fechaRecibido": "2026-11-10",
+      "fechaPrometida": "2026-12-05",
+      "fechaEstimada": "2026-12-05",
+      "responsable": "Marco (Comercial)",
+      "estado": "En preparación",
       "origen": "simulado"
     },
     {
-      "id": "EQ3",
+      "id": "PED4",
       "clienteId": "CL4",
-      "marca": "Crown",
-      "modelo": "FC4525",
-      "serie": "CR-11098",
-      "tipoCombustible": "Eléctrico",
-      "horasUso": 2100,
+      "tipo": "Convencional",
+      "fechaRecibido": "2026-11-26",
+      "fechaPrometida": "2026-12-02",
+      "fechaEstimada": "2026-12-02",
+      "responsable": "Raúl (Logística)",
+      "estado": "Listo para despacho",
       "origen": "simulado"
     },
     {
-      "id": "EQ4",
+      "id": "PED5",
+      "clienteId": "CL5",
+      "tipo": "Convencional",
+      "fechaRecibido": "2026-11-15",
+      "fechaPrometida": "2026-11-22",
+      "fechaEstimada": "2026-11-24",
+      "responsable": "Raúl (Logística)",
+      "estado": "En incidencia",
+      "origen": "simulado"
+    },
+    {
+      "id": "PED6",
       "clienteId": "CL7",
-      "marca": "Toyota",
-      "modelo": "8FGU20",
-      "serie": "TY-90341",
-      "tipoCombustible": "Gas LP",
-      "horasUso": 3100,
+      "tipo": "Convencional",
+      "fechaRecibido": "2026-11-28",
+      "fechaPrometida": "2026-12-04",
+      "fechaEstimada": "2026-12-04",
+      "responsable": "Marco (Comercial)",
+      "estado": "En tránsito",
       "origen": "simulado"
     },
     {
-      "id": "EQ5",
-      "clienteId": "CL1",
-      "marca": "Clark",
-      "modelo": "C25",
-      "serie": "CL-55012",
-      "tipoCombustible": "Gas LP",
-      "horasUso": 5600,
-      "origen": "simulado"
-    }
-  ],
-  "solicitudes": [
-    {
-      "id": "SOL1",
-      "clienteId": "CL1",
-      "equipoId": "EQ1",
-      "tipoOperacion": "Mantenimiento preventivo",
-      "descripcion": "Servicio preventivo programado de montacargas Toyota.",
-      "fecha": "2026-11-20",
-      "estatus": "Cerrada",
+      "id": "PED7",
+      "clienteId": "CL8",
+      "tipo": "Convencional",
+      "fechaRecibido": "2026-11-18",
+      "fechaPrometida": "2026-11-25",
+      "fechaEstimada": "2026-11-25",
+      "responsable": "Raúl (Logística)",
+      "estado": "Entrega parcial",
       "origen": "simulado"
     },
     {
-      "id": "SOL2",
+      "id": "PED8",
+      "clienteId": "CL1",
+      "tipo": "Convencional",
+      "fechaRecibido": "2026-11-29",
+      "fechaPrometida": "2026-12-06",
+      "fechaEstimada": "2026-12-06",
+      "responsable": "Marco (Comercial)",
+      "estado": "En validación",
+      "origen": "simulado"
+    },
+    {
+      "id": "PED9",
       "clienteId": "CL3",
-      "equipoId": "EQ2",
-      "tipoOperacion": "Mantenimiento correctivo",
-      "descripcion": "Fuga reportada en sistema de frenos.",
-      "fecha": "2026-11-23",
-      "estatus": "Cerrada",
+      "tipo": "Proyecto especial",
+      "fechaRecibido": "2026-11-05",
+      "fechaPrometida": "2026-11-29",
+      "fechaEstimada": "2026-12-02",
+      "responsable": "Raúl (Logística)",
+      "estado": "Confirmado",
       "origen": "simulado"
     },
     {
-      "id": "SOL3",
+      "id": "PED10",
       "clienteId": "CL4",
-      "equipoId": "EQ3",
-      "tipoOperacion": "Mantenimiento correctivo",
-      "descripcion": "Falla en batería de tracción.",
-      "fecha": "2026-11-25",
-      "estatus": "Cerrada",
+      "tipo": "Convencional",
+      "fechaRecibido": "2026-11-02",
+      "fechaPrometida": "2026-11-09",
+      "fechaEstimada": "2026-11-09",
+      "responsable": "Marco (Comercial)",
+      "estado": "Cerrado",
       "origen": "simulado"
     },
     {
-      "id": "SOL4",
-      "clienteId": "CL7",
-      "equipoId": "EQ4",
-      "tipoOperacion": "Venta de llantas",
-      "descripcion": "Cotización de llantas neumáticas para flota.",
-      "fecha": "2026-11-27",
-      "estatus": "En cotización",
+      "id": "PED11",
+      "clienteId": "CL5",
+      "tipo": "Convencional",
+      "fechaRecibido": "2026-10-20",
+      "fechaPrometida": "2026-10-27",
+      "fechaEstimada": "2026-10-27",
+      "responsable": "Raúl (Logística)",
+      "estado": "Cerrado",
       "origen": "simulado"
     },
     {
-      "id": "SOL5",
-      "clienteId": "CL1",
-      "equipoId": "EQ5",
-      "tipoOperacion": "Venta de refacciones",
-      "descripcion": "Cambio de llantas cushion y manguera hidráulica.",
-      "fecha": "2026-10-01",
-      "estatus": "Cerrada",
-      "origen": "simulado"
-    },
-    {
-      "id": "SOL6",
+      "id": "PED12",
       "clienteId": "CL2",
-      "equipoId": null,
-      "tipoOperacion": "Venta de llantas",
-      "descripcion": "Cotización de llanta cushion individual.",
-      "fecha": "2026-09-14",
-      "estatus": "Cerrada",
+      "tipo": "Convencional",
+      "fechaRecibido": "2026-09-15",
+      "fechaPrometida": "2026-09-22",
+      "fechaEstimada": "2026-09-22",
+      "responsable": "Marco (Comercial)",
+      "estado": "Cerrado",
+      "origen": "simulado"
+    }
+  ],
+  "partidas": [
+    {
+      "id": "PT1",
+      "pedidoId": "PED1",
+      "productoId": "P1",
+      "cantidad": 50,
       "origen": "simulado"
     },
     {
-      "id": "SOL7",
-      "clienteId": "CL6",
-      "equipoId": null,
-      "tipoOperacion": "Venta de llantas",
-      "descripcion": "Cotización de llantas sólidas para montacargas pesado.",
-      "fecha": "2026-07-30",
-      "estatus": "Cerrada",
+      "id": "PT2",
+      "pedidoId": "PED1",
+      "productoId": "P7",
+      "cantidad": 50,
+      "origen": "simulado"
+    },
+    {
+      "id": "PT3",
+      "pedidoId": "PED2",
+      "productoId": "P2",
+      "cantidad": 300,
+      "origen": "simulado"
+    },
+    {
+      "id": "PT4",
+      "pedidoId": "PED2",
+      "productoId": "P6",
+      "cantidad": 200,
+      "origen": "simulado"
+    },
+    {
+      "id": "PT5",
+      "pedidoId": "PED3",
+      "productoId": "P5",
+      "cantidad": 20,
+      "origen": "simulado"
+    },
+    {
+      "id": "PT6",
+      "pedidoId": "PED3",
+      "productoId": "P8",
+      "cantidad": 10,
+      "origen": "simulado"
+    },
+    {
+      "id": "PT7",
+      "pedidoId": "PED4",
+      "productoId": "P3",
+      "cantidad": 60,
+      "origen": "simulado"
+    },
+    {
+      "id": "PT8",
+      "pedidoId": "PED4",
+      "productoId": "P4",
+      "cantidad": 30,
+      "origen": "simulado"
+    },
+    {
+      "id": "PT9",
+      "pedidoId": "PED5",
+      "productoId": "P1",
+      "cantidad": 40,
+      "origen": "simulado"
+    },
+    {
+      "id": "PT10",
+      "pedidoId": "PED5",
+      "productoId": "P6",
+      "cantidad": 150,
+      "origen": "simulado"
+    },
+    {
+      "id": "PT11",
+      "pedidoId": "PED6",
+      "productoId": "P7",
+      "cantidad": 100,
+      "origen": "simulado"
+    },
+    {
+      "id": "PT12",
+      "pedidoId": "PED6",
+      "productoId": "P2",
+      "cantidad": 80,
+      "origen": "simulado"
+    },
+    {
+      "id": "PT13",
+      "pedidoId": "PED7",
+      "productoId": "P4",
+      "cantidad": 25,
+      "origen": "simulado"
+    },
+    {
+      "id": "PT14",
+      "pedidoId": "PED7",
+      "productoId": "P3",
+      "cantidad": 40,
+      "origen": "simulado"
+    },
+    {
+      "id": "PT15",
+      "pedidoId": "PED8",
+      "productoId": "P1",
+      "cantidad": 60,
+      "origen": "simulado"
+    },
+    {
+      "id": "PT16",
+      "pedidoId": "PED9",
+      "productoId": "P5",
+      "cantidad": 15,
+      "origen": "simulado"
+    },
+    {
+      "id": "PT17",
+      "pedidoId": "PED9",
+      "productoId": "P8",
+      "cantidad": 6,
       "origen": "simulado"
     }
   ],
   "productos": [
     {
       "id": "P1",
-      "nombre": "Filtro de aire montacargas",
-      "codigo": "REF-1001",
-      "categoria": "Refacción",
-      "especificaciones": "Compatible Toyota 8F series",
-      "precio": 420,
-      "stock": 18,
-      "stockMinimo": 6,
-      "fotografiaValida": true,
-      "activo": true,
+      "nombre": "Casco de seguridad tipo I",
+      "codigo": "EPP-1001",
+      "categoria": "Protección de cabeza",
+      "precio": 185,
+      "stock": 320,
+      "stockMinimo": 100,
+      "critico": false,
       "origen": "simulado"
     },
     {
       "id": "P2",
-      "nombre": "Kit de frenos delanteros",
-      "codigo": "REF-1002",
-      "categoria": "Refacción",
-      "especificaciones": "Compatible Hyster H50FT",
-      "precio": 1850,
-      "stock": 4,
-      "stockMinimo": 5,
-      "fotografiaValida": true,
-      "activo": true,
+      "nombre": "Respirador N95 industrial",
+      "codigo": "EPP-1002",
+      "categoria": "Protección respiratoria",
+      "precio": 32,
+      "stock": 140,
+      "stockMinimo": 200,
+      "critico": true,
       "origen": "simulado"
     },
     {
       "id": "P3",
-      "nombre": "Batería de tracción 24V",
-      "codigo": "REF-1003",
-      "categoria": "Refacción",
-      "especificaciones": "Compatible Crown FC4525",
-      "precio": 12500,
-      "stock": 2,
-      "stockMinimo": 2,
-      "fotografiaValida": true,
-      "activo": true,
+      "nombre": "Guantes anticorte nivel 5",
+      "codigo": "EPP-1003",
+      "categoria": "Protección de manos",
+      "precio": 95,
+      "stock": 60,
+      "stockMinimo": 80,
+      "critico": true,
       "origen": "simulado"
     },
     {
       "id": "P4",
-      "nombre": "Mangueras hidráulicas (juego)",
-      "codigo": "REF-1004",
-      "categoria": "Refacción",
-      "especificaciones": "Universal, roscas 1/2\"",
-      "precio": 980,
-      "stock": 9,
-      "stockMinimo": 4,
-      "fotografiaValida": false,
-      "activo": true,
+      "nombre": "Botas dieléctricas con casquillo",
+      "codigo": "EPP-1004",
+      "categoria": "Protección de pies",
+      "precio": 780,
+      "stock": 85,
+      "stockMinimo": 40,
+      "critico": false,
       "origen": "simulado"
     },
     {
       "id": "P5",
-      "nombre": "Bujías y sensores de gas",
-      "codigo": "REF-1005",
-      "categoria": "Refacción",
-      "especificaciones": "Compatible motores GLP",
-      "precio": 310,
-      "stock": 25,
-      "stockMinimo": 8,
-      "fotografiaValida": true,
-      "activo": true,
+      "nombre": "Arnés de cuerpo completo",
+      "codigo": "EPP-1005",
+      "categoria": "Protección de caídas",
+      "precio": 1450,
+      "stock": 22,
+      "stockMinimo": 15,
+      "critico": true,
       "origen": "simulado"
     },
     {
       "id": "P6",
-      "nombre": "Llanta cushion 18x7x12.125",
-      "codigo": "LLT-2001",
-      "categoria": "Llanta",
-      "especificaciones": "Aplicación: montacargas 2.5 ton interior",
-      "precio": 2400,
-      "stock": 6,
-      "stockMinimo": 4,
-      "fotografiaValida": true,
-      "activo": true,
+      "nombre": "Overol desechable tipo 5/6",
+      "codigo": "EPP-1006",
+      "categoria": "Ropa de trabajo",
+      "precio": 58,
+      "stock": 500,
+      "stockMinimo": 150,
+      "critico": false,
       "origen": "simulado"
     },
     {
       "id": "P7",
-      "nombre": "Llanta neumática 6.50-10",
-      "codigo": "LLT-2002",
-      "categoria": "Llanta",
-      "especificaciones": "Aplicación: montacargas 2-3 ton exterior",
-      "precio": 1950,
-      "stock": 3,
-      "stockMinimo": 4,
-      "fotografiaValida": true,
-      "activo": true,
+      "nombre": "Lentes de seguridad antiempañantes",
+      "codigo": "EPP-1007",
+      "categoria": "Protección de cabeza",
+      "precio": 48,
+      "stock": 210,
+      "stockMinimo": 100,
+      "critico": false,
       "origen": "simulado"
     },
     {
       "id": "P8",
-      "nombre": "Llanta sólida 21x8x15",
-      "codigo": "LLT-2003",
-      "categoria": "Llanta",
-      "especificaciones": "Aplicación: montacargas pesado",
-      "precio": 3100,
-      "stock": 5,
-      "stockMinimo": 3,
-      "fotografiaValida": true,
-      "activo": true,
-      "origen": "simulado"
-    },
-    {
-      "id": "P9",
-      "nombre": "Llanta cushion 16x6x10.5",
-      "codigo": "LLT-2004",
-      "categoria": "Llanta",
-      "especificaciones": "Aplicación: montacargas 1.5-2 ton",
-      "precio": 1680,
-      "stock": 10,
-      "stockMinimo": 4,
-      "fotografiaValida": false,
-      "activo": true,
-      "origen": "simulado"
-    },
-    {
-      "id": "P10",
-      "nombre": "Filtro hidráulico universal",
-      "codigo": "REF-1006",
-      "categoria": "Refacción",
-      "especificaciones": "Compatible Clark C25",
-      "precio": 540,
-      "stock": 7,
-      "stockMinimo": 5,
-      "fotografiaValida": true,
-      "activo": false,
+      "nombre": "Línea de vida retráctil",
+      "codigo": "EPP-1008",
+      "categoria": "Protección de caídas",
+      "precio": 2100,
+      "stock": 8,
+      "stockMinimo": 10,
+      "critico": true,
       "origen": "simulado"
     }
   ],
-  "cotizaciones": [
+  "proveedores": [
     {
-      "id": "COT1",
-      "solicitudId": "SOL1",
-      "clienteId": "CL1",
-      "items": [
-        {
-          "productoId": "P1",
-          "cantidad": 2,
-          "precioUnitario": 420
-        },
-        {
-          "productoId": "P5",
-          "cantidad": 4,
-          "precioUnitario": 310
-        }
+      "id": "PR1",
+      "nombre": "3M Industrial México",
+      "productos": [
+        "P1",
+        "P2",
+        "P7"
       ],
-      "total": 2080,
-      "margenPrevistoPct": 28,
-      "validaInventario": true,
-      "fecha": "2026-11-21",
-      "estatus": "Aceptada",
+      "tiempoEntregaDias": 7,
       "origen": "simulado"
     },
     {
-      "id": "COT2",
-      "solicitudId": "SOL2",
-      "clienteId": "CL3",
-      "items": [
-        {
-          "productoId": "P2",
-          "cantidad": 1,
-          "precioUnitario": 1850
-        }
+      "id": "PR2",
+      "nombre": "Honeywell Safety",
+      "productos": [
+        "P3",
+        "P5",
+        "P8"
       ],
-      "total": 1850,
-      "margenPrevistoPct": 22,
-      "validaInventario": false,
-      "fecha": "2026-11-24",
-      "estatus": "Enviada",
+      "tiempoEntregaDias": 12,
       "origen": "simulado"
     },
     {
-      "id": "COT3",
-      "solicitudId": "SOL3",
-      "clienteId": "CL4",
-      "items": [
-        {
-          "productoId": "P3",
-          "cantidad": 1,
-          "precioUnitario": 12500
-        }
+      "id": "PR3",
+      "nombre": "Dielectricos del Bajío",
+      "productos": [
+        "P4"
       ],
-      "total": 12500,
-      "margenPrevistoPct": 18,
-      "validaInventario": true,
-      "fecha": "2026-11-26",
-      "estatus": "Aceptada",
+      "tiempoEntregaDias": 9,
       "origen": "simulado"
     },
     {
-      "id": "COT4",
-      "solicitudId": "SOL4",
-      "clienteId": "CL7",
-      "items": [
-        {
-          "productoId": "P7",
-          "cantidad": 4,
-          "precioUnitario": 1950
-        }
+      "id": "PR4",
+      "nombre": "Textiles Protectores SA",
+      "productos": [
+        "P6"
       ],
-      "total": 7800,
-      "margenPrevistoPct": 20,
-      "validaInventario": false,
-      "fecha": "2026-11-27",
-      "estatus": "Borrador",
-      "origen": "simulado"
-    },
-    {
-      "id": "COT5",
-      "solicitudId": "SOL5",
-      "clienteId": "CL1",
-      "items": [
-        {
-          "productoId": "P6",
-          "cantidad": 2,
-          "precioUnitario": 2400
-        },
-        {
-          "productoId": "P4",
-          "cantidad": 1,
-          "precioUnitario": 980
-        }
-      ],
-      "total": 5780,
-      "margenPrevistoPct": 25,
-      "validaInventario": true,
-      "fecha": "2026-10-02",
-      "estatus": "Aceptada",
-      "origen": "simulado"
-    },
-    {
-      "id": "COT6",
-      "solicitudId": "SOL6",
-      "clienteId": "CL2",
-      "items": [
-        {
-          "productoId": "P9",
-          "cantidad": 1,
-          "precioUnitario": 1680
-        }
-      ],
-      "total": 1680,
-      "margenPrevistoPct": 30,
-      "validaInventario": true,
-      "fecha": "2026-09-15",
-      "estatus": "Rechazada",
-      "origen": "simulado"
-    },
-    {
-      "id": "COT7",
-      "solicitudId": "SOL7",
-      "clienteId": "CL6",
-      "items": [
-        {
-          "productoId": "P8",
-          "cantidad": 2,
-          "precioUnitario": 3100
-        }
-      ],
-      "total": 6200,
-      "margenPrevistoPct": 19,
-      "validaInventario": true,
-      "fecha": "2026-08-01",
-      "estatus": "Vencida",
-      "origen": "simulado"
-    },
-    {
-      "id": "COT8",
-      "solicitudId": "SOL1",
-      "clienteId": "CL1",
-      "items": [
-        {
-          "productoId": "P1",
-          "cantidad": 1,
-          "precioUnitario": 420
-        }
-      ],
-      "total": 420,
-      "margenPrevistoPct": 26,
-      "validaInventario": true,
-      "fecha": "2026-11-15",
-      "estatus": "Enviada",
+      "tiempoEntregaDias": 5,
       "origen": "simulado"
     }
   ],
-  "ordenes": [
+  "ordenesCompra": [
     {
-      "id": "OT1",
-      "clienteId": "CL1",
-      "equipoId": "EQ1",
-      "cotizacionId": "COT1",
-      "tipoOperacion": "Mantenimiento preventivo",
-      "responsable": "Raúl (Servicio técnico)",
-      "fechaApertura": "2026-11-21",
-      "fechaCierreEstimada": "2026-11-23",
-      "fechaCierreReal": "2026-11-23",
-      "estatus": "Facturada",
-      "origen": "simulado"
-    },
-    {
-      "id": "OT2",
-      "clienteId": "CL3",
-      "equipoId": "EQ2",
-      "cotizacionId": "COT2",
-      "tipoOperacion": "Mantenimiento correctivo",
-      "responsable": "Raúl (Servicio técnico)",
-      "fechaApertura": "2026-11-24",
-      "fechaCierreEstimada": "2026-11-27",
-      "fechaCierreReal": null,
-      "estatus": "Esperando refacción",
-      "origen": "simulado"
-    },
-    {
-      "id": "OT3",
-      "clienteId": "CL4",
-      "equipoId": "EQ3",
-      "cotizacionId": "COT3",
-      "tipoOperacion": "Mantenimiento correctivo",
-      "responsable": "Marco (Comercial)",
-      "fechaApertura": "2026-11-26",
-      "fechaCierreEstimada": "2026-11-29",
-      "fechaCierreReal": "2026-11-29",
-      "estatus": "Concluida",
-      "origen": "simulado"
-    },
-    {
-      "id": "OT4",
-      "clienteId": "CL7",
-      "equipoId": "EQ4",
-      "cotizacionId": null,
-      "tipoOperacion": "Venta de llantas",
-      "responsable": "Marco (Comercial)",
-      "fechaApertura": "2026-11-27",
-      "fechaCierreEstimada": "2026-11-30",
-      "fechaCierreReal": null,
-      "estatus": "En diagnóstico",
-      "origen": "simulado"
-    },
-    {
-      "id": "OT5",
-      "clienteId": "CL1",
-      "equipoId": "EQ5",
-      "cotizacionId": "COT5",
-      "tipoOperacion": "Venta de refacciones",
-      "responsable": "Raúl (Servicio técnico)",
-      "fechaApertura": "2026-10-02",
-      "fechaCierreEstimada": "2026-10-04",
-      "fechaCierreReal": "2026-10-04",
-      "estatus": "Facturada",
-      "origen": "simulado"
-    },
-    {
-      "id": "OT6",
-      "clienteId": "CL2",
-      "equipoId": null,
-      "cotizacionId": "COT6",
-      "tipoOperacion": "Venta de llantas",
-      "responsable": "Marco (Comercial)",
-      "fechaApertura": "2026-09-15",
-      "fechaCierreEstimada": "2026-09-17",
-      "fechaCierreReal": null,
-      "estatus": "Abierta",
-      "origen": "simulado"
-    },
-    {
-      "id": "OT7",
-      "clienteId": "CL1",
-      "equipoId": "EQ1",
-      "cotizacionId": null,
-      "tipoOperacion": "Mantenimiento preventivo",
-      "responsable": "Raúl (Servicio técnico)",
-      "fechaApertura": "2026-11-29",
-      "fechaCierreEstimada": "2026-12-02",
-      "fechaCierreReal": null,
-      "estatus": "En ejecución",
-      "origen": "simulado"
-    }
-  ],
-  "hallazgos": [
-    {
-      "id": "H1",
-      "ordenId": "OT2",
-      "descripcion": "Fuga en sistema de frenos detectada al diagnosticar.",
-      "fecha": "2026-11-24",
-      "requiereTrabajoAdicional": true,
-      "origen": "simulado"
-    },
-    {
-      "id": "H2",
-      "ordenId": "OT3",
-      "descripcion": "Desgaste en conectores de batería más allá de lo cotizado.",
-      "fecha": "2026-11-26",
-      "requiereTrabajoAdicional": true,
-      "origen": "simulado"
-    },
-    {
-      "id": "H3",
-      "ordenId": "OT4",
-      "descripcion": "Presión irregular en llanta trasera derecha.",
-      "fecha": "2026-11-27",
-      "requiereTrabajoAdicional": false,
-      "origen": "simulado"
-    },
-    {
-      "id": "H4",
-      "ordenId": "OT7",
-      "descripcion": "Filtro de aire con obstrucción parcial, dentro de lo programado.",
-      "fecha": "2026-11-29",
-      "requiereTrabajoAdicional": false,
-      "origen": "simulado"
-    }
-  ],
-  "trabajosAdicionales": [
-    {
-      "id": "TA1",
-      "ordenId": "OT2",
-      "descripcion": "Reemplazo de mangueras hidráulicas no contempladas en la cotización original.",
-      "monto": 980,
-      "estatus": "Pendiente",
-      "origen": "simulado"
-    },
-    {
-      "id": "TA2",
-      "ordenId": "OT3",
-      "descripcion": "Limpieza y ajuste de conectores de batería.",
-      "monto": 650,
-      "estatus": "Autorizado",
-      "origen": "simulado"
-    },
-    {
-      "id": "TA3",
-      "ordenId": "OT5",
-      "descripcion": "Ajuste adicional de dirección hidráulica.",
-      "monto": 420,
-      "estatus": "Rechazado",
-      "origen": "simulado"
-    }
-  ],
-  "movimientosInventario": [
-    {
-      "id": "MV1",
-      "productoId": "P1",
-      "tipoMovimiento": "Entrada",
-      "cantidad": 20,
-      "fecha": "2026-11-01",
-      "responsable": "Sofía (Inventarios)",
-      "ordenId": null,
-      "origen": "simulado"
-    },
-    {
-      "id": "MV2",
-      "productoId": "P1",
-      "tipoMovimiento": "Salida",
-      "cantidad": 2,
-      "fecha": "2026-11-21",
-      "responsable": "Raúl (Servicio técnico)",
-      "ordenId": "OT1",
-      "origen": "simulado"
-    },
-    {
-      "id": "MV3",
-      "productoId": "P5",
-      "tipoMovimiento": "Salida",
-      "cantidad": 4,
-      "fecha": "2026-11-21",
-      "responsable": "Raúl (Servicio técnico)",
-      "ordenId": "OT1",
-      "origen": "simulado"
-    },
-    {
-      "id": "MV4",
+      "id": "OC1",
       "productoId": "P2",
-      "tipoMovimiento": "Comprometido",
-      "cantidad": 1,
-      "fecha": "2026-11-24",
-      "responsable": "Sofía (Inventarios)",
-      "ordenId": "OT2",
+      "proveedorId": "PR1",
+      "cantidad": 500,
+      "fechaSolicitud": "2026-11-22",
+      "fechaEntregaEstimada": "2026-11-29",
+      "fechaEntregaReal": null,
+      "estatus": "Confirmada",
       "origen": "simulado"
     },
     {
-      "id": "MV5",
+      "id": "OC2",
       "productoId": "P3",
-      "tipoMovimiento": "Salida",
-      "cantidad": 1,
-      "fecha": "2026-11-26",
-      "responsable": "Marco (Comercial)",
-      "ordenId": "OT3",
+      "proveedorId": "PR2",
+      "cantidad": 200,
+      "fechaSolicitud": "2026-11-20",
+      "fechaEntregaEstimada": "2026-12-02",
+      "fechaEntregaReal": null,
+      "estatus": "Retrasada",
       "origen": "simulado"
     },
     {
-      "id": "MV6",
-      "productoId": "P7",
-      "tipoMovimiento": "Ajuste",
-      "cantidad": -1,
-      "fecha": "2026-11-10",
-      "responsable": "Sofía (Inventarios)",
-      "ordenId": null,
+      "id": "OC3",
+      "productoId": "P5",
+      "proveedorId": "PR2",
+      "cantidad": 40,
+      "fechaSolicitud": "2026-11-15",
+      "fechaEntregaEstimada": "2026-11-27",
+      "fechaEntregaReal": "2026-11-27",
+      "estatus": "Recibida",
       "origen": "simulado"
     },
     {
-      "id": "MV7",
-      "productoId": "P6",
-      "tipoMovimiento": "Salida",
-      "cantidad": 2,
-      "fecha": "2026-10-02",
-      "responsable": "Raúl (Servicio técnico)",
-      "ordenId": "OT5",
+      "id": "OC4",
+      "productoId": "P8",
+      "proveedorId": "PR2",
+      "cantidad": 20,
+      "fechaSolicitud": "2026-11-18",
+      "fechaEntregaEstimada": "2026-11-30",
+      "fechaEntregaReal": null,
+      "estatus": "Confirmada",
       "origen": "simulado"
     },
     {
-      "id": "MV8",
+      "id": "OC5",
       "productoId": "P4",
-      "tipoMovimiento": "Salida",
-      "cantidad": 1,
-      "fecha": "2026-10-02",
-      "responsable": "Raúl (Servicio técnico)",
-      "ordenId": "OT5",
+      "proveedorId": "PR3",
+      "cantidad": 60,
+      "fechaSolicitud": "2026-11-25",
+      "fechaEntregaEstimada": "2026-12-04",
+      "fechaEntregaReal": null,
+      "estatus": "Solicitada",
+      "origen": "simulado"
+    }
+  ],
+  "inventarioComprometido": [
+    {
+      "id": "IC1",
+      "productoId": "P2",
+      "pedidoId": "PED2",
+      "cantidad": 300,
       "origen": "simulado"
     },
     {
-      "id": "MV9",
-      "productoId": "P9",
-      "tipoMovimiento": "Salida",
-      "cantidad": 1,
-      "fecha": "2026-09-15",
-      "responsable": "Marco (Comercial)",
-      "ordenId": "OT6",
+      "id": "IC2",
+      "productoId": "P5",
+      "pedidoId": "PED3",
+      "cantidad": 20,
       "origen": "simulado"
     },
     {
-      "id": "MV10",
+      "id": "IC3",
+      "productoId": "P3",
+      "pedidoId": "PED4",
+      "cantidad": 60,
+      "origen": "simulado"
+    },
+    {
+      "id": "IC4",
       "productoId": "P8",
-      "tipoMovimiento": "Entrada",
-      "cantidad": 8,
-      "fecha": "2026-07-20",
-      "responsable": "Sofía (Inventarios)",
-      "ordenId": null,
+      "pedidoId": "PED9",
+      "cantidad": 6,
+      "origen": "simulado"
+    }
+  ],
+  "entregas": [
+    {
+      "id": "E1",
+      "pedidoId": "PED1",
+      "fecha": "2026-11-27",
+      "estatus": "Confirmada",
+      "cantidadEntregada": 100,
+      "cantidadTotal": 100,
       "origen": "simulado"
     },
     {
-      "id": "MV11",
-      "productoId": "P8",
-      "tipoMovimiento": "Salida",
-      "cantidad": 3,
-      "fecha": "2026-08-01",
+      "id": "E2",
+      "pedidoId": "PED7",
+      "fecha": "2026-11-25",
+      "estatus": "Parcial",
+      "cantidadEntregada": 40,
+      "cantidadTotal": 65,
+      "origen": "simulado"
+    },
+    {
+      "id": "E3",
+      "pedidoId": "PED10",
+      "fecha": "2026-11-09",
+      "estatus": "Confirmada",
+      "cantidadEntregada": 60,
+      "cantidadTotal": 60,
+      "origen": "simulado"
+    },
+    {
+      "id": "E4",
+      "pedidoId": "PED11",
+      "fecha": "2026-10-27",
+      "estatus": "Confirmada",
+      "cantidadEntregada": 190,
+      "cantidadTotal": 190,
+      "origen": "simulado"
+    },
+    {
+      "id": "E5",
+      "pedidoId": "PED6",
+      "fecha": "2026-12-04",
+      "estatus": "Programada",
+      "cantidadEntregada": 0,
+      "cantidadTotal": 180,
+      "origen": "simulado"
+    }
+  ],
+  "incidencias": [
+    {
+      "id": "INC1",
+      "pedidoId": "PED5",
+      "tipo": "Transporte",
+      "descripcion": "Retraso de la unidad de transporte por bloqueo carretero.",
+      "fecha": "2026-11-21",
+      "estatus": "En acción",
+      "costoRegistrado": 1800,
+      "origen": "simulado"
+    },
+    {
+      "id": "INC2",
+      "pedidoId": "PED7",
+      "tipo": "Faltante de inventario",
+      "descripcion": "Faltante parcial de guantes anticorte al momento del despacho.",
+      "fecha": "2026-11-24",
+      "estatus": "Resuelta",
+      "costoRegistrado": null,
+      "origen": "simulado"
+    },
+    {
+      "id": "INC3",
+      "pedidoId": "PED9",
+      "tipo": "Recepción de proveedor",
+      "descripcion": "Retraso en la recepción de arneses por parte del proveedor.",
+      "fecha": "2026-11-26",
+      "estatus": "Abierta",
+      "costoRegistrado": null,
+      "origen": "simulado"
+    },
+    {
+      "id": "INC4",
+      "pedidoId": "PED2",
+      "tipo": "Documentación",
+      "descripcion": "Documentación de pedimento incompleta para liberar el pedido.",
+      "fecha": "2026-11-27",
+      "estatus": "En acción",
+      "costoRegistrado": null,
+      "origen": "simulado"
+    }
+  ],
+  "acciones": [
+    {
+      "id": "AC1",
+      "incidenciaId": "INC1",
+      "descripcion": "Reasignar ruta alterna de transporte.",
+      "responsable": "Raúl (Logística)",
+      "fecha": "2026-11-21",
+      "estatus": "Completada",
+      "origen": "simulado"
+    },
+    {
+      "id": "AC2",
+      "incidenciaId": "INC3",
+      "descripcion": "Dar seguimiento telefónico con el proveedor Honeywell Safety.",
+      "responsable": "Sofía (Almacén y compras)",
+      "fecha": "2026-11-27",
+      "estatus": "En proceso",
+      "origen": "simulado"
+    },
+    {
+      "id": "AC3",
+      "incidenciaId": "INC4",
+      "descripcion": "Solicitar documentación faltante al cliente.",
       "responsable": "Marco (Comercial)",
-      "ordenId": "OT4",
-      "origen": "simulado"
-    },
-    {
-      "id": "MV12",
-      "productoId": "P10",
-      "tipoMovimiento": "Ajuste",
-      "cantidad": -3,
-      "fecha": "2026-11-05",
-      "responsable": "Sofía (Inventarios)",
-      "ordenId": null,
-      "origen": "simulado"
-    }
-  ],
-  "montacargasRenta": [
-    {
-      "id": "MR1",
-      "marca": "Toyota",
-      "modelo": "8FGU25",
-      "serie": "RENT-001",
-      "estado": "Rentado",
-      "origen": "simulado"
-    },
-    {
-      "id": "MR2",
-      "marca": "Hyster",
-      "modelo": "H50FT",
-      "serie": "RENT-002",
-      "estado": "Disponible",
-      "origen": "simulado"
-    },
-    {
-      "id": "MR3",
-      "marca": "Crown",
-      "modelo": "FC4525",
-      "serie": "RENT-003",
-      "estado": "En mantenimiento",
-      "origen": "simulado"
-    },
-    {
-      "id": "MR4",
-      "marca": "Clark",
-      "modelo": "C25",
-      "serie": "RENT-004",
-      "estado": "Rentado",
-      "origen": "simulado"
-    },
-    {
-      "id": "MR5",
-      "marca": "Toyota",
-      "modelo": "8FGU20",
-      "serie": "RENT-005",
-      "estado": "Disponible",
-      "origen": "simulado"
-    }
-  ],
-  "contratosRenta": [
-    {
-      "id": "CR1",
-      "clienteId": "CL1",
-      "montacargasId": "MR1",
-      "fechaInicio": "2026-06-01",
-      "fechaFin": "2026-12-01",
-      "montoMensual": 14500,
-      "estatus": "Próximo a vencer",
-      "origen": "simulado"
-    },
-    {
-      "id": "CR2",
-      "clienteId": "CL4",
-      "montacargasId": "MR4",
-      "fechaInicio": "2026-09-01",
-      "fechaFin": "2027-03-01",
-      "montoMensual": 12800,
-      "estatus": "Activo",
-      "origen": "simulado"
-    },
-    {
-      "id": "CR3",
-      "clienteId": "CL7",
-      "montacargasId": "MR2",
-      "fechaInicio": "2026-01-01",
-      "fechaFin": "2026-07-01",
-      "montoMensual": 13200,
-      "estatus": "Vencido",
-      "origen": "simulado"
-    },
-    {
-      "id": "CR4",
-      "clienteId": "CL3",
-      "montacargasId": "MR3",
-      "fechaInicio": "2026-05-01",
-      "fechaFin": "2026-11-01",
-      "montoMensual": 15000,
-      "estatus": "Cerrado",
-      "origen": "simulado"
-    }
-  ],
-  "mantenimientos": [
-    {
-      "id": "MT1",
-      "equipoId": "EQ1",
-      "montacargasId": null,
-      "tipo": "Preventivo",
-      "fechaProgramada": "2026-11-23",
-      "fechaRealizada": "2026-11-23",
-      "responsable": "Raúl (Servicio técnico)",
-      "estatus": "Realizado",
-      "origen": "simulado"
-    },
-    {
-      "id": "MT2",
-      "equipoId": null,
-      "montacargasId": "MR1",
-      "tipo": "Preventivo",
-      "fechaProgramada": "2026-12-05",
-      "fechaRealizada": null,
-      "responsable": "Raúl (Servicio técnico)",
-      "estatus": "Programado",
-      "origen": "simulado"
-    },
-    {
-      "id": "MT3",
-      "equipoId": null,
-      "montacargasId": "MR3",
-      "tipo": "Correctivo",
-      "fechaProgramada": "2026-11-18",
-      "fechaRealizada": null,
-      "responsable": "Raúl (Servicio técnico)",
-      "estatus": "Vencido",
-      "origen": "simulado"
-    },
-    {
-      "id": "MT4",
-      "equipoId": "EQ4",
-      "montacargasId": null,
-      "tipo": "Preventivo",
-      "fechaProgramada": "2026-12-15",
-      "fechaRealizada": null,
-      "responsable": "Raúl (Servicio técnico)",
-      "estatus": "Programado",
-      "origen": "simulado"
-    },
-    {
-      "id": "MT5",
-      "equipoId": "EQ2",
-      "montacargasId": null,
-      "tipo": "Correctivo",
-      "fechaProgramada": "2026-11-24",
-      "fechaRealizada": null,
-      "responsable": "Raúl (Servicio técnico)",
-      "estatus": "Programado",
-      "origen": "simulado"
-    },
-    {
-      "id": "MT6",
-      "equipoId": null,
-      "montacargasId": "MR5",
-      "tipo": "Preventivo",
-      "fechaProgramada": "2026-11-10",
-      "fechaRealizada": "2026-11-10",
-      "responsable": "Raúl (Servicio técnico)",
-      "estatus": "Realizado",
+      "fecha": "2026-11-28",
+      "estatus": "En proceso",
       "origen": "simulado"
     }
   ],
   "facturas": [
     {
       "id": "FAC1",
-      "ordenId": "OT1",
-      "contratoRentaId": null,
+      "pedidoId": "PED1",
       "clienteId": "CL1",
-      "importe": 2080,
-      "fechaEmision": "2026-11-23",
-      "fechaVencimiento": "2026-12-23",
-      "estatus": "Pagada",
+      "importe": 11650,
+      "fechaEmision": "2026-11-28",
+      "fechaVencimiento": "2026-12-28",
+      "estatus": "Enviada",
       "origen": "simulado"
     },
     {
       "id": "FAC2",
-      "ordenId": "OT5",
-      "contratoRentaId": null,
-      "clienteId": "CL1",
-      "importe": 5780,
-      "fechaEmision": "2026-10-04",
-      "fechaVencimiento": "2026-11-03",
+      "pedidoId": "PED10",
+      "clienteId": "CL4",
+      "importe": 3480,
+      "fechaEmision": "2026-11-10",
+      "fechaVencimiento": "2026-12-10",
       "estatus": "Pagada",
       "origen": "simulado"
     },
     {
       "id": "FAC3",
-      "ordenId": "OT3",
-      "contratoRentaId": null,
-      "clienteId": "CL4",
-      "importe": 12500,
-      "fechaEmision": "2026-11-29",
-      "fechaVencimiento": "2026-12-29",
-      "estatus": "Enviada",
-      "origen": "simulado"
-    },
-    {
-      "id": "FAC4",
-      "ordenId": null,
-      "contratoRentaId": "CR2",
-      "clienteId": "CL4",
-      "importe": 12800,
-      "fechaEmision": "2026-11-01",
-      "fechaVencimiento": "2026-11-15",
+      "pedidoId": "PED11",
+      "clienteId": "CL5",
+      "importe": 21600,
+      "fechaEmision": "2026-10-28",
+      "fechaVencimiento": "2026-11-27",
       "estatus": "Pagada",
       "origen": "simulado"
     },
     {
-      "id": "FAC5",
-      "ordenId": null,
-      "contratoRentaId": "CR3",
-      "clienteId": "CL7",
-      "importe": 13200,
-      "fechaEmision": "2026-06-01",
-      "fechaVencimiento": "2026-06-15",
+      "id": "FAC4",
+      "pedidoId": "PED12",
+      "clienteId": "CL2",
+      "importe": 8900,
+      "fechaEmision": "2026-09-16",
+      "fechaVencimiento": "2026-10-16",
       "estatus": "Rechazada",
-      "origen": "simulado"
-    },
-    {
-      "id": "FAC6",
-      "ordenId": null,
-      "contratoRentaId": "CR1",
-      "clienteId": "CL1",
-      "importe": 14500,
-      "fechaEmision": "2026-11-01",
-      "fechaVencimiento": "2026-11-15",
-      "estatus": "Pendiente",
-      "origen": "simulado"
-    },
-    {
-      "id": "FAC7",
-      "ordenId": "OT2",
-      "contratoRentaId": null,
-      "clienteId": "CL3",
-      "importe": 1850,
-      "fechaEmision": "2026-11-28",
-      "fechaVencimiento": "2026-12-28",
-      "estatus": "Validada",
       "origen": "simulado"
     }
   ],
-  "costos": [
+  "costosLogisticos": [
     {
       "id": "C1",
-      "ordenId": "OT1",
-      "contratoRentaId": null,
-      "tipo": "Refacciones",
-      "monto": 740,
+      "pedidoId": "PED1",
+      "tipo": "Flete",
+      "monto": 850,
       "origen": "simulado"
     },
     {
       "id": "C2",
-      "ordenId": "OT1",
-      "contratoRentaId": null,
-      "tipo": "Mano de obra",
-      "monto": 500,
+      "pedidoId": "PED5",
+      "tipo": "Entrega extraordinaria",
+      "monto": 1800,
       "origen": "simulado"
     },
     {
       "id": "C3",
-      "ordenId": "OT3",
-      "contratoRentaId": null,
-      "tipo": "Refacciones",
-      "monto": 9800,
-      "origen": "simulado"
-    },
-    {
-      "id": "C4",
-      "ordenId": "OT3",
-      "contratoRentaId": null,
-      "tipo": "Mano de obra",
+      "pedidoId": "PED7",
+      "tipo": "Reprogramación",
       "monto": 600,
       "origen": "simulado"
     },
     {
+      "id": "C4",
+      "pedidoId": "PED9",
+      "tipo": "Almacenaje",
+      "monto": 950,
+      "origen": "simulado"
+    },
+    {
       "id": "C5",
-      "ordenId": "OT5",
-      "contratoRentaId": null,
-      "tipo": "Refacciones",
-      "monto": 4300,
+      "pedidoId": "PED10",
+      "tipo": "Flete",
+      "monto": 420,
       "origen": "simulado"
     },
     {
       "id": "C6",
-      "ordenId": "OT5",
-      "contratoRentaId": null,
-      "tipo": "Mano de obra",
-      "monto": 450,
-      "origen": "simulado"
-    },
-    {
-      "id": "C7",
-      "ordenId": null,
-      "contratoRentaId": "CR1",
-      "tipo": "Costo de renta",
-      "monto": 9200,
-      "origen": "simulado"
-    },
-    {
-      "id": "C8",
-      "ordenId": null,
-      "contratoRentaId": "CR2",
-      "tipo": "Costo de renta",
-      "monto": 8100,
-      "origen": "simulado"
-    },
-    {
-      "id": "C9",
-      "ordenId": "OT2",
-      "contratoRentaId": null,
-      "tipo": "Servicios externos",
-      "monto": 300,
-      "origen": "simulado"
-    },
-    {
-      "id": "C10",
-      "ordenId": "OT4",
-      "contratoRentaId": null,
-      "tipo": "Traslados",
-      "monto": 250,
+      "pedidoId": "PED11",
+      "tipo": "Maniobras",
+      "monto": 700,
       "origen": "simulado"
     }
   ],
@@ -1153,64 +761,63 @@
     {
       "id": "v-1",
       "origen": "simulado",
-      "contratoId": "TA1",
-      "etiqueta": "Autorización de trabajo adicional — mangueras OT2",
-      "motivo": "Hallazgo técnico detectó fuga no contemplada en la cotización original.",
-      "autor": "Raúl (Servicio técnico)",
-      "rol": "servicio",
-      "fecha": "2026-11-24",
-      "hora": "11:40",
-      "estado": "pendiente",
-      "delta_inversion": 980
+      "contratoId": "PED2",
+      "etiqueta": "Autorización de cambio de fecha prometida — PED2",
+      "motivo": "Retraso de proveedor obliga a revisar el compromiso con el cliente.",
+      "autor": "Margarita Mendiola (Dirección)",
+      "rol": "direccion",
+      "fecha": "2026-11-27",
+      "hora": "11:20",
+      "estado": "pendiente"
     },
     {
       "id": "v-2",
       "origen": "simulado",
-      "contratoId": "TA2",
-      "etiqueta": "Autorización de trabajo adicional — conectores OT3",
-      "motivo": "Desgaste de conectores detectado durante el diagnóstico.",
-      "autor": "Verónica Soto (Dirección)",
-      "rol": "direccion",
-      "fecha": "2026-11-26",
-      "hora": "15:10",
+      "contratoId": "INC1",
+      "etiqueta": "Autorización de ruta alterna de transporte — PED5",
+      "motivo": "Bloqueo carretero detectado durante el tránsito del pedido.",
+      "autor": "Raúl (Logística)",
+      "rol": "logistica",
+      "fecha": "2026-11-21",
+      "hora": "09:10",
       "estado": "aprobada",
-      "delta_inversion": 650
+      "delta_inversion": 1800
     },
     {
       "id": "v-3",
       "origen": "simulado",
-      "contratoId": "OT5",
-      "etiqueta": "Rechazo de trabajo adicional — dirección hidráulica OT5",
-      "motivo": "No se encontró evidencia suficiente del hallazgo reportado.",
-      "autor": "Verónica Soto (Dirección)",
+      "contratoId": "PED9",
+      "etiqueta": "Rechazo de cancelación de proyecto especial — PED9",
+      "motivo": "El cliente solicitó cancelar, pero el proyecto ya tiene inventario comprometido.",
+      "autor": "Margarita Mendiola (Dirección)",
       "rol": "direccion",
-      "fecha": "2026-10-03",
-      "hora": "09:15",
+      "fecha": "2026-11-28",
+      "hora": "16:45",
       "estado": "rechazada",
-      "comentarioResolucion": "Falta evidencia fotográfica del hallazgo."
+      "comentarioResolucion": "No se autoriza cancelación con inventario ya comprometido; se ofrece reprogramación."
     },
     {
       "id": "v-4",
       "origen": "simulado",
-      "contratoId": "COT2",
-      "etiqueta": "Autorización de cierre — orden OT2 sin validar inventario",
-      "motivo": "La cotización no validó inventario antes de confirmarse; requiere revisión antes de cerrar.",
-      "autor": "Sofía (Inventarios)",
-      "rol": "inventarios",
-      "fecha": "2026-11-25",
-      "hora": "10:05",
+      "contratoId": "INC4",
+      "etiqueta": "Autorización de liberación documental — PED2",
+      "motivo": "Documentación de pedimento pendiente de completar.",
+      "autor": "Sofía (Almacén y compras)",
+      "rol": "almacen",
+      "fecha": "2026-11-27",
+      "hora": "14:00",
       "estado": "pendiente"
     },
     {
       "id": "v-5",
-      "origen": "simulado",
-      "contratoId": "CR1",
-      "etiqueta": "Autorización de renovación de contrato — CR1",
-      "motivo": "El contrato de renta de Transportes del Bajío está próximo a vencer.",
-      "autor": "Marco (Comercial)",
-      "rol": "comercial",
-      "fecha": "2026-11-28",
-      "hora": "13:50",
+      "origen": "declarado",
+      "contratoId": null,
+      "etiqueta": "Revisión con cliente piloto y reporte de avance — 2026-12-08",
+      "motivo": "Compromiso declarado por Dirección para validar la plataforma con un cliente piloto.",
+      "autor": "Margarita Mendiola (Dirección)",
+      "rol": "direccion",
+      "fecha": "2026-11-29",
+      "hora": "10:00",
       "estado": "pendiente"
     }
   ]

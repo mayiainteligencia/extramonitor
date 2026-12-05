@@ -1,7 +1,7 @@
 import type { AuthRepository, Rol, Sesion } from '../../domain/auth/types';
 import { ROLES } from '../../domain/auth/types';
 
-const KEY = 'gid:sesion';
+const KEY = 'munseg:sesion';
 
 const leer = (): Sesion | null => {
   try {

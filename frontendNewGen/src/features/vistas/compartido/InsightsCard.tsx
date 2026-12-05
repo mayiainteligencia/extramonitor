@@ -1,7 +1,7 @@
 import { Sparkles } from 'lucide-react';
 import type { Rol } from '../../../domain/auth/types';
 import { fmtMXNCorto } from '../../../domain/comun/formato';
-import { alertasCalendario, alertasSeguimiento, cobranza, faltantes, trabajosAdicionalesConDetalle } from '../../../application/planeacion/consultas';
+import { alertasYCausas, facturacionYCobranza, faltantes, incidenciasConDetalle, pedidosConRiesgo } from '../../../application/planeacion/consultas';
 import { listaVersiones, useOverrides } from '../../../infrastructure/planeacion/store';
 import { Card } from '../../../ui/widgets';
 import { ConNegritas } from './util';
@@ -9,37 +9,37 @@ import { ConNegritas } from './util';
 /** "Lo que detectamos": frases por plantilla, cada una con la cifra que la respalda. */
 export function InsightsCard({ rol }: { rol: Rol }) {
   const o = useOverrides();
-  const cartera = cobranza();
+  const pedidos = pedidosConRiesgo(o);
+  const alertas = alertasYCausas(o);
+  const cartera = facturacionYCobranza();
   const faltanteProductos = faltantes();
-  const leadsRiesgo = alertasSeguimiento();
-  const calendario = alertasCalendario().filter(a => a.semaforo !== 'verde');
-  const pendientesAutorizar = trabajosAdicionalesConDetalle().filter(t => t.estatus === 'Pendiente');
+  const incidenciasAbiertas = incidenciasConDetalle().filter(i => i.estatus !== 'Resuelta');
   const ultima = [...listaVersiones(o)].sort((a, b) => (b.fecha + (b.hora ?? '')).localeCompare(a.fecha + (a.hora ?? '')))[0];
 
   const frases: Record<Rol, string[]> = {
     direccion: [
-      `Cartera pendiente: **${fmtMXNCorto(cartera.reduce((s, f) => s + f.importe, 0))}**, con **${cartera.filter(f => f.semaforo === 'rojo').length}** facturas vencidas.`,
-      pendientesAutorizar.length ? `**${pendientesAutorizar.length}** trabajos adicionales esperan autorización.` : 'Sin trabajos adicionales pendientes de autorizar.',
+      `**${alertas.length}** pedidos requieren atención por riesgo o vencimiento.`,
+      `Cartera pendiente: **${fmtMXNCorto(cartera.filter(f => f.estatus !== 'Pagada').reduce((s, f) => s + f.importe, 0))}**.`,
       faltanteProductos.length ? `**${faltanteProductos.length}** productos están en riesgo de faltante.` : 'Sin faltantes de inventario.',
       ultima ? `Última decisión registrada: "${ultima.etiqueta}" (${ultima.estado}).` : 'Sin decisiones registradas todavía en esta sesión.',
     ],
     comercial: [
-      leadsRiesgo.length ? `**${leadsRiesgo.length}** leads están en riesgo de perderse por falta de seguimiento.` : 'Todos los leads abiertos tienen seguimiento reciente.',
-      'La identificación por fotografía no sustituye la validación de compatibilidad por un responsable autorizado.',
-      'Recuerda: ningún precio definitivo se confirma sin consultar la lista autorizada.',
+      pedidos.filter(p => p.riesgo === 'vencido').length ? `**${pedidos.filter(p => p.riesgo === 'vencido').length}** pedidos están vencidos frente a su fecha prometida.` : 'Ningún pedido está vencido frente a su fecha prometida.',
+      'Las comunicaciones a clientes B2B son borradores sujetos a revisión humana.',
+      'Recuerda: la plataforma nunca modifica la fecha prometida automáticamente para ocultar un incumplimiento.',
     ],
-    servicio: [
-      calendario.length ? `**${calendario.length}** mantenimientos o contratos requieren atención por calendario.` : 'Sin alertas de mantenimiento por calendario.',
-      'Las autorizaciones de trabajos adicionales quedan en el historial de decisiones, firmadas por quien las aprobó.',
-    ],
-    inventarios: [
+    almacen: [
       faltanteProductos.length ? `**${faltanteProductos.length}** productos están por debajo de su mínimo.` : 'Las existencias están dentro de rango.',
-      'Los productos sin fotografía válida requieren identificación asistida antes de cotizarse con confianza.',
+      'Las recomendaciones de reposición y abastecimiento son borradores, no decisiones automáticas.',
+    ],
+    logistica: [
+      incidenciasAbiertas.length ? `**${incidenciasAbiertas.length}** incidencias logísticas siguen abiertas.` : 'Sin incidencias logísticas abiertas.',
+      'Cada alerta permite revisar el motivo, consultar evidencia y registrar la decisión antes de actuar.',
     ],
     administracion: [
-      `Cartera vencida: **${cartera.filter(f => f.semaforo !== 'verde').length}** facturas en riesgo.`,
-      'La facturación definitiva y la emisión de CFDI permanecen en el sistema fiscal autorizado.',
-      'El ciclo de conversión de efectivo y el ROI quedan "pend" hasta que exista una base de costeo validada.',
+      `Cartera vencida: **${cartera.filter(f => f.semaforo === 'rojo').length}** facturas en riesgo.`,
+      'El ciclo de conversión de efectivo y el capital de trabajo quedan "pend" hasta que exista una base validada.',
+      'La revisión con el cliente piloto del 8 de diciembre de 2026 es un compromiso **declarado**, no ejecutado.',
     ],
   };
 

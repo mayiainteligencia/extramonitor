@@ -1,52 +1,36 @@
-import { AlertTriangle, Boxes, PackageSearch } from 'lucide-react';
-import { alertasInventario, catalogoProductos, existenciasConSemaforo, faltantes, movimientosConDetalle, productosComprometidos, recomendacionesReposicion, rotacionYValorInventario } from '../../application/planeacion/consultas';
+import { AlertTriangle, Boxes, PackageSearch, Truck } from 'lucide-react';
+import { abastecimientoPendiente, alertasInventario, disponibilidadPorPedidoProducto, existenciasConSemaforo, faltantes, inventarioComprometidoConDetalle, productosCriticos, reposicionYProveedores } from '../../application/planeacion/consultas';
 import { fmt, fmtMXNCorto } from '../../domain/comun/formato';
 import { LABEL_SEMAFORO } from '../../domain/planeacion/metricas';
+import { useOverrides } from '../../infrastructure/planeacion/store';
 import { BentoItem } from '../../ui/layouts/BentoGrid';
-import { BarChart } from '../../ui/charts/charts';
 import { Aviso, Card, DataTable, Etiqueta } from '../../ui/widgets';
 import { Kpis, type VistaProps } from './compartido/util';
 
 const tonoNivel = (n: 'verde' | 'amarillo' | 'rojo') => (n === 'verde' ? 'ok' : n === 'amarillo' ? 'pend' : 'alerta');
 
 export function InventariosVista({ subId }: VistaProps) {
+  const o = useOverrides();
   const existencias = existenciasConSemaforo();
 
   const cabecera = (
     <Kpis items={[
-      { etiqueta: 'Productos activos', valor: fmt(catalogoProductos().filter(p => p.activo).length), icono: <Boxes size={20} /> },
-      { etiqueta: 'Comprometidos', valor: fmt(productosComprometidos().length) },
+      { etiqueta: 'Productos', valor: fmt(existencias.length), icono: <Boxes size={20} /> },
+      { etiqueta: 'Comprometidos', valor: fmt(inventarioComprometidoConDetalle().length) },
       { etiqueta: 'Faltantes', valor: fmt(faltantes().length), icono: <AlertTriangle size={20} /> },
-      { etiqueta: 'Sin fotografía válida', valor: fmt(existencias.filter(p => !p.fotografiaValida).length), icono: <PackageSearch size={20} /> },
+      { etiqueta: 'Productos críticos', valor: fmt(productosCriticos().length), icono: <PackageSearch size={20} /> },
     ]} />
   );
 
-  if (subId === 'existencias') return (
+  if (subId === 'comprometido') return (
     <>
       {cabecera}
       <BentoItem size="full">
-        <Card titulo="Existencias" flush>
-          <DataTable keyOf={p => p.id} filas={existencias} columnas={[
-            { titulo: 'Producto', render: p => <b>{p.nombre}</b> },
-            { titulo: 'Categoría', render: p => p.categoria },
-            { titulo: 'Stock', derecha: true, render: p => fmt(p.stock) },
-            { titulo: 'Mínimo', derecha: true, render: p => fmt(p.stockMinimo) },
-            { titulo: 'Semáforo', render: p => <Etiqueta tono={tonoNivel(p.semaforo)}>{LABEL_SEMAFORO[p.semaforo]}</Etiqueta> },
-          ]} />
-        </Card>
-      </BentoItem>
-    </>
-  );
-
-  if (subId === 'comprometidos') return (
-    <>
-      {cabecera}
-      <BentoItem size="full">
-        <Card titulo="Productos comprometidos" flush>
-          <DataTable keyOf={m => m.id} vacio="Sin productos comprometidos." filas={productosComprometidos()} columnas={[
-            { titulo: 'Producto', render: m => <b>{m.producto}</b> },
-            { titulo: 'Orden', render: m => m.ordenId },
-            { titulo: 'Cantidad', derecha: true, render: m => fmt(m.cantidad) },
+        <Card titulo="Inventario comprometido" flush>
+          <DataTable keyOf={i => i.id} filas={inventarioComprometidoConDetalle()} columnas={[
+            { titulo: 'Producto', render: i => <b>{i.producto}</b> },
+            { titulo: 'Pedido', render: i => i.pedido },
+            { titulo: 'Cantidad', derecha: true, render: i => fmt(i.cantidad) },
           ]} />
         </Card>
       </BentoItem>
@@ -68,44 +52,54 @@ export function InventariosVista({ subId }: VistaProps) {
     </>
   );
 
-  if (subId === 'movimientos') return (
+  if (subId === 'abastecimiento-pendiente') return (
     <>
       {cabecera}
       <BentoItem size="full">
-        <Card titulo="Movimientos" flush>
-          <DataTable keyOf={m => m.id} filas={movimientosConDetalle()} columnas={[
-            { titulo: 'Producto', render: m => <b>{m.producto}</b> },
-            { titulo: 'Tipo', render: m => m.tipoMovimiento },
-            { titulo: 'Cantidad', derecha: true, render: m => fmt(m.cantidad) },
-            { titulo: 'Fecha', render: m => m.fecha },
-            { titulo: 'Responsable', render: m => m.responsable },
+        <Card titulo="Abastecimiento pendiente y órdenes de compra" flush>
+          <DataTable keyOf={c => c.id} vacio="Sin órdenes de compra abiertas." filas={abastecimientoPendiente()} columnas={[
+            { titulo: 'Producto', render: c => <b>{c.producto}</b> },
+            { titulo: 'Proveedor', render: c => c.proveedor },
+            { titulo: 'Entrega estimada', render: c => c.fechaEntregaEstimada },
+            { titulo: 'Semáforo', render: c => <Etiqueta tono={tonoNivel(c.semaforo)}>{LABEL_SEMAFORO[c.semaforo]}</Etiqueta> },
           ]} />
         </Card>
       </BentoItem>
     </>
   );
 
-  if (subId === 'reposicion') {
-    const recomendaciones = recomendacionesReposicion();
-    return (
-      <>
-        {cabecera}
-        <BentoItem size="strip">
-          <Aviso tipo="alerta">Las cantidades sugeridas son un borrador: requieren validación antes de convertirse en una orden de compra.</Aviso>
-        </BentoItem>
-        <BentoItem size="full">
-          <Card titulo="Reposición sugerida" flush>
-            <DataTable keyOf={r => r.producto} vacio="Sin reposición sugerida por el momento." filas={recomendaciones} columnas={[
-              { titulo: 'Producto', render: r => <b>{r.producto}</b> },
-              { titulo: 'Stock', derecha: true, render: r => fmt(r.stock) },
-              { titulo: 'Mínimo', derecha: true, render: r => fmt(r.minimo) },
-              { titulo: 'Cantidad sugerida', derecha: true, render: r => fmt(r.cantidadSugerida) },
-            ]} />
-          </Card>
-        </BentoItem>
-      </>
-    );
-  }
+  if (subId === 'productos-criticos') return (
+    <>
+      {cabecera}
+      <BentoItem size="full">
+        <Card titulo="Productos críticos" flush>
+          <DataTable keyOf={p => p.id} filas={productosCriticos()} columnas={[
+            { titulo: 'Producto', render: p => <b>{p.nombre}</b> },
+            { titulo: 'Categoría', render: p => p.categoria },
+            { titulo: 'Stock', derecha: true, render: p => fmt(p.stock) },
+            { titulo: 'Semáforo', render: p => <Etiqueta tono={tonoNivel(p.semaforo)}>{LABEL_SEMAFORO[p.semaforo]}</Etiqueta> },
+          ]} />
+        </Card>
+      </BentoItem>
+    </>
+  );
+
+  if (subId === 'disponibilidad-pedido-producto') return (
+    <>
+      {cabecera}
+      <BentoItem size="full">
+        <Card titulo="Disponibilidad por pedido y producto" flush>
+          <DataTable keyOf={d => `${d.pedidoId}-${d.producto}`} filas={disponibilidadPorPedidoProducto(o)} columnas={[
+            { titulo: 'Pedido', render: d => d.pedidoId },
+            { titulo: 'Cliente', render: d => d.cliente },
+            { titulo: 'Producto', render: d => d.producto },
+            { titulo: 'Cantidad', derecha: true, render: d => fmt(d.cantidad) },
+            { titulo: 'Disponible', render: d => <Etiqueta tono={d.disponible ? 'ok' : 'alerta'}>{d.disponible ? 'Sí' : 'No'}</Etiqueta> },
+          ]} />
+        </Card>
+      </BentoItem>
+    </>
+  );
 
   if (subId === 'alertas') return (
     <>
@@ -116,42 +110,48 @@ export function InventariosVista({ subId }: VistaProps) {
             { titulo: 'Producto', render: p => <b>{p.nombre}</b> },
             { titulo: 'Stock', derecha: true, render: p => fmt(p.stock) },
             { titulo: 'Semáforo', render: p => <Etiqueta tono={tonoNivel(p.semaforo)}>{LABEL_SEMAFORO[p.semaforo]}</Etiqueta> },
-            { titulo: 'Fotografía válida', render: p => <Etiqueta tono={p.fotografiaValida ? 'ok' : 'alerta'}>{p.fotografiaValida ? 'Sí' : 'No'}</Etiqueta> },
           ]} />
         </Card>
       </BentoItem>
     </>
   );
 
-  if (subId === 'rotacion-valor') {
-    const { valorTotal, rotacion, diasInventario } = rotacionYValorInventario();
+  if (subId === 'reposicion-proveedores') {
+    const recomendaciones = reposicionYProveedores();
     return (
       <>
-        <Kpis items={[
-          { etiqueta: 'Valor de inventario', valor: fmtMXNCorto(valorTotal), icono: <Boxes size={20} /> },
-          { etiqueta: 'Rotación', valor: rotacion.toFixed(2) },
-          { etiqueta: 'Días de inventario', valor: fmt(Math.round(diasInventario)) },
-        ]} />
-        <BentoItem size="full"><Card titulo="Existencias por categoría"><BarChart data={['Refacción', 'Llanta'].map(cat => ({ label: cat, valores: [existencias.filter(p => p.categoria === cat).reduce((s, p) => s + p.stock, 0)] }))} formato={v => `${v}`} /></Card></BentoItem>
+        {cabecera}
+        <BentoItem size="strip"><Aviso tipo="alerta">Las recomendaciones de reposición son un borrador: requieren validación de Almacén y compras antes de convertirse en una orden de compra.</Aviso></BentoItem>
+        <BentoItem size="full">
+          <Card titulo="Reposición y proveedores" flush>
+            <DataTable keyOf={r => r.producto} filas={recomendaciones} columnas={[
+              { titulo: 'Producto', render: r => <b>{r.producto}</b> },
+              { titulo: 'Stock', derecha: true, render: r => fmt(r.stock) },
+              { titulo: 'Mínimo', derecha: true, render: r => fmt(r.minimo) },
+              { titulo: 'Proveedor', render: r => r.proveedor },
+            ]} />
+          </Card>
+        </BentoItem>
       </>
     );
   }
 
-  // catálogo de productos (por defecto)
+  // existencias (por defecto)
   return (
     <>
       {cabecera}
       <BentoItem size="full">
-        <Card titulo="Catálogo de productos" flush>
-          <DataTable keyOf={p => p.id} filas={catalogoProductos()} columnas={[
-            { titulo: 'Código', render: p => <b>{p.codigo}</b> },
-            { titulo: 'Producto', render: p => p.nombre },
+        <Card titulo="Existencias" flush>
+          <DataTable keyOf={p => p.id} filas={existencias} columnas={[
+            { titulo: 'Producto', render: p => <b>{p.nombre}</b> },
             { titulo: 'Categoría', render: p => p.categoria },
             { titulo: 'Precio', derecha: true, render: p => fmtMXNCorto(p.precio) },
-            { titulo: 'Activo', render: p => <Etiqueta tono={p.activo ? 'ok' : 'pend'}>{p.activo ? 'Sí' : 'No'}</Etiqueta> },
+            { titulo: 'Stock', derecha: true, render: p => fmt(p.stock) },
+            { titulo: 'Semáforo', render: p => <Etiqueta tono={tonoNivel(p.semaforo)}>{LABEL_SEMAFORO[p.semaforo]}</Etiqueta> },
           ]} />
         </Card>
       </BentoItem>
+      <BentoItem size="strip"><Aviso tipo="info"><Truck size={14} style={{ verticalAlign: 'middle', marginRight: 6 }} />No se afirma que los productos cumplen la NOM-017-STPS-2024 ni ninguna certificación.</Aviso></BentoItem>
     </>
   );
 }

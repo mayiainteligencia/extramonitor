@@ -1,35 +1,36 @@
 // ÚNICO archivo de marca: cambia colores y tipografía aquí y toda la UI se actualiza.
 // El ítem activo del sidebar usa el color de fondo de la página (bg) para fundirse con ella.
-// Paleta de GID Industries: blanco, negro, rojo y azul (logo en assets/gidLogo.png, fondo transparente).
-// Rojo es acento de marca; los estados semánticos (ok/alerta/pend, semáforo) conservan sus colores
-// propios para no confundir "rojo de marca" con "rojo de alerta".
+// Paleta de MUNSEG: blanco, azul y amarillo/ámbar (logo en assets/munseg.webp, fondo transparente).
+// El amarillo de marca es ámbar/naranja (ajustado al logo) y NO comparte hex con el amarillo del
+// semáforo de riesgo (#F59E0B en metricas.ts) — si se confunden visualmente, las vistas distinguen
+// el semáforo con texto/ícono además del color.
 // Si cambias la tipografía, importa su @fontsource en app/main.tsx.
 export const branding = {
-  nombre: 'GID Industries',
-  subtitulo: 'Cotización visual, órdenes de trabajo, inventarios y rentabilidad',
+  nombre: 'MUNSEG',
+  subtitulo: 'Cumplimiento de pedidos, logística y rentabilidad',
   fuentes: {
     titulo: "'Poppins', sans-serif",
     cuerpo: "'Poppins', 'Inter', sans-serif",
   },
-  // rojo/rojoHover se mantienen con estos nombres porque Shell.tsx (intocable) los referencia directo; aquí guardan el rojo de marca.
-  marca: { rojo: '#C8102E', rojoHover: '#D04040', negro: '#0A0A0A', blanco: '#FFFFFF' },
+  // rojo/rojoHover se mantienen con estos nombres porque Shell.tsx (intocable) los referencia directo; aquí guardan el azul de marca.
+  marca: { rojo: '#1747A6', rojoHover: '#0B1F4B', negro: '#0B1F4B', blanco: '#FFFFFF' },
   temas: {
-    // Claro: fondo blanco, acento rojo, secundario azul, sidebar negra.
+    // Claro: fondo blanco, acento azul, secundario ámbar, sidebar azul muy oscuro.
     claro: {
-      bg: '#FFFFFF', surface: '#FAFAFA', surface2: '#F0F0F0',
-      text: '#161616', textMuted: '#5B5B5B', title: '#0A0A0A', border: 'rgba(0,0,0,0.12)',
-      accent: '#C8102E', accentHover: '#A80E27', onAccent: '#FFFFFF',
-      sidebarBg: '#0A0A0A', sidebarText: 'rgba(255,255,255,0.78)', sidebarActiveText: '#FFFFFF',
-      // Paleta de gráficas: alterna rojo, azul, negro/gris, rojo oscuro, azul oscuro y gris claro.
-      serie1: '#C8102E', serie2: '#1D4ED8', serie3: '#3A3A3A', serie4: '#8A0C22', serie5: '#13348F', serie6: '#B8B8B8',
+      bg: '#FFFFFF', surface: '#F6F8FC', surface2: '#ECF1FA',
+      text: '#121826', textMuted: '#5B6578', title: '#0B1F4B', border: 'rgba(11,31,75,0.14)',
+      accent: '#1747A6', accentHover: '#123578', onAccent: '#FFFFFF',
+      sidebarBg: '#0B1F4B', sidebarText: 'rgba(255,255,255,0.78)', sidebarActiveText: '#FFFFFF',
+      // Paleta de gráficas: alterna azul oscuro, ámbar, azul medio, ámbar oscuro, azul claro y gris azulado.
+      serie1: '#1747A6', serie2: '#F2900C', serie3: '#4C86F0', serie4: '#B86B00', serie5: '#8FB2EE', serie6: '#9AA7C2',
     },
-    // Oscuro: fondo casi negro, superficies gris muy oscuro, acento rojo más claro, sidebar negra.
+    // Oscuro: fondo azul casi negro, superficies azul muy oscuro, acento azul claro, sidebar azul muy oscuro.
     oscuro: {
-      bg: '#0A0A0F', surface: '#16161D', surface2: '#1F1F28',
-      text: '#F2F2F2', textMuted: 'rgba(242,242,242,0.62)', title: '#FFFFFF', border: 'rgba(255,255,255,0.14)',
-      accent: '#E5384F', accentHover: '#F15C70', onAccent: '#FFFFFF',
-      sidebarBg: '#000000', sidebarText: 'rgba(255,255,255,0.85)', sidebarActiveText: '#FFFFFF',
-      serie1: '#E5384F', serie2: '#5B8CFF', serie3: '#C8C8C8', serie4: '#9A2436', serie5: '#3A5BC7', serie6: '#6E6E6E',
+      bg: '#060D1F', surface: '#0E1B3D', surface2: '#142750',
+      text: '#F1F4FB', textMuted: 'rgba(241,244,251,0.64)', title: '#FFFFFF', border: 'rgba(76,134,240,0.2)',
+      accent: '#4C86F0', accentHover: '#6B9BF5', onAccent: '#FFFFFF',
+      sidebarBg: '#060D1F', sidebarText: 'rgba(255,255,255,0.85)', sidebarActiveText: '#FFFFFF',
+      serie1: '#4C86F0', serie2: '#FFB23D', serie3: '#8FB2EE', serie4: '#D98A2B', serie5: '#2E4F96', serie6: '#6E7B9C',
     },
   },
 } as const;
