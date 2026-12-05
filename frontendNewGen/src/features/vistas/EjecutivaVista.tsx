@@ -1,5 +1,5 @@
-import { AlertTriangle, BadgeDollarSign, CheckSquare, Truck } from 'lucide-react';
-import { concentracionIngresos, incidenciasConAntiguedad, operacionesBajoMargenObjetivo, vencimientosYAntiguedad } from '../../application/planeacion/consultas';
+import { AlertTriangle, ClipboardList, PackageSearch, Truck } from 'lucide-react';
+import { alertasCalendario, cobranza, faltantes, margenContribucionPorOperacion, pendientesFacturacion } from '../../application/planeacion/consultas';
 import { fmt, fmtMXNCorto } from '../../domain/comun/formato';
 import { LABEL_AUTORIZACION, NIVEL_AUTORIZACION } from '../../domain/planeacion/metricas';
 import { listaVersiones, mock, useOverrides } from '../../infrastructure/planeacion/store';
@@ -12,34 +12,36 @@ const tonoNivel = (n: 'verde' | 'amarillo' | 'rojo') => (n === 'verde' ? 'ok' : 
 
 export function EjecutivaVista({ subId }: VistaProps) {
   const o = useOverrides();
-  const vencimientos = vencimientosYAntiguedad(o);
-  const incidencias = incidenciasConAntiguedad();
-  const bajoMargen = operacionesBajoMargenObjetivo();
+  const { sinFactura, pendientes } = pendientesFacturacion();
+  const cartera = cobranza();
+  const vencimientosRenta = alertasCalendario();
+  const faltanteProductos = faltantes();
 
   const cabecera = (
     <Kpis items={[
-      { etiqueta: 'Operaciones abiertas', valor: fmt(mock.operaciones.filter(op => op.estatus !== 'Cobrada').length), icono: <Truck size={20} /> },
-      { etiqueta: 'Cartera vencida', valor: fmt(vencimientos.filter(v => v.semaforo === 'rojo').length), icono: <AlertTriangle size={20} /> },
-      { etiqueta: 'Facturación pendiente', valor: fmtMXNCorto(mock.facturas.filter(f => f.estatus === 'Pendiente').reduce((s, f) => s + f.importe.importeReporte, 0)), icono: <BadgeDollarSign size={20} /> },
-      { etiqueta: 'Operaciones bajo margen objetivo', valor: fmt(bajoMargen.length), icono: <CheckSquare size={20} /> },
+      { etiqueta: 'Leads recibidos', valor: fmt(mock.leads.length), icono: <ClipboardList size={20} /> },
+      { etiqueta: 'Órdenes abiertas', valor: fmt(mock.ordenes.filter(or => or.estatus !== 'Facturada').length), icono: <Truck size={20} /> },
+      { etiqueta: 'Pendientes de facturación', valor: fmt(sinFactura.length + pendientes.length), icono: <AlertTriangle size={20} /> },
+      { etiqueta: 'Faltantes de inventario', valor: fmt(faltanteProductos.length), icono: <PackageSearch size={20} /> },
     ]} />
   );
 
   if (subId === 'indicadores-rectores') {
-    const ingresoTotal = mock.facturas.reduce((s, f) => s + f.importe.importeReporte, 0);
+    const margenes = margenContribucionPorOperacion();
     return (
       <>
         {cabecera}
         <BentoItem size="full">
-          <Card titulo="Concentración de ingresos por cliente" flush>
-            <DataTable keyOf={c => c.cliente} filas={concentracionIngresos()} columnas={[
-              { titulo: 'Cliente', render: c => <b>{c.cliente}</b> },
-              { titulo: 'Facturado', derecha: true, render: c => fmtMXNCorto(c.importe) },
-              { titulo: '% del total', derecha: true, render: c => `${c.pct.toFixed(1)}%` },
+          <Card titulo="Margen de contribución por operación" flush>
+            <DataTable keyOf={m => m.ordenId} filas={margenes} columnas={[
+              { titulo: 'Orden', render: m => <b>{m.ordenId}</b> },
+              { titulo: 'Cliente', render: m => m.cliente },
+              { titulo: 'Tipo', render: m => m.tipoOperacion },
+              { titulo: 'Margen', derecha: true, render: m => fmtMXNCorto(m.margen) },
+              { titulo: 'Margen %', derecha: true, render: m => `${m.margenPct.toFixed(1)}%` },
             ]} />
           </Card>
         </BentoItem>
-        <BentoItem size="strip"><Aviso tipo="info">Ingreso facturado acumulado: {fmtMXNCorto(ingresoTotal)}. La concentración en pocos clientes es un riesgo de dependencia a vigilar, no una meta a maximizar.</Aviso></BentoItem>
       </>
     );
   }
@@ -49,35 +51,35 @@ export function EjecutivaVista({ subId }: VistaProps) {
       {cabecera}
       <BentoItem size="lg">
         <Card titulo="Cartera en riesgo" flush>
-          <DataTable keyOf={f => f.id} vacio="Sin facturas vencidas." filas={vencimientos.filter(v => v.semaforo !== 'verde')} columnas={[
+          <DataTable keyOf={f => f.id} vacio="Sin facturas vencidas." filas={cartera.filter(f => f.semaforo !== 'verde')} columnas={[
             { titulo: 'Cliente', render: f => <b>{f.cliente}</b> },
             { titulo: 'Vence', render: f => f.fechaVencimiento },
-            { titulo: 'Importe', derecha: true, render: f => fmtMXNCorto(f.importe.importeReporte) },
+            { titulo: 'Importe', derecha: true, render: f => fmtMXNCorto(f.importe) },
           ]} />
         </Card>
       </BentoItem>
       <BentoItem size="lg">
-        <Card titulo="Incidencias logísticas abiertas" flush>
-          <DataTable keyOf={i => i.id} vacio="Sin incidencias abiertas." filas={incidencias.filter(i => i.estatus !== 'Resuelta')} columnas={[
-            { titulo: 'Operación', render: i => i.operacion },
-            { titulo: 'Descripción', render: i => i.descripcion },
-            { titulo: 'Días abierta', derecha: true, render: i => fmt(i.diasAbierta) },
+        <Card titulo="Mantenimiento y contratos por vencer" flush>
+          <DataTable keyOf={m => m.id} vacio="Sin alertas de calendario." filas={vencimientosRenta.filter(m => m.semaforo !== 'verde')} columnas={[
+            { titulo: 'Tipo', render: m => m.tipo },
+            { titulo: 'Fecha programada', render: m => m.fechaProgramada },
+            { titulo: 'Semáforo', render: m => <Etiqueta tono={tonoNivel(m.semaforo)}>{m.semaforo}</Etiqueta> },
           ]} />
         </Card>
       </BentoItem>
     </>
   );
 
-  if (subId === 'aprobaciones-pendientes') {
+  if (subId === 'pendientes-autorizacion') {
     const versiones = listaVersiones(o).filter(v => v.estado === 'pendiente');
-    const nivel = NIVEL_AUTORIZACION.ejecucion_pagos;
+    const nivel = NIVEL_AUTORIZACION.trabajo_adicional;
     return (
       <>
         {cabecera}
         <BentoItem size="strip">
-          <Aviso tipo="alerta">Todo flujo financiero requiere aprobación humana y deja trazabilidad. Nivel: <Etiqueta tono={tonoNivel(nivel)}>{LABEL_AUTORIZACION[nivel]}</Etiqueta></Aviso>
+          <Aviso tipo="alerta">Ningún trabajo adicional, precio definitivo u orden se considera autorizado solo por recomendación de IA. Nivel: <Etiqueta tono={tonoNivel(nivel)}>{LABEL_AUTORIZACION[nivel]}</Etiqueta></Aviso>
         </BentoItem>
-        <BentoItem size="full"><Card titulo="Aprobaciones pendientes"><LineaTiempo versiones={versiones} /></Card></BentoItem>
+        <BentoItem size="full"><Card titulo="Pendientes de autorización"><LineaTiempo versiones={versiones} /></Card></BentoItem>
       </>
     );
   }
@@ -87,13 +89,12 @@ export function EjecutivaVista({ subId }: VistaProps) {
     <>
       {cabecera}
       <BentoItem size="full">
-        <Card titulo="Operaciones bajo margen objetivo" flush>
-          <DataTable keyOf={m => m.operacionId} vacio="Todas las operaciones están dentro del margen objetivo." filas={bajoMargen} columnas={[
-            { titulo: 'Operación', render: m => <b>{m.operacionId}</b> },
-            { titulo: 'Cliente', render: m => m.cliente },
-            { titulo: 'Margen previsto', derecha: true, render: m => `${m.margenPrevistoPct.toFixed(1)}%` },
-            { titulo: 'Margen real', derecha: true, render: m => `${m.margenRealPct.toFixed(1)}%` },
-            { titulo: 'Semáforo', render: m => <Etiqueta tono={tonoNivel(m.semaforo)}>{m.semaforo}</Etiqueta> },
+        <Card titulo="Faltantes de inventario" flush>
+          <DataTable keyOf={p => p.id} vacio="Sin faltantes." filas={faltanteProductos} columnas={[
+            { titulo: 'Producto', render: p => <b>{p.nombre}</b> },
+            { titulo: 'Categoría', render: p => p.categoria },
+            { titulo: 'Stock', derecha: true, render: p => fmt(p.stock) },
+            { titulo: 'Mínimo', derecha: true, render: p => fmt(p.stockMinimo) },
           ]} />
         </Card>
       </BentoItem>

@@ -1,25 +1,25 @@
 // Capa de datos única del front: mock.json + los cambios del usuario, guardados
 // en localStorage. Ningún componente importa mock.json directo — todos pasan
 // por los selectores de aquí, para que "Restablecer datos" se vea consistente
-// en toda la plataforma. Listo para swap a Oorder/Office/correo real sin tocar
-// domain/ ni features/.
+// en toda la plataforma. Listo para swap a CRM/contabilidad/inventarios reales
+// sin tocar domain/ ni features/.
 import { useSyncExternalStore } from 'react';
 import mockRaw from './mock.json';
-import type { MockData, Version, EstadoVersion, Rol, BitacoraEntry, EstatusFactura, EstatusOperacion } from '../../domain/planeacion/types';
+import type { MockData, Version, EstadoVersion, Rol, BitacoraEntry, EstatusOrden, EstatusCotizacion } from '../../domain/planeacion/types';
 import { ACTOR_POR_ROL } from '../../domain/planeacion/types';
 
 const mock = mockRaw as unknown as MockData;
 export { mock };
 
-const STORAGE_KEY = 'mablo:overrides';
+const STORAGE_KEY = 'gid:overrides';
 
 export interface OverridesState {
   rol: Rol;
   bitacora: BitacoraEntry[];
   versionesExtra: Version[];
   versionEstados: Record<string, { estado: EstadoVersion; comentario?: string }>;
-  facturaEstadoOverrides: Record<string, EstatusFactura>;
-  operacionEstadoOverrides: Record<string, EstatusOperacion>;
+  ordenEstadoOverrides: Record<string, EstatusOrden>;
+  cotizacionEstadoOverrides: Record<string, EstatusCotizacion>;
 }
 
 const ESTADO_INICIAL: OverridesState = {
@@ -27,8 +27,8 @@ const ESTADO_INICIAL: OverridesState = {
   bitacora: [],
   versionesExtra: [],
   versionEstados: {},
-  facturaEstadoOverrides: {},
-  operacionEstadoOverrides: {},
+  ordenEstadoOverrides: {},
+  cotizacionEstadoOverrides: {},
 };
 
 import { ROLES } from '../../domain/auth/types';
@@ -98,8 +98,8 @@ export function setRol(rol: Rol) {
 }
 
 // ── Autorizaciones / decisiones (registro versionable genérico) ──
-// Regla de control: la IA no autoriza cargos, pagos ni refacturaciones por su cuenta — toda
-// decisión requiere esta llamada explícita, hecha por una persona autorizada.
+// Regla de control: la IA no autoriza trabajos adicionales, órdenes ni facturación por su cuenta
+// — toda decisión requiere esta llamada explícita, hecha por una persona autorizada.
 
 export function listaVersiones(o: OverridesState): Version[] {
   return [...mock.versiones, ...o.versionesExtra].map(v => {
@@ -154,24 +154,24 @@ export function restaurarVersion(id: string): Version {
   return version;
 }
 
-// ── Facturación: avance de estatus ──
+// ── Órdenes de trabajo: avance de estatus ──
 
-export function getFacturas(o: OverridesState) {
-  return mock.facturas.map(f => ({ ...f, estatus: o.facturaEstadoOverrides[f.id] ?? f.estatus }));
+export function getOrdenes(o: OverridesState) {
+  return mock.ordenes.map(op => ({ ...op, estatus: o.ordenEstadoOverrides[op.id] ?? op.estatus }));
 }
 
-export function avanzarEstatusFactura(facturaId: string, nuevoEstatus: EstatusFactura) {
-  registrar(`${ACTOR_POR_ROL[estado.rol]} movió la factura ${facturaId} a ${nuevoEstatus}, ${horaActual()}`);
-  set({ facturaEstadoOverrides: { ...estado.facturaEstadoOverrides, [facturaId]: nuevoEstatus } });
+export function avanzarEstatusOrden(ordenId: string, nuevoEstatus: EstatusOrden) {
+  registrar(`${ACTOR_POR_ROL[estado.rol]} movió la orden ${ordenId} a ${nuevoEstatus}, ${horaActual()}`);
+  set({ ordenEstadoOverrides: { ...estado.ordenEstadoOverrides, [ordenId]: nuevoEstatus } });
 }
 
-// ── Operación logística: avance de estatus ──
+// ── Cotizaciones: avance de estatus ──
 
-export function getOperaciones(o: OverridesState) {
-  return mock.operaciones.map(op => ({ ...op, estatus: o.operacionEstadoOverrides[op.id] ?? op.estatus }));
+export function getCotizaciones(o: OverridesState) {
+  return mock.cotizaciones.map(c => ({ ...c, estatus: o.cotizacionEstadoOverrides[c.id] ?? c.estatus }));
 }
 
-export function avanzarEstatusOperacion(operacionId: string, nuevoEstatus: EstatusOperacion) {
-  registrar(`${ACTOR_POR_ROL[estado.rol]} movió la operación ${operacionId} a ${nuevoEstatus}, ${horaActual()}`);
-  set({ operacionEstadoOverrides: { ...estado.operacionEstadoOverrides, [operacionId]: nuevoEstatus } });
+export function avanzarEstatusCotizacion(cotizacionId: string, nuevoEstatus: EstatusCotizacion) {
+  registrar(`${ACTOR_POR_ROL[estado.rol]} movió la cotización ${cotizacionId} a ${nuevoEstatus}, ${horaActual()}`);
+  set({ cotizacionEstadoOverrides: { ...estado.cotizacionEstadoOverrides, [cotizacionId]: nuevoEstatus } });
 }

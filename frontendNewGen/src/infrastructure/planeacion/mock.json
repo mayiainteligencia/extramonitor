@@ -8,82 +8,196 @@
   "clientes": [
     {
       "id": "CL1",
-      "nombre": "Grupo Industrial Bajío",
+      "nombre": "Transportes del Bajío",
       "tipo": "Empresa",
-      "sector": "Manufactura automotriz",
-      "ciudad": "León, Gto.",
+      "ciudad": "Celaya, Gto.",
       "estatus": "Activo",
-      "fechaAlta": "2023-02-10",
+      "fechaAlta": "2022-03-10",
       "origen": "simulado"
     },
     {
       "id": "CL2",
-      "nombre": "Distribuidora Occidente",
-      "tipo": "Distribuidor",
-      "sector": "Ferretería industrial",
-      "ciudad": "Guadalajara, Jal.",
+      "nombre": "Juan Pérez Ramírez",
+      "tipo": "Consumidor final",
+      "ciudad": "Celaya, Gto.",
       "estatus": "Activo",
-      "fechaAlta": "2022-08-03",
+      "fechaAlta": "2024-06-02",
       "origen": "simulado"
     },
     {
       "id": "CL3",
-      "nombre": "Calzado Rienzi",
+      "nombre": "Agroindustrias Celaya",
       "tipo": "Empresa",
-      "sector": "Calzado y marroquinería",
-      "ciudad": "León, Gto.",
+      "ciudad": "Celaya, Gto.",
       "estatus": "Activo",
-      "fechaAlta": "2021-11-15",
+      "fechaAlta": "2021-11-18",
       "origen": "simulado"
     },
     {
       "id": "CL4",
-      "nombre": "Agroexportadora del Centro",
+      "nombre": "Bodegas del Centro",
       "tipo": "Empresa",
-      "sector": "Agroindustria",
-      "ciudad": "Irapuato, Gto.",
+      "ciudad": "Salamanca, Gto.",
       "estatus": "Activo",
-      "fechaAlta": "2024-01-22",
+      "fechaAlta": "2023-02-24",
       "origen": "simulado"
     },
     {
       "id": "CL5",
-      "nombre": "Distribuidora Refaccionaria Norte",
-      "tipo": "Distribuidor",
-      "sector": "Autopartes",
-      "ciudad": "Monterrey, N.L.",
+      "nombre": "María Hernández Luna",
+      "tipo": "Consumidor final",
+      "ciudad": "Celaya, Gto.",
       "estatus": "Activo",
-      "fechaAlta": "2023-06-09",
+      "fechaAlta": "2025-01-09",
       "origen": "simulado"
     },
     {
       "id": "CL6",
-      "nombre": "Textiles Guanajuato",
+      "nombre": "Logística Irapuato",
       "tipo": "Empresa",
-      "sector": "Textil",
-      "ciudad": "Celaya, Gto.",
+      "ciudad": "Irapuato, Gto.",
       "estatus": "Inactivo",
-      "fechaAlta": "2020-05-18",
+      "fechaAlta": "2020-07-14",
       "origen": "simulado"
     },
     {
       "id": "CL7",
-      "nombre": "Electrodomésticos del Bajío",
-      "tipo": "Distribuidor",
-      "sector": "Electrodomésticos",
-      "ciudad": "Querétaro, Qro.",
+      "nombre": "Distribuidora La Noria",
+      "tipo": "Empresa",
+      "ciudad": "Celaya, Gto.",
       "estatus": "Activo",
-      "fechaAlta": "2022-03-27",
+      "fechaAlta": "2024-09-30",
+      "origen": "simulado"
+    }
+  ],
+  "leads": [
+    {
+      "id": "LD1",
+      "nombre": "Constructora Vega",
+      "clienteId": null,
+      "canalOrigen": "WhatsApp",
+      "clasificacion": "Calificado",
+      "fecha": "2026-11-20",
+      "proximaActividad": "Llamada de seguimiento 2026-12-08",
+      "estatus": "Abierto",
       "origen": "simulado"
     },
     {
-      "id": "CL8",
-      "nombre": "Maquiladora San Francisco",
-      "tipo": "Empresa",
-      "sector": "Maquila electrónica",
-      "ciudad": "León, Gto.",
-      "estatus": "Activo",
-      "fechaAlta": "2024-05-02",
+      "id": "LD2",
+      "nombre": "Transportes del Bajío",
+      "clienteId": "CL1",
+      "canalOrigen": "Referido",
+      "clasificacion": "Calificado",
+      "fecha": "2026-10-05",
+      "proximaActividad": null,
+      "estatus": "Convertido",
+      "origen": "simulado"
+    },
+    {
+      "id": "LD3",
+      "nombre": "Almacenes Rodríguez",
+      "clienteId": null,
+      "canalOrigen": "Sitio web",
+      "clasificacion": "Nuevo",
+      "fecha": "2026-11-28",
+      "proximaActividad": "Enviar catálogo de llantas",
+      "estatus": "Abierto",
+      "origen": "simulado"
+    },
+    {
+      "id": "LD4",
+      "nombre": "Juan Pérez Ramírez",
+      "clienteId": "CL2",
+      "canalOrigen": "Visita",
+      "clasificacion": "Calificado",
+      "fecha": "2026-09-12",
+      "proximaActividad": null,
+      "estatus": "Convertido",
+      "origen": "simulado"
+    },
+    {
+      "id": "LD5",
+      "nombre": "Packing Celaya",
+      "clienteId": null,
+      "canalOrigen": "Teléfono",
+      "clasificacion": "Descartado",
+      "fecha": "2026-08-20",
+      "proximaActividad": null,
+      "estatus": "Perdido",
+      "origen": "simulado"
+    },
+    {
+      "id": "LD6",
+      "nombre": "Distribuidora La Noria",
+      "clienteId": "CL7",
+      "canalOrigen": "WhatsApp",
+      "clasificacion": "Calificado",
+      "fecha": "2026-11-02",
+      "proximaActividad": null,
+      "estatus": "Convertido",
+      "origen": "simulado"
+    },
+    {
+      "id": "LD7",
+      "nombre": "Grupo Agrícola del Bajío",
+      "clienteId": null,
+      "canalOrigen": "Referido",
+      "clasificacion": "Nuevo",
+      "fecha": "2026-11-30",
+      "proximaActividad": "Visita técnica 2026-12-10",
+      "estatus": "Abierto",
+      "origen": "simulado"
+    }
+  ],
+  "equipos": [
+    {
+      "id": "EQ1",
+      "clienteId": "CL1",
+      "marca": "Toyota",
+      "modelo": "8FGU25",
+      "serie": "TY-88214",
+      "tipoCombustible": "Gas LP",
+      "horasUso": 4200,
+      "origen": "simulado"
+    },
+    {
+      "id": "EQ2",
+      "clienteId": "CL3",
+      "marca": "Hyster",
+      "modelo": "H50FT",
+      "serie": "HY-30221",
+      "tipoCombustible": "Diésel",
+      "horasUso": 7800,
+      "origen": "simulado"
+    },
+    {
+      "id": "EQ3",
+      "clienteId": "CL4",
+      "marca": "Crown",
+      "modelo": "FC4525",
+      "serie": "CR-11098",
+      "tipoCombustible": "Eléctrico",
+      "horasUso": 2100,
+      "origen": "simulado"
+    },
+    {
+      "id": "EQ4",
+      "clienteId": "CL7",
+      "marca": "Toyota",
+      "modelo": "8FGU20",
+      "serie": "TY-90341",
+      "tipoCombustible": "Gas LP",
+      "horasUso": 3100,
+      "origen": "simulado"
+    },
+    {
+      "id": "EQ5",
+      "clienteId": "CL1",
+      "marca": "Clark",
+      "modelo": "C25",
+      "serie": "CL-55012",
+      "tipoCombustible": "Gas LP",
+      "horasUso": 5600,
       "origen": "simulado"
     }
   ],
@@ -91,81 +205,203 @@
     {
       "id": "SOL1",
       "clienteId": "CL1",
-      "modalidad": "Terrestre",
-      "origenCiudad": "León, Gto.",
-      "destinoCiudad": "Laredo, Tex.",
-      "fecha": "2026-11-02",
+      "equipoId": "EQ1",
+      "tipoOperacion": "Mantenimiento preventivo",
+      "descripcion": "Servicio preventivo programado de montacargas Toyota.",
+      "fecha": "2026-11-20",
       "estatus": "Cerrada",
       "origen": "simulado"
     },
     {
       "id": "SOL2",
-      "clienteId": "CL2",
-      "modalidad": "Marítima",
-      "origenCiudad": "Shanghái, China",
-      "destinoCiudad": "Manzanillo, Col.",
-      "fecha": "2026-10-20",
+      "clienteId": "CL3",
+      "equipoId": "EQ2",
+      "tipoOperacion": "Mantenimiento correctivo",
+      "descripcion": "Fuga reportada en sistema de frenos.",
+      "fecha": "2026-11-23",
       "estatus": "Cerrada",
       "origen": "simulado"
     },
     {
       "id": "SOL3",
-      "clienteId": "CL3",
-      "modalidad": "Aérea",
-      "origenCiudad": "León, Gto.",
-      "destinoCiudad": "Miami, Fla.",
-      "fecha": "2026-11-10",
+      "clienteId": "CL4",
+      "equipoId": "EQ3",
+      "tipoOperacion": "Mantenimiento correctivo",
+      "descripcion": "Falla en batería de tracción.",
+      "fecha": "2026-11-25",
       "estatus": "Cerrada",
       "origen": "simulado"
     },
     {
       "id": "SOL4",
-      "clienteId": "CL4",
-      "modalidad": "Terrestre",
-      "origenCiudad": "Irapuato, Gto.",
-      "destinoCiudad": "Houston, Tex.",
-      "fecha": "2026-11-15",
-      "estatus": "Cerrada",
+      "clienteId": "CL7",
+      "equipoId": "EQ4",
+      "tipoOperacion": "Venta de llantas",
+      "descripcion": "Cotización de llantas neumáticas para flota.",
+      "fecha": "2026-11-27",
+      "estatus": "En cotización",
       "origen": "simulado"
     },
     {
       "id": "SOL5",
-      "clienteId": "CL5",
-      "modalidad": "Terrestre",
-      "origenCiudad": "Monterrey, N.L.",
-      "destinoCiudad": "León, Gto.",
-      "fecha": "2026-11-18",
-      "estatus": "En cotización",
+      "clienteId": "CL1",
+      "equipoId": "EQ5",
+      "tipoOperacion": "Venta de refacciones",
+      "descripcion": "Cambio de llantas cushion y manguera hidráulica.",
+      "fecha": "2026-10-01",
+      "estatus": "Cerrada",
       "origen": "simulado"
     },
     {
       "id": "SOL6",
-      "clienteId": "CL7",
-      "modalidad": "Marítima",
-      "origenCiudad": "Rotterdam, Países Bajos",
-      "destinoCiudad": "Altamira, Tams.",
-      "fecha": "2026-11-22",
-      "estatus": "En cotización",
+      "clienteId": "CL2",
+      "equipoId": null,
+      "tipoOperacion": "Venta de llantas",
+      "descripcion": "Cotización de llanta cushion individual.",
+      "fecha": "2026-09-14",
+      "estatus": "Cerrada",
       "origen": "simulado"
     },
     {
       "id": "SOL7",
-      "clienteId": "CL8",
-      "modalidad": "Aérea",
-      "origenCiudad": "Shenzhen, China",
-      "destinoCiudad": "León, Gto.",
-      "fecha": "2026-11-25",
-      "estatus": "Nueva",
+      "clienteId": "CL6",
+      "equipoId": null,
+      "tipoOperacion": "Venta de llantas",
+      "descripcion": "Cotización de llantas sólidas para montacargas pesado.",
+      "fecha": "2026-07-30",
+      "estatus": "Cerrada",
+      "origen": "simulado"
+    }
+  ],
+  "productos": [
+    {
+      "id": "P1",
+      "nombre": "Filtro de aire montacargas",
+      "codigo": "REF-1001",
+      "categoria": "Refacción",
+      "especificaciones": "Compatible Toyota 8F series",
+      "precio": 420,
+      "stock": 18,
+      "stockMinimo": 6,
+      "fotografiaValida": true,
+      "activo": true,
       "origen": "simulado"
     },
     {
-      "id": "SOL8",
-      "clienteId": "CL1",
-      "modalidad": "Terrestre",
-      "origenCiudad": "León, Gto.",
-      "destinoCiudad": "Chicago, Ill.",
-      "fecha": "2026-11-28",
-      "estatus": "Nueva",
+      "id": "P2",
+      "nombre": "Kit de frenos delanteros",
+      "codigo": "REF-1002",
+      "categoria": "Refacción",
+      "especificaciones": "Compatible Hyster H50FT",
+      "precio": 1850,
+      "stock": 4,
+      "stockMinimo": 5,
+      "fotografiaValida": true,
+      "activo": true,
+      "origen": "simulado"
+    },
+    {
+      "id": "P3",
+      "nombre": "Batería de tracción 24V",
+      "codigo": "REF-1003",
+      "categoria": "Refacción",
+      "especificaciones": "Compatible Crown FC4525",
+      "precio": 12500,
+      "stock": 2,
+      "stockMinimo": 2,
+      "fotografiaValida": true,
+      "activo": true,
+      "origen": "simulado"
+    },
+    {
+      "id": "P4",
+      "nombre": "Mangueras hidráulicas (juego)",
+      "codigo": "REF-1004",
+      "categoria": "Refacción",
+      "especificaciones": "Universal, roscas 1/2\"",
+      "precio": 980,
+      "stock": 9,
+      "stockMinimo": 4,
+      "fotografiaValida": false,
+      "activo": true,
+      "origen": "simulado"
+    },
+    {
+      "id": "P5",
+      "nombre": "Bujías y sensores de gas",
+      "codigo": "REF-1005",
+      "categoria": "Refacción",
+      "especificaciones": "Compatible motores GLP",
+      "precio": 310,
+      "stock": 25,
+      "stockMinimo": 8,
+      "fotografiaValida": true,
+      "activo": true,
+      "origen": "simulado"
+    },
+    {
+      "id": "P6",
+      "nombre": "Llanta cushion 18x7x12.125",
+      "codigo": "LLT-2001",
+      "categoria": "Llanta",
+      "especificaciones": "Aplicación: montacargas 2.5 ton interior",
+      "precio": 2400,
+      "stock": 6,
+      "stockMinimo": 4,
+      "fotografiaValida": true,
+      "activo": true,
+      "origen": "simulado"
+    },
+    {
+      "id": "P7",
+      "nombre": "Llanta neumática 6.50-10",
+      "codigo": "LLT-2002",
+      "categoria": "Llanta",
+      "especificaciones": "Aplicación: montacargas 2-3 ton exterior",
+      "precio": 1950,
+      "stock": 3,
+      "stockMinimo": 4,
+      "fotografiaValida": true,
+      "activo": true,
+      "origen": "simulado"
+    },
+    {
+      "id": "P8",
+      "nombre": "Llanta sólida 21x8x15",
+      "codigo": "LLT-2003",
+      "categoria": "Llanta",
+      "especificaciones": "Aplicación: montacargas pesado",
+      "precio": 3100,
+      "stock": 5,
+      "stockMinimo": 3,
+      "fotografiaValida": true,
+      "activo": true,
+      "origen": "simulado"
+    },
+    {
+      "id": "P9",
+      "nombre": "Llanta cushion 16x6x10.5",
+      "codigo": "LLT-2004",
+      "categoria": "Llanta",
+      "especificaciones": "Aplicación: montacargas 1.5-2 ton",
+      "precio": 1680,
+      "stock": 10,
+      "stockMinimo": 4,
+      "fotografiaValida": false,
+      "activo": true,
+      "origen": "simulado"
+    },
+    {
+      "id": "P10",
+      "nombre": "Filtro hidráulico universal",
+      "codigo": "REF-1006",
+      "categoria": "Refacción",
+      "especificaciones": "Compatible Clark C25",
+      "precio": 540,
+      "stock": 7,
+      "stockMinimo": 5,
+      "fotografiaValida": true,
+      "activo": false,
       "origen": "simulado"
     }
   ],
@@ -174,2018 +410,742 @@
       "id": "COT1",
       "solicitudId": "SOL1",
       "clienteId": "CL1",
-      "modalidad": "Terrestre",
-      "importe": {
-        "monedaOriginal": "MXN",
-        "importeOriginal": 185000,
-        "tipoCambio": 1.0,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 185000.0
-      },
-      "margenPrevistoPct": 18,
-      "fecha": "2026-11-03",
+      "items": [
+        {
+          "productoId": "P1",
+          "cantidad": 2,
+          "precioUnitario": 420
+        },
+        {
+          "productoId": "P5",
+          "cantidad": 4,
+          "precioUnitario": 310
+        }
+      ],
+      "total": 2080,
+      "margenPrevistoPct": 28,
+      "validaInventario": true,
+      "fecha": "2026-11-21",
       "estatus": "Aceptada",
       "origen": "simulado"
     },
     {
       "id": "COT2",
       "solicitudId": "SOL2",
-      "clienteId": "CL2",
-      "modalidad": "Marítima",
-      "importe": {
-        "monedaOriginal": "USD",
-        "importeOriginal": 42000,
-        "tipoCambio": 18.6,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 781200.0
-      },
-      "margenPrevistoPct": 15,
-      "fecha": "2026-10-21",
-      "estatus": "Aceptada",
+      "clienteId": "CL3",
+      "items": [
+        {
+          "productoId": "P2",
+          "cantidad": 1,
+          "precioUnitario": 1850
+        }
+      ],
+      "total": 1850,
+      "margenPrevistoPct": 22,
+      "validaInventario": false,
+      "fecha": "2026-11-24",
+      "estatus": "Enviada",
       "origen": "simulado"
     },
     {
       "id": "COT3",
       "solicitudId": "SOL3",
-      "clienteId": "CL3",
-      "modalidad": "Aérea",
-      "importe": {
-        "monedaOriginal": "MXN",
-        "importeOriginal": 96000,
-        "tipoCambio": 1.0,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 96000.0
-      },
-      "margenPrevistoPct": 22,
-      "fecha": "2026-11-11",
+      "clienteId": "CL4",
+      "items": [
+        {
+          "productoId": "P3",
+          "cantidad": 1,
+          "precioUnitario": 12500
+        }
+      ],
+      "total": 12500,
+      "margenPrevistoPct": 18,
+      "validaInventario": true,
+      "fecha": "2026-11-26",
       "estatus": "Aceptada",
       "origen": "simulado"
     },
     {
       "id": "COT4",
       "solicitudId": "SOL4",
-      "clienteId": "CL4",
-      "modalidad": "Terrestre",
-      "importe": {
-        "monedaOriginal": "MXN",
-        "importeOriginal": 210000,
-        "tipoCambio": 1.0,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 210000.0
-      },
-      "margenPrevistoPct": 12,
-      "fecha": "2026-11-16",
-      "estatus": "Aceptada",
+      "clienteId": "CL7",
+      "items": [
+        {
+          "productoId": "P7",
+          "cantidad": 4,
+          "precioUnitario": 1950
+        }
+      ],
+      "total": 7800,
+      "margenPrevistoPct": 20,
+      "validaInventario": false,
+      "fecha": "2026-11-27",
+      "estatus": "Borrador",
       "origen": "simulado"
     },
     {
       "id": "COT5",
       "solicitudId": "SOL5",
-      "clienteId": "CL5",
-      "modalidad": "Terrestre",
-      "importe": {
-        "monedaOriginal": "MXN",
-        "importeOriginal": 78000,
-        "tipoCambio": 1.0,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 78000.0
-      },
-      "margenPrevistoPct": 20,
-      "fecha": "2026-11-19",
-      "estatus": "Enviada",
+      "clienteId": "CL1",
+      "items": [
+        {
+          "productoId": "P6",
+          "cantidad": 2,
+          "precioUnitario": 2400
+        },
+        {
+          "productoId": "P4",
+          "cantidad": 1,
+          "precioUnitario": 980
+        }
+      ],
+      "total": 5780,
+      "margenPrevistoPct": 25,
+      "validaInventario": true,
+      "fecha": "2026-10-02",
+      "estatus": "Aceptada",
       "origen": "simulado"
     },
     {
       "id": "COT6",
       "solicitudId": "SOL6",
-      "clienteId": "CL7",
-      "modalidad": "Marítima",
-      "importe": {
-        "monedaOriginal": "USD",
-        "importeOriginal": 31000,
-        "tipoCambio": 18.6,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 576600.0
-      },
-      "margenPrevistoPct": 14,
-      "fecha": "2026-11-23",
-      "estatus": "Enviada",
+      "clienteId": "CL2",
+      "items": [
+        {
+          "productoId": "P9",
+          "cantidad": 1,
+          "precioUnitario": 1680
+        }
+      ],
+      "total": 1680,
+      "margenPrevistoPct": 30,
+      "validaInventario": true,
+      "fecha": "2026-09-15",
+      "estatus": "Rechazada",
       "origen": "simulado"
     },
     {
       "id": "COT7",
       "solicitudId": "SOL7",
-      "clienteId": "CL8",
-      "modalidad": "Aérea",
-      "importe": {
-        "monedaOriginal": "USD",
-        "importeOriginal": 58000,
-        "tipoCambio": 18.6,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 1078800.0
-      },
+      "clienteId": "CL6",
+      "items": [
+        {
+          "productoId": "P8",
+          "cantidad": 2,
+          "precioUnitario": 3100
+        }
+      ],
+      "total": 6200,
       "margenPrevistoPct": 19,
-      "fecha": "2026-11-26",
-      "estatus": "Borrador",
+      "validaInventario": true,
+      "fecha": "2026-08-01",
+      "estatus": "Vencida",
       "origen": "simulado"
     },
     {
       "id": "COT8",
-      "solicitudId": "SOL8",
-      "clienteId": "CL1",
-      "modalidad": "Terrestre",
-      "importe": {
-        "monedaOriginal": "MXN",
-        "importeOriginal": 165000,
-        "tipoCambio": 1.0,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 165000.0
-      },
-      "margenPrevistoPct": 17,
-      "fecha": "2026-11-29",
-      "estatus": "Borrador",
-      "origen": "simulado"
-    },
-    {
-      "id": "COT9",
       "solicitudId": "SOL1",
       "clienteId": "CL1",
-      "modalidad": "Terrestre",
-      "importe": {
-        "monedaOriginal": "MXN",
-        "importeOriginal": 160000,
-        "tipoCambio": 1.0,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 160000.0
-      },
-      "margenPrevistoPct": 10,
-      "fecha": "2026-10-15",
-      "estatus": "Rechazada",
-      "origen": "simulado"
-    },
-    {
-      "id": "COT10",
-      "solicitudId": "SOL2",
-      "clienteId": "CL2",
-      "modalidad": "Marítima",
-      "importe": {
-        "monedaOriginal": "USD",
-        "importeOriginal": 39500,
-        "tipoCambio": 18.4,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 726800.0
-      },
-      "margenPrevistoPct": 13,
-      "fecha": "2026-09-30",
-      "estatus": "Vencida",
+      "items": [
+        {
+          "productoId": "P1",
+          "cantidad": 1,
+          "precioUnitario": 420
+        }
+      ],
+      "total": 420,
+      "margenPrevistoPct": 26,
+      "validaInventario": true,
+      "fecha": "2026-11-15",
+      "estatus": "Enviada",
       "origen": "simulado"
     }
   ],
-  "operaciones": [
+  "ordenes": [
     {
-      "id": "OP1",
+      "id": "OT1",
       "clienteId": "CL1",
+      "equipoId": "EQ1",
       "cotizacionId": "COT1",
-      "proveedorId": "PR2",
-      "modalidad": "Terrestre",
-      "origenCiudad": "León, Gto.",
-      "destinoCiudad": "Laredo, Tex.",
-      "fechaInicio": "2026-11-05",
-      "fechaEstimadaLiberacion": "2026-11-09",
-      "fechaRealLiberacion": "2026-11-09",
-      "estatus": "Cobrada",
-      "responsable": "Raúl (Operaciones)",
-      "origen": "simulado"
-    },
-    {
-      "id": "OP2",
-      "clienteId": "CL2",
-      "cotizacionId": "COT2",
-      "proveedorId": "PR1",
-      "modalidad": "Marítima",
-      "origenCiudad": "Shanghái, China",
-      "destinoCiudad": "Manzanillo, Col.",
-      "fechaInicio": "2026-10-22",
-      "fechaEstimadaLiberacion": "2026-11-18",
-      "fechaRealLiberacion": "2026-11-20",
+      "tipoOperacion": "Mantenimiento preventivo",
+      "responsable": "Raúl (Servicio técnico)",
+      "fechaApertura": "2026-11-21",
+      "fechaCierreEstimada": "2026-11-23",
+      "fechaCierreReal": "2026-11-23",
       "estatus": "Facturada",
-      "responsable": "Raúl (Operaciones)",
       "origen": "simulado"
     },
     {
-      "id": "OP3",
+      "id": "OT2",
       "clienteId": "CL3",
-      "cotizacionId": "COT3",
-      "proveedorId": "PR3",
-      "modalidad": "Aérea",
-      "origenCiudad": "León, Gto.",
-      "destinoCiudad": "Miami, Fla.",
-      "fechaInicio": "2026-11-12",
-      "fechaEstimadaLiberacion": "2026-11-14",
-      "fechaRealLiberacion": "2026-11-14",
-      "estatus": "Conciliada",
-      "responsable": "Marco (Comercial)",
-      "origen": "simulado"
-    },
-    {
-      "id": "OP4",
-      "clienteId": "CL4",
-      "cotizacionId": "COT4",
-      "proveedorId": "PR5",
-      "modalidad": "Terrestre",
-      "origenCiudad": "Irapuato, Gto.",
-      "destinoCiudad": "Houston, Tex.",
-      "fechaInicio": "2026-11-17",
-      "fechaEstimadaLiberacion": "2026-11-21",
-      "fechaRealLiberacion": "2026-11-24",
-      "estatus": "En tránsito",
-      "responsable": "Raúl (Operaciones)",
-      "origen": "simulado"
-    },
-    {
-      "id": "OP5",
-      "clienteId": "CL5",
-      "cotizacionId": "COT5",
-      "proveedorId": "PR2",
-      "modalidad": "Terrestre",
-      "origenCiudad": "Monterrey, N.L.",
-      "destinoCiudad": "León, Gto.",
-      "fechaInicio": "2026-11-20",
-      "fechaEstimadaLiberacion": "2026-11-23",
-      "fechaRealLiberacion": null,
-      "estatus": "Coordinación",
-      "responsable": "Raúl (Operaciones)",
-      "origen": "simulado"
-    },
-    {
-      "id": "OP6",
-      "clienteId": "CL1",
-      "cotizacionId": "COT1",
-      "proveedorId": "PR2",
-      "modalidad": "Terrestre",
-      "origenCiudad": "León, Gto.",
-      "destinoCiudad": "Laredo, Tex.",
-      "fechaInicio": "2026-10-10",
-      "fechaEstimadaLiberacion": "2026-10-14",
-      "fechaRealLiberacion": "2026-10-14",
-      "estatus": "Cobrada",
-      "responsable": "Raúl (Operaciones)",
-      "origen": "simulado"
-    },
-    {
-      "id": "OP7",
-      "clienteId": "CL7",
-      "cotizacionId": "COT6",
-      "proveedorId": "PR4",
-      "modalidad": "Marítima",
-      "origenCiudad": "Rotterdam, Países Bajos",
-      "destinoCiudad": "Altamira, Tams.",
-      "fechaInicio": "2026-11-24",
-      "fechaEstimadaLiberacion": "2026-12-20",
-      "fechaRealLiberacion": null,
-      "estatus": "Coordinación",
-      "responsable": "Marco (Comercial)",
-      "origen": "simulado"
-    },
-    {
-      "id": "OP8",
-      "clienteId": "CL8",
-      "cotizacionId": "COT7",
-      "proveedorId": "PR3",
-      "modalidad": "Aérea",
-      "origenCiudad": "Shenzhen, China",
-      "destinoCiudad": "León, Gto.",
-      "fechaInicio": "2026-11-27",
-      "fechaEstimadaLiberacion": "2026-11-30",
-      "fechaRealLiberacion": null,
-      "estatus": "En tránsito",
-      "responsable": "Raúl (Operaciones)",
-      "origen": "simulado"
-    },
-    {
-      "id": "OP9",
-      "clienteId": "CL3",
-      "cotizacionId": "COT3",
-      "proveedorId": "PR3",
-      "modalidad": "Aérea",
-      "origenCiudad": "León, Gto.",
-      "destinoCiudad": "Miami, Fla.",
-      "fechaInicio": "2026-09-05",
-      "fechaEstimadaLiberacion": "2026-09-07",
-      "fechaRealLiberacion": "2026-09-07",
-      "estatus": "Cobrada",
-      "responsable": "Marco (Comercial)",
-      "origen": "simulado"
-    },
-    {
-      "id": "OP10",
-      "clienteId": "CL4",
-      "cotizacionId": "COT4",
-      "proveedorId": "PR5",
-      "modalidad": "Terrestre",
-      "origenCiudad": "Irapuato, Gto.",
-      "destinoCiudad": "Houston, Tex.",
-      "fechaInicio": "2026-09-18",
-      "fechaEstimadaLiberacion": "2026-09-22",
-      "fechaRealLiberacion": "2026-09-22",
-      "estatus": "Cobrada",
-      "responsable": "Raúl (Operaciones)",
-      "origen": "simulado"
-    },
-    {
-      "id": "OP11",
-      "clienteId": "CL2",
+      "equipoId": "EQ2",
       "cotizacionId": "COT2",
-      "proveedorId": "PR1",
-      "modalidad": "Marítima",
-      "origenCiudad": "Shanghái, China",
-      "destinoCiudad": "Manzanillo, Col.",
-      "fechaInicio": "2026-08-01",
-      "fechaEstimadaLiberacion": "2026-08-28",
-      "fechaRealLiberacion": "2026-09-02",
-      "estatus": "Cobrada",
-      "responsable": "Raúl (Operaciones)",
+      "tipoOperacion": "Mantenimiento correctivo",
+      "responsable": "Raúl (Servicio técnico)",
+      "fechaApertura": "2026-11-24",
+      "fechaCierreEstimada": "2026-11-27",
+      "fechaCierreReal": null,
+      "estatus": "Esperando refacción",
       "origen": "simulado"
     },
     {
-      "id": "OP12",
-      "clienteId": "CL5",
+      "id": "OT3",
+      "clienteId": "CL4",
+      "equipoId": "EQ3",
+      "cotizacionId": "COT3",
+      "tipoOperacion": "Mantenimiento correctivo",
+      "responsable": "Marco (Comercial)",
+      "fechaApertura": "2026-11-26",
+      "fechaCierreEstimada": "2026-11-29",
+      "fechaCierreReal": "2026-11-29",
+      "estatus": "Concluida",
+      "origen": "simulado"
+    },
+    {
+      "id": "OT4",
+      "clienteId": "CL7",
+      "equipoId": "EQ4",
+      "cotizacionId": null,
+      "tipoOperacion": "Venta de llantas",
+      "responsable": "Marco (Comercial)",
+      "fechaApertura": "2026-11-27",
+      "fechaCierreEstimada": "2026-11-30",
+      "fechaCierreReal": null,
+      "estatus": "En diagnóstico",
+      "origen": "simulado"
+    },
+    {
+      "id": "OT5",
+      "clienteId": "CL1",
+      "equipoId": "EQ5",
       "cotizacionId": "COT5",
-      "proveedorId": "PR2",
-      "modalidad": "Terrestre",
-      "origenCiudad": "Monterrey, N.L.",
-      "destinoCiudad": "León, Gto.",
-      "fechaInicio": "2026-07-14",
-      "fechaEstimadaLiberacion": "2026-07-17",
-      "fechaRealLiberacion": "2026-07-19",
-      "estatus": "Cobrada",
-      "responsable": "Raúl (Operaciones)",
+      "tipoOperacion": "Venta de refacciones",
+      "responsable": "Raúl (Servicio técnico)",
+      "fechaApertura": "2026-10-02",
+      "fechaCierreEstimada": "2026-10-04",
+      "fechaCierreReal": "2026-10-04",
+      "estatus": "Facturada",
+      "origen": "simulado"
+    },
+    {
+      "id": "OT6",
+      "clienteId": "CL2",
+      "equipoId": null,
+      "cotizacionId": "COT6",
+      "tipoOperacion": "Venta de llantas",
+      "responsable": "Marco (Comercial)",
+      "fechaApertura": "2026-09-15",
+      "fechaCierreEstimada": "2026-09-17",
+      "fechaCierreReal": null,
+      "estatus": "Abierta",
+      "origen": "simulado"
+    },
+    {
+      "id": "OT7",
+      "clienteId": "CL1",
+      "equipoId": "EQ1",
+      "cotizacionId": null,
+      "tipoOperacion": "Mantenimiento preventivo",
+      "responsable": "Raúl (Servicio técnico)",
+      "fechaApertura": "2026-11-29",
+      "fechaCierreEstimada": "2026-12-02",
+      "fechaCierreReal": null,
+      "estatus": "En ejecución",
       "origen": "simulado"
     }
   ],
-  "proveedores": [
-    {
-      "id": "PR1",
-      "nombre": "Naviera Transpacífico",
-      "modalidades": [
-        "Marítima"
-      ],
-      "paisesCobertura": [
-        "China",
-        "Corea del Sur",
-        "México"
-      ],
-      "origen": "simulado"
-    },
-    {
-      "id": "PR2",
-      "nombre": "Autotransportes del Bajío",
-      "modalidades": [
-        "Terrestre"
-      ],
-      "paisesCobertura": [
-        "México",
-        "Estados Unidos"
-      ],
-      "origen": "simulado"
-    },
-    {
-      "id": "PR3",
-      "nombre": "AirCargo Internacional",
-      "modalidades": [
-        "Aérea"
-      ],
-      "paisesCobertura": [
-        "Estados Unidos",
-        "Alemania",
-        "México"
-      ],
-      "origen": "simulado"
-    },
-    {
-      "id": "PR4",
-      "nombre": "Línea Naviera Golfo",
-      "modalidades": [
-        "Marítima"
-      ],
-      "paisesCobertura": [
-        "México",
-        "Países Bajos"
-      ],
-      "origen": "simulado"
-    },
-    {
-      "id": "PR5",
-      "nombre": "Transportes Fronterizos SA",
-      "modalidades": [
-        "Terrestre"
-      ],
-      "paisesCobertura": [
-        "México",
-        "Estados Unidos",
-        "Canadá"
-      ],
-      "origen": "simulado"
-    },
-    {
-      "id": "PR6",
-      "nombre": "Carga Aérea Bajío",
-      "modalidades": [
-        "Aérea",
-        "Terrestre"
-      ],
-      "paisesCobertura": [
-        "México"
-      ],
-      "origen": "simulado"
-    }
-  ],
-  "tarifas": [
-    {
-      "id": "TAR1",
-      "proveedorId": "PR2",
-      "modalidad": "Terrestre",
-      "origenCiudad": "León, Gto.",
-      "destinoCiudad": "Laredo, Tex.",
-      "monto": {
-        "monedaOriginal": "MXN",
-        "importeOriginal": 32000,
-        "tipoCambio": 1.0,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 32000.0
-      },
-      "vigenciaInicio": "2026-09-01",
-      "vigenciaFin": "2026-12-31",
-      "origen": "simulado"
-    },
-    {
-      "id": "TAR2",
-      "proveedorId": "PR1",
-      "modalidad": "Marítima",
-      "origenCiudad": "Shanghái, China",
-      "destinoCiudad": "Manzanillo, Col.",
-      "monto": {
-        "monedaOriginal": "USD",
-        "importeOriginal": 1850,
-        "tipoCambio": 18.6,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 34410.0
-      },
-      "vigenciaInicio": "2026-10-01",
-      "vigenciaFin": "2026-12-15",
-      "origen": "simulado"
-    },
-    {
-      "id": "TAR3",
-      "proveedorId": "PR3",
-      "modalidad": "Aérea",
-      "origenCiudad": "León, Gto.",
-      "destinoCiudad": "Miami, Fla.",
-      "monto": {
-        "monedaOriginal": "USD",
-        "importeOriginal": 2.85,
-        "tipoCambio": 18.6,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 53.01
-      },
-      "vigenciaInicio": "2026-11-01",
-      "vigenciaFin": "2027-01-31",
-      "origen": "simulado"
-    },
-    {
-      "id": "TAR4",
-      "proveedorId": "PR5",
-      "modalidad": "Terrestre",
-      "origenCiudad": "Irapuato, Gto.",
-      "destinoCiudad": "Houston, Tex.",
-      "monto": {
-        "monedaOriginal": "MXN",
-        "importeOriginal": 38500,
-        "tipoCambio": 1.0,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 38500.0
-      },
-      "vigenciaInicio": "2026-08-15",
-      "vigenciaFin": "2026-11-30",
-      "origen": "simulado"
-    },
-    {
-      "id": "TAR5",
-      "proveedorId": "PR4",
-      "modalidad": "Marítima",
-      "origenCiudad": "Rotterdam, Países Bajos",
-      "destinoCiudad": "Altamira, Tams.",
-      "monto": {
-        "monedaOriginal": "USD",
-        "importeOriginal": 2100,
-        "tipoCambio": 18.6,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 39060.0
-      },
-      "vigenciaInicio": "2026-11-15",
-      "vigenciaFin": "2027-02-28",
-      "origen": "simulado"
-    },
-    {
-      "id": "TAR6",
-      "proveedorId": "PR6",
-      "modalidad": "Aérea",
-      "origenCiudad": "Shenzhen, China",
-      "destinoCiudad": "León, Gto.",
-      "monto": {
-        "monedaOriginal": "USD",
-        "importeOriginal": 3.1,
-        "tipoCambio": 18.6,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 57.66
-      },
-      "vigenciaInicio": "2026-10-15",
-      "vigenciaFin": "2026-12-31",
-      "origen": "simulado"
-    },
-    {
-      "id": "TAR7",
-      "proveedorId": "PR2",
-      "modalidad": "Terrestre",
-      "origenCiudad": "Monterrey, N.L.",
-      "destinoCiudad": "León, Gto.",
-      "monto": {
-        "monedaOriginal": "MXN",
-        "importeOriginal": 21000,
-        "tipoCambio": 1.0,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 21000.0
-      },
-      "vigenciaInicio": "2026-09-15",
-      "vigenciaFin": "2026-12-15",
-      "origen": "simulado"
-    },
-    {
-      "id": "TAR8",
-      "proveedorId": "PR1",
-      "modalidad": "Marítima",
-      "origenCiudad": "Shanghái, China",
-      "destinoCiudad": "Lázaro Cárdenas, Mich.",
-      "monto": {
-        "monedaOriginal": "USD",
-        "importeOriginal": 1700,
-        "tipoCambio": 18.4,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 31280.0
-      },
-      "vigenciaInicio": "2026-06-01",
-      "vigenciaFin": "2026-10-31",
-      "origen": "simulado"
-    }
-  ],
-  "costosPrevistos": [
-    {
-      "id": "CP-OP1-1",
-      "operacionId": "OP1",
-      "concepto": "Flete",
-      "monto": {
-        "monedaOriginal": "MXN",
-        "importeOriginal": 120000,
-        "tipoCambio": 1.0,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 120000.0
-      },
-      "origen": "simulado"
-    },
-    {
-      "id": "CP-OP1-2",
-      "operacionId": "OP1",
-      "concepto": "Maniobras",
-      "monto": {
-        "monedaOriginal": "MXN",
-        "importeOriginal": 18000,
-        "tipoCambio": 1.0,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 18000.0
-      },
-      "origen": "simulado"
-    },
-    {
-      "id": "CP-OP1-3",
-      "operacionId": "OP1",
-      "concepto": "Aduana",
-      "monto": {
-        "monedaOriginal": "MXN",
-        "importeOriginal": 9000,
-        "tipoCambio": 1.0,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 9000.0
-      },
-      "origen": "simulado"
-    },
-    {
-      "id": "CP-OP2-1",
-      "operacionId": "OP2",
-      "concepto": "Flete",
-      "monto": {
-        "monedaOriginal": "MXN",
-        "importeOriginal": 520000,
-        "tipoCambio": 1.0,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 520000.0
-      },
-      "origen": "simulado"
-    },
-    {
-      "id": "CP-OP2-2",
-      "operacionId": "OP2",
-      "concepto": "Maniobras",
-      "monto": {
-        "monedaOriginal": "MXN",
-        "importeOriginal": 42000,
-        "tipoCambio": 1.0,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 42000.0
-      },
-      "origen": "simulado"
-    },
-    {
-      "id": "CP-OP2-3",
-      "operacionId": "OP2",
-      "concepto": "Aduana",
-      "monto": {
-        "monedaOriginal": "MXN",
-        "importeOriginal": 61000,
-        "tipoCambio": 1.0,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 61000.0
-      },
-      "origen": "simulado"
-    },
-    {
-      "id": "CP-OP3-1",
-      "operacionId": "OP3",
-      "concepto": "Flete",
-      "monto": {
-        "monedaOriginal": "MXN",
-        "importeOriginal": 60000,
-        "tipoCambio": 1.0,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 60000.0
-      },
-      "origen": "simulado"
-    },
-    {
-      "id": "CP-OP3-2",
-      "operacionId": "OP3",
-      "concepto": "Maniobras",
-      "monto": {
-        "monedaOriginal": "MXN",
-        "importeOriginal": 8000,
-        "tipoCambio": 1.0,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 8000.0
-      },
-      "origen": "simulado"
-    },
-    {
-      "id": "CP-OP3-3",
-      "operacionId": "OP3",
-      "concepto": "Aduana",
-      "monto": {
-        "monedaOriginal": "MXN",
-        "importeOriginal": 5000,
-        "tipoCambio": 1.0,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 5000.0
-      },
-      "origen": "simulado"
-    },
-    {
-      "id": "CP-OP4-1",
-      "operacionId": "OP4",
-      "concepto": "Flete",
-      "monto": {
-        "monedaOriginal": "MXN",
-        "importeOriginal": 140000,
-        "tipoCambio": 1.0,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 140000.0
-      },
-      "origen": "simulado"
-    },
-    {
-      "id": "CP-OP4-2",
-      "operacionId": "OP4",
-      "concepto": "Maniobras",
-      "monto": {
-        "monedaOriginal": "MXN",
-        "importeOriginal": 20000,
-        "tipoCambio": 1.0,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 20000.0
-      },
-      "origen": "simulado"
-    },
-    {
-      "id": "CP-OP4-3",
-      "operacionId": "OP4",
-      "concepto": "Aduana",
-      "monto": {
-        "monedaOriginal": "MXN",
-        "importeOriginal": 12000,
-        "tipoCambio": 1.0,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 12000.0
-      },
-      "origen": "simulado"
-    },
-    {
-      "id": "CP-OP6-1",
-      "operacionId": "OP6",
-      "concepto": "Flete",
-      "monto": {
-        "monedaOriginal": "MXN",
-        "importeOriginal": 118000,
-        "tipoCambio": 1.0,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 118000.0
-      },
-      "origen": "simulado"
-    },
-    {
-      "id": "CP-OP6-2",
-      "operacionId": "OP6",
-      "concepto": "Maniobras",
-      "monto": {
-        "monedaOriginal": "MXN",
-        "importeOriginal": 17500,
-        "tipoCambio": 1.0,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 17500.0
-      },
-      "origen": "simulado"
-    },
-    {
-      "id": "CP-OP6-3",
-      "operacionId": "OP6",
-      "concepto": "Aduana",
-      "monto": {
-        "monedaOriginal": "MXN",
-        "importeOriginal": 8800,
-        "tipoCambio": 1.0,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 8800.0
-      },
-      "origen": "simulado"
-    },
-    {
-      "id": "CP-OP9-1",
-      "operacionId": "OP9",
-      "concepto": "Flete",
-      "monto": {
-        "monedaOriginal": "MXN",
-        "importeOriginal": 44000,
-        "tipoCambio": 1.0,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 44000.0
-      },
-      "origen": "simulado"
-    },
-    {
-      "id": "CP-OP9-2",
-      "operacionId": "OP9",
-      "concepto": "Maniobras",
-      "monto": {
-        "monedaOriginal": "MXN",
-        "importeOriginal": 6000,
-        "tipoCambio": 1.0,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 6000.0
-      },
-      "origen": "simulado"
-    },
-    {
-      "id": "CP-OP9-3",
-      "operacionId": "OP9",
-      "concepto": "Aduana",
-      "monto": {
-        "monedaOriginal": "MXN",
-        "importeOriginal": 3800,
-        "tipoCambio": 1.0,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 3800.0
-      },
-      "origen": "simulado"
-    },
-    {
-      "id": "CP-OP10-1",
-      "operacionId": "OP10",
-      "concepto": "Flete",
-      "monto": {
-        "monedaOriginal": "MXN",
-        "importeOriginal": 130000,
-        "tipoCambio": 1.0,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 130000.0
-      },
-      "origen": "simulado"
-    },
-    {
-      "id": "CP-OP10-2",
-      "operacionId": "OP10",
-      "concepto": "Maniobras",
-      "monto": {
-        "monedaOriginal": "MXN",
-        "importeOriginal": 19000,
-        "tipoCambio": 1.0,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 19000.0
-      },
-      "origen": "simulado"
-    },
-    {
-      "id": "CP-OP10-3",
-      "operacionId": "OP10",
-      "concepto": "Aduana",
-      "monto": {
-        "monedaOriginal": "MXN",
-        "importeOriginal": 10500,
-        "tipoCambio": 1.0,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 10500.0
-      },
-      "origen": "simulado"
-    },
-    {
-      "id": "CP-OP11-1",
-      "operacionId": "OP11",
-      "concepto": "Flete",
-      "monto": {
-        "monedaOriginal": "MXN",
-        "importeOriginal": 540000,
-        "tipoCambio": 1.0,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 540000.0
-      },
-      "origen": "simulado"
-    },
-    {
-      "id": "CP-OP11-2",
-      "operacionId": "OP11",
-      "concepto": "Maniobras",
-      "monto": {
-        "monedaOriginal": "MXN",
-        "importeOriginal": 44000,
-        "tipoCambio": 1.0,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 44000.0
-      },
-      "origen": "simulado"
-    },
-    {
-      "id": "CP-OP11-3",
-      "operacionId": "OP11",
-      "concepto": "Aduana",
-      "monto": {
-        "monedaOriginal": "MXN",
-        "importeOriginal": 63000,
-        "tipoCambio": 1.0,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 63000.0
-      },
-      "origen": "simulado"
-    },
-    {
-      "id": "CP-OP12-1",
-      "operacionId": "OP12",
-      "concepto": "Flete",
-      "monto": {
-        "monedaOriginal": "MXN",
-        "importeOriginal": 46000,
-        "tipoCambio": 1.0,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 46000.0
-      },
-      "origen": "simulado"
-    },
-    {
-      "id": "CP-OP12-2",
-      "operacionId": "OP12",
-      "concepto": "Maniobras",
-      "monto": {
-        "monedaOriginal": "MXN",
-        "importeOriginal": 7000,
-        "tipoCambio": 1.0,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 7000.0
-      },
-      "origen": "simulado"
-    },
-    {
-      "id": "CP-OP12-3",
-      "operacionId": "OP12",
-      "concepto": "Aduana",
-      "monto": {
-        "monedaOriginal": "MXN",
-        "importeOriginal": 3600,
-        "tipoCambio": 1.0,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 3600.0
-      },
-      "origen": "simulado"
-    }
-  ],
-  "costosReales": [
-    {
-      "id": "CR-OP1-1",
-      "operacionId": "OP1",
-      "concepto": "Flete",
-      "monto": {
-        "monedaOriginal": "MXN",
-        "importeOriginal": 122000,
-        "tipoCambio": 1.0,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 122000.0
-      },
-      "origen": "simulado"
-    },
-    {
-      "id": "CR-OP1-2",
-      "operacionId": "OP1",
-      "concepto": "Maniobras",
-      "monto": {
-        "monedaOriginal": "MXN",
-        "importeOriginal": 19500,
-        "tipoCambio": 1.0,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 19500.0
-      },
-      "origen": "simulado"
-    },
-    {
-      "id": "CR-OP1-3",
-      "operacionId": "OP1",
-      "concepto": "Aduana",
-      "monto": {
-        "monedaOriginal": "MXN",
-        "importeOriginal": 9000,
-        "tipoCambio": 1.0,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 9000.0
-      },
-      "origen": "simulado"
-    },
-    {
-      "id": "CR-OP2-1",
-      "operacionId": "OP2",
-      "concepto": "Flete",
-      "monto": {
-        "monedaOriginal": "MXN",
-        "importeOriginal": 545000,
-        "tipoCambio": 1.0,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 545000.0
-      },
-      "origen": "simulado"
-    },
-    {
-      "id": "CR-OP2-2",
-      "operacionId": "OP2",
-      "concepto": "Maniobras",
-      "monto": {
-        "monedaOriginal": "MXN",
-        "importeOriginal": 46000,
-        "tipoCambio": 1.0,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 46000.0
-      },
-      "origen": "simulado"
-    },
-    {
-      "id": "CR-OP2-3",
-      "operacionId": "OP2",
-      "concepto": "Aduana",
-      "monto": {
-        "monedaOriginal": "MXN",
-        "importeOriginal": 68000,
-        "tipoCambio": 1.0,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 68000.0
-      },
-      "origen": "simulado"
-    },
-    {
-      "id": "CR-OP3-1",
-      "operacionId": "OP3",
-      "concepto": "Flete",
-      "monto": {
-        "monedaOriginal": "MXN",
-        "importeOriginal": 59000,
-        "tipoCambio": 1.0,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 59000.0
-      },
-      "origen": "simulado"
-    },
-    {
-      "id": "CR-OP3-2",
-      "operacionId": "OP3",
-      "concepto": "Maniobras",
-      "monto": {
-        "monedaOriginal": "MXN",
-        "importeOriginal": 8000,
-        "tipoCambio": 1.0,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 8000.0
-      },
-      "origen": "simulado"
-    },
-    {
-      "id": "CR-OP3-3",
-      "operacionId": "OP3",
-      "concepto": "Aduana",
-      "monto": {
-        "monedaOriginal": "MXN",
-        "importeOriginal": 5200,
-        "tipoCambio": 1.0,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 5200.0
-      },
-      "origen": "simulado"
-    },
-    {
-      "id": "CR-OP4-1",
-      "operacionId": "OP4",
-      "concepto": "Flete",
-      "monto": {
-        "monedaOriginal": "MXN",
-        "importeOriginal": 158000,
-        "tipoCambio": 1.0,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 158000.0
-      },
-      "origen": "simulado"
-    },
-    {
-      "id": "CR-OP4-2",
-      "operacionId": "OP4",
-      "concepto": "Maniobras",
-      "monto": {
-        "monedaOriginal": "MXN",
-        "importeOriginal": 24000,
-        "tipoCambio": 1.0,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 24000.0
-      },
-      "origen": "simulado"
-    },
-    {
-      "id": "CR-OP4-3",
-      "operacionId": "OP4",
-      "concepto": "Aduana",
-      "monto": {
-        "monedaOriginal": "MXN",
-        "importeOriginal": 15000,
-        "tipoCambio": 1.0,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 15000.0
-      },
-      "origen": "simulado"
-    },
-    {
-      "id": "CR-OP6-1",
-      "operacionId": "OP6",
-      "concepto": "Flete",
-      "monto": {
-        "monedaOriginal": "MXN",
-        "importeOriginal": 119000,
-        "tipoCambio": 1.0,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 119000.0
-      },
-      "origen": "simulado"
-    },
-    {
-      "id": "CR-OP6-2",
-      "operacionId": "OP6",
-      "concepto": "Maniobras",
-      "monto": {
-        "monedaOriginal": "MXN",
-        "importeOriginal": 17800,
-        "tipoCambio": 1.0,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 17800.0
-      },
-      "origen": "simulado"
-    },
-    {
-      "id": "CR-OP6-3",
-      "operacionId": "OP6",
-      "concepto": "Aduana",
-      "monto": {
-        "monedaOriginal": "MXN",
-        "importeOriginal": 8800,
-        "tipoCambio": 1.0,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 8800.0
-      },
-      "origen": "simulado"
-    },
-    {
-      "id": "CR-OP9-1",
-      "operacionId": "OP9",
-      "concepto": "Flete",
-      "monto": {
-        "monedaOriginal": "MXN",
-        "importeOriginal": 43500,
-        "tipoCambio": 1.0,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 43500.0
-      },
-      "origen": "simulado"
-    },
-    {
-      "id": "CR-OP9-2",
-      "operacionId": "OP9",
-      "concepto": "Maniobras",
-      "monto": {
-        "monedaOriginal": "MXN",
-        "importeOriginal": 6000,
-        "tipoCambio": 1.0,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 6000.0
-      },
-      "origen": "simulado"
-    },
-    {
-      "id": "CR-OP9-3",
-      "operacionId": "OP9",
-      "concepto": "Aduana",
-      "monto": {
-        "monedaOriginal": "MXN",
-        "importeOriginal": 3800,
-        "tipoCambio": 1.0,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 3800.0
-      },
-      "origen": "simulado"
-    },
-    {
-      "id": "CR-OP10-1",
-      "operacionId": "OP10",
-      "concepto": "Flete",
-      "monto": {
-        "monedaOriginal": "MXN",
-        "importeOriginal": 136000,
-        "tipoCambio": 1.0,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 136000.0
-      },
-      "origen": "simulado"
-    },
-    {
-      "id": "CR-OP10-2",
-      "operacionId": "OP10",
-      "concepto": "Maniobras",
-      "monto": {
-        "monedaOriginal": "MXN",
-        "importeOriginal": 20500,
-        "tipoCambio": 1.0,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 20500.0
-      },
-      "origen": "simulado"
-    },
-    {
-      "id": "CR-OP10-3",
-      "operacionId": "OP10",
-      "concepto": "Aduana",
-      "monto": {
-        "monedaOriginal": "MXN",
-        "importeOriginal": 11200,
-        "tipoCambio": 1.0,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 11200.0
-      },
-      "origen": "simulado"
-    },
-    {
-      "id": "CR-OP11-1",
-      "operacionId": "OP11",
-      "concepto": "Flete",
-      "monto": {
-        "monedaOriginal": "MXN",
-        "importeOriginal": 580000,
-        "tipoCambio": 1.0,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 580000.0
-      },
-      "origen": "simulado"
-    },
-    {
-      "id": "CR-OP11-2",
-      "operacionId": "OP11",
-      "concepto": "Maniobras",
-      "monto": {
-        "monedaOriginal": "MXN",
-        "importeOriginal": 50000,
-        "tipoCambio": 1.0,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 50000.0
-      },
-      "origen": "simulado"
-    },
-    {
-      "id": "CR-OP11-3",
-      "operacionId": "OP11",
-      "concepto": "Aduana",
-      "monto": {
-        "monedaOriginal": "MXN",
-        "importeOriginal": 71000,
-        "tipoCambio": 1.0,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 71000.0
-      },
-      "origen": "simulado"
-    },
-    {
-      "id": "CR-OP12-1",
-      "operacionId": "OP12",
-      "concepto": "Flete",
-      "monto": {
-        "monedaOriginal": "MXN",
-        "importeOriginal": 45500,
-        "tipoCambio": 1.0,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 45500.0
-      },
-      "origen": "simulado"
-    },
-    {
-      "id": "CR-OP12-2",
-      "operacionId": "OP12",
-      "concepto": "Maniobras",
-      "monto": {
-        "monedaOriginal": "MXN",
-        "importeOriginal": 7000,
-        "tipoCambio": 1.0,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 7000.0
-      },
-      "origen": "simulado"
-    },
-    {
-      "id": "CR-OP12-3",
-      "operacionId": "OP12",
-      "concepto": "Aduana",
-      "monto": {
-        "monedaOriginal": "MXN",
-        "importeOriginal": 3600,
-        "tipoCambio": 1.0,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 3600.0
-      },
-      "origen": "simulado"
-    }
-  ],
-  "cargosAdicionales": [
-    {
-      "id": "CA1",
-      "operacionId": "OP2",
-      "concepto": "Demora de contenedor en puerto",
-      "monto": {
-        "monedaOriginal": "MXN",
-        "importeOriginal": 18500,
-        "tipoCambio": 1.0,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 18500.0
-      },
-      "autorizado": true,
-      "origen": "simulado"
-    },
-    {
-      "id": "CA2",
-      "operacionId": "OP4",
-      "concepto": "Reintento de cruce fronterizo",
-      "monto": {
-        "monedaOriginal": "MXN",
-        "importeOriginal": 7200,
-        "tipoCambio": 1.0,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 7200.0
-      },
-      "autorizado": true,
-      "origen": "simulado"
-    },
-    {
-      "id": "CA3",
-      "operacionId": "OP11",
-      "concepto": "Almacenaje extendido",
-      "monto": {
-        "monedaOriginal": "MXN",
-        "importeOriginal": 9800,
-        "tipoCambio": 1.0,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 9800.0
-      },
-      "autorizado": false,
-      "origen": "simulado"
-    },
-    {
-      "id": "CA4",
-      "operacionId": "OP10",
-      "concepto": "Maniobra adicional de carga",
-      "monto": {
-        "monedaOriginal": "MXN",
-        "importeOriginal": 4100,
-        "tipoCambio": 1.0,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 4100.0
-      },
-      "autorizado": true,
-      "origen": "simulado"
-    },
-    {
-      "id": "CA5",
-      "operacionId": "OP9",
-      "concepto": "Cambio de ruta aérea",
-      "monto": {
-        "monedaOriginal": "MXN",
-        "importeOriginal": 2600,
-        "tipoCambio": 1.0,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 2600.0
-      },
-      "autorizado": false,
-      "origen": "simulado"
-    }
-  ],
-  "documentos": [
-    {
-      "id": "DOC1",
-      "operacionId": "OP1",
-      "tipo": "Comprobante de entrega",
-      "nombre": "POD Laredo — OP1",
-      "fecha": "2026-11-09",
-      "origen": "simulado"
-    },
-    {
-      "id": "DOC2",
-      "operacionId": "OP2",
-      "tipo": "BL / Guía",
-      "nombre": "Bill of Lading — OP2",
-      "fecha": "2026-10-22",
-      "origen": "simulado"
-    },
-    {
-      "id": "DOC3",
-      "operacionId": "OP2",
-      "tipo": "Pedimento",
-      "nombre": "Pedimento de importación — OP2",
-      "fecha": "2026-11-19",
-      "origen": "simulado"
-    },
-    {
-      "id": "DOC4",
-      "operacionId": "OP3",
-      "tipo": "Factura de proveedor",
-      "nombre": "Factura AirCargo — OP3",
-      "fecha": "2026-11-14",
-      "origen": "simulado"
-    },
-    {
-      "id": "DOC5",
-      "operacionId": "OP4",
-      "tipo": "Packing list",
-      "nombre": "Packing list — OP4",
-      "fecha": "2026-11-17",
-      "origen": "simulado"
-    },
-    {
-      "id": "DOC6",
-      "operacionId": "OP5",
-      "tipo": "BL / Guía",
-      "nombre": "Carta porte — OP5",
-      "fecha": "2026-11-20",
-      "origen": "simulado"
-    },
-    {
-      "id": "DOC7",
-      "operacionId": "OP7",
-      "tipo": "BL / Guía",
-      "nombre": "Bill of Lading — OP7",
+  "hallazgos": [
+    {
+      "id": "H1",
+      "ordenId": "OT2",
+      "descripcion": "Fuga en sistema de frenos detectada al diagnosticar.",
       "fecha": "2026-11-24",
+      "requiereTrabajoAdicional": true,
       "origen": "simulado"
     },
     {
-      "id": "DOC8",
-      "operacionId": "OP8",
-      "tipo": "Pedimento",
-      "nombre": "Pedimento de importación — OP8",
+      "id": "H2",
+      "ordenId": "OT3",
+      "descripcion": "Desgaste en conectores de batería más allá de lo cotizado.",
+      "fecha": "2026-11-26",
+      "requiereTrabajoAdicional": true,
+      "origen": "simulado"
+    },
+    {
+      "id": "H3",
+      "ordenId": "OT4",
+      "descripcion": "Presión irregular en llanta trasera derecha.",
       "fecha": "2026-11-27",
+      "requiereTrabajoAdicional": false,
       "origen": "simulado"
     },
     {
-      "id": "DOC9",
-      "operacionId": "OP9",
-      "tipo": "Comprobante de entrega",
-      "nombre": "POD Miami — OP9",
-      "fecha": "2026-09-07",
+      "id": "H4",
+      "ordenId": "OT7",
+      "descripcion": "Filtro de aire con obstrucción parcial, dentro de lo programado.",
+      "fecha": "2026-11-29",
+      "requiereTrabajoAdicional": false,
+      "origen": "simulado"
+    }
+  ],
+  "trabajosAdicionales": [
+    {
+      "id": "TA1",
+      "ordenId": "OT2",
+      "descripcion": "Reemplazo de mangueras hidráulicas no contempladas en la cotización original.",
+      "monto": 980,
+      "estatus": "Pendiente",
       "origen": "simulado"
     },
     {
-      "id": "DOC10",
-      "operacionId": "OP10",
-      "tipo": "Factura de proveedor",
-      "nombre": "Factura Transportes Fronterizos — OP10",
-      "fecha": "2026-09-22",
+      "id": "TA2",
+      "ordenId": "OT3",
+      "descripcion": "Limpieza y ajuste de conectores de batería.",
+      "monto": 650,
+      "estatus": "Autorizado",
+      "origen": "simulado"
+    },
+    {
+      "id": "TA3",
+      "ordenId": "OT5",
+      "descripcion": "Ajuste adicional de dirección hidráulica.",
+      "monto": 420,
+      "estatus": "Rechazado",
+      "origen": "simulado"
+    }
+  ],
+  "movimientosInventario": [
+    {
+      "id": "MV1",
+      "productoId": "P1",
+      "tipoMovimiento": "Entrada",
+      "cantidad": 20,
+      "fecha": "2026-11-01",
+      "responsable": "Sofía (Inventarios)",
+      "ordenId": null,
+      "origen": "simulado"
+    },
+    {
+      "id": "MV2",
+      "productoId": "P1",
+      "tipoMovimiento": "Salida",
+      "cantidad": 2,
+      "fecha": "2026-11-21",
+      "responsable": "Raúl (Servicio técnico)",
+      "ordenId": "OT1",
+      "origen": "simulado"
+    },
+    {
+      "id": "MV3",
+      "productoId": "P5",
+      "tipoMovimiento": "Salida",
+      "cantidad": 4,
+      "fecha": "2026-11-21",
+      "responsable": "Raúl (Servicio técnico)",
+      "ordenId": "OT1",
+      "origen": "simulado"
+    },
+    {
+      "id": "MV4",
+      "productoId": "P2",
+      "tipoMovimiento": "Comprometido",
+      "cantidad": 1,
+      "fecha": "2026-11-24",
+      "responsable": "Sofía (Inventarios)",
+      "ordenId": "OT2",
+      "origen": "simulado"
+    },
+    {
+      "id": "MV5",
+      "productoId": "P3",
+      "tipoMovimiento": "Salida",
+      "cantidad": 1,
+      "fecha": "2026-11-26",
+      "responsable": "Marco (Comercial)",
+      "ordenId": "OT3",
+      "origen": "simulado"
+    },
+    {
+      "id": "MV6",
+      "productoId": "P7",
+      "tipoMovimiento": "Ajuste",
+      "cantidad": -1,
+      "fecha": "2026-11-10",
+      "responsable": "Sofía (Inventarios)",
+      "ordenId": null,
+      "origen": "simulado"
+    },
+    {
+      "id": "MV7",
+      "productoId": "P6",
+      "tipoMovimiento": "Salida",
+      "cantidad": 2,
+      "fecha": "2026-10-02",
+      "responsable": "Raúl (Servicio técnico)",
+      "ordenId": "OT5",
+      "origen": "simulado"
+    },
+    {
+      "id": "MV8",
+      "productoId": "P4",
+      "tipoMovimiento": "Salida",
+      "cantidad": 1,
+      "fecha": "2026-10-02",
+      "responsable": "Raúl (Servicio técnico)",
+      "ordenId": "OT5",
+      "origen": "simulado"
+    },
+    {
+      "id": "MV9",
+      "productoId": "P9",
+      "tipoMovimiento": "Salida",
+      "cantidad": 1,
+      "fecha": "2026-09-15",
+      "responsable": "Marco (Comercial)",
+      "ordenId": "OT6",
+      "origen": "simulado"
+    },
+    {
+      "id": "MV10",
+      "productoId": "P8",
+      "tipoMovimiento": "Entrada",
+      "cantidad": 8,
+      "fecha": "2026-07-20",
+      "responsable": "Sofía (Inventarios)",
+      "ordenId": null,
+      "origen": "simulado"
+    },
+    {
+      "id": "MV11",
+      "productoId": "P8",
+      "tipoMovimiento": "Salida",
+      "cantidad": 3,
+      "fecha": "2026-08-01",
+      "responsable": "Marco (Comercial)",
+      "ordenId": "OT4",
+      "origen": "simulado"
+    },
+    {
+      "id": "MV12",
+      "productoId": "P10",
+      "tipoMovimiento": "Ajuste",
+      "cantidad": -3,
+      "fecha": "2026-11-05",
+      "responsable": "Sofía (Inventarios)",
+      "ordenId": null,
+      "origen": "simulado"
+    }
+  ],
+  "montacargasRenta": [
+    {
+      "id": "MR1",
+      "marca": "Toyota",
+      "modelo": "8FGU25",
+      "serie": "RENT-001",
+      "estado": "Rentado",
+      "origen": "simulado"
+    },
+    {
+      "id": "MR2",
+      "marca": "Hyster",
+      "modelo": "H50FT",
+      "serie": "RENT-002",
+      "estado": "Disponible",
+      "origen": "simulado"
+    },
+    {
+      "id": "MR3",
+      "marca": "Crown",
+      "modelo": "FC4525",
+      "serie": "RENT-003",
+      "estado": "En mantenimiento",
+      "origen": "simulado"
+    },
+    {
+      "id": "MR4",
+      "marca": "Clark",
+      "modelo": "C25",
+      "serie": "RENT-004",
+      "estado": "Rentado",
+      "origen": "simulado"
+    },
+    {
+      "id": "MR5",
+      "marca": "Toyota",
+      "modelo": "8FGU20",
+      "serie": "RENT-005",
+      "estado": "Disponible",
+      "origen": "simulado"
+    }
+  ],
+  "contratosRenta": [
+    {
+      "id": "CR1",
+      "clienteId": "CL1",
+      "montacargasId": "MR1",
+      "fechaInicio": "2026-06-01",
+      "fechaFin": "2026-12-01",
+      "montoMensual": 14500,
+      "estatus": "Próximo a vencer",
+      "origen": "simulado"
+    },
+    {
+      "id": "CR2",
+      "clienteId": "CL4",
+      "montacargasId": "MR4",
+      "fechaInicio": "2026-09-01",
+      "fechaFin": "2027-03-01",
+      "montoMensual": 12800,
+      "estatus": "Activo",
+      "origen": "simulado"
+    },
+    {
+      "id": "CR3",
+      "clienteId": "CL7",
+      "montacargasId": "MR2",
+      "fechaInicio": "2026-01-01",
+      "fechaFin": "2026-07-01",
+      "montoMensual": 13200,
+      "estatus": "Vencido",
+      "origen": "simulado"
+    },
+    {
+      "id": "CR4",
+      "clienteId": "CL3",
+      "montacargasId": "MR3",
+      "fechaInicio": "2026-05-01",
+      "fechaFin": "2026-11-01",
+      "montoMensual": 15000,
+      "estatus": "Cerrado",
+      "origen": "simulado"
+    }
+  ],
+  "mantenimientos": [
+    {
+      "id": "MT1",
+      "equipoId": "EQ1",
+      "montacargasId": null,
+      "tipo": "Preventivo",
+      "fechaProgramada": "2026-11-23",
+      "fechaRealizada": "2026-11-23",
+      "responsable": "Raúl (Servicio técnico)",
+      "estatus": "Realizado",
+      "origen": "simulado"
+    },
+    {
+      "id": "MT2",
+      "equipoId": null,
+      "montacargasId": "MR1",
+      "tipo": "Preventivo",
+      "fechaProgramada": "2026-12-05",
+      "fechaRealizada": null,
+      "responsable": "Raúl (Servicio técnico)",
+      "estatus": "Programado",
+      "origen": "simulado"
+    },
+    {
+      "id": "MT3",
+      "equipoId": null,
+      "montacargasId": "MR3",
+      "tipo": "Correctivo",
+      "fechaProgramada": "2026-11-18",
+      "fechaRealizada": null,
+      "responsable": "Raúl (Servicio técnico)",
+      "estatus": "Vencido",
+      "origen": "simulado"
+    },
+    {
+      "id": "MT4",
+      "equipoId": "EQ4",
+      "montacargasId": null,
+      "tipo": "Preventivo",
+      "fechaProgramada": "2026-12-15",
+      "fechaRealizada": null,
+      "responsable": "Raúl (Servicio técnico)",
+      "estatus": "Programado",
+      "origen": "simulado"
+    },
+    {
+      "id": "MT5",
+      "equipoId": "EQ2",
+      "montacargasId": null,
+      "tipo": "Correctivo",
+      "fechaProgramada": "2026-11-24",
+      "fechaRealizada": null,
+      "responsable": "Raúl (Servicio técnico)",
+      "estatus": "Programado",
+      "origen": "simulado"
+    },
+    {
+      "id": "MT6",
+      "equipoId": null,
+      "montacargasId": "MR5",
+      "tipo": "Preventivo",
+      "fechaProgramada": "2026-11-10",
+      "fechaRealizada": "2026-11-10",
+      "responsable": "Raúl (Servicio técnico)",
+      "estatus": "Realizado",
       "origen": "simulado"
     }
   ],
   "facturas": [
     {
       "id": "FAC1",
-      "operacionId": "OP1",
+      "ordenId": "OT1",
+      "contratoRentaId": null,
       "clienteId": "CL1",
-      "importe": {
-        "monedaOriginal": "MXN",
-        "importeOriginal": 218000,
-        "tipoCambio": 1.0,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 218000.0
-      },
-      "fechaEmision": "2026-11-10",
-      "fechaVencimiento": "2026-12-10",
+      "importe": 2080,
+      "fechaEmision": "2026-11-23",
+      "fechaVencimiento": "2026-12-23",
       "estatus": "Pagada",
       "origen": "simulado"
     },
     {
       "id": "FAC2",
-      "operacionId": "OP2",
-      "clienteId": "CL2",
-      "importe": {
-        "monedaOriginal": "USD",
-        "importeOriginal": 49000,
-        "tipoCambio": 18.6,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 911400.0
-      },
-      "fechaEmision": "2026-11-21",
-      "fechaVencimiento": "2026-12-21",
-      "estatus": "Enviada",
+      "ordenId": "OT5",
+      "contratoRentaId": null,
+      "clienteId": "CL1",
+      "importe": 5780,
+      "fechaEmision": "2026-10-04",
+      "fechaVencimiento": "2026-11-03",
+      "estatus": "Pagada",
       "origen": "simulado"
     },
     {
       "id": "FAC3",
-      "operacionId": "OP3",
-      "clienteId": "CL3",
-      "importe": {
-        "monedaOriginal": "MXN",
-        "importeOriginal": 117000,
-        "tipoCambio": 1.0,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 117000.0
-      },
-      "fechaEmision": "2026-11-15",
-      "fechaVencimiento": "2026-12-15",
-      "estatus": "Validada",
+      "ordenId": "OT3",
+      "contratoRentaId": null,
+      "clienteId": "CL4",
+      "importe": 12500,
+      "fechaEmision": "2026-11-29",
+      "fechaVencimiento": "2026-12-29",
+      "estatus": "Enviada",
       "origen": "simulado"
     },
     {
       "id": "FAC4",
-      "operacionId": "OP6",
-      "clienteId": "CL1",
-      "importe": {
-        "monedaOriginal": "MXN",
-        "importeOriginal": 214000,
-        "tipoCambio": 1.0,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 214000.0
-      },
-      "fechaEmision": "2026-10-15",
-      "fechaVencimiento": "2026-11-14",
+      "ordenId": null,
+      "contratoRentaId": "CR2",
+      "clienteId": "CL4",
+      "importe": 12800,
+      "fechaEmision": "2026-11-01",
+      "fechaVencimiento": "2026-11-15",
       "estatus": "Pagada",
       "origen": "simulado"
     },
     {
       "id": "FAC5",
-      "operacionId": "OP9",
-      "clienteId": "CL3",
-      "importe": {
-        "monedaOriginal": "MXN",
-        "importeOriginal": 53000,
-        "tipoCambio": 1.0,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 53000.0
-      },
-      "fechaEmision": "2026-09-08",
-      "fechaVencimiento": "2026-10-08",
-      "estatus": "Pagada",
-      "origen": "simulado"
-    },
-    {
-      "id": "FAC6",
-      "operacionId": "OP10",
-      "clienteId": "CL4",
-      "importe": {
-        "monedaOriginal": "MXN",
-        "importeOriginal": 247000,
-        "tipoCambio": 1.0,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 247000.0
-      },
-      "fechaEmision": "2026-09-23",
-      "fechaVencimiento": "2026-10-23",
+      "ordenId": null,
+      "contratoRentaId": "CR3",
+      "clienteId": "CL7",
+      "importe": 13200,
+      "fechaEmision": "2026-06-01",
+      "fechaVencimiento": "2026-06-15",
       "estatus": "Rechazada",
       "origen": "simulado"
     },
     {
+      "id": "FAC6",
+      "ordenId": null,
+      "contratoRentaId": "CR1",
+      "clienteId": "CL1",
+      "importe": 14500,
+      "fechaEmision": "2026-11-01",
+      "fechaVencimiento": "2026-11-15",
+      "estatus": "Pendiente",
+      "origen": "simulado"
+    },
+    {
       "id": "FAC7",
-      "operacionId": "OP10",
-      "clienteId": "CL4",
-      "importe": {
-        "monedaOriginal": "MXN",
-        "importeOriginal": 247000,
-        "tipoCambio": 1.0,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 247000.0
-      },
-      "fechaEmision": "2026-10-02",
-      "fechaVencimiento": "2026-11-01",
-      "estatus": "Refacturada",
-      "origen": "simulado"
-    },
-    {
-      "id": "FAC8",
-      "operacionId": "OP11",
-      "clienteId": "CL2",
-      "importe": {
-        "monedaOriginal": "MXN",
-        "importeOriginal": 615000,
-        "tipoCambio": 1.0,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 615000.0
-      },
-      "fechaEmision": "2026-09-05",
-      "fechaVencimiento": "2026-10-05",
-      "estatus": "Pagada",
-      "origen": "simulado"
-    },
-    {
-      "id": "FAC9",
-      "operacionId": "OP12",
-      "clienteId": "CL5",
-      "importe": {
-        "monedaOriginal": "MXN",
-        "importeOriginal": 92000,
-        "tipoCambio": 1.0,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 92000.0
-      },
-      "fechaEmision": "2026-07-20",
-      "fechaVencimiento": "2026-08-19",
-      "estatus": "Pagada",
-      "origen": "simulado"
-    },
-    {
-      "id": "FAC10",
-      "operacionId": "OP4",
-      "clienteId": "CL4",
-      "importe": {
-        "monedaOriginal": "MXN",
-        "importeOriginal": 205000,
-        "tipoCambio": 1.0,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 205000.0
-      },
-      "fechaEmision": "2026-11-25",
-      "fechaVencimiento": "2026-12-25",
-      "estatus": "Pendiente",
+      "ordenId": "OT2",
+      "contratoRentaId": null,
+      "clienteId": "CL3",
+      "importe": 1850,
+      "fechaEmision": "2026-11-28",
+      "fechaVencimiento": "2026-12-28",
+      "estatus": "Validada",
       "origen": "simulado"
     }
   ],
-  "cobros": [
+  "costos": [
     {
-      "id": "COB1",
-      "facturaId": "FAC1",
-      "monto": {
-        "monedaOriginal": "MXN",
-        "importeOriginal": 218000,
-        "tipoCambio": 1.0,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 218000.0
-      },
-      "fecha": "2026-12-05",
-      "metodo": "Transferencia",
+      "id": "C1",
+      "ordenId": "OT1",
+      "contratoRentaId": null,
+      "tipo": "Refacciones",
+      "monto": 740,
       "origen": "simulado"
     },
     {
-      "id": "COB2",
-      "facturaId": "FAC4",
-      "monto": {
-        "monedaOriginal": "MXN",
-        "importeOriginal": 214000,
-        "tipoCambio": 1.0,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 214000.0
-      },
-      "fecha": "2026-11-10",
-      "metodo": "Transferencia",
+      "id": "C2",
+      "ordenId": "OT1",
+      "contratoRentaId": null,
+      "tipo": "Mano de obra",
+      "monto": 500,
       "origen": "simulado"
     },
     {
-      "id": "COB3",
-      "facturaId": "FAC5",
-      "monto": {
-        "monedaOriginal": "MXN",
-        "importeOriginal": 53000,
-        "tipoCambio": 1.0,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 53000.0
-      },
-      "fecha": "2026-10-02",
-      "metodo": "Transferencia",
+      "id": "C3",
+      "ordenId": "OT3",
+      "contratoRentaId": null,
+      "tipo": "Refacciones",
+      "monto": 9800,
       "origen": "simulado"
     },
     {
-      "id": "COB4",
-      "facturaId": "FAC8",
-      "monto": {
-        "monedaOriginal": "MXN",
-        "importeOriginal": 615000,
-        "tipoCambio": 1.0,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 615000.0
-      },
-      "fecha": "2026-09-28",
-      "metodo": "Transferencia",
+      "id": "C4",
+      "ordenId": "OT3",
+      "contratoRentaId": null,
+      "tipo": "Mano de obra",
+      "monto": 600,
       "origen": "simulado"
     },
     {
-      "id": "COB5",
-      "facturaId": "FAC9",
-      "monto": {
-        "monedaOriginal": "MXN",
-        "importeOriginal": 92000,
-        "tipoCambio": 1.0,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 92000.0
-      },
-      "fecha": "2026-08-15",
-      "metodo": "Transferencia",
-      "origen": "simulado"
-    }
-  ],
-  "pagosProveedor": [
-    {
-      "id": "PAG1",
-      "proveedorId": "PR2",
-      "operacionId": "OP1",
-      "monto": {
-        "monedaOriginal": "MXN",
-        "importeOriginal": 122000,
-        "tipoCambio": 1.0,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 122000.0
-      },
-      "fechaCompromiso": "2026-11-25",
-      "fechaPago": "2026-11-25",
-      "estatus": "Pagado",
+      "id": "C5",
+      "ordenId": "OT5",
+      "contratoRentaId": null,
+      "tipo": "Refacciones",
+      "monto": 4300,
       "origen": "simulado"
     },
     {
-      "id": "PAG2",
-      "proveedorId": "PR1",
-      "operacionId": "OP2",
-      "monto": {
-        "monedaOriginal": "USD",
-        "importeOriginal": 29300,
-        "tipoCambio": 18.6,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 544980.0
-      },
-      "fechaCompromiso": "2026-12-05",
-      "fechaPago": null,
-      "estatus": "Programado",
+      "id": "C6",
+      "ordenId": "OT5",
+      "contratoRentaId": null,
+      "tipo": "Mano de obra",
+      "monto": 450,
       "origen": "simulado"
     },
     {
-      "id": "PAG3",
-      "proveedorId": "PR3",
-      "operacionId": "OP3",
-      "monto": {
-        "monedaOriginal": "MXN",
-        "importeOriginal": 59000,
-        "tipoCambio": 1.0,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 59000.0
-      },
-      "fechaCompromiso": "2026-11-30",
-      "fechaPago": "2026-11-30",
-      "estatus": "Pagado",
+      "id": "C7",
+      "ordenId": null,
+      "contratoRentaId": "CR1",
+      "tipo": "Costo de renta",
+      "monto": 9200,
       "origen": "simulado"
     },
     {
-      "id": "PAG4",
-      "proveedorId": "PR5",
-      "operacionId": "OP4",
-      "monto": {
-        "monedaOriginal": "MXN",
-        "importeOriginal": 158000,
-        "tipoCambio": 1.0,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 158000.0
-      },
-      "fechaCompromiso": "2026-11-20",
-      "fechaPago": null,
-      "estatus": "Vencido",
+      "id": "C8",
+      "ordenId": null,
+      "contratoRentaId": "CR2",
+      "tipo": "Costo de renta",
+      "monto": 8100,
       "origen": "simulado"
     },
     {
-      "id": "PAG5",
-      "proveedorId": "PR5",
-      "operacionId": "OP10",
-      "monto": {
-        "monedaOriginal": "MXN",
-        "importeOriginal": 136000,
-        "tipoCambio": 1.0,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 136000.0
-      },
-      "fechaCompromiso": "2026-10-10",
-      "fechaPago": "2026-10-10",
-      "estatus": "Pagado",
+      "id": "C9",
+      "ordenId": "OT2",
+      "contratoRentaId": null,
+      "tipo": "Servicios externos",
+      "monto": 300,
       "origen": "simulado"
     },
     {
-      "id": "PAG6",
-      "proveedorId": "PR1",
-      "operacionId": "OP11",
-      "monto": {
-        "monedaOriginal": "USD",
-        "importeOriginal": 31200,
-        "tipoCambio": 18.6,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 580320.0
-      },
-      "fechaCompromiso": "2026-10-01",
-      "fechaPago": "2026-10-04",
-      "estatus": "Pagado",
-      "origen": "simulado"
-    },
-    {
-      "id": "PAG7",
-      "proveedorId": "PR3",
-      "operacionId": "OP9",
-      "monto": {
-        "monedaOriginal": "MXN",
-        "importeOriginal": 43500,
-        "tipoCambio": 1.0,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 43500.0
-      },
-      "fechaCompromiso": "2026-12-01",
-      "fechaPago": null,
-      "estatus": "Programado",
-      "origen": "simulado"
-    },
-    {
-      "id": "PAG8",
-      "proveedorId": "PR2",
-      "operacionId": "OP12",
-      "monto": {
-        "monedaOriginal": "MXN",
-        "importeOriginal": 45500,
-        "tipoCambio": 1.0,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 45500.0
-      },
-      "fechaCompromiso": "2026-07-30",
-      "fechaPago": "2026-07-30",
-      "estatus": "Pagado",
-      "origen": "simulado"
-    }
-  ],
-  "compromisosPago": [
-    {
-      "id": "CP1",
-      "facturaId": "FAC2",
-      "fechaCompromiso": "2026-12-10",
-      "monto": {
-        "monedaOriginal": "USD",
-        "importeOriginal": 49000,
-        "tipoCambio": 18.6,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 911400.0
-      },
-      "estatus": "Pendiente",
-      "origen": "simulado"
-    },
-    {
-      "id": "CP2",
-      "facturaId": "FAC3",
-      "fechaCompromiso": "2026-12-01",
-      "monto": {
-        "monedaOriginal": "MXN",
-        "importeOriginal": 117000,
-        "tipoCambio": 1.0,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 117000.0
-      },
-      "estatus": "Pendiente",
-      "origen": "simulado"
-    },
-    {
-      "id": "CP3",
-      "facturaId": "FAC7",
-      "fechaCompromiso": "2026-11-15",
-      "monto": {
-        "monedaOriginal": "MXN",
-        "importeOriginal": 247000,
-        "tipoCambio": 1.0,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 247000.0
-      },
-      "estatus": "Incumplido",
-      "origen": "simulado"
-    },
-    {
-      "id": "CP4",
-      "facturaId": "FAC10",
-      "fechaCompromiso": "2026-12-20",
-      "monto": {
-        "monedaOriginal": "MXN",
-        "importeOriginal": 205000,
-        "tipoCambio": 1.0,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 205000.0
-      },
-      "estatus": "Pendiente",
-      "origen": "simulado"
-    },
-    {
-      "id": "CP5",
-      "facturaId": "FAC1",
-      "fechaCompromiso": "2026-12-05",
-      "monto": {
-        "monedaOriginal": "MXN",
-        "importeOriginal": 218000,
-        "tipoCambio": 1.0,
-        "fechaReferencia": "2026-11-20",
-        "monedaReporte": "MXN",
-        "importeReporte": 218000.0
-      },
-      "estatus": "Cumplido",
-      "origen": "simulado"
-    }
-  ],
-  "incidencias": [
-    {
-      "id": "INC1",
-      "operacionId": "OP2",
-      "descripcion": "Demora de 2 días en puerto de Manzanillo por inspección aduanal.",
-      "fecha": "2026-11-15",
-      "estatus": "Resuelta",
-      "origen": "simulado"
-    },
-    {
-      "id": "INC2",
-      "operacionId": "OP4",
-      "descripcion": "Reintento de cruce fronterizo por documentación incompleta.",
-      "fecha": "2026-11-22",
-      "estatus": "En seguimiento",
-      "origen": "simulado"
-    },
-    {
-      "id": "INC3",
-      "operacionId": "OP8",
-      "descripcion": "Retraso de vuelo de carga en escala.",
-      "fecha": "2026-11-28",
-      "estatus": "Abierta",
-      "origen": "simulado"
-    },
-    {
-      "id": "INC4",
-      "operacionId": "OP11",
-      "descripcion": "Almacenaje extendido por saturación del patio portuario.",
-      "fecha": "2026-09-01",
-      "estatus": "Resuelta",
-      "origen": "simulado"
-    },
-    {
-      "id": "INC5",
-      "operacionId": "OP7",
-      "descripcion": "Cliente solicita cambio de puerto de descarga a último momento.",
-      "fecha": "2026-11-24",
-      "estatus": "Abierta",
-      "origen": "simulado"
-    },
-    {
-      "id": "INC6",
-      "operacionId": "OP9",
-      "descripcion": "Cambio de ruta aérea por cierre de espacio aéreo.",
-      "fecha": "2026-09-04",
-      "estatus": "Resuelta",
+      "id": "C10",
+      "ordenId": "OT4",
+      "contratoRentaId": null,
+      "tipo": "Traslados",
+      "monto": 250,
       "origen": "simulado"
     }
   ],
@@ -2193,65 +1153,65 @@
     {
       "id": "v-1",
       "origen": "simulado",
-      "contratoId": "OP4",
-      "etiqueta": "Autorización de cargo adicional — reintento de cruce OP4",
-      "motivo": "Documentación incompleta obligó a un segundo intento de cruce fronterizo.",
-      "autor": "Raúl (Operaciones)",
-      "rol": "operaciones",
-      "fecha": "2026-11-22",
-      "hora": "10:15",
-      "estado": "aprobada",
-      "delta_inversion": 7200
+      "contratoId": "TA1",
+      "etiqueta": "Autorización de trabajo adicional — mangueras OT2",
+      "motivo": "Hallazgo técnico detectó fuga no contemplada en la cotización original.",
+      "autor": "Raúl (Servicio técnico)",
+      "rol": "servicio",
+      "fecha": "2026-11-24",
+      "hora": "11:40",
+      "estado": "pendiente",
+      "delta_inversion": 980
     },
     {
       "id": "v-2",
       "origen": "simulado",
-      "contratoId": "FAC6",
-      "etiqueta": "Refacturación de FAC6 por datos fiscales incorrectos",
-      "motivo": "El cliente reportó un error en el RFC facturado; se requiere refacturar bajo revisión fiscal.",
-      "autor": "Sofía (Administración)",
-      "rol": "administracion",
-      "fecha": "2026-10-01",
-      "hora": "16:40",
-      "estado": "aprobada"
+      "contratoId": "TA2",
+      "etiqueta": "Autorización de trabajo adicional — conectores OT3",
+      "motivo": "Desgaste de conectores detectado durante el diagnóstico.",
+      "autor": "Verónica Soto (Dirección)",
+      "rol": "direccion",
+      "fecha": "2026-11-26",
+      "hora": "15:10",
+      "estado": "aprobada",
+      "delta_inversion": 650
     },
     {
       "id": "v-3",
       "origen": "simulado",
-      "contratoId": "CA3",
-      "etiqueta": "Autorización pendiente — almacenaje extendido OP11",
-      "motivo": "Cargo adicional por saturación de patio portuario, en espera de validación de Dirección.",
-      "autor": "Laura (Dirección)",
+      "contratoId": "OT5",
+      "etiqueta": "Rechazo de trabajo adicional — dirección hidráulica OT5",
+      "motivo": "No se encontró evidencia suficiente del hallazgo reportado.",
+      "autor": "Verónica Soto (Dirección)",
       "rol": "direccion",
-      "fecha": "2026-11-05",
-      "hora": "09:30",
-      "estado": "pendiente",
-      "delta_inversion": 9800
+      "fecha": "2026-10-03",
+      "hora": "09:15",
+      "estado": "rechazada",
+      "comentarioResolucion": "Falta evidencia fotográfica del hallazgo."
     },
     {
       "id": "v-4",
       "origen": "simulado",
-      "contratoId": "OP7",
-      "etiqueta": "Autorización de escenario de tarifa — ruta Rotterdam-Altamira",
-      "motivo": "Simulación de tarifa marítima para cliente nuevo, pendiente de confirmar con proveedor.",
-      "autor": "Marco (Comercial)",
-      "rol": "comercial",
-      "fecha": "2026-11-23",
-      "hora": "13:05",
+      "contratoId": "COT2",
+      "etiqueta": "Autorización de cierre — orden OT2 sin validar inventario",
+      "motivo": "La cotización no validó inventario antes de confirmarse; requiere revisión antes de cerrar.",
+      "autor": "Sofía (Inventarios)",
+      "rol": "inventarios",
+      "fecha": "2026-11-25",
+      "hora": "10:05",
       "estado": "pendiente"
     },
     {
       "id": "v-5",
       "origen": "simulado",
-      "contratoId": "CA5",
-      "etiqueta": "Rechazo de cargo — cambio de ruta aérea OP9",
-      "motivo": "El cambio de ruta no se justificó con evidencia suficiente para autorizar el cargo.",
-      "autor": "Laura (Dirección)",
-      "rol": "direccion",
-      "fecha": "2026-09-06",
-      "hora": "11:20",
-      "estado": "rechazada",
-      "comentarioResolucion": "Falta evidencia del cierre de espacio aéreo reportado por el proveedor."
+      "contratoId": "CR1",
+      "etiqueta": "Autorización de renovación de contrato — CR1",
+      "motivo": "El contrato de renta de Transportes del Bajío está próximo a vencer.",
+      "autor": "Marco (Comercial)",
+      "rol": "comercial",
+      "fecha": "2026-11-28",
+      "hora": "13:50",
+      "estado": "pendiente"
     }
   ]
 }
