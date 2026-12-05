@@ -2,159 +2,167 @@ import type { Rol } from '../auth/types';
 export type { Rol };
 
 // Formas de mock.json y del store. Cada registro relevante lleva `origen`:
-// 'real' (vendría de Microsip/manufactura/Wintook ya conectado), 'importado' (conciliado desde
-// esas fuentes), 'simulado' (dato de ejemplo para esta demo) o 'declarado' (cifra que la empresa
-// reporta de palabra, sin verificación — p. ej. el crecimiento de ingresos 1.32% entre 2025 y
-// 2026, los 20 días hábiles de fabricación de báscula camionera, o los tiempos de ejemplo de
-// etapas de fabricación especial — nunca se trata como dato verificado ni como plazo estándar).
+// 'real' (vendría de Odoo/Excel ya conectado), 'importado' (conciliado desde esas fuentes),
+// 'simulado' (dato de ejemplo para esta demo) o 'declarado' (cifra que la empresa reporta de
+// palabra, sin verificación — el diagnóstico no tiene ingresos, utilidad, número de activos,
+// capacidad instalada ni eventos al año, así que ninguna cifra financiera ni de inventario se
+// presenta como real).
 export type Origen = 'real' | 'importado' | 'simulado' | 'declarado';
 
-/** Líneas de negocio con estructura de costos distinta — no deben mezclarse en un mismo cálculo. */
-export type LineaNegocio = 'Báscula de línea' | 'Fabricación especial' | 'Mantenimiento y servicio' | 'Renta';
-export type TipoBascula = 'Camionera' | 'De piso' | 'Contadora' | 'Grúa' | 'Plataforma industrial' | 'Especial a medida';
-
-export type TipoClientePrecicell = 'Empresa' | 'Gobierno' | 'Distribuidor';
+export type TipoClienteProavi = 'Consumidor final' | 'Empresa' | 'Gobierno';
 export type EstatusCliente = 'Activo' | 'Inactivo';
 
 export interface Cliente {
   id: string;
   nombre: string;
-  tipo: TipoClientePrecicell;
+  tipo: TipoClienteProavi;
   ciudad: string;
   estatus: EstatusCliente;
   fechaAlta: string;
   origen: Origen;
 }
 
-export type CanalCaptacion = 'Wintook' | 'Teléfono' | 'Referido' | 'Visita' | 'Correo';
-export type EstatusSolicitud = 'Nueva' | 'En calificación' | 'Cerrada';
+export type TipoEvento = 'Congreso' | 'Expo' | 'Boda' | 'Concierto' | 'Evento corporativo';
+export type EstatusOportunidad = 'Nueva' | 'Calificada' | 'En cotización' | 'Negociación' | 'Ganada' | 'Perdida';
 
-export interface SolicitudComercial {
-  id: string;
-  clienteId: string;
-  canal: CanalCaptacion;
-  fecha: string;
-  estatus: EstatusSolicitud;
-  origen: Origen;
-}
-
-export type EstadoOportunidad = 'Nueva' | 'Calificada' | 'En cotización' | 'Negociación' | 'Ganada' | 'Perdida';
-export type CausaPerdida = 'Precio' | 'Tiempo de entrega' | 'Especificación no cubierta' | 'Elegió otro proveedor' | 'Proyecto cancelado';
-
-/** Oportunidad: identificador único — el estado del proceso comercial vive aquí. */
 export interface Oportunidad {
   id: string;
-  solicitudId: string;
   clienteId: string;
-  lineaNegocio: LineaNegocio;
+  tipoEvento: TipoEvento;
   responsable: string;
-  estado: EstadoOportunidad;
-  causaPerdida: CausaPerdida | null;
+  estatus: EstatusOportunidad;
   fecha: string;
   origen: Origen;
 }
 
-export interface Especificacion {
-  id: string;
-  oportunidadId: string;
-  descripcion: string;
-  tipoBascula: TipoBascula;
-  completa: boolean;
-  origen: Origen;
-}
+export type EstatusCotizacion = 'Borrador' | 'Enviada' | 'Aceptada' | 'Rechazada' | 'Vencida';
+export type TipoOperacion = 'Renta' | 'Venta';
 
-export interface Material {
-  id: string;
-  nombre: string;
-  unidad: string;
-  costoVigente: number;
-  fechaVigencia: string;
-  critico: boolean;
-  origen: Origen;
-}
-
-export interface ListaMaterial {
-  id: string;
-  cotizacionId: string;
-  materialId: string;
-  cantidad: number;
-  origen: Origen;
-}
-
-export interface Proveedor {
-  id: string;
-  nombre: string;
-  materiales: string[];
-  tiempoEntregaDias: number;
-  cumplimientoPct: number;
-  origen: Origen;
-}
-
-export type EstatusCotizacion = 'Borrador' | 'En revisión' | 'Aprobada' | 'Enviada' | 'Aceptada' | 'Rechazada' | 'Vencida';
-
-/** La cotización separa las tres aprobaciones (técnica, financiera y comercial) — ninguna la
- * otorga la IA; el margen autorizado y las condiciones contractuales quedan bajo supervisión humana. */
+/** Renta (el equipo regresa, utilización temporal) y venta (transferencia comercial, existencias
+ * y garantía) no se administran igual — cada cotización distingue el tipo de operación. */
 export interface Cotizacion {
   id: string;
   oportunidadId: string;
   clienteId: string;
-  lineaNegocio: LineaNegocio;
-  tipoBascula: TipoBascula;
+  tipoOperacion: TipoOperacion;
   precio: number;
   margenPrevistoPct: number;
-  version: number;
-  aprobacionTecnica: boolean;
-  aprobacionFinanciera: boolean;
-  aprobacionComercial: boolean;
   estatus: EstatusCotizacion;
   fecha: string;
   origen: Origen;
 }
 
-export type EstadoProyecto = 'Pedido confirmado' | 'En ingeniería' | 'En producción' | 'Calidad y calibración' | 'Entrega e instalación' | 'Seguimiento' | 'Cerrado';
+export type CategoriaActivo = 'Pantalla LED' | 'Audio' | 'CCTV' | 'Iluminación' | 'Proyección' | 'Micrófonos';
+export type TipoActivo = 'Activo rentable' | 'Producto comercializable' | 'Consumible' | 'Accesorio o componente';
 
-/** El proyecto recorre las 12 etapas del ciclo (captación → ... → seguimiento) colapsadas en
- * estados operativos — un mismo identificador de oportunidad/proyecto se sigue de principio a fin. */
-export interface Proyecto {
+/** Los 10 estados exactos del activo — un equipo devuelto NO pasa a Disponible automáticamente,
+ * siempre requiere inspección. */
+export type EstadoActivo =
+  | 'Disponible' | 'Reservado' | 'En preparación' | 'En tránsito' | 'En evento'
+  | 'Pendiente de devolución' | 'En inspección' | 'En mantenimiento' | 'Fuera de servicio' | 'Baja';
+
+export interface Activo {
   id: string;
-  cotizacionId: string;
+  nombre: string;
+  numeroSerie: string;
+  categoria: CategoriaActivo;
+  tipo: TipoActivo;
+  ubicacion: string;
+  estado: EstadoActivo;
+  valorReferencia: number;
+  origen: Origen;
+}
+
+export interface PaqueteComercial {
+  id: string;
+  nombre: string;
+  activosIds: string[];
+  origen: Origen;
+}
+
+export type EstatusEvento = 'Programado' | 'En preparación' | 'En validación' | 'En tránsito' | 'En operación' | 'En desmontaje' | 'Cerrado';
+
+/** Evento: cliente, fechas y ubicación — el ciclo completo (solicitud → cotización → reserva →
+ * confirmación → preparación → validación → salida → transporte → instalación → operación →
+ * desmontaje → retorno → inspección → reintegración o mantenimiento) se sigue con este id. */
+export interface Evento {
+  id: string;
   clienteId: string;
-  lineaNegocio: LineaNegocio;
-  tipoBascula: TipoBascula;
-  responsableComercial: string;
-  responsableProduccion: string;
-  responsableInstalacion: string;
-  fechaComprometida: string;
-  fechaCierreReal: string | null;
-  estado: EstadoProyecto;
+  cotizacionId: string | null;
+  tipoEvento: TipoEvento;
+  ubicacion: string;
+  fechaInicio: string;
+  fechaFin: string;
+  responsable: string;
+  estatus: EstatusEvento;
   origen: Origen;
 }
 
-export type TipoCostoReal = 'Material directo' | 'Merma y desperdicio' | 'Mano de obra directa' | 'Costos variables de producción' | 'Transporte e instalación' | 'Costos indirectos asignables';
+export type EstatusReserva = 'Reservado' | 'Confirmado' | 'Liberado';
 
-export interface CostoReal {
+export interface Reserva {
   id: string;
-  proyectoId: string;
-  tipo: TipoCostoReal;
-  monto: number;
+  eventoId: string;
+  activoId: string;
+  estatus: EstatusReserva;
   origen: Origen;
 }
 
-export interface Merma {
+export type TipoMovimiento = 'Salida' | 'Entrada';
+export type EstatusMovimiento = 'Completo' | 'Pendiente' | 'Con diferencia';
+
+/** Cada movimiento registra: identificación del equipo, serie, cantidad, fecha y hora, evento,
+ * responsable, ubicación de origen y destino, estado técnico, evidencia, autorización y
+ * observaciones. */
+export interface Movimiento {
   id: string;
-  proyectoId: string;
-  materialId: string;
-  cantidadMerma: number;
-  porcentaje: number;
+  activoId: string;
+  tipo: TipoMovimiento;
+  cantidad: number;
+  fechaHora: string;
+  eventoId: string | null;
+  responsable: string;
+  ubicacionOrigen: string;
+  ubicacionDestino: string;
+  estadoTecnico: string;
+  evidencia: boolean;
+  autorizado: boolean;
+  observaciones: string | null;
+  estatus: EstatusMovimiento;
   origen: Origen;
 }
 
-export type TipoIncidencia = 'Producción' | 'Calidad' | 'Instalación' | 'Proveedor';
-export type EstatusIncidencia = 'Abierta' | 'En acción' | 'Resuelta';
+export type EstatusDevolucion = 'Esperada' | 'Recibida' | 'Con diferencia' | 'Conciliada';
+
+export interface Devolucion {
+  id: string;
+  eventoId: string;
+  activoId: string;
+  fechaEsperada: string;
+  fechaRecibida: string | null;
+  estatus: EstatusDevolucion;
+  origen: Origen;
+}
+
+export type ResultadoInspeccion = 'Conforme' | 'Con daño' | 'Requiere limpieza' | 'Pendiente';
+
+export interface Inspeccion {
+  id: string;
+  devolucionId: string;
+  activoId: string;
+  resultado: ResultadoInspeccion;
+  fecha: string;
+  responsable: string;
+  origen: Origen;
+}
+
+export type TipoIncidencia = 'Faltante' | 'Daño' | 'Retraso' | 'Diferencia de inventario';
+export type EstatusIncidencia = 'Abierta' | 'En revisión' | 'Resuelta';
 
 export interface Incidencia {
   id: string;
-  proyectoId: string;
+  eventoId: string | null;
+  activoId: string | null;
   tipo: TipoIncidencia;
   descripcion: string;
   fecha: string;
@@ -162,89 +170,48 @@ export interface Incidencia {
   origen: Origen;
 }
 
-export type TipoControlCalidad = 'Evidencia de calidad' | 'Calibración';
+export type TipoMantenimiento = 'Preventivo' | 'Correctivo';
+export type EstatusMantenimiento = 'Programado' | 'En proceso' | 'Realizado';
 
-/** Los instrumentos de pesaje pueden estar sujetos a requisitos técnicos y metrológicos
- * (referencia NOM-010-SCFI-1994); la IA no aprueba por sí sola conformidad metrológica ni
- * resultados de calibración. */
-export interface ControlCalidad {
+export interface Mantenimiento {
   id: string;
-  proyectoId: string;
-  tipo: TipoControlCalidad;
-  resultado: 'Conforme' | 'No conforme' | 'Pendiente';
-  fecha: string;
-  responsable: string;
-  origen: Origen;
-}
-
-export type EstatusEntregaInstalacion = 'Programada' | 'Entregada' | 'Instalada' | 'Puesta en marcha';
-
-export interface EntregaInstalacion {
-  id: string;
-  proyectoId: string;
-  fecha: string;
-  estatus: EstatusEntregaInstalacion;
-  origen: Origen;
-}
-
-export type TipoServicio = 'Mantenimiento preventivo' | 'Mantenimiento correctivo' | 'Calibración de servicio';
-export type EstatusServicio = 'Programado' | 'Realizado' | 'Vencido';
-
-export interface ServicioMantenimiento {
-  id: string;
-  clienteId: string;
-  tipo: TipoServicio;
+  activoId: string;
+  tipo: TipoMantenimiento;
   fechaProgramada: string;
   fechaRealizada: string | null;
-  estatus: EstatusServicio;
+  costo: number | null;
+  estatus: EstatusMantenimiento;
   origen: Origen;
 }
 
-export type EstatusRenta = 'Activa' | 'Por vencer' | 'Vencida' | 'Cerrada';
+export type TipoIngreso = 'Renta' | 'Venta';
 
-export interface Renta {
+export interface Ingreso {
   id: string;
+  eventoId: string | null;
   clienteId: string;
-  tipoBascula: TipoBascula;
-  fechaInicio: string;
-  fechaFin: string;
-  montoMensual: number;
-  estatus: EstatusRenta;
+  tipo: TipoIngreso;
+  monto: number;
+  fecha: string;
   origen: Origen;
 }
 
-export type PlazoCliente = 15 | 30 | 60;
-export type EstatusCuentaPorCobrar = 'Vigente' | 'Por vencer' | 'Vencida' | 'Pagada';
+export type TipoCostoEvento = 'Transporte' | 'Mano de obra' | 'Consumibles' | 'Mantenimiento asociado';
 
-export interface CuentaPorCobrar {
+export interface CostoEvento {
   id: string;
-  clienteId: string;
-  proyectoId: string | null;
+  eventoId: string;
+  tipo: TipoCostoEvento;
   monto: number;
-  plazoDias: PlazoCliente;
-  fechaEmision: string;
-  fechaVencimiento: string;
-  estatus: EstatusCuentaPorCobrar;
-  origen: Origen;
-}
-
-export type EstatusPagoProgramado = 'Programado' | 'Pagado' | 'Vencido';
-
-export interface PagoProgramado {
-  id: string;
-  proveedorId: string;
-  monto: number;
-  fechaCompromiso: string;
-  estatus: EstatusPagoProgramado;
   origen: Origen;
 }
 
 export type EstadoVersion = 'pendiente' | 'aprobada' | 'rechazada';
 
-/** Registro versionable genérico (autorización/decisión en revisión): lo usan Cotización
- * técnico-comercial (versiones y aprobación) y Proyectos y producción (incidencias y cierre). La
- * plataforma permite reconstruir qué información se usó, qué recomendó la IA y quién autorizó la
- * decisión final. `contratoId` enlaza con el id de una Cotización o Proyecto. */
+/** Registro versionable genérico (autorización/decisión en revisión): lo usan Gestión de eventos
+ * (validación y confirmación) y Control de devoluciones (aprobaciones). Bajas de activos y
+ * ajustes de inventario también se documentan aquí — ninguno lo decide la IA por su cuenta.
+ * `contratoId` enlaza con el id de un Evento, Activo o Devolución. */
 export interface Version {
   id: string;
   origen: Origen;
@@ -263,7 +230,7 @@ export interface Version {
   restaurada_de?: string;
 }
 
-/** Una línea de la bitácora de actividad — "Dirección aprobó la cotización X, 14:32". */
+/** Una línea de la bitácora de actividad — "Dirección autorizó la baja del activo X, 14:32". */
 export interface BitacoraEntry {
   id: string;
   fecha: string;
@@ -275,27 +242,23 @@ export interface BitacoraEntry {
 export interface MockData {
   meta: { generado_en: string; fuentes: string[] };
   clientes: Cliente[];
-  solicitudes: SolicitudComercial[];
   oportunidades: Oportunidad[];
-  especificaciones: Especificacion[];
-  materiales: Material[];
-  listasMateriales: ListaMaterial[];
-  proveedores: Proveedor[];
   cotizaciones: Cotizacion[];
-  proyectos: Proyecto[];
-  costosReales: CostoReal[];
-  mermas: Merma[];
+  activos: Activo[];
+  paquetes: PaqueteComercial[];
+  eventos: Evento[];
+  reservas: Reserva[];
+  movimientos: Movimiento[];
+  devoluciones: Devolucion[];
+  inspecciones: Inspeccion[];
   incidencias: Incidencia[];
-  controlesCalidad: ControlCalidad[];
-  entregas: EntregaInstalacion[];
-  servicios: ServicioMantenimiento[];
-  rentas: Renta[];
-  cuentasPorCobrar: CuentaPorCobrar[];
-  pagosProgramados: PagoProgramado[];
+  mantenimientos: Mantenimiento[];
+  ingresos: Ingreso[];
+  costosEvento: CostoEvento[];
   versiones: Version[];
 }
 
 export const ACTOR_POR_ROL: Record<Rol, string> = {
-  direccion: 'Dirección', comercial: 'Comercial', ingenieria: 'Ingeniería y producción', compras: 'Compras', finanzas: 'Finanzas', calidad: 'Calidad e instalación',
+  direccion: 'Grecia Guevara (Dirección)', comercial: 'Comercial', almacen: 'Almacén e inventario', operaciones: 'Operaciones', tecnicos: 'Técnicos', administracion: 'Administración',
 };
-export const INICIALES_POR_ROL: Record<Rol, string> = { direccion: 'DI', comercial: 'CO', ingenieria: 'IP', compras: 'CP', finanzas: 'FI', calidad: 'CI' };
+export const INICIALES_POR_ROL: Record<Rol, string> = { direccion: 'GG', comercial: 'CO', almacen: 'AI', operaciones: 'OP', tecnicos: 'TE', administracion: 'AD' };

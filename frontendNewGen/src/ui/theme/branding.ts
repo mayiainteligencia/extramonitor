@@ -1,35 +1,38 @@
 // ÚNICO archivo de marca: cambia colores y tipografía aquí y toda la UI se actualiza.
 // El ítem activo del sidebar usa el color de fondo de la página (bg) para fundirse con ella.
-// Paleta de Básculas Precicell: azules, negros, blancos y grises (logo en
-// assets/Basculas_Precicell_logo.png, fondo transparente).
-// Los estados semánticos (ok/alerta/pend) conservan sus colores propios del base.
+// Paleta de PROAVI (Audiovisuales de León): azul eléctrico, magenta, naranja y amarillo sobre
+// negro (logo en assets/proaviGuanajuatoLogo.png, pensado para fondo negro — ver AuthLayout.tsx y
+// DashboardLayout.tsx, siempre dentro de un contenedor negro, sin recolorear ni deformar).
+// Naranja y amarillo son solo acentos pequeños — nunca color de texto sobre fondo blanco. El
+// semáforo (verde/amarillo/rojo) siempre lleva etiqueta de texto además del color para no
+// confundirse con el rojo/amarillo de marca.
 // Si cambias la tipografía, importa su @fontsource en app/main.tsx.
 export const branding = {
-  nombre: 'Básculas Precicell',
-  subtitulo: 'Cotización industrial y gestión integral de proyectos de pesaje',
+  nombre: 'PROAVI',
+  subtitulo: 'Activos, eventos y rentabilidad audiovisual',
   fuentes: {
     titulo: "'Poppins', sans-serif",
     cuerpo: "'Poppins', 'Inter', sans-serif",
   },
-  // rojo/rojoHover se mantienen con estos nombres porque Shell.tsx (intocable) los referencia directo; aquí guardan el azul de marca.
-  marca: { rojo: '#1F5FBF', rojoHover: '#194C99', negro: '#0E1116', blanco: '#FFFFFF' },
+  // rojo/rojoHover se mantienen con estos nombres porque Shell.tsx (intocable) los referencia directo; aquí guardan el magenta/rojo de marca.
+  marca: { rojo: '#E5265A', rojoHover: '#C01E49', negro: '#0A0A0F', blanco: '#FFFFFF' },
   temas: {
-    // Claro: fondo blanco, acento azul cobalto, secundario gris acero, sidebar negro grafito.
+    // Claro: fondo blanco, acento azul eléctrico, secundario magenta, sidebar negro.
     claro: {
-      bg: '#FFFFFF', surface: '#F3F5F8', surface2: '#E7EBF0',
-      text: '#14181F', textMuted: '#5B6B7F', title: '#0E1116', border: 'rgba(20,24,31,0.12)',
-      accent: '#1F5FBF', accentHover: '#194C99', onAccent: '#FFFFFF',
-      sidebarBg: '#0E1116', sidebarText: 'rgba(255,255,255,0.78)', sidebarActiveText: '#FFFFFF',
-      // Paleta de gráficas: alterna azul cobalto, gris acero, azul cielo, grafito, azul marino y gris claro.
-      serie1: '#1F5FBF', serie2: '#5B6B7F', serie3: '#4C8DF0', serie4: '#0E1116', serie5: '#163B6B', serie6: '#A5B1C2',
+      bg: '#FFFFFF', surface: '#F4F5F8', surface2: '#E8EAF0',
+      text: '#14151A', textMuted: '#5B6270', title: '#0A0A0F', border: 'rgba(20,21,26,0.12)',
+      accent: '#1677E0', accentHover: '#1260B8', onAccent: '#FFFFFF',
+      sidebarBg: '#0A0A0F', sidebarText: 'rgba(255,255,255,0.78)', sidebarActiveText: '#FFFFFF',
+      // Paleta de gráficas: azul, magenta, naranja, amarillo, cian y rojo, con luminosidad separada.
+      serie1: '#1677E0', serie2: '#E5265A', serie3: '#FF7A1A', serie4: '#C9A400', serie5: '#0EA5C4', serie6: '#A8102E',
     },
-    // Oscuro: fondo negro azulado, superficies grafito, acento azul brillante, sidebar negro.
+    // Oscuro: fondo negro, superficies oscuras, acento azul brillante, sidebar negro puro.
     oscuro: {
-      bg: '#0A0D12', surface: '#161B23', surface2: '#1E2530',
-      text: '#F1F4F8', textMuted: 'rgba(241,244,248,0.64)', title: '#FFFFFF', border: 'rgba(76,141,240,0.2)',
-      accent: '#4C8DF0', accentHover: '#6FA3F5', onAccent: '#0A0D12',
-      sidebarBg: '#07090C', sidebarText: 'rgba(255,255,255,0.85)', sidebarActiveText: '#FFFFFF',
-      serie1: '#4C8DF0', serie2: '#A5B1C2', serie3: '#8FB2EE', serie4: '#2A3340', serie5: '#2E4F96', serie6: '#6E7B8C',
+      bg: '#07070B', surface: '#14141C', surface2: '#1C1C27',
+      text: '#F2F3F7', textMuted: 'rgba(242,243,247,0.64)', title: '#FFFFFF', border: 'rgba(77,163,255,0.2)',
+      accent: '#4DA3FF', accentHover: '#6FB5FF', onAccent: '#07070B',
+      sidebarBg: '#000000', sidebarText: 'rgba(255,255,255,0.85)', sidebarActiveText: '#FFFFFF',
+      serie1: '#4DA3FF', serie2: '#FF4D8D', serie3: '#FF8F3D', serie4: '#FFD84A', serie5: '#3FD0E8', serie6: '#E0486A',
     },
   },
 } as const;

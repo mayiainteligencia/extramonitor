@@ -8,443 +8,112 @@
   "clientes": [
     {
       "id": "CL1",
-      "nombre": "Agroindustrias del Bajío SA",
+      "nombre": "Expo Bajío Centro de Convenciones",
       "tipo": "Empresa",
-      "ciudad": "Celaya, Gto.",
+      "ciudad": "León, Gto.",
       "estatus": "Activo",
-      "fechaAlta": "2021-03-12",
+      "fechaAlta": "2021-02-14",
       "origen": "simulado"
     },
     {
       "id": "CL2",
-      "nombre": "Transportes y Logística Celaya",
-      "tipo": "Empresa",
-      "ciudad": "Celaya, Gto.",
+      "nombre": "Cliente PF-001",
+      "tipo": "Consumidor final",
+      "ciudad": "León, Gto.",
       "estatus": "Activo",
-      "fechaAlta": "2020-08-05",
+      "fechaAlta": "2024-06-10",
       "origen": "simulado"
     },
     {
       "id": "CL3",
       "nombre": "Municipio de referencia (demo)",
       "tipo": "Gobierno",
-      "ciudad": "Celaya, Gto.",
+      "ciudad": "León, Gto.",
       "estatus": "Activo",
-      "fechaAlta": "2023-05-18",
+      "fechaAlta": "2023-04-02",
       "origen": "simulado"
     },
     {
       "id": "CL4",
-      "nombre": "Distribuidora Industrial Bajío SA",
-      "tipo": "Distribuidor",
-      "ciudad": "Irapuato, Gto.",
+      "nombre": "Grupo Corporativo del Bajío SA",
+      "tipo": "Empresa",
+      "ciudad": "León, Gto.",
       "estatus": "Activo",
-      "fechaAlta": "2019-11-22",
+      "fechaAlta": "2020-09-18",
       "origen": "simulado"
     },
     {
       "id": "CL5",
-      "nombre": "Manufacturas Metálicas del Centro",
+      "nombre": "Productora de Conciertos Centro",
       "tipo": "Empresa",
-      "ciudad": "Querétaro, Qro.",
+      "ciudad": "Guanajuato, Gto.",
       "estatus": "Activo",
-      "fechaAlta": "2022-06-30",
+      "fechaAlta": "2022-11-30",
       "origen": "simulado"
     },
     {
       "id": "CL6",
-      "nombre": "Recicladora del Bajío SA",
-      "tipo": "Empresa",
-      "ciudad": "Salamanca, Gto.",
-      "estatus": "Activo",
-      "fechaAlta": "2024-02-14",
-      "origen": "simulado"
-    },
-    {
-      "id": "CL7",
-      "nombre": "Granos y Semillas Celaya",
-      "tipo": "Empresa",
-      "ciudad": "Celaya, Gto.",
+      "nombre": "Cliente PF-002",
+      "tipo": "Consumidor final",
+      "ciudad": "León, Gto.",
       "estatus": "Inactivo",
-      "fechaAlta": "2018-09-10",
-      "origen": "simulado"
-    }
-  ],
-  "solicitudes": [
-    {
-      "id": "SOL1",
-      "clienteId": "CL1",
-      "canal": "Wintook",
-      "fecha": "2026-11-18",
-      "estatus": "Cerrada",
-      "origen": "simulado"
-    },
-    {
-      "id": "SOL2",
-      "clienteId": "CL2",
-      "canal": "Teléfono",
-      "fecha": "2026-11-22",
-      "estatus": "En calificación",
-      "origen": "simulado"
-    },
-    {
-      "id": "SOL3",
-      "clienteId": "CL3",
-      "canal": "Wintook",
-      "fecha": "2026-11-27",
-      "estatus": "Nueva",
-      "origen": "simulado"
-    },
-    {
-      "id": "SOL4",
-      "clienteId": "CL4",
-      "canal": "Referido",
-      "fecha": "2026-10-05",
-      "estatus": "Cerrada",
-      "origen": "simulado"
-    },
-    {
-      "id": "SOL5",
-      "clienteId": "CL5",
-      "canal": "Wintook",
-      "fecha": "2026-11-29",
-      "estatus": "Nueva",
-      "origen": "simulado"
-    },
-    {
-      "id": "SOL6",
-      "clienteId": "CL6",
-      "canal": "Visita",
-      "fecha": "2026-09-14",
-      "estatus": "Cerrada",
-      "origen": "simulado"
-    },
-    {
-      "id": "SOL7",
-      "clienteId": "CL7",
-      "canal": "Correo",
-      "fecha": "2026-07-20",
-      "estatus": "Cerrada",
+      "fechaAlta": "2019-07-05",
       "origen": "simulado"
     }
   ],
   "oportunidades": [
     {
       "id": "OP1",
-      "solicitudId": "SOL1",
       "clienteId": "CL1",
-      "lineaNegocio": "Fabricación especial",
+      "tipoEvento": "Expo",
       "responsable": "Comercial",
-      "estado": "Ganada",
-      "causaPerdida": null,
+      "estatus": "Ganada",
       "fecha": "2026-11-18",
       "origen": "simulado"
     },
     {
       "id": "OP2",
-      "solicitudId": "SOL2",
       "clienteId": "CL2",
-      "lineaNegocio": "Báscula de línea",
+      "tipoEvento": "Boda",
       "responsable": "Comercial",
-      "estado": "En cotización",
-      "causaPerdida": null,
-      "fecha": "2026-11-22",
+      "estatus": "En cotización",
+      "fecha": "2026-11-24",
       "origen": "simulado"
     },
     {
       "id": "OP3",
-      "solicitudId": "SOL3",
       "clienteId": "CL3",
-      "lineaNegocio": "Fabricación especial",
-      "responsable": "Dirección",
-      "estado": "Calificada",
-      "causaPerdida": null,
+      "tipoEvento": "Congreso",
+      "responsable": "Comercial",
+      "estatus": "Calificada",
       "fecha": "2026-11-27",
       "origen": "simulado"
     },
     {
       "id": "OP4",
-      "solicitudId": "SOL4",
       "clienteId": "CL4",
-      "lineaNegocio": "Báscula de línea",
+      "tipoEvento": "Evento corporativo",
       "responsable": "Comercial",
-      "estado": "Ganada",
-      "causaPerdida": null,
-      "fecha": "2026-10-05",
+      "estatus": "Ganada",
+      "fecha": "2026-10-08",
       "origen": "simulado"
     },
     {
       "id": "OP5",
-      "solicitudId": "SOL5",
       "clienteId": "CL5",
-      "lineaNegocio": "Renta",
+      "tipoEvento": "Concierto",
       "responsable": "Comercial",
-      "estado": "Negociación",
-      "causaPerdida": null,
+      "estatus": "Negociación",
       "fecha": "2026-11-29",
       "origen": "simulado"
     },
     {
       "id": "OP6",
-      "solicitudId": "SOL6",
       "clienteId": "CL6",
-      "lineaNegocio": "Fabricación especial",
+      "tipoEvento": "Boda",
       "responsable": "Comercial",
-      "estado": "Perdida",
-      "causaPerdida": "Tiempo de entrega",
-      "fecha": "2026-09-14",
-      "origen": "simulado"
-    },
-    {
-      "id": "OP7",
-      "solicitudId": "SOL7",
-      "clienteId": "CL7",
-      "lineaNegocio": "Báscula de línea",
-      "responsable": "Comercial",
-      "estado": "Perdida",
-      "causaPerdida": "Precio",
-      "fecha": "2026-07-20",
-      "origen": "simulado"
-    },
-    {
-      "id": "OP8",
-      "solicitudId": "SOL1",
-      "clienteId": "CL1",
-      "lineaNegocio": "Mantenimiento y servicio",
-      "responsable": "Comercial",
-      "estado": "Ganada",
-      "causaPerdida": null,
-      "fecha": "2026-08-01",
-      "origen": "simulado"
-    }
-  ],
-  "especificaciones": [
-    {
-      "id": "ES1",
-      "oportunidadId": "OP1",
-      "descripcion": "Báscula camionera 80 ton, plataforma de concreto.",
-      "tipoBascula": "Camionera",
-      "completa": true,
-      "origen": "simulado"
-    },
-    {
-      "id": "ES2",
-      "oportunidadId": "OP2",
-      "descripcion": "Báscula de piso 1 ton para almacén.",
-      "tipoBascula": "De piso",
-      "completa": true,
-      "origen": "simulado"
-    },
-    {
-      "id": "ES3",
-      "oportunidadId": "OP3",
-      "descripcion": "Báscula especial para control de residuos municipales.",
-      "tipoBascula": "Especial a medida",
-      "completa": false,
-      "origen": "simulado"
-    },
-    {
-      "id": "ES4",
-      "oportunidadId": "OP4",
-      "descripcion": "Báscula de piso industrial 2 ton.",
-      "tipoBascula": "De piso",
-      "completa": true,
-      "origen": "simulado"
-    },
-    {
-      "id": "ES5",
-      "oportunidadId": "OP5",
-      "descripcion": "Báscula contadora para inventario de refacciones.",
-      "tipoBascula": "Contadora",
-      "completa": true,
-      "origen": "simulado"
-    },
-    {
-      "id": "ES6",
-      "oportunidadId": "OP6",
-      "descripcion": "Báscula camionera 60 ton para reciclaje.",
-      "tipoBascula": "Camionera",
-      "completa": false,
-      "origen": "simulado"
-    }
-  ],
-  "materiales": [
-    {
-      "id": "M1",
-      "nombre": "Acero estructural A-36",
-      "unidad": "kg",
-      "costoVigente": 28.5,
-      "fechaVigencia": "2026-12-15",
-      "critico": true,
-      "origen": "simulado"
-    },
-    {
-      "id": "M2",
-      "nombre": "Celdas de carga industriales",
-      "unidad": "pza",
-      "costoVigente": 3200,
-      "fechaVigencia": "2026-12-20",
-      "critico": true,
-      "origen": "simulado"
-    },
-    {
-      "id": "M3",
-      "nombre": "Indicador digital de pesaje",
-      "unidad": "pza",
-      "costoVigente": 8900,
-      "fechaVigencia": "2027-01-10",
-      "critico": true,
-      "origen": "simulado"
-    },
-    {
-      "id": "M4",
-      "nombre": "Perfil tubular estructural",
-      "unidad": "kg",
-      "costoVigente": 31.2,
-      "fechaVigencia": "2026-11-30",
-      "critico": false,
-      "origen": "simulado"
-    },
-    {
-      "id": "M5",
-      "nombre": "Pintura industrial anticorrosiva",
-      "unidad": "lt",
-      "costoVigente": 185,
-      "fechaVigencia": "2026-12-05",
-      "critico": false,
-      "origen": "simulado"
-    },
-    {
-      "id": "M6",
-      "nombre": "Cable de señal apantallado",
-      "unidad": "m",
-      "costoVigente": 42,
-      "fechaVigencia": "2026-10-20",
-      "critico": false,
-      "origen": "simulado"
-    },
-    {
-      "id": "M7",
-      "nombre": "Concreto para plataforma",
-      "unidad": "m3",
-      "costoVigente": 1650,
-      "fechaVigencia": "2026-12-28",
-      "critico": false,
-      "origen": "simulado"
-    },
-    {
-      "id": "M8",
-      "nombre": "Electrodo de soldadura",
-      "unidad": "kg",
-      "costoVigente": 95,
-      "fechaVigencia": "2026-09-30",
-      "critico": false,
-      "origen": "simulado"
-    }
-  ],
-  "listasMateriales": [
-    {
-      "id": "LM1",
-      "cotizacionId": "COT1",
-      "materialId": "M1",
-      "cantidad": 3200,
-      "origen": "simulado"
-    },
-    {
-      "id": "LM2",
-      "cotizacionId": "COT1",
-      "materialId": "M2",
-      "cantidad": 4,
-      "origen": "simulado"
-    },
-    {
-      "id": "LM3",
-      "cotizacionId": "COT1",
-      "materialId": "M3",
-      "cantidad": 1,
-      "origen": "simulado"
-    },
-    {
-      "id": "LM4",
-      "cotizacionId": "COT1",
-      "materialId": "M7",
-      "cantidad": 18,
-      "origen": "simulado"
-    },
-    {
-      "id": "LM5",
-      "cotizacionId": "COT4",
-      "materialId": "M4",
-      "cantidad": 450,
-      "origen": "simulado"
-    },
-    {
-      "id": "LM6",
-      "cotizacionId": "COT4",
-      "materialId": "M2",
-      "cantidad": 1,
-      "origen": "simulado"
-    },
-    {
-      "id": "LM7",
-      "cotizacionId": "COT4",
-      "materialId": "M3",
-      "cantidad": 1,
-      "origen": "simulado"
-    }
-  ],
-  "proveedores": [
-    {
-      "id": "PR1",
-      "nombre": "Aceros del Bajío SA",
-      "materiales": [
-        "M1",
-        "M4"
-      ],
-      "tiempoEntregaDias": 7,
-      "cumplimientoPct": 92,
-      "origen": "simulado"
-    },
-    {
-      "id": "PR2",
-      "nombre": "Celdas y Electrónica Industrial",
-      "materiales": [
-        "M2",
-        "M3",
-        "M6"
-      ],
-      "tiempoEntregaDias": 12,
-      "cumplimientoPct": 85,
-      "origen": "simulado"
-    },
-    {
-      "id": "PR3",
-      "nombre": "Pinturas y Recubrimientos SA",
-      "materiales": [
-        "M5"
-      ],
-      "tiempoEntregaDias": 4,
-      "cumplimientoPct": 97,
-      "origen": "simulado"
-    },
-    {
-      "id": "PR4",
-      "nombre": "Concretos Celaya",
-      "materiales": [
-        "M7"
-      ],
-      "tiempoEntregaDias": 3,
-      "cumplimientoPct": 95,
-      "origen": "simulado"
-    },
-    {
-      "id": "PR5",
-      "nombre": "Suministros de Soldadura del Centro",
-      "materiales": [
-        "M8"
-      ],
-      "tiempoEntregaDias": 5,
-      "cumplimientoPct": 90,
+      "estatus": "Perdida",
+      "fecha": "2026-08-10",
       "origen": "simulado"
     }
   ],
@@ -453,14 +122,9 @@
       "id": "COT1",
       "oportunidadId": "OP1",
       "clienteId": "CL1",
-      "lineaNegocio": "Fabricación especial",
-      "tipoBascula": "Camionera",
-      "precio": 385000,
-      "margenPrevistoPct": 22,
-      "version": 2,
-      "aprobacionTecnica": true,
-      "aprobacionFinanciera": true,
-      "aprobacionComercial": true,
+      "tipoOperacion": "Renta",
+      "precio": 185000,
+      "margenPrevistoPct": 32,
       "estatus": "Aceptada",
       "fecha": "2026-11-19",
       "origen": "simulado"
@@ -469,504 +133,600 @@
       "id": "COT2",
       "oportunidadId": "OP2",
       "clienteId": "CL2",
-      "lineaNegocio": "Báscula de línea",
-      "tipoBascula": "De piso",
-      "precio": 42000,
+      "tipoOperacion": "Renta",
+      "precio": 18500,
       "margenPrevistoPct": 28,
-      "version": 1,
-      "aprobacionTecnica": true,
-      "aprobacionFinanciera": false,
-      "aprobacionComercial": false,
-      "estatus": "En revisión",
-      "fecha": "2026-11-23",
+      "estatus": "Enviada",
+      "fecha": "2026-11-25",
       "origen": "simulado"
     },
     {
       "id": "COT3",
-      "oportunidadId": "OP3",
-      "clienteId": "CL3",
-      "lineaNegocio": "Fabricación especial",
-      "tipoBascula": "Especial a medida",
-      "precio": 520000,
-      "margenPrevistoPct": 18,
-      "version": 1,
-      "aprobacionTecnica": false,
-      "aprobacionFinanciera": false,
-      "aprobacionComercial": false,
-      "estatus": "Borrador",
-      "fecha": "2026-11-28",
+      "oportunidadId": "OP4",
+      "clienteId": "CL4",
+      "tipoOperacion": "Venta",
+      "precio": 62000,
+      "margenPrevistoPct": 24,
+      "estatus": "Aceptada",
+      "fecha": "2026-10-09",
       "origen": "simulado"
     },
     {
       "id": "COT4",
-      "oportunidadId": "OP4",
-      "clienteId": "CL4",
-      "lineaNegocio": "Báscula de línea",
-      "tipoBascula": "De piso",
-      "precio": 68000,
-      "margenPrevistoPct": 25,
-      "version": 3,
-      "aprobacionTecnica": true,
-      "aprobacionFinanciera": true,
-      "aprobacionComercial": true,
-      "estatus": "Aceptada",
-      "fecha": "2026-10-06",
-      "origen": "simulado"
-    },
-    {
-      "id": "COT5",
       "oportunidadId": "OP5",
       "clienteId": "CL5",
-      "lineaNegocio": "Renta",
-      "tipoBascula": "Contadora",
-      "precio": 9500,
-      "margenPrevistoPct": 35,
-      "version": 1,
-      "aprobacionTecnica": true,
-      "aprobacionFinanciera": true,
-      "aprobacionComercial": false,
+      "tipoOperacion": "Renta",
+      "precio": 96000,
+      "margenPrevistoPct": 30,
       "estatus": "Enviada",
       "fecha": "2026-11-29",
       "origen": "simulado"
     },
     {
-      "id": "COT6",
+      "id": "COT5",
       "oportunidadId": "OP6",
       "clienteId": "CL6",
-      "lineaNegocio": "Fabricación especial",
-      "tipoBascula": "Camionera",
-      "precio": 340000,
-      "margenPrevistoPct": 20,
-      "version": 1,
-      "aprobacionTecnica": true,
-      "aprobacionFinanciera": true,
-      "aprobacionComercial": true,
+      "tipoOperacion": "Renta",
+      "precio": 14000,
+      "margenPrevistoPct": 26,
       "estatus": "Rechazada",
-      "fecha": "2026-09-15",
-      "origen": "simulado"
-    },
-    {
-      "id": "COT7",
-      "oportunidadId": "OP7",
-      "clienteId": "CL7",
-      "lineaNegocio": "Báscula de línea",
-      "tipoBascula": "De piso",
-      "precio": 39000,
-      "margenPrevistoPct": 22,
-      "version": 1,
-      "aprobacionTecnica": true,
-      "aprobacionFinanciera": true,
-      "aprobacionComercial": true,
-      "estatus": "Vencida",
-      "fecha": "2026-07-21",
-      "origen": "simulado"
-    },
-    {
-      "id": "COT8",
-      "oportunidadId": "OP8",
-      "clienteId": "CL1",
-      "lineaNegocio": "Mantenimiento y servicio",
-      "tipoBascula": "Camionera",
-      "precio": 18500,
-      "margenPrevistoPct": 40,
-      "version": 1,
-      "aprobacionTecnica": true,
-      "aprobacionFinanciera": true,
-      "aprobacionComercial": true,
-      "estatus": "Aceptada",
-      "fecha": "2026-08-02",
+      "fecha": "2026-08-11",
       "origen": "simulado"
     }
   ],
-  "proyectos": [
+  "activos": [
     {
-      "id": "PY1",
+      "id": "AC1",
+      "nombre": "Módulo pantalla LED 1x1m",
+      "numeroSerie": "LED-00231",
+      "categoria": "Pantalla LED",
+      "tipo": "Activo rentable",
+      "ubicacion": "Almacén central",
+      "estado": "En evento",
+      "valorReferencia": 45000,
+      "origen": "simulado"
+    },
+    {
+      "id": "AC2",
+      "nombre": "Procesador de video LED",
+      "numeroSerie": "PRC-00110",
+      "categoria": "Pantalla LED",
+      "tipo": "Activo rentable",
+      "ubicacion": "Almacén central",
+      "estado": "En evento",
+      "valorReferencia": 38000,
+      "origen": "simulado"
+    },
+    {
+      "id": "AC3",
+      "nombre": "Bocina line array",
+      "numeroSerie": "AUD-00456",
+      "categoria": "Audio",
+      "tipo": "Activo rentable",
+      "ubicacion": "Almacén central",
+      "estado": "Pendiente de devolución",
+      "valorReferencia": 52000,
+      "origen": "simulado"
+    },
+    {
+      "id": "AC4",
+      "nombre": "Consola de audio digital",
+      "numeroSerie": "AUD-00112",
+      "categoria": "Audio",
+      "tipo": "Activo rentable",
+      "ubicacion": "Almacén central",
+      "estado": "En inspección",
+      "valorReferencia": 68000,
+      "origen": "simulado"
+    },
+    {
+      "id": "AC5",
+      "nombre": "Cámara CCTV domo",
+      "numeroSerie": "CCT-00089",
+      "categoria": "CCTV",
+      "tipo": "Activo rentable",
+      "ubicacion": "Almacén central",
+      "estado": "Disponible",
+      "valorReferencia": 4200,
+      "origen": "simulado"
+    },
+    {
+      "id": "AC6",
+      "nombre": "Cabeza móvil LED",
+      "numeroSerie": "ILU-00301",
+      "categoria": "Iluminación",
+      "tipo": "Activo rentable",
+      "ubicacion": "Almacén central",
+      "estado": "En mantenimiento",
+      "valorReferencia": 19500,
+      "origen": "simulado"
+    },
+    {
+      "id": "AC7",
+      "nombre": "Proyector láser 10,000 lm",
+      "numeroSerie": "PRY-00077",
+      "categoria": "Proyección",
+      "tipo": "Activo rentable",
+      "ubicacion": "Almacén central",
+      "estado": "Reservado",
+      "valorReferencia": 95000,
+      "origen": "simulado"
+    },
+    {
+      "id": "AC8",
+      "nombre": "Micrófono inalámbrico de mano",
+      "numeroSerie": "MIC-00502",
+      "categoria": "Micrófonos",
+      "tipo": "Producto comercializable",
+      "ubicacion": "Almacén central",
+      "estado": "Disponible",
+      "valorReferencia": 3200,
+      "origen": "simulado"
+    },
+    {
+      "id": "AC9",
+      "nombre": "Cable XLR 10m",
+      "numeroSerie": "CBL-01022",
+      "categoria": "Audio",
+      "tipo": "Consumible",
+      "ubicacion": "Almacén central",
+      "estado": "Disponible",
+      "valorReferencia": 280,
+      "origen": "simulado"
+    },
+    {
+      "id": "AC10",
+      "nombre": "Soporte truss aluminio 3m",
+      "numeroSerie": "SOP-00215",
+      "categoria": "Iluminación",
+      "tipo": "Accesorio o componente",
+      "ubicacion": "Almacén central",
+      "estado": "En preparación",
+      "valorReferencia": 2100,
+      "origen": "simulado"
+    },
+    {
+      "id": "AC11",
+      "nombre": "Monitor de referencia",
+      "numeroSerie": "AUD-00801",
+      "categoria": "Audio",
+      "tipo": "Activo rentable",
+      "ubicacion": "Almacén central",
+      "estado": "Fuera de servicio",
+      "valorReferencia": 14500,
+      "origen": "simulado"
+    },
+    {
+      "id": "AC12",
+      "nombre": "Módulo pantalla LED 1x1m (baja)",
+      "numeroSerie": "LED-00140",
+      "categoria": "Pantalla LED",
+      "tipo": "Activo rentable",
+      "ubicacion": "Almacén central",
+      "estado": "Baja",
+      "valorReferencia": 0,
+      "origen": "simulado"
+    }
+  ],
+  "paquetes": [
+    {
+      "id": "PQ1",
+      "nombre": "Solución pantalla LED 20m2",
+      "activosIds": [
+        "AC1",
+        "AC2",
+        "AC10"
+      ],
+      "origen": "simulado"
+    },
+    {
+      "id": "PQ2",
+      "nombre": "Audio para congreso mediano",
+      "activosIds": [
+        "AC3",
+        "AC4",
+        "AC9"
+      ],
+      "origen": "simulado"
+    }
+  ],
+  "eventos": [
+    {
+      "id": "EV1",
+      "clienteId": "CL1",
       "cotizacionId": "COT1",
-      "clienteId": "CL1",
-      "lineaNegocio": "Fabricación especial",
-      "tipoBascula": "Camionera",
-      "responsableComercial": "Comercial",
-      "responsableProduccion": "Ingeniería y producción",
-      "responsableInstalacion": "Calidad e instalación",
-      "fechaComprometida": "2026-12-15",
-      "fechaCierreReal": null,
-      "estado": "En producción",
+      "tipoEvento": "Expo",
+      "ubicacion": "Poliforum León",
+      "fechaInicio": "2026-11-28",
+      "fechaFin": "2026-12-01",
+      "responsable": "Operaciones",
+      "estatus": "En operación",
       "origen": "simulado"
     },
     {
-      "id": "PY2",
-      "cotizacionId": "COT4",
+      "id": "EV2",
+      "clienteId": "CL2",
+      "cotizacionId": "COT2",
+      "tipoEvento": "Boda",
+      "ubicacion": "Jardín Las Trojes",
+      "fechaInicio": "2026-12-06",
+      "fechaFin": "2026-12-06",
+      "responsable": "Operaciones",
+      "estatus": "En preparación",
+      "origen": "simulado"
+    },
+    {
+      "id": "EV3",
       "clienteId": "CL4",
-      "lineaNegocio": "Báscula de línea",
-      "tipoBascula": "De piso",
-      "responsableComercial": "Comercial",
-      "responsableProduccion": "Ingeniería y producción",
-      "responsableInstalacion": "Calidad e instalación",
-      "fechaComprometida": "2026-10-20",
-      "fechaCierreReal": "2026-10-19",
-      "estado": "Cerrado",
+      "cotizacionId": "COT3",
+      "tipoEvento": "Evento corporativo",
+      "ubicacion": "Oficinas Grupo Corporativo",
+      "fechaInicio": "2026-10-12",
+      "fechaFin": "2026-10-12",
+      "responsable": "Operaciones",
+      "estatus": "Cerrado",
       "origen": "simulado"
     },
     {
-      "id": "PY3",
-      "cotizacionId": "COT8",
-      "clienteId": "CL1",
-      "lineaNegocio": "Mantenimiento y servicio",
-      "tipoBascula": "Camionera",
-      "responsableComercial": "Comercial",
-      "responsableProduccion": "Calidad e instalación",
-      "responsableInstalacion": "Calidad e instalación",
-      "fechaComprometida": "2026-08-10",
-      "fechaCierreReal": "2026-08-09",
-      "estado": "Cerrado",
-      "origen": "simulado"
-    },
-    {
-      "id": "PY4",
-      "cotizacionId": "COT5",
+      "id": "EV4",
       "clienteId": "CL5",
-      "lineaNegocio": "Renta",
-      "tipoBascula": "Contadora",
-      "responsableComercial": "Comercial",
-      "responsableProduccion": "Ingeniería y producción",
-      "responsableInstalacion": "Calidad e instalación",
-      "fechaComprometida": "2026-12-06",
-      "fechaCierreReal": null,
-      "estado": "Pedido confirmado",
+      "cotizacionId": "COT4",
+      "tipoEvento": "Concierto",
+      "ubicacion": "Explanada Guanajuato",
+      "fechaInicio": "2026-12-15",
+      "fechaFin": "2026-12-15",
+      "responsable": "Operaciones",
+      "estatus": "Programado",
+      "origen": "simulado"
+    },
+    {
+      "id": "EV5",
+      "clienteId": "CL1",
+      "cotizacionId": null,
+      "tipoEvento": "Expo",
+      "ubicacion": "Poliforum León",
+      "fechaInicio": "2026-09-05",
+      "fechaFin": "2026-09-08",
+      "responsable": "Operaciones",
+      "estatus": "Cerrado",
       "origen": "simulado"
     }
   ],
-  "costosReales": [
+  "reservas": [
     {
-      "id": "CR1",
-      "proyectoId": "PY1",
-      "tipo": "Material directo",
-      "monto": 96000,
+      "id": "RS1",
+      "eventoId": "EV1",
+      "activoId": "AC1",
+      "estatus": "Confirmado",
       "origen": "simulado"
     },
     {
-      "id": "CR2",
-      "proyectoId": "PY1",
-      "tipo": "Merma y desperdicio",
-      "monto": 4200,
+      "id": "RS2",
+      "eventoId": "EV1",
+      "activoId": "AC2",
+      "estatus": "Confirmado",
       "origen": "simulado"
     },
     {
-      "id": "CR3",
-      "proyectoId": "PY1",
-      "tipo": "Mano de obra directa",
-      "monto": 32000,
+      "id": "RS3",
+      "eventoId": "EV2",
+      "activoId": "AC3",
+      "estatus": "Reservado",
       "origen": "simulado"
     },
     {
-      "id": "CR4",
-      "proyectoId": "PY1",
-      "tipo": "Transporte e instalación",
-      "monto": 18000,
-      "origen": "simulado"
-    },
-    {
-      "id": "CR5",
-      "proyectoId": "PY2",
-      "tipo": "Material directo",
-      "monto": 21000,
-      "origen": "simulado"
-    },
-    {
-      "id": "CR6",
-      "proyectoId": "PY2",
-      "tipo": "Mano de obra directa",
-      "monto": 9500,
-      "origen": "simulado"
-    },
-    {
-      "id": "CR7",
-      "proyectoId": "PY2",
-      "tipo": "Costos indirectos asignables",
-      "monto": 3200,
-      "origen": "simulado"
-    },
-    {
-      "id": "CR8",
-      "proyectoId": "PY3",
-      "tipo": "Mano de obra directa",
-      "monto": 6500,
+      "id": "RS4",
+      "eventoId": "EV4",
+      "activoId": "AC7",
+      "estatus": "Reservado",
       "origen": "simulado"
     }
   ],
-  "mermas": [
+  "movimientos": [
     {
-      "id": "ME1",
-      "proyectoId": "PY1",
-      "materialId": "M1",
-      "cantidadMerma": 180,
-      "porcentaje": 5.6,
+      "id": "MV1",
+      "activoId": "AC1",
+      "tipo": "Salida",
+      "cantidad": 1,
+      "fechaHora": "2026-11-27T08:00",
+      "eventoId": "EV1",
+      "responsable": "Almacén e inventario",
+      "ubicacionOrigen": "Almacén central",
+      "ubicacionDestino": "Poliforum León",
+      "estadoTecnico": "Operativo",
+      "evidencia": true,
+      "autorizado": true,
+      "observaciones": null,
+      "estatus": "Completo",
       "origen": "simulado"
     },
     {
-      "id": "ME2",
-      "proyectoId": "PY2",
-      "materialId": "M4",
-      "cantidadMerma": 15,
-      "porcentaje": 3.3,
+      "id": "MV2",
+      "activoId": "AC2",
+      "tipo": "Salida",
+      "cantidad": 1,
+      "fechaHora": "2026-11-27T08:10",
+      "eventoId": "EV1",
+      "responsable": "Almacén e inventario",
+      "ubicacionOrigen": "Almacén central",
+      "ubicacionDestino": "Poliforum León",
+      "estadoTecnico": "Operativo",
+      "evidencia": true,
+      "autorizado": true,
+      "observaciones": null,
+      "estatus": "Completo",
+      "origen": "simulado"
+    },
+    {
+      "id": "MV3",
+      "activoId": "AC3",
+      "tipo": "Entrada",
+      "cantidad": 1,
+      "fechaHora": "2026-10-13T10:00",
+      "eventoId": "EV3",
+      "responsable": "Técnicos",
+      "ubicacionOrigen": "Oficinas Grupo Corporativo",
+      "ubicacionDestino": "Almacén central",
+      "estadoTecnico": "Pendiente de revisión",
+      "evidencia": false,
+      "autorizado": true,
+      "observaciones": "Sin evidencia fotográfica al momento del retorno.",
+      "estatus": "Con diferencia",
+      "origen": "simulado"
+    },
+    {
+      "id": "MV4",
+      "activoId": "AC6",
+      "tipo": "Entrada",
+      "cantidad": 1,
+      "fechaHora": "2026-11-20T15:00",
+      "eventoId": null,
+      "responsable": "Técnicos",
+      "ubicacionOrigen": "Taller externo",
+      "ubicacionDestino": "Almacén central",
+      "estadoTecnico": "En revisión",
+      "evidencia": true,
+      "autorizado": true,
+      "observaciones": null,
+      "estatus": "Pendiente",
+      "origen": "simulado"
+    },
+    {
+      "id": "MV5",
+      "activoId": "AC4",
+      "tipo": "Entrada",
+      "cantidad": 1,
+      "fechaHora": "2026-10-13T11:00",
+      "eventoId": "EV3",
+      "responsable": "Técnicos",
+      "ubicacionOrigen": "Oficinas Grupo Corporativo",
+      "ubicacionDestino": "Almacén central",
+      "estadoTecnico": "Requiere inspección",
+      "evidencia": true,
+      "autorizado": true,
+      "observaciones": null,
+      "estatus": "Pendiente",
+      "origen": "simulado"
+    }
+  ],
+  "devoluciones": [
+    {
+      "id": "DV1",
+      "eventoId": "EV3",
+      "activoId": "AC3",
+      "fechaEsperada": "2026-10-13",
+      "fechaRecibida": "2026-10-13",
+      "estatus": "Con diferencia",
+      "origen": "simulado"
+    },
+    {
+      "id": "DV2",
+      "eventoId": "EV3",
+      "activoId": "AC4",
+      "fechaEsperada": "2026-10-13",
+      "fechaRecibida": "2026-10-13",
+      "estatus": "Recibida",
+      "origen": "simulado"
+    },
+    {
+      "id": "DV3",
+      "eventoId": "EV5",
+      "activoId": "AC11",
+      "fechaEsperada": "2026-09-09",
+      "fechaRecibida": "2026-09-09",
+      "estatus": "Conciliada",
+      "origen": "simulado"
+    },
+    {
+      "id": "DV4",
+      "eventoId": "EV1",
+      "activoId": "AC1",
+      "fechaEsperada": "2026-12-02",
+      "fechaRecibida": null,
+      "estatus": "Esperada",
+      "origen": "simulado"
+    }
+  ],
+  "inspecciones": [
+    {
+      "id": "IN1",
+      "devolucionId": "DV2",
+      "activoId": "AC4",
+      "resultado": "Pendiente",
+      "fecha": "2026-10-13",
+      "responsable": "Técnicos",
+      "origen": "simulado"
+    },
+    {
+      "id": "IN2",
+      "devolucionId": "DV1",
+      "activoId": "AC3",
+      "resultado": "Con daño",
+      "fecha": "2026-10-13",
+      "responsable": "Técnicos",
+      "origen": "simulado"
+    },
+    {
+      "id": "IN3",
+      "devolucionId": "DV3",
+      "activoId": "AC11",
+      "resultado": "Conforme",
+      "fecha": "2026-09-09",
+      "responsable": "Técnicos",
       "origen": "simulado"
     }
   ],
   "incidencias": [
     {
-      "id": "INC1",
-      "proyectoId": "PY1",
-      "tipo": "Proveedor",
-      "descripcion": "Retraso en la entrega de celdas de carga.",
-      "fecha": "2026-11-26",
-      "estatus": "En acción",
+      "id": "I1",
+      "eventoId": "EV3",
+      "activoId": "AC3",
+      "tipo": "Daño",
+      "descripcion": "Bocina line array con daño en el chasis tras el retorno.",
+      "fecha": "2026-10-13",
+      "estatus": "En revisión",
       "origen": "simulado"
     },
     {
-      "id": "INC2",
-      "proyectoId": "PY2",
-      "tipo": "Instalación",
-      "descripcion": "Ajuste de nivelación en sitio del cliente.",
-      "fecha": "2026-10-18",
-      "estatus": "Resuelta",
+      "id": "I2",
+      "eventoId": null,
+      "activoId": "AC6",
+      "tipo": "Diferencia de inventario",
+      "descripcion": "Cabeza móvil LED reportada en dos ubicaciones distintas.",
+      "fecha": "2026-11-18",
+      "estatus": "Abierta",
       "origen": "simulado"
     },
     {
-      "id": "INC3",
-      "proyectoId": "PY4",
-      "tipo": "Producción",
-      "descripcion": "Pendiente de confirmar disponibilidad de báscula contadora.",
-      "fecha": "2026-11-30",
+      "id": "I3",
+      "eventoId": "EV1",
+      "activoId": null,
+      "tipo": "Retraso",
+      "descripcion": "Retraso en la confirmación de transporte de regreso.",
+      "fecha": "2026-11-29",
       "estatus": "Abierta",
       "origen": "simulado"
     }
   ],
-  "controlesCalidad": [
+  "mantenimientos": [
     {
-      "id": "CC1",
-      "proyectoId": "PY1",
-      "tipo": "Evidencia de calidad",
-      "resultado": "Pendiente",
-      "fecha": "2026-12-10",
-      "responsable": "Calidad e instalación",
-      "origen": "simulado"
-    },
-    {
-      "id": "CC2",
-      "proyectoId": "PY2",
-      "tipo": "Calibración",
-      "resultado": "Conforme",
-      "fecha": "2026-10-19",
-      "responsable": "Calidad e instalación",
-      "origen": "simulado"
-    },
-    {
-      "id": "CC3",
-      "proyectoId": "PY3",
-      "tipo": "Calibración",
-      "resultado": "Conforme",
-      "fecha": "2026-08-09",
-      "responsable": "Calidad e instalación",
-      "origen": "simulado"
-    },
-    {
-      "id": "CC4",
-      "proyectoId": "PY4",
-      "tipo": "Evidencia de calidad",
-      "resultado": "Pendiente",
-      "fecha": "2026-12-05",
-      "responsable": "Calidad e instalación",
-      "origen": "simulado"
-    }
-  ],
-  "entregas": [
-    {
-      "id": "EN1",
-      "proyectoId": "PY2",
-      "fecha": "2026-10-19",
-      "estatus": "Puesta en marcha",
-      "origen": "simulado"
-    },
-    {
-      "id": "EN2",
-      "proyectoId": "PY3",
-      "fecha": "2026-08-09",
-      "estatus": "Puesta en marcha",
-      "origen": "simulado"
-    },
-    {
-      "id": "EN3",
-      "proyectoId": "PY1",
-      "fecha": "2026-12-16",
-      "estatus": "Programada",
-      "origen": "simulado"
-    },
-    {
-      "id": "EN4",
-      "proyectoId": "PY4",
-      "fecha": "2026-12-07",
-      "estatus": "Programada",
-      "origen": "simulado"
-    }
-  ],
-  "servicios": [
-    {
-      "id": "SV1",
-      "clienteId": "CL1",
-      "tipo": "Mantenimiento preventivo",
-      "fechaProgramada": "2026-12-20",
+      "id": "MT1",
+      "activoId": "AC6",
+      "tipo": "Correctivo",
+      "fechaProgramada": "2026-11-21",
       "fechaRealizada": null,
+      "costo": null,
+      "estatus": "En proceso",
+      "origen": "simulado"
+    },
+    {
+      "id": "MT2",
+      "activoId": "AC11",
+      "tipo": "Correctivo",
+      "fechaProgramada": "2026-11-05",
+      "fechaRealizada": null,
+      "costo": null,
       "estatus": "Programado",
       "origen": "simulado"
     },
     {
-      "id": "SV2",
-      "clienteId": "CL4",
-      "tipo": "Calibración de servicio",
-      "fechaProgramada": "2026-11-15",
-      "fechaRealizada": "2026-11-15",
+      "id": "MT3",
+      "activoId": "AC7",
+      "tipo": "Preventivo",
+      "fechaProgramada": "2026-12-10",
+      "fechaRealizada": null,
+      "costo": null,
+      "estatus": "Programado",
+      "origen": "simulado"
+    },
+    {
+      "id": "MT4",
+      "activoId": "AC4",
+      "tipo": "Preventivo",
+      "fechaProgramada": "2026-10-14",
+      "fechaRealizada": "2026-10-14",
+      "costo": 1800,
       "estatus": "Realizado",
       "origen": "simulado"
-    },
-    {
-      "id": "SV3",
-      "clienteId": "CL2",
-      "tipo": "Mantenimiento correctivo",
-      "fechaProgramada": "2026-11-10",
-      "fechaRealizada": null,
-      "estatus": "Vencido",
-      "origen": "simulado"
-    },
-    {
-      "id": "SV4",
-      "clienteId": "CL5",
-      "tipo": "Mantenimiento preventivo",
-      "fechaProgramada": "2027-01-10",
-      "fechaRealizada": null,
-      "estatus": "Programado",
-      "origen": "simulado"
     }
   ],
-  "rentas": [
+  "ingresos": [
     {
-      "id": "RT1",
-      "clienteId": "CL5",
-      "tipoBascula": "Contadora",
-      "fechaInicio": "2026-12-01",
-      "fechaFin": "2027-02-01",
-      "montoMensual": 9500,
-      "estatus": "Activa",
-      "origen": "simulado"
-    },
-    {
-      "id": "RT2",
-      "clienteId": "CL6",
-      "tipoBascula": "Contadora",
-      "fechaInicio": "2026-06-01",
-      "fechaFin": "2026-12-10",
-      "montoMensual": 8800,
-      "estatus": "Por vencer",
-      "origen": "simulado"
-    },
-    {
-      "id": "RT3",
-      "clienteId": "CL2",
-      "tipoBascula": "Contadora",
-      "fechaInicio": "2026-01-01",
-      "fechaFin": "2026-07-01",
-      "montoMensual": 8500,
-      "estatus": "Vencida",
-      "origen": "simulado"
-    }
-  ],
-  "cuentasPorCobrar": [
-    {
-      "id": "CXC1",
+      "id": "ING1",
+      "eventoId": "EV1",
       "clienteId": "CL1",
-      "proyectoId": "PY1",
-      "monto": 385000,
-      "plazoDias": 30,
-      "fechaEmision": "2026-11-20",
-      "fechaVencimiento": "2026-12-20",
-      "estatus": "Vigente",
+      "tipo": "Renta",
+      "monto": 185000,
+      "fecha": "2026-11-28",
       "origen": "simulado"
     },
     {
-      "id": "CXC2",
+      "id": "ING2",
+      "eventoId": "EV3",
       "clienteId": "CL4",
-      "proyectoId": "PY2",
-      "monto": 68000,
-      "plazoDias": 15,
-      "fechaEmision": "2026-10-19",
-      "fechaVencimiento": "2026-11-03",
-      "estatus": "Pagada",
+      "tipo": "Venta",
+      "monto": 62000,
+      "fecha": "2026-10-12",
       "origen": "simulado"
     },
     {
-      "id": "CXC3",
+      "id": "ING3",
+      "eventoId": "EV5",
       "clienteId": "CL1",
-      "proyectoId": "PY3",
-      "monto": 18500,
-      "plazoDias": 15,
-      "fechaEmision": "2026-08-09",
-      "fechaVencimiento": "2026-08-24",
-      "estatus": "Pagada",
-      "origen": "simulado"
-    },
-    {
-      "id": "CXC4",
-      "clienteId": "CL6",
-      "proyectoId": null,
-      "monto": 8800,
-      "plazoDias": 30,
-      "fechaEmision": "2026-11-01",
-      "fechaVencimiento": "2026-12-01",
-      "estatus": "Por vencer",
-      "origen": "simulado"
-    },
-    {
-      "id": "CXC5",
-      "clienteId": "CL2",
-      "proyectoId": null,
-      "monto": 8500,
-      "plazoDias": 60,
-      "fechaEmision": "2026-06-01",
-      "fechaVencimiento": "2026-07-31",
-      "estatus": "Vencida",
+      "tipo": "Renta",
+      "monto": 92000,
+      "fecha": "2026-09-05",
       "origen": "simulado"
     }
   ],
-  "pagosProgramados": [
+  "costosEvento": [
     {
-      "id": "PG1",
-      "proveedorId": "PR1",
-      "monto": 91200,
-      "fechaCompromiso": "2026-12-08",
-      "estatus": "Programado",
+      "id": "CE1",
+      "eventoId": "EV1",
+      "tipo": "Transporte",
+      "monto": 8200,
       "origen": "simulado"
     },
     {
-      "id": "PG2",
-      "proveedorId": "PR2",
-      "monto": 16400,
-      "fechaCompromiso": "2026-11-30",
-      "estatus": "Vencido",
+      "id": "CE2",
+      "eventoId": "EV1",
+      "tipo": "Mano de obra",
+      "monto": 24000,
       "origen": "simulado"
     },
     {
-      "id": "PG3",
-      "proveedorId": "PR4",
-      "monto": 29700,
-      "fechaCompromiso": "2026-12-01",
-      "estatus": "Pagado",
+      "id": "CE3",
+      "eventoId": "EV3",
+      "tipo": "Transporte",
+      "monto": 3100,
       "origen": "simulado"
     },
     {
-      "id": "PG4",
-      "proveedorId": "PR3",
-      "monto": 3700,
-      "fechaCompromiso": "2026-12-12",
-      "estatus": "Programado",
+      "id": "CE4",
+      "eventoId": "EV3",
+      "tipo": "Mano de obra",
+      "monto": 9500,
+      "origen": "simulado"
+    },
+    {
+      "id": "CE5",
+      "eventoId": "EV3",
+      "tipo": "Mantenimiento asociado",
+      "monto": 1800,
+      "origen": "simulado"
+    },
+    {
+      "id": "CE6",
+      "eventoId": "EV5",
+      "tipo": "Transporte",
+      "monto": 6400,
+      "origen": "simulado"
+    },
+    {
+      "id": "CE7",
+      "eventoId": "EV5",
+      "tipo": "Mano de obra",
+      "monto": 18500,
       "origen": "simulado"
     }
   ],
@@ -974,61 +734,60 @@
     {
       "id": "v-1",
       "origen": "simulado",
-      "contratoId": "COT2",
-      "etiqueta": "Aprobación financiera pendiente — COT2",
-      "motivo": "Cotización técnicamente aprobada, pendiente de validar margen con Finanzas.",
-      "autor": "Dirección",
-      "rol": "direccion",
-      "fecha": "2026-11-23",
-      "hora": "10:40",
-      "estado": "pendiente",
-      "delta_inversion": 42000
+      "contratoId": "EV2",
+      "etiqueta": "Validación y confirmación de preparación — EV2",
+      "motivo": "Equipos asignados listos para salida, pendiente de confirmar transporte.",
+      "autor": "Operaciones",
+      "rol": "operaciones",
+      "fecha": "2026-12-01",
+      "hora": "10:00",
+      "estado": "pendiente"
     },
     {
       "id": "v-2",
       "origen": "simulado",
-      "contratoId": "COT1",
-      "etiqueta": "Aprobación comercial — COT1 versión 2",
-      "motivo": "Ajuste de alcance tras retroalimentación del cliente.",
-      "autor": "Dirección",
+      "contratoId": "AC12",
+      "etiqueta": "Autorización de baja de activo — AC12",
+      "motivo": "Módulo de pantalla LED con daño irreparable confirmado por Técnicos.",
+      "autor": "Grecia Guevara (Dirección)",
       "rol": "direccion",
-      "fecha": "2026-11-19",
-      "hora": "15:20",
-      "estado": "aprobada",
-      "delta_inversion": 385000
+      "fecha": "2026-11-10",
+      "hora": "16:00",
+      "estado": "aprobada"
     },
     {
       "id": "v-3",
       "origen": "simulado",
-      "contratoId": "PY1",
-      "etiqueta": "Autorización de reprogramación por retraso de proveedor — PY1",
-      "motivo": "Retraso en la entrega de celdas de carga afecta la fecha comprometida.",
-      "autor": "Ingeniería y producción",
-      "rol": "ingenieria",
-      "fecha": "2026-11-26",
-      "hora": "11:05",
-      "estado": "pendiente"
+      "contratoId": "DV1",
+      "etiqueta": "Aprobación de ajuste por diferencia en devolución — DV1",
+      "motivo": "La bocina line array regresó con daño no reportado en la salida.",
+      "autor": "Grecia Guevara (Dirección)",
+      "rol": "direccion",
+      "fecha": "2026-10-14",
+      "hora": "09:15",
+      "estado": "pendiente",
+      "delta_inversion": -8000
     },
     {
       "id": "v-4",
       "origen": "simulado",
-      "contratoId": "COT6",
-      "etiqueta": "Rechazo de cotización — COT6",
-      "motivo": "El cliente eligió otro proveedor por tiempo de entrega.",
-      "autor": "Dirección",
+      "contratoId": "I2",
+      "etiqueta": "Rechazo de ajuste automático — diferencia de inventario AC6",
+      "motivo": "No se autoriza cerrar la diferencia sin verificación física del almacén.",
+      "autor": "Grecia Guevara (Dirección)",
       "rol": "direccion",
-      "fecha": "2026-09-16",
-      "hora": "09:30",
+      "fecha": "2026-11-19",
+      "hora": "11:40",
       "estado": "rechazada",
-      "comentarioResolucion": "Se documenta la pérdida con causa 'Tiempo de entrega'."
+      "comentarioResolucion": "Se solicita verificación física antes de cualquier ajuste."
     },
     {
       "id": "v-5",
       "origen": "declarado",
       "contratoId": null,
-      "etiqueta": "Crecimiento de ingresos declarado 2025–2026",
-      "motivo": "Cifra reportada por la empresa: crecimiento de ingresos de 1.32% entre 2025 y 2026.",
-      "autor": "Dirección",
+      "etiqueta": "Controles de seguridad declarados: respaldos parciales y MFA no confirmado",
+      "motivo": "Diagnóstico inicial de Dirección sobre el estado de seguridad de la información.",
+      "autor": "Grecia Guevara (Dirección)",
       "rol": "direccion",
       "fecha": "2026-11-29",
       "hora": "09:00",

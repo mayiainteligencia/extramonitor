@@ -1,25 +1,25 @@
 // Capa de datos única del front: mock.json + los cambios del usuario, guardados
 // en localStorage. Ningún componente importa mock.json directo — todos pasan
 // por los selectores de aquí, para que "Restablecer datos" se vea consistente
-// en toda la plataforma. Listo para swap a Microsip/manufactura/Wintook reales
-// sin tocar domain/ ni features/.
+// en toda la plataforma. Listo para swap a Odoo/Excel reales sin tocar
+// domain/ ni features/.
 import { useSyncExternalStore } from 'react';
 import mockRaw from './mock.json';
-import type { MockData, Version, EstadoVersion, Rol, BitacoraEntry, EstadoProyecto, EstatusCotizacion } from '../../domain/planeacion/types';
+import type { MockData, Version, EstadoVersion, Rol, BitacoraEntry, EstadoActivo, EstatusEvento } from '../../domain/planeacion/types';
 import { ACTOR_POR_ROL } from '../../domain/planeacion/types';
 
 const mock = mockRaw as unknown as MockData;
 export { mock };
 
-const STORAGE_KEY = 'precicell:overrides';
+const STORAGE_KEY = 'proavi:overrides';
 
 export interface OverridesState {
   rol: Rol;
   bitacora: BitacoraEntry[];
   versionesExtra: Version[];
   versionEstados: Record<string, { estado: EstadoVersion; comentario?: string }>;
-  proyectoEstadoOverrides: Record<string, EstadoProyecto>;
-  cotizacionEstadoOverrides: Record<string, EstatusCotizacion>;
+  activoEstadoOverrides: Record<string, EstadoActivo>;
+  eventoEstadoOverrides: Record<string, EstatusEvento>;
 }
 
 const ESTADO_INICIAL: OverridesState = {
@@ -27,8 +27,8 @@ const ESTADO_INICIAL: OverridesState = {
   bitacora: [],
   versionesExtra: [],
   versionEstados: {},
-  proyectoEstadoOverrides: {},
-  cotizacionEstadoOverrides: {},
+  activoEstadoOverrides: {},
+  eventoEstadoOverrides: {},
 };
 
 import { ROLES } from '../../domain/auth/types';
@@ -98,9 +98,8 @@ export function setRol(rol: Rol) {
 }
 
 // ── Autorizaciones / decisiones (registro versionable genérico) ──
-// Regla de control: la IA no aprueba cotizaciones ni cierra proyectos por su cuenta — toda
-// versión requiere esta llamada explícita, hecha por una persona autorizada, y queda trazable
-// (quién autorizó qué y cuándo).
+// Regla de control: la IA no cierra automáticamente diferencias físicas ni da de baja activos por
+// su cuenta — toda versión requiere esta llamada explícita, hecha por una persona autorizada.
 
 export function listaVersiones(o: OverridesState): Version[] {
   return [...mock.versiones, ...o.versionesExtra].map(v => {
@@ -155,24 +154,24 @@ export function restaurarVersion(id: string): Version {
   return version;
 }
 
-// ── Proyectos: avance de estado ──
+// ── Activos: avance de estado ──
 
-export function getProyectos(o: OverridesState) {
-  return mock.proyectos.map(p => ({ ...p, estado: o.proyectoEstadoOverrides[p.id] ?? p.estado }));
+export function getActivos(o: OverridesState) {
+  return mock.activos.map(a => ({ ...a, estado: o.activoEstadoOverrides[a.id] ?? a.estado }));
 }
 
-export function avanzarEstadoProyecto(proyectoId: string, nuevoEstado: EstadoProyecto) {
-  registrar(`${ACTOR_POR_ROL[estado.rol]} movió el proyecto ${proyectoId} a ${nuevoEstado}, ${horaActual()}`);
-  set({ proyectoEstadoOverrides: { ...estado.proyectoEstadoOverrides, [proyectoId]: nuevoEstado } });
+export function avanzarEstadoActivo(activoId: string, nuevoEstado: EstadoActivo) {
+  registrar(`${ACTOR_POR_ROL[estado.rol]} movió el activo ${activoId} a ${nuevoEstado}, ${horaActual()}`);
+  set({ activoEstadoOverrides: { ...estado.activoEstadoOverrides, [activoId]: nuevoEstado } });
 }
 
-// ── Cotizaciones: avance de estatus ──
+// ── Eventos: avance de estatus ──
 
-export function getCotizaciones(o: OverridesState) {
-  return mock.cotizaciones.map(c => ({ ...c, estatus: o.cotizacionEstadoOverrides[c.id] ?? c.estatus }));
+export function getEventos(o: OverridesState) {
+  return mock.eventos.map(e => ({ ...e, estatus: o.eventoEstadoOverrides[e.id] ?? e.estatus }));
 }
 
-export function avanzarEstatusCotizacion(cotizacionId: string, nuevoEstatus: EstatusCotizacion) {
-  registrar(`${ACTOR_POR_ROL[estado.rol]} movió la cotización ${cotizacionId} a ${nuevoEstatus}, ${horaActual()}`);
-  set({ cotizacionEstadoOverrides: { ...estado.cotizacionEstadoOverrides, [cotizacionId]: nuevoEstatus } });
+export function avanzarEstatusEvento(eventoId: string, nuevoEstatus: EstatusEvento) {
+  registrar(`${ACTOR_POR_ROL[estado.rol]} movió el evento ${eventoId} a ${nuevoEstatus}, ${horaActual()}`);
+  set({ eventoEstadoOverrides: { ...estado.eventoEstadoOverrides, [eventoId]: nuevoEstatus } });
 }

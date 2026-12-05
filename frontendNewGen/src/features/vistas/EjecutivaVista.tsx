@@ -1,5 +1,5 @@
-import { AlertTriangle, Boxes, ClipboardList, Wallet } from 'lucide-react';
-import { alertasEjecutivo, comprasResumenEjecutivo, indicadorRector, liquidezResumenEjecutivo, oportunidadesCotizacionesResumen, proyectosEnCursoResumen } from '../../application/planeacion/consultas';
+import { AlertTriangle, Boxes, CalendarClock, Wallet } from 'lucide-react';
+import { alertasEjecutivo, devolucionesResumen, disponibilidadResumen, equiposReservadosYFueraDeAlmacen, eventosConDetalle, incidenciasConDetalle, indicadorPrincipal, rentabilidadResumenEjecutivo, utilizacionResumen } from '../../application/planeacion/consultas';
 import { fmt, fmtMXNCorto } from '../../domain/comun/formato';
 import { useOverrides } from '../../infrastructure/planeacion/store';
 import { BentoItem } from '../../ui/layouts/BentoGrid';
@@ -10,100 +10,134 @@ const tonoNivel = (n: 'verde' | 'amarillo' | 'rojo') => (n === 'verde' ? 'ok' : 
 
 export function EjecutivaVista({ subId }: VistaProps) {
   const o = useOverrides();
-  const { oportunidadesActivas, cotizacionesEnProceso } = oportunidadesCotizacionesResumen(o);
-  const proyectosCurso = proyectosEnCursoResumen(o);
+  const { disponibles, reservados, enEvento } = disponibilidadResumen(o);
 
   const cabecera = (
     <Kpis items={[
-      { etiqueta: 'Oportunidades activas', valor: fmt(oportunidadesActivas), icono: <ClipboardList size={20} /> },
-      { etiqueta: 'Cotizaciones en proceso', valor: fmt(cotizacionesEnProceso) },
-      { etiqueta: 'Proyectos en curso', valor: fmt(proyectosCurso.length), icono: <Boxes size={20} /> },
-      { etiqueta: 'Cuentas por cobrar', valor: fmtMXNCorto(liquidezResumenEjecutivo().totalPorCobrar), icono: <Wallet size={20} /> },
+      { etiqueta: 'Disponibles', valor: fmt(disponibles), icono: <Boxes size={20} /> },
+      { etiqueta: 'Reservados', valor: fmt(reservados) },
+      { etiqueta: 'En evento', valor: fmt(enEvento), icono: <CalendarClock size={20} /> },
+      { etiqueta: 'Devoluciones con diferencia', valor: fmt(devolucionesResumen().conDiferencia), icono: <AlertTriangle size={20} /> },
     ]} />
   );
 
-  if (subId === 'indicador-rector') {
-    const { tiempoPromedio, tasaConversion, margenPromedioGanados } = indicadorRector();
+  if (subId === 'indicadores-rectores') {
+    const { pct, comprometidos, verificados } = indicadorPrincipal(o);
     return (
       <>
         <Kpis items={[
-          { etiqueta: 'Tiempo solicitud → cotización autorizada', valor: `${tiempoPromedio.toFixed(1)} días` },
-          { etiqueta: 'Tasa de conversión comercial', valor: `${tasaConversion.toFixed(0)}%` },
-          { etiqueta: 'Margen de contribución (ganados)', valor: `${margenPromedioGanados.toFixed(1)}%` },
+          { etiqueta: '% activos comprometidos verificados', valor: `${pct.toFixed(0)}%`, sub: `${fmt(verificados)} de ${fmt(comprometidos)} activos` },
         ]} />
-        <BentoItem size="strip"><Aviso tipo="info">Cotizar más rápido sin controlar costos puede aumentar ventas sin mejorar rentabilidad — por eso velocidad, margen y autorización se muestran siempre juntos.</Aviso></BentoItem>
+        <BentoItem size="strip"><Aviso tipo="info">Este indicador siempre se acompaña de la conciliación de devoluciones y de los resultados económicos del evento — no se presenta solo.</Aviso></BentoItem>
       </>
     );
   }
 
-  if (subId === 'oportunidades-cotizaciones') return (
+  if (subId === 'disponibilidad') return (
     <Kpis items={[
-      { etiqueta: 'Oportunidades activas', valor: fmt(oportunidadesActivas) },
-      { etiqueta: 'Cotizaciones en proceso', valor: fmt(cotizacionesEnProceso) },
+      { etiqueta: 'Disponibles', valor: fmt(disponibles) },
+      { etiqueta: 'Reservados', valor: fmt(reservados) },
+      { etiqueta: 'En evento', valor: fmt(enEvento) },
     ]} />
   );
 
-  if (subId === 'proyectos-curso') return (
+  if (subId === 'equipos-reservados-fuera') return (
     <>
       {cabecera}
       <BentoItem size="full">
-        <Card titulo="Proyectos en curso" flush>
-          <DataTable keyOf={p => p.id} filas={proyectosCurso} columnas={[
-            { titulo: 'Cliente', render: p => <b>{p.cliente}</b> },
-            { titulo: 'Línea', render: p => p.lineaNegocio },
-            { titulo: 'Estado', render: p => <Etiqueta tono="pend">{p.estado}</Etiqueta> },
+        <Card titulo="Equipos reservados y fuera de almacén" flush>
+          <DataTable keyOf={a => a.id} filas={equiposReservadosYFueraDeAlmacen(o)} columnas={[
+            { titulo: 'Activo', render: a => <b>{a.nombre}</b> },
+            { titulo: 'Categoría', render: a => a.categoria },
+            { titulo: 'Estado', render: a => <Etiqueta tono="pend">{a.estado}</Etiqueta> },
           ]} />
         </Card>
       </BentoItem>
     </>
   );
 
-  if (subId === 'costos-margenes') return (
-    <>
-      <Kpis items={[{ etiqueta: 'Proyectos con margen en riesgo', valor: fmt(alertasEjecutivo(o).margenRiesgo.length), icono: <AlertTriangle size={20} /> }]} />
-    </>
-  );
-
-  if (subId === 'compras') {
-    const { materialesCriticos, pagosVencidos } = comprasResumenEjecutivo();
+  if (subId === 'devoluciones') {
+    const { esperadas, conDiferencia, conciliadas } = devolucionesResumen();
     return (
       <Kpis items={[
-        { etiqueta: 'Materiales críticos en riesgo', valor: fmt(materialesCriticos) },
-        { etiqueta: 'Pagos vencidos', valor: fmt(pagosVencidos) },
+        { etiqueta: 'Esperadas', valor: fmt(esperadas) },
+        { etiqueta: 'Con diferencia', valor: fmt(conDiferencia), icono: <AlertTriangle size={20} /> },
+        { etiqueta: 'Conciliadas', valor: fmt(conciliadas) },
       ]} />
     );
   }
 
-  if (subId === 'liquidez') {
-    const { cxcVencidas, totalPorCobrar } = liquidezResumenEjecutivo();
+  if (subId === 'incidencias') return (
+    <>
+      {cabecera}
+      <BentoItem size="full">
+        <Card titulo="Incidencias" flush>
+          <DataTable keyOf={i => i.id} filas={incidenciasConDetalle().filter(i => i.estatus !== 'Resuelta')} columnas={[
+            { titulo: 'Tipo', render: i => i.tipo },
+            { titulo: 'Descripción', render: i => i.descripcion },
+            { titulo: 'Días abierta', derecha: true, render: i => fmt(i.diasAbierta) },
+          ]} />
+        </Card>
+      </BentoItem>
+    </>
+  );
+
+  if (subId === 'eventos') return (
+    <>
+      {cabecera}
+      <BentoItem size="full">
+        <Card titulo="Eventos" flush>
+          <DataTable keyOf={e => e.id} filas={eventosConDetalle(o)} columnas={[
+            { titulo: 'Cliente', render: e => <b>{e.cliente}</b> },
+            { titulo: 'Tipo de evento', render: e => e.tipoEvento },
+            { titulo: 'Estatus', render: e => <Etiqueta tono="pend">{e.estatus}</Etiqueta> },
+          ]} />
+        </Card>
+      </BentoItem>
+    </>
+  );
+
+  if (subId === 'utilizacion') {
+    const { total, enUso, pctUtilizacion } = utilizacionResumen();
     return (
       <Kpis items={[
-        { etiqueta: 'Cuentas por cobrar vencidas', valor: fmt(cxcVencidas), icono: <AlertTriangle size={20} /> },
-        { etiqueta: 'Total por cobrar', valor: fmtMXNCorto(totalPorCobrar) },
+        { etiqueta: 'Activos rentables', valor: fmt(total) },
+        { etiqueta: 'En uso', valor: fmt(enUso) },
+        { etiqueta: '% utilización', valor: `${pctUtilizacion.toFixed(0)}%` },
+      ]} />
+    );
+  }
+
+  if (subId === 'rentabilidad') {
+    const { margenTotal, eventosConIngreso } = rentabilidadResumenEjecutivo();
+    return (
+      <Kpis items={[
+        { etiqueta: 'Margen total (eventos con ingreso)', valor: fmtMXNCorto(margenTotal), icono: <Wallet size={20} /> },
+        { etiqueta: 'Eventos con ingreso registrado', valor: fmt(eventosConIngreso) },
       ]} />
     );
   }
 
   if (subId === 'alertas') {
-    const { proyectosRiesgo, margenRiesgo } = alertasEjecutivo(o);
+    const { devolucionesRiesgo, incidenciasAbiertas } = alertasEjecutivo(o);
     return (
       <>
         {cabecera}
         <BentoItem size="lg">
-          <Card titulo="Proyectos con fecha en riesgo" flush>
-            <DataTable keyOf={p => p.id} vacio="Sin proyectos en riesgo." filas={proyectosRiesgo} columnas={[
-              { titulo: 'Cliente', render: p => <b>{p.cliente}</b> },
-              { titulo: 'Fecha comprometida', render: p => p.fechaComprometida },
-              { titulo: 'Semáforo', render: p => <Etiqueta tono={tonoNivel(p.semaforo)}>{p.semaforo}</Etiqueta> },
+          <Card titulo="Devoluciones en riesgo" flush>
+            <DataTable keyOf={d => d.id} vacio="Sin devoluciones en riesgo." filas={devolucionesRiesgo} columnas={[
+              { titulo: 'Cliente', render: d => <b>{d.cliente}</b> },
+              { titulo: 'Activo', render: d => d.activo },
+              { titulo: 'Semáforo', render: d => <Etiqueta tono={tonoNivel(d.semaforo)}>{d.semaforo}</Etiqueta> },
             ]} />
           </Card>
         </BentoItem>
         <BentoItem size="lg">
-          <Card titulo="Proyectos con margen en riesgo" flush>
-            <DataTable keyOf={m => m.proyectoId} vacio="Sin alertas de margen." filas={margenRiesgo} columnas={[
-              { titulo: 'Cliente', render: m => <b>{m.cliente}</b> },
-              { titulo: 'Margen real', derecha: true, render: m => `${m.margenRealPct.toFixed(1)}%` },
-              { titulo: 'Semáforo', render: m => <Etiqueta tono={tonoNivel(m.semaforo)}>{m.semaforo}</Etiqueta> },
+          <Card titulo="Incidencias abiertas" flush>
+            <DataTable keyOf={i => i.id} vacio="Sin incidencias abiertas." filas={incidenciasAbiertas} columnas={[
+              { titulo: 'Tipo', render: i => i.tipo },
+              { titulo: 'Días abierta', derecha: true, render: i => fmt(i.diasAbierta) },
+              { titulo: 'Semáforo', render: i => <Etiqueta tono={tonoNivel(i.semaforo)}>{i.semaforo}</Etiqueta> },
             ]} />
           </Card>
         </BentoItem>
@@ -115,7 +149,7 @@ export function EjecutivaVista({ subId }: VistaProps) {
   return (
     <>
       {cabecera}
-      <BentoItem size="strip"><Aviso tipo="info">Toda acción con impacto económico, legal o técnico requiere permisos y aprobación humana — la plataforma permite reconstruir qué recomendó la IA y quién autorizó la decisión final.</Aviso></BentoItem>
+      <BentoItem size="strip"><Aviso tipo="info">El personal valida y autoriza los movimientos de equipo — la IA detecta inconsistencias y emite alertas, pero no cierra diferencias físicas sin autorización.</Aviso></BentoItem>
     </>
   );
 }

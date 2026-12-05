@@ -1,7 +1,7 @@
 import { Sparkles } from 'lucide-react';
 import type { Rol } from '../../../domain/auth/types';
 import { fmtMXNCorto } from '../../../domain/comun/formato';
-import { alertasDeMargen, alertasDeRetraso, cuentasPorCobrarConSemaforo, materialesCriticosEnRiesgo, seguimientoYAlertasComerciales } from '../../../application/planeacion/consultas';
+import { alertasEjecutivo, margenPorEvento, mantenimientoPreventivoProgramado, seguimientoOportunidades } from '../../../application/planeacion/consultas';
 import { listaVersiones, useOverrides } from '../../../infrastructure/planeacion/store';
 import { Card } from '../../../ui/widgets';
 import { ConNegritas } from './util';
@@ -9,38 +9,35 @@ import { ConNegritas } from './util';
 /** "Lo que detectamos": frases por plantilla, cada una con la cifra que la respalda. */
 export function InsightsCard({ rol }: { rol: Rol }) {
   const o = useOverrides();
-  const cxc = cuentasPorCobrarConSemaforo();
-  const margenRiesgo = alertasDeMargen();
-  const criticos = materialesCriticosEnRiesgo();
-  const seguimiento = seguimientoYAlertasComerciales();
+  const { devolucionesRiesgo, incidenciasAbiertas } = alertasEjecutivo(o);
+  const margenes = margenPorEvento();
   const ultima = [...listaVersiones(o)].sort((a, b) => (b.fecha + (b.hora ?? '')).localeCompare(a.fecha + (a.hora ?? '')))[0];
 
   const frases: Record<Rol, string[]> = {
     direccion: [
-      margenRiesgo.length ? `**${margenRiesgo.length}** proyectos tienen el margen real por debajo de lo previsto.` : 'Todos los proyectos mantienen su margen previsto.',
-      `Cuentas por cobrar vencidas: **${cxc.filter(c => c.semaforo === 'rojo').length}**.`,
-      criticos.length ? `**${criticos.length}** materiales críticos están en riesgo de desabasto.` : 'Sin materiales críticos en riesgo.',
+      devolucionesRiesgo.length ? `**${devolucionesRiesgo.length}** devoluciones están en riesgo de retraso.` : 'Sin devoluciones en riesgo.',
+      `Margen acumulado en eventos con ingreso registrado: **${fmtMXNCorto(margenes.reduce((s, m) => s + m.margen, 0))}**.`,
+      incidenciasAbiertas.length ? `**${incidenciasAbiertas.length}** incidencias siguen abiertas.` : 'Sin incidencias abiertas.',
       ultima ? `Última decisión registrada: "${ultima.etiqueta}" (${ultima.estado}).` : 'Sin decisiones registradas todavía en esta sesión.',
     ],
     comercial: [
-      seguimiento.filter(s => s.semaforo !== 'verde').length ? `**${seguimiento.filter(s => s.semaforo !== 'verde').length}** oportunidades requieren seguimiento.` : 'Sin oportunidades en riesgo de seguimiento.',
-      'Cada cotización muestra velocidad, margen y autorización juntos — cotizar rápido sin controlar costos no mejora la rentabilidad.',
+      seguimientoOportunidades().filter(s => s.semaforo !== 'verde').length ? `**${seguimientoOportunidades().filter(s => s.semaforo !== 'verde').length}** oportunidades requieren seguimiento.` : 'Sin oportunidades en riesgo de seguimiento.',
+      'La IA no confirma disponibilidad ni precios no verificados — trabaja con tarifas y condiciones autorizadas.',
     ],
-    ingenieria: [
-      criticos.length ? `**${criticos.length}** materiales críticos están en riesgo.` : 'Sin materiales críticos en riesgo.',
-      'La estimación de costos usa reglas verificables, no la IA.',
+    almacen: [
+      devolucionesRiesgo.length ? `**${devolucionesRiesgo.length}** devoluciones están en riesgo.` : 'Sin devoluciones en riesgo.',
+      'Un equipo devuelto no pasa a Disponible automáticamente: siempre requiere inspección.',
     ],
-    compras: [
-      `**${alertasDeRetraso().length}** proveedores están por debajo del cumplimiento esperado.`,
-      'Los cambios relevantes de costo se muestran como alerta, sin ajustar cotizaciones automáticamente.',
+    operaciones: [
+      'Cada movimiento registra equipo, serie, fecha, evento, responsable y autorización — la trazabilidad completa está disponible en todo momento.',
     ],
-    finanzas: [
-      `Cuentas por cobrar vencidas: **${cxc.filter(c => c.semaforo === 'rojo').length}**.`,
-      'Las decisiones de crédito y pagos no se automatizan — la Dirección las conserva.',
+    tecnicos: [
+      mantenimientoPreventivoProgramado().length ? `**${mantenimientoPreventivoProgramado().length}** mantenimientos preventivos están programados.` : 'Sin mantenimiento preventivo programado.',
+      'Los resultados de inspección requieren autorización humana antes de reintegrar un activo a Disponible.',
     ],
-    calidad: [
-      'Los resultados de calibración y conformidad metrológica requieren autorización humana explícita.',
-      'El registro digital apoya el control documental; no certifica por sí solo condiciones conformes.',
+    administracion: [
+      `Margen acumulado en eventos con ingreso registrado: **${fmtMXNCorto(margenes.reduce((s, m) => s + m.margen, 0))}**.`,
+      'Rentabilidad por activo, ROI y capital comprometido quedan "pend" hasta tener una base de inventario verificada.',
     ],
   };
 

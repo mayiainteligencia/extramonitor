@@ -1,18 +1,17 @@
 import { Database, Lock, ShieldAlert } from 'lucide-react';
-import { calidadDatos, catalogosResumen, clientesDuplicados, fuentesDatos } from '../../application/planeacion/consultas';
+import { calidadDatos, clientesDuplicados, datosMaestrosResumen, fuentesDatos } from '../../application/planeacion/consultas';
 import { fmt } from '../../domain/comun/formato';
-import { NOMBRE_ROL, ROLES } from '../../domain/auth/types';
-import { SECCIONES_POR_ROL } from '../../domain/navegacion/secciones';
 import { BentoItem } from '../../ui/layouts/BentoGrid';
 import { Aviso, Card, DataTable, Etiqueta } from '../../ui/widgets';
 import { Kpis, type VistaProps } from './compartido/util';
 
-const CONTROLES_CONTINUIDAD = [
-  { control: 'Respaldo periódico de la base del ERP', estado: 'declarado' as const },
-  { control: 'Restauración comprobable', estado: 'pend' as const },
-  { control: 'Auditoría de accesos', estado: 'pend' as const },
-  { control: 'Separación de ambientes (producción / pruebas)', estado: 'pend' as const },
-  { control: 'Responsabilidades de proveedores documentadas', estado: 'declarado' as const },
+const CONTROLES_SEGURIDAD = [
+  { control: 'Roles y permisos por función', estado: 'declarado' as const },
+  { control: 'Copias y restauración', estado: 'pend' as const },
+  { control: 'Auditoría de movimientos', estado: 'pend' as const },
+  { control: 'Conciliación periódica', estado: 'declarado' as const },
+  { control: 'Pruebas de integración entre sistemas', estado: 'pend' as const },
+  { control: 'Responsabilidad de TI definida', estado: 'pend' as const },
 ];
 
 export function DatosIntegracionVista({ subId }: VistaProps) {
@@ -22,25 +21,18 @@ export function DatosIntegracionVista({ subId }: VistaProps) {
   const cabecera = (
     <Kpis items={[
       { etiqueta: 'Fuentes activas', valor: fmt(fuentes.length), icono: <Database size={20} /> },
-      { etiqueta: 'Catálogos', valor: fmt(catalogosResumen().length) },
-      { etiqueta: 'Alertas de calidad', valor: fmt(calidad.especificacionesIncompletas + calidad.materialesDesactualizados), icono: <ShieldAlert size={20} /> },
-      { etiqueta: 'Continuidad', valor: 'declarado', icono: <Lock size={20} /> },
+      { etiqueta: 'Catálogos', valor: fmt(datosMaestrosResumen().length) },
+      { etiqueta: 'Alertas de calidad', valor: fmt(calidad.movimientosSinEvidencia + calidad.devolucionesConDiferencia), icono: <ShieldAlert size={20} /> },
+      { etiqueta: 'Seguridad', valor: 'declarado', icono: <Lock size={20} /> },
     ]} />
   );
 
-  if (subId === 'identificador-unico') return (
-    <>
-      {cabecera}
-      <BentoItem size="strip"><Aviso tipo="info">Cada oportunidad y proyecto tiene un identificador único — el estado del proceso vive en el registro estructurado, aunque los documentos puedan vivir en el NAS o en Word/Excel.</Aviso></BentoItem>
-    </>
-  );
-
-  if (subId === 'catalogos') return (
+  if (subId === 'datos-maestros') return (
     <>
       {cabecera}
       <BentoItem size="full">
-        <Card titulo="Catálogos" flush>
-          <DataTable keyOf={c => c.nombre} filas={catalogosResumen()} columnas={[
+        <Card titulo="Datos maestros" flush>
+          <DataTable keyOf={c => c.nombre} filas={datosMaestrosResumen()} columnas={[
             { titulo: 'Catálogo', render: c => <b>{c.nombre}</b> },
             { titulo: 'Registros', derecha: true, render: c => fmt(c.registros) },
           ]} />
@@ -53,10 +45,10 @@ export function DatosIntegracionVista({ subId }: VistaProps) {
     <>
       {cabecera}
       <BentoItem size="strip">
-        <Aviso tipo="alerta">Registros incompletos, duplicidad entre Wintook y el ERP, especificaciones incompletas, costos desactualizados y vigencias vencidas se muestran como alertas, sin resolverlos automáticamente.</Aviso>
+        <Aviso tipo="alerta">Registros incompletos, equipos no localizados, devoluciones pendientes, diferencias entre reservas y movimientos, información duplicada entre sistemas y capturas duplicadas se muestran como alertas, sin resolverlas automáticamente.</Aviso>
       </BentoItem>
       <BentoItem size="full">
-        <Card titulo="Clientes duplicados entre fuentes" flush>
+        <Card titulo="Clientes duplicados entre sistemas" flush>
           <DataTable keyOf={d => d.nombre} vacio="Sin duplicados detectados por el momento." filas={clientesDuplicados()} columnas={[
             { titulo: 'Cliente', render: d => <b>{d.nombre}</b> },
             { titulo: 'Veces encontrado', derecha: true, render: d => fmt(d.veces) },
@@ -66,32 +58,17 @@ export function DatosIntegracionVista({ subId }: VistaProps) {
     </>
   );
 
-  if (subId === 'respaldos-continuidad') return (
+  if (subId === 'seguridad-respaldos') return (
     <>
       {cabecera}
       <BentoItem size="strip">
-        <Aviso tipo="alerta">La empresa reportó una corrupción histórica de la base del ERP. Los controles de continuidad se muestran como estado declarado/pendiente, sin afirmar que estén verificados.</Aviso>
+        <Aviso tipo="alerta">Respaldos parciales, MFA no confirmado, sin política de IA ni responsable de TI formal — estado declarado/pendiente, sin afirmar que estén implementados.</Aviso>
       </BentoItem>
       <BentoItem size="full">
-        <Card titulo="Respaldos y continuidad" flush>
-          <DataTable keyOf={c => c.control} filas={CONTROLES_CONTINUIDAD} columnas={[
-            { titulo: 'Control', render: c => <b>{c.control}</b> },
+        <Card titulo="Seguridad y respaldos" flush>
+          <DataTable keyOf={c => c.control} filas={CONTROLES_SEGURIDAD} columnas={[
+            { titulo: 'Control recomendado', render: c => <b>{c.control}</b> },
             { titulo: 'Estado', render: c => <Etiqueta tono={c.estado}>{c.estado}</Etiqueta> },
-          ]} />
-        </Card>
-      </BentoItem>
-    </>
-  );
-
-  if (subId === 'accesos-auditoria') return (
-    <>
-      {cabecera}
-      <BentoItem size="strip"><Aviso tipo="info">Roles, permisos, MFA, trazabilidad, versiones y respaldos se muestran como estado declarado, sin afirmar efectividad auditada.</Aviso></BentoItem>
-      <BentoItem size="full">
-        <Card titulo="Accesos por rol" flush>
-          <DataTable keyOf={r => r} filas={ROLES} columnas={[
-            { titulo: 'Rol', render: r => <b>{NOMBRE_ROL[r]}</b> },
-            { titulo: 'Secciones visibles', derecha: true, render: r => fmt(SECCIONES_POR_ROL[r].length) },
           ]} />
         </Card>
       </BentoItem>
@@ -110,7 +87,7 @@ export function DatosIntegracionVista({ subId }: VistaProps) {
           ]} />
         </Card>
       </BentoItem>
-      <BentoItem size="strip"><Aviso tipo="info">No se sustituye el ERP ni manufactura; la factibilidad de conexiones automáticas depende de cada plataforma, por lo que el mock modela intercambio controlado, nunca modificaciones directas al ERP.</Aviso></BentoItem>
+      <BentoItem size="strip"><Aviso tipo="info">Odoo es la fuente operativa autorizada y no se sustituye; no se ha acreditado qué edición, módulos o licencias tiene contratadas, así que se modela como adaptador genérico. No hay integración automática entre sistemas ni responsable formal de TI.</Aviso></BentoItem>
     </>
   );
 }
