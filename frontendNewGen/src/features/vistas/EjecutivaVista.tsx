@@ -1,115 +1,102 @@
-import { AlertTriangle, Boxes, CheckSquare, PackageSearch } from 'lucide-react';
-import { comprasConSemaforo, documentosCalidadConSemaforo, materialesCriticosEnRiesgo, noConformidadesConAntiguedad, rotacionInventario, valorInventarioResumen } from '../../application/planeacion/consultas';
+import { AlertTriangle, BadgeDollarSign, CheckSquare, Truck } from 'lucide-react';
+import { concentracionIngresos, incidenciasConAntiguedad, operacionesBajoMargenObjetivo, vencimientosYAntiguedad } from '../../application/planeacion/consultas';
 import { fmt, fmtMXNCorto } from '../../domain/comun/formato';
-import { LABEL_AUTORIZACION, LABEL_SEMAFORO, NIVEL_AUTORIZACION } from '../../domain/planeacion/metricas';
-import { listaVersiones, setEstadoVersion, useOverrides } from '../../infrastructure/planeacion/store';
+import { LABEL_AUTORIZACION, NIVEL_AUTORIZACION } from '../../domain/planeacion/metricas';
+import { listaVersiones, mock, useOverrides } from '../../infrastructure/planeacion/store';
 import { BentoItem } from '../../ui/layouts/BentoGrid';
-import { DonutChart } from '../../ui/charts/charts';
-import { Aviso, Boton, Card, DataTable, Etiqueta, KpiCard, useToast } from '../../ui/widgets';
-import { InsightsCard } from './compartido/InsightsCard';
+import { Aviso, Card, DataTable, Etiqueta } from '../../ui/widgets';
+import { LineaTiempo } from './compartido/LineaTiempo';
 import { Kpis, type VistaProps } from './compartido/util';
 
 const tonoNivel = (n: 'verde' | 'amarillo' | 'rojo') => (n === 'verde' ? 'ok' : n === 'amarillo' ? 'pend' : 'alerta');
 
-export function EjecutivaVista({ subId, rol }: VistaProps) {
+export function EjecutivaVista({ subId }: VistaProps) {
   const o = useOverrides();
-  const toast = useToast();
-  const inv = valorInventarioResumen();
-  const pendientes = listaVersiones(o).filter(v => v.estado === 'pendiente');
+  const vencimientos = vencimientosYAntiguedad(o);
+  const incidencias = incidenciasConAntiguedad();
+  const bajoMargen = operacionesBajoMargenObjetivo();
+
+  const cabecera = (
+    <Kpis items={[
+      { etiqueta: 'Operaciones abiertas', valor: fmt(mock.operaciones.filter(op => op.estatus !== 'Cobrada').length), icono: <Truck size={20} /> },
+      { etiqueta: 'Cartera vencida', valor: fmt(vencimientos.filter(v => v.semaforo === 'rojo').length), icono: <AlertTriangle size={20} /> },
+      { etiqueta: 'Facturación pendiente', valor: fmtMXNCorto(mock.facturas.filter(f => f.estatus === 'Pendiente').reduce((s, f) => s + f.importe.importeReporte, 0)), icono: <BadgeDollarSign size={20} /> },
+      { etiqueta: 'Operaciones bajo margen objetivo', valor: fmt(bajoMargen.length), icono: <CheckSquare size={20} /> },
+    ]} />
+  );
 
   if (subId === 'indicadores-rectores') {
-    const { rotacion, diasInventario } = rotacionInventario();
+    const ingresoTotal = mock.facturas.reduce((s, f) => s + f.importe.importeReporte, 0);
     return (
       <>
-        <Kpis items={[
-          { etiqueta: 'Inventario disponible', valor: fmtMXNCorto(inv.disponible), icono: <Boxes size={20} /> },
-          { etiqueta: 'En consignación', valor: fmtMXNCorto(inv.enConsignacion) },
-          { etiqueta: 'Rotación', valor: rotacion.toFixed(2) },
-          { etiqueta: 'Días de inventario', valor: fmt(Math.round(diasInventario)) },
-        ]} />
-        <BentoItem size="full"><Card titulo="Composición del inventario"><DonutChart datos={[{ nombre: 'Disponible', valor: inv.disponible }, { nombre: 'En cuarentena', valor: inv.enCuarentena }, { nombre: 'En consignación', valor: inv.enConsignacion }]} formato={fmtMXNCorto} /></Card></BentoItem>
+        {cabecera}
+        <BentoItem size="full">
+          <Card titulo="Concentración de ingresos por cliente" flush>
+            <DataTable keyOf={c => c.cliente} filas={concentracionIngresos()} columnas={[
+              { titulo: 'Cliente', render: c => <b>{c.cliente}</b> },
+              { titulo: 'Facturado', derecha: true, render: c => fmtMXNCorto(c.importe) },
+              { titulo: '% del total', derecha: true, render: c => `${c.pct.toFixed(1)}%` },
+            ]} />
+          </Card>
+        </BentoItem>
+        <BentoItem size="strip"><Aviso tipo="info">Ingreso facturado acumulado: {fmtMXNCorto(ingresoTotal)}. La concentración en pocos clientes es un riesgo de dependencia a vigilar, no una meta a maximizar.</Aviso></BentoItem>
       </>
     );
   }
 
-  if (subId === 'excepciones-alertas') {
-    const criticos = materialesCriticosEnRiesgo();
-    const compras = comprasConSemaforo().filter(c => c.semaforo !== 'verde');
-    const noConformidades = noConformidadesConAntiguedad().filter(n => n.estatus !== 'Cerrada');
-    return (
-      <>
-        <Kpis items={[
-          { etiqueta: 'Materiales críticos en riesgo', valor: fmt(criticos.length), icono: <AlertTriangle size={20} /> },
-          { etiqueta: 'Compras en riesgo', valor: fmt(compras.length) },
-          { etiqueta: 'No conformidades abiertas', valor: fmt(noConformidades.length) },
-          { etiqueta: 'Aprobaciones pendientes', valor: fmt(pendientes.length) },
-        ]} />
-        <BentoItem size="lg">
-          <Card titulo="Materiales críticos" flush>
-            <DataTable keyOf={m => m.id} vacio="Sin materiales en riesgo." filas={criticos} columnas={[
-              { titulo: 'Material', render: m => <b>{m.nombre}</b> },
-              { titulo: 'Stock', derecha: true, render: m => fmt(m.stock) },
-              { titulo: 'Semáforo', render: m => <Etiqueta tono={tonoNivel(m.semaforo)}>{LABEL_SEMAFORO[m.semaforo]}</Etiqueta> },
-            ]} />
-          </Card>
-        </BentoItem>
-        <BentoItem size="lg">
-          <Card titulo="No conformidades abiertas" flush>
-            <DataTable keyOf={n => n.id} vacio="Sin no conformidades abiertas." filas={noConformidades} columnas={[
-              { titulo: 'Descripción', render: n => n.descripcion },
-              { titulo: 'Días abierta', derecha: true, render: n => fmt(n.diasAbierta) },
-              { titulo: 'Semáforo', render: n => <Etiqueta tono={tonoNivel(n.semaforo)}>{LABEL_SEMAFORO[n.semaforo]}</Etiqueta> },
-            ]} />
-          </Card>
-        </BentoItem>
-      </>
-    );
-  }
+  if (subId === 'alertas') return (
+    <>
+      {cabecera}
+      <BentoItem size="lg">
+        <Card titulo="Cartera en riesgo" flush>
+          <DataTable keyOf={f => f.id} vacio="Sin facturas vencidas." filas={vencimientos.filter(v => v.semaforo !== 'verde')} columnas={[
+            { titulo: 'Cliente', render: f => <b>{f.cliente}</b> },
+            { titulo: 'Vence', render: f => f.fechaVencimiento },
+            { titulo: 'Importe', derecha: true, render: f => fmtMXNCorto(f.importe.importeReporte) },
+          ]} />
+        </Card>
+      </BentoItem>
+      <BentoItem size="lg">
+        <Card titulo="Incidencias logísticas abiertas" flush>
+          <DataTable keyOf={i => i.id} vacio="Sin incidencias abiertas." filas={incidencias.filter(i => i.estatus !== 'Resuelta')} columnas={[
+            { titulo: 'Operación', render: i => i.operacion },
+            { titulo: 'Descripción', render: i => i.descripcion },
+            { titulo: 'Días abierta', derecha: true, render: i => fmt(i.diasAbierta) },
+          ]} />
+        </Card>
+      </BentoItem>
+    </>
+  );
 
   if (subId === 'aprobaciones-pendientes') {
-    const nivel = NIVEL_AUTORIZACION.aprobacion_calidad;
+    const versiones = listaVersiones(o).filter(v => v.estado === 'pendiente');
+    const nivel = NIVEL_AUTORIZACION.ejecucion_pagos;
     return (
       <>
-        <Kpis items={[
-          { etiqueta: 'Pendientes', valor: fmt(pendientes.length), icono: <CheckSquare size={20} /> },
-          { etiqueta: 'Autores', valor: fmt(new Set(pendientes.map(v => v.autor)).size) },
-          { etiqueta: 'Nivel de autorización', valor: LABEL_AUTORIZACION[nivel] },
-          { etiqueta: 'Documentos vigentes', valor: fmt(documentosCalidadConSemaforo().filter(d => d.vigente).length), icono: <PackageSearch size={20} /> },
-        ]} />
+        {cabecera}
         <BentoItem size="strip">
-          <Aviso tipo="info">La IA no aprueba calidad ni formula por su cuenta. Nivel: <Etiqueta tono={tonoNivel(nivel)}>{LABEL_AUTORIZACION[nivel]}</Etiqueta></Aviso>
+          <Aviso tipo="alerta">Todo flujo financiero requiere aprobación humana y deja trazabilidad. Nivel: <Etiqueta tono={tonoNivel(nivel)}>{LABEL_AUTORIZACION[nivel]}</Etiqueta></Aviso>
         </BentoItem>
-        <BentoItem size="full">
-          <Card titulo="Aprobaciones pendientes" flush>
-            <DataTable keyOf={v => v.id} vacio="No hay aprobaciones pendientes." filas={pendientes} columnas={[
-              { titulo: 'Documento', render: v => <b>{v.etiqueta}</b> },
-              { titulo: 'Motivo', render: v => v.motivo },
-              { titulo: 'Autor', render: v => v.autor },
-              { titulo: 'Fecha', render: v => v.fecha },
-              { titulo: 'Acciones', render: v => (
-                <div style={{ display: 'flex', gap: 6 }}>
-                  <Boton onClick={() => { setEstadoVersion(v.id, 'aprobada'); toast({ titulo: 'Documento aprobado', msg: v.etiqueta }); }}>Aprobar</Boton>
-                  <Boton variante="peligro" onClick={() => { setEstadoVersion(v.id, 'rechazada'); toast({ titulo: 'Documento rechazado', msg: v.etiqueta }); }}>Rechazar</Boton>
-                </div>
-              ) },
-            ]} />
-          </Card>
-        </BentoItem>
+        <BentoItem size="full"><Card titulo="Aprobaciones pendientes"><LineaTiempo versiones={versiones} /></Card></BentoItem>
       </>
     );
   }
 
-  // resumen
+  // resumen (por defecto)
   return (
     <>
-      <BentoItem size="kpi"><KpiCard etiqueta="Inventario disponible" valor={fmtMXNCorto(inv.disponible)} icono={<Boxes size={20} />} /></BentoItem>
-      <BentoItem size="kpi"><KpiCard etiqueta="En consignación" valor={fmtMXNCorto(inv.enConsignacion)} /></BentoItem>
-      <BentoItem size="kpi"><KpiCard etiqueta="Materiales críticos en riesgo" valor={fmt(materialesCriticosEnRiesgo().length)} icono={<AlertTriangle size={20} />} /></BentoItem>
-      <BentoItem size="kpi"><KpiCard etiqueta="Aprobaciones pendientes" valor={fmt(pendientes.length)} icono={<CheckSquare size={20} />} /></BentoItem>
-      <BentoItem size="lg">
-        <Card titulo="Inventario por estado"><DonutChart datos={[{ nombre: 'Disponible', valor: inv.disponible }, { nombre: 'En cuarentena', valor: inv.enCuarentena }, { nombre: 'En consignación', valor: inv.enConsignacion }]} formato={fmtMXNCorto} /></Card>
+      {cabecera}
+      <BentoItem size="full">
+        <Card titulo="Operaciones bajo margen objetivo" flush>
+          <DataTable keyOf={m => m.operacionId} vacio="Todas las operaciones están dentro del margen objetivo." filas={bajoMargen} columnas={[
+            { titulo: 'Operación', render: m => <b>{m.operacionId}</b> },
+            { titulo: 'Cliente', render: m => m.cliente },
+            { titulo: 'Margen previsto', derecha: true, render: m => `${m.margenPrevistoPct.toFixed(1)}%` },
+            { titulo: 'Margen real', derecha: true, render: m => `${m.margenRealPct.toFixed(1)}%` },
+            { titulo: 'Semáforo', render: m => <Etiqueta tono={tonoNivel(m.semaforo)}>{m.semaforo}</Etiqueta> },
+          ]} />
+        </Card>
       </BentoItem>
-      <BentoItem size="lg"><InsightsCard rol={rol} /></BentoItem>
     </>
   );
 }

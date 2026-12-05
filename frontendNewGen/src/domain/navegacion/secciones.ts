@@ -4,37 +4,39 @@ import { norm } from '../comun/texto';
 export interface SubSeccion { id: string; titulo: string }
 export type IconoSeccion = 'inicio' | 'plan' | 'flow' | 'check' | 'dinero' | 'grafica' | 'widgets';
 export interface Seccion { id: string; titulo: string; alias: string[]; icono: IconoSeccion; subsecciones: SubSeccion[] }
-/** Cualquier lugar al que se puede navegar: una sección ('inventarios') o una subsección ('inventarios:movimientos'). */
+/** Cualquier lugar al que se puede navegar: una sección ('operacion') o una subsección ('operacion:embarques'). */
 export interface Destino { id: string; titulo: string; alias: string[] }
 
 const sub = (id: string, titulo: string): SubSeccion => ({ id, titulo });
 
 const S: Record<string, Seccion> = {
   ejecutiva: { id: 'ejecutiva', titulo: 'Ejecutiva', alias: ['direccion', 'resumen', 'inicio'], icono: 'inicio',
-    subsecciones: [sub('resumen', 'Resumen'), sub('indicadores-rectores', 'Indicadores rectores'), sub('excepciones-alertas', 'Excepciones y alertas'), sub('aprobaciones-pendientes', 'Aprobaciones pendientes')] },
-  inventarios: { id: 'inventarios', titulo: 'Inventarios', alias: ['existencias', 'movimientos', 'ajustes', 'rotacion'], icono: 'flow',
-    subsecciones: [sub('inventario-centralizado', 'Inventario centralizado'), sub('existencias-ubicacion', 'Existencias por ubicación'), sub('movimientos', 'Movimientos'), sub('ajustes-diferencias', 'Ajustes y diferencias'), sub('rotacion-dias', 'Rotación y días de inventario'), sub('alertas', 'Alertas')] },
-  consignaciones: { id: 'consignaciones', titulo: 'Consignaciones', alias: ['material por cliente', 'conciliacion', 'reposicion'], icono: 'plan',
-    subsecciones: [sub('material-cliente', 'Material por cliente'), sub('registro-entregas', 'Registro de entregas'), sub('reporte-consumo', 'Reporte de consumo'), sub('conciliacion', 'Conciliación'), sub('facturacion-condiciones', 'Facturación según condiciones'), sub('reposicion-devolucion', 'Reposición o devolución')] },
-  compras: { id: 'compras', titulo: 'Compras y abastecimiento', alias: ['proveedores', 'reposicion', 'materiales criticos'], icono: 'check',
-    subsecciones: [sub('niveles-min-max', 'Niveles mínimos y máximos'), sub('reposicion', 'Reposición'), sub('proveedores-precios', 'Proveedores y precios'), sub('fechas-entrega', 'Fechas de entrega'), sub('materiales-criticos', 'Materiales críticos'), sub('alertas-recomendaciones', 'Alertas y recomendaciones')] },
-  rentabilidad: { id: 'rentabilidad', titulo: 'Rentabilidad', alias: ['margen', 'costos', 'capital de trabajo'], icono: 'dinero',
-    subsecciones: [sub('margen-producto', 'Margen por producto'), sub('margen-linea', 'Margen por línea'), sub('margen-cliente', 'Margen por cliente'), sub('costos-directos-indirectos', 'Costos directos e indirectos'), sub('desviaciones', 'Desviaciones'), sub('retrabajos-devoluciones', 'Retrabajos y devoluciones'), sub('capital-trabajo', 'Capital de trabajo')] },
-  ventas: { id: 'ventas', titulo: 'Ventas y clientes', alias: ['clientes recurrentes', 'cotizaciones', 'ecommerce'], icono: 'grafica',
-    subsecciones: [sub('ventas-linea', 'Ventas por línea'), sub('ventas-cliente', 'Ventas por cliente'), sub('clientes-recurrentes', 'Clientes recurrentes'), sub('frecuencia-recompra', 'Frecuencia de recompra'), sub('solicitudes-especiales', 'Solicitudes especiales y urgentes'), sub('seguimiento-cotizaciones', 'Seguimiento de cotizaciones'), sub('comercio-electronico', 'Comercio electrónico')] },
-  calidad: { id: 'calidad', titulo: 'Calidad y conocimiento técnico', alias: ['procedimientos', 'fichas tecnicas', 'no conformidades'], icono: 'check',
-    subsecciones: [sub('control-documental', 'Control documental'), sub('versiones-aprobadas', 'Versiones aprobadas'), sub('procedimientos', 'Procedimientos'), sub('fichas-tecnicas', 'Fichas técnicas'), sub('registros-calidad', 'Registros de calidad'), sub('acciones-correctivas', 'Acciones correctivas'), sub('biblioteca-tecnica', 'Biblioteca técnica')] },
-  datos: { id: 'datos', titulo: 'Datos maestros', alias: ['fuentes', 'excel', 'microsoft 365', 'duplicados'], icono: 'grafica',
-    subsecciones: [sub('clientes', 'Clientes'), sub('productos', 'Productos'), sub('materiales', 'Materiales'), sub('proveedores', 'Proveedores'), sub('fuentes', 'Fuentes'), sub('reglas-responsables', 'Reglas y responsables de actualización')] },
+    subsecciones: [sub('resumen', 'Resumen'), sub('indicadores-rectores', 'Indicadores rectores'), sub('alertas', 'Alertas'), sub('aprobaciones-pendientes', 'Aprobaciones pendientes')] },
+  comercial: { id: 'comercial', titulo: 'Inteligencia comercial y cotización', alias: ['clientes', 'cotizaciones', 'tarifas vigentes'], icono: 'grafica',
+    subsecciones: [sub('clientes-solicitudes', 'Clientes y solicitudes'), sub('cotizaciones', 'Cotizaciones'), sub('tarifas-vigencias', 'Tarifas y vigencias'), sub('costos-margen-previsto', 'Costos y margen previsto'), sub('retencion-recompra', 'Retención y recompra'), sub('rentabilidad-cliente', 'Rentabilidad por cliente')] },
+  operacion: { id: 'operacion', titulo: 'Operación y seguimiento logístico', alias: ['embarques', 'expediente', 'incidencias'], icono: 'flow',
+    subsecciones: [sub('expediente-operacion', 'Expediente por operación'), sub('embarques', 'Embarques'), sub('estado-pendientes', 'Estado y pendientes'), sub('responsables-actividades', 'Responsables y actividades'), sub('incidencias', 'Incidencias'), sub('historial-decisiones', 'Historial de decisiones y autorizaciones'), sub('documentos', 'Documentos')] },
+  costeo: { id: 'costeo', titulo: 'Costeo y rentabilidad', alias: ['margen', 'desviaciones', 'costos reales'], icono: 'dinero',
+    subsecciones: [sub('costos-previstos-reales', 'Costos previstos vs reales'), sub('margen-cotizado-real', 'Margen cotizado vs real'), sub('cargos-extraordinarios', 'Cargos extraordinarios'), sub('rentabilidad-cliente-modalidad-proveedor', 'Rentabilidad por cliente / modalidad / proveedor'), sub('bajo-margen-objetivo', 'Operaciones bajo margen objetivo'), sub('desviaciones', 'Desviaciones')] },
+  facturacion: { id: 'facturacion', titulo: 'Facturación', alias: ['refacturacion', 'cfdi', 'pendientes de facturar'], icono: 'check',
+    subsecciones: [sub('pendientes-operacion', 'Pendientes por operación'), sub('validacion-importes', 'Validación de importes y documentos'), sub('incidencias-facturacion', 'Incidencias de facturación'), sub('refacturaciones-rechazadas', 'Refacturaciones y rechazadas'), sub('aprobacion-humana', 'Aprobación humana'), sub('tiempo-proceso', 'Tiempo de proceso')] },
+  cobranza: { id: 'cobranza', titulo: 'Cobranza y cartera', alias: ['cartera vencida', 'compromisos de pago', 'cobros'], icono: 'dinero',
+    subsecciones: [sub('cartera-consolidada', 'Cartera consolidada'), sub('vencimientos-antiguedad', 'Vencimientos y antigüedad'), sub('seguimiento-compromisos', 'Seguimiento y compromisos de pago'), sub('alertas', 'Alertas'), sub('cobros-realizados', 'Cobros realizados'), sub('borradores-comunicacion', 'Borradores de comunicación')] },
+  finanzas: { id: 'finanzas', titulo: 'Finanzas y liquidez', alias: ['flujo de efectivo', 'liquidez', 'tipo de cambio'], icono: 'dinero',
+    subsecciones: [sub('cuentas-cobrar', 'Cuentas por cobrar'), sub('cuentas-pagar', 'Cuentas por pagar y obligaciones con proveedores'), sub('calendario-vencimientos', 'Calendario de vencimientos'), sub('flujo-operativo-proyectado', 'Flujo operativo proyectado'), sub('brecha-liquidez', 'Brecha de liquidez'), sub('escenarios-cobranza', 'Escenarios de cobranza'), sub('moneda-tipo-cambio', 'Moneda y tipo de cambio')] },
+  tarifas: { id: 'tarifas', titulo: 'Tarifas y proveedores', alias: ['historial de tarifas', 'proveedores', 'escenarios de flete'], icono: 'flow',
+    subsecciones: [sub('historial-tarifas', 'Historial de tarifas'), sub('proveedores-modalidades', 'Proveedores y modalidades'), sub('vigencias-condiciones', 'Vigencias y condiciones'), sub('comparacion-alternativas', 'Comparación de alternativas'), sub('escenarios', 'Escenarios')] },
+  datos: { id: 'datos', titulo: 'Datos e integración', alias: ['oorder', 'office', 'correo', 'calidad de datos'], icono: 'grafica',
+    subsecciones: [sub('fuentes', 'Fuentes'), sub('catalogos-compartidos', 'Catálogos compartidos'), sub('conciliacion', 'Conciliación'), sub('calidad-datos', 'Calidad de datos')] },
   widgets: { id: 'widgets', titulo: 'Widgets', alias: ['galeria', 'graficas'], icono: 'widgets', subsecciones: [] },
 };
 
 /** Visibilidad de cada sección por rol, igual a la notación [Rol, Rol] del encargo. */
 export const SECCIONES_POR_ROL: Record<Rol, Seccion[]> = {
-  direccion: ['ejecutiva', 'inventarios', 'consignaciones', 'compras', 'rentabilidad', 'ventas', 'calidad', 'datos', 'widgets'].map(k => S[k]),
-  ventas: ['consignaciones', 'ventas', 'widgets'].map(k => S[k]),
-  operaciones: ['inventarios', 'consignaciones', 'compras', 'calidad', 'widgets'].map(k => S[k]),
-  administracion: ['inventarios', 'consignaciones', 'compras', 'rentabilidad', 'datos', 'widgets'].map(k => S[k]),
+  direccion: ['ejecutiva', 'comercial', 'operacion', 'costeo', 'facturacion', 'cobranza', 'finanzas', 'tarifas', 'datos', 'widgets'].map(k => S[k]),
+  comercial: ['comercial', 'operacion', 'costeo', 'tarifas', 'widgets'].map(k => S[k]),
+  operaciones: ['operacion', 'tarifas', 'widgets'].map(k => S[k]),
+  administracion: ['costeo', 'facturacion', 'cobranza', 'finanzas', 'datos', 'widgets'].map(k => S[k]),
 };
 
 /** Secciones + subsecciones aplanadas, para el buscador y el asistente. */

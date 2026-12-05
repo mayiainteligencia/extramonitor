@@ -1,24 +1,25 @@
 // Capa de datos única del front: mock.json + los cambios del usuario, guardados
 // en localStorage. Ningún componente importa mock.json directo — todos pasan
 // por los selectores de aquí, para que "Restablecer datos" se vea consistente
-// en toda la plataforma. Listo para swap a Microsoft 365/facturación
-// electrónica/Excel real sin tocar domain/ ni features/.
+// en toda la plataforma. Listo para swap a Oorder/Office/correo real sin tocar
+// domain/ ni features/.
 import { useSyncExternalStore } from 'react';
 import mockRaw from './mock.json';
-import type { MockData, Version, EstadoVersion, Rol, BitacoraEntry, EstatusConsignacion } from '../../domain/planeacion/types';
+import type { MockData, Version, EstadoVersion, Rol, BitacoraEntry, EstatusFactura, EstatusOperacion } from '../../domain/planeacion/types';
 import { ACTOR_POR_ROL } from '../../domain/planeacion/types';
 
 const mock = mockRaw as unknown as MockData;
 export { mock };
 
-const STORAGE_KEY = 'anahuac:overrides';
+const STORAGE_KEY = 'mablo:overrides';
 
 export interface OverridesState {
   rol: Rol;
   bitacora: BitacoraEntry[];
   versionesExtra: Version[];
   versionEstados: Record<string, { estado: EstadoVersion; comentario?: string }>;
-  consignacionEstadoOverrides: Record<string, EstatusConsignacion>;
+  facturaEstadoOverrides: Record<string, EstatusFactura>;
+  operacionEstadoOverrides: Record<string, EstatusOperacion>;
 }
 
 const ESTADO_INICIAL: OverridesState = {
@@ -26,7 +27,8 @@ const ESTADO_INICIAL: OverridesState = {
   bitacora: [],
   versionesExtra: [],
   versionEstados: {},
-  consignacionEstadoOverrides: {},
+  facturaEstadoOverrides: {},
+  operacionEstadoOverrides: {},
 };
 
 import { ROLES } from '../../domain/auth/types';
@@ -95,9 +97,9 @@ export function setRol(rol: Rol) {
   set({ rol });
 }
 
-// ── Documentos de calidad / revisiones técnicas (registro versionable genérico) ──
-// Regla de control: la IA no aprueba calidad ni formula por su cuenta — toda
-// versión requiere esta llamada explícita, hecha por una persona autorizada.
+// ── Autorizaciones / decisiones (registro versionable genérico) ──
+// Regla de control: la IA no autoriza cargos, pagos ni refacturaciones por su cuenta — toda
+// decisión requiere esta llamada explícita, hecha por una persona autorizada.
 
 export function listaVersiones(o: OverridesState): Version[] {
   return [...mock.versiones, ...o.versionesExtra].map(v => {
@@ -152,13 +154,24 @@ export function restaurarVersion(id: string): Version {
   return version;
 }
 
-// ── Consignaciones: avance de estatus ──
+// ── Facturación: avance de estatus ──
 
-export function getConsignaciones(o: OverridesState) {
-  return mock.consignaciones.map(c => ({ ...c, estatus: o.consignacionEstadoOverrides[c.id] ?? c.estatus }));
+export function getFacturas(o: OverridesState) {
+  return mock.facturas.map(f => ({ ...f, estatus: o.facturaEstadoOverrides[f.id] ?? f.estatus }));
 }
 
-export function avanzarEstatusConsignacion(consignacionId: string, nuevoEstatus: EstatusConsignacion) {
-  registrar(`${ACTOR_POR_ROL[estado.rol]} movió la consignación ${consignacionId} a ${nuevoEstatus}, ${horaActual()}`);
-  set({ consignacionEstadoOverrides: { ...estado.consignacionEstadoOverrides, [consignacionId]: nuevoEstatus } });
+export function avanzarEstatusFactura(facturaId: string, nuevoEstatus: EstatusFactura) {
+  registrar(`${ACTOR_POR_ROL[estado.rol]} movió la factura ${facturaId} a ${nuevoEstatus}, ${horaActual()}`);
+  set({ facturaEstadoOverrides: { ...estado.facturaEstadoOverrides, [facturaId]: nuevoEstatus } });
+}
+
+// ── Operación logística: avance de estatus ──
+
+export function getOperaciones(o: OverridesState) {
+  return mock.operaciones.map(op => ({ ...op, estatus: o.operacionEstadoOverrides[op.id] ?? op.estatus }));
+}
+
+export function avanzarEstatusOperacion(operacionId: string, nuevoEstatus: EstatusOperacion) {
+  registrar(`${ACTOR_POR_ROL[estado.rol]} movió la operación ${operacionId} a ${nuevoEstatus}, ${horaActual()}`);
+  set({ operacionEstadoOverrides: { ...estado.operacionEstadoOverrides, [operacionId]: nuevoEstatus } });
 }

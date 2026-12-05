@@ -1,17 +1,19 @@
 import type { ComponentType } from 'react';
 import type { VistaProps } from './compartido/util';
-import { CalidadVista } from './CalidadVista';
-import { ComprasVista } from './ComprasVista';
-import { ConsignacionesVista } from './ConsignacionesVista';
-import { DatosMaestrosVista } from './DatosMaestrosVista';
+import { CobranzaVista } from './CobranzaVista';
+import { ComercialVista } from './ComercialVista';
+import { CosteoVista } from './CosteoVista';
+import { DatosIntegracionVista } from './DatosIntegracionVista';
 import { EjecutivaVista } from './EjecutivaVista';
-import { InventariosVista } from './InventariosVista';
-import { RentabilidadVista } from './RentabilidadVista';
-import { VentasVista } from './VentasVista';
+import { FacturacionVista } from './FacturacionVista';
+import { FinanzasVista } from './FinanzasVista';
+import { OperacionVista } from './OperacionVista';
+import { TarifasVista } from './TarifasVista';
 import { WidgetsVista } from './WidgetsVista';
 
 /** id de sección → vista. Agregar una sección nueva = una línea aquí + su entrada en domain/navegacion. */
 export const VISTAS: Record<string, ComponentType<VistaProps>> = {
-  ejecutiva: EjecutivaVista, inventarios: InventariosVista, consignaciones: ConsignacionesVista, compras: ComprasVista,
-  rentabilidad: RentabilidadVista, ventas: VentasVista, calidad: CalidadVista, datos: DatosMaestrosVista, widgets: WidgetsVista,
+  ejecutiva: EjecutivaVista, comercial: ComercialVista, operacion: OperacionVista, costeo: CosteoVista,
+  facturacion: FacturacionVista, cobranza: CobranzaVista, finanzas: FinanzasVista, tarifas: TarifasVista,
+  datos: DatosIntegracionVista, widgets: WidgetsVista,
 };

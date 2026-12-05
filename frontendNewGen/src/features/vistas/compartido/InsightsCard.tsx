@@ -1,7 +1,7 @@
 import { Sparkles } from 'lucide-react';
 import type { Rol } from '../../../domain/auth/types';
 import { fmtMXNCorto } from '../../../domain/comun/formato';
-import { comprasConSemaforo, materialesCriticosEnRiesgo, noConformidadesConAntiguedad, rotacionInventario, valorInventarioResumen, ventasPorCliente } from '../../../application/planeacion/consultas';
+import { brechaLiquidez, carteraConsolidada, flujoOperativoProyectado, incidenciasConAntiguedad, operacionesBajoMargenObjetivo, vencimientosYAntiguedad } from '../../../application/planeacion/consultas';
 import { listaVersiones, useOverrides } from '../../../infrastructure/planeacion/store';
 import { Card } from '../../../ui/widgets';
 import { ConNegritas } from './util';
@@ -9,35 +9,34 @@ import { ConNegritas } from './util';
 /** "Lo que detectamos": frases por plantilla, cada una con la cifra que la respalda. */
 export function InsightsCard({ rol }: { rol: Rol }) {
   const o = useOverrides();
-  const inv = valorInventarioResumen();
-  const { diasInventario } = rotacionInventario();
-  const criticos = materialesCriticosEnRiesgo();
-  const comprasRiesgo = comprasConSemaforo().filter(c => c.semaforo !== 'verde');
-  const noConformidades = noConformidadesConAntiguedad().filter(n => n.estatus !== 'Cerrada');
-  const ventasTop = [...ventasPorCliente()].sort((a, b) => b.importe - a.importe)[0];
+  const vencimientos = vencimientosYAntiguedad(o);
+  const cartera = carteraConsolidada(o);
+  const incidencias = incidenciasConAntiguedad().filter(i => i.estatus !== 'Resuelta');
+  const bajoMargen = operacionesBajoMargenObjetivo();
+  const { flujo } = flujoOperativoProyectado();
+  const { enRiesgo } = brechaLiquidez();
   const ultima = [...listaVersiones(o)].sort((a, b) => (b.fecha + (b.hora ?? '')).localeCompare(a.fecha + (a.hora ?? '')))[0];
 
   const frases: Record<Rol, string[]> = {
     direccion: [
-      `Inventario disponible: **${fmtMXNCorto(inv.disponible)}**, con **${fmtMXNCorto(inv.enConsignacion)}** en consignación con clientes.`,
-      criticos.length ? `**${criticos.length}** materiales críticos en riesgo de desabasto.` : 'Ningún material crítico está en riesgo.',
-      noConformidades.length ? `**${noConformidades.length}** no conformidades abiertas en calidad.` : 'Sin no conformidades abiertas.',
-      ultima ? `Último documento técnico: "${ultima.etiqueta}" (${ultima.estado}).` : 'Sin documentos técnicos registrados todavía en esta sesión.',
+      `Cartera pendiente: **${fmtMXNCorto(cartera.reduce((s, f) => s + f.importe.importeReporte, 0))}**, con **${vencimientos.filter(v => v.semaforo === 'rojo').length}** facturas vencidas.`,
+      bajoMargen.length ? `**${bajoMargen.length}** operaciones están por debajo del margen objetivo.` : 'Todas las operaciones están dentro del margen objetivo.',
+      enRiesgo ? 'Hay una brecha de liquidez proyectada que requiere atención.' : `Flujo operativo proyectado positivo: **${fmtMXNCorto(flujo)}**.`,
+      ultima ? `Última decisión registrada: "${ultima.etiqueta}" (${ultima.estado}).` : 'Sin decisiones registradas todavía en esta sesión.',
     ],
-    ventas: [
-      ventasTop ? `Cliente con mayor venta acumulada: **${ventasTop.cliente}** (${fmtMXNCorto(ventasTop.importe)}).` : 'Sin ventas registradas todavía.',
-      'Las solicitudes especiales y urgentes requieren validación de disponibilidad antes de cotizar.',
-      'Recuerda: el material en consignación no es venta definitiva hasta la conciliación y facturación.',
+    comercial: [
+      bajoMargen.length ? `**${bajoMargen.length}** operaciones bajo margen objetivo requieren revisión de cotización.` : 'Las operaciones cotizadas mantienen su margen objetivo.',
+      'Las tarifas y escenarios de flete son simulaciones, no condiciones negociadas confirmadas.',
+      'Recuerda: la operación no se factura hasta que la conciliación de costos quede cerrada.',
     ],
     operaciones: [
-      `Días de inventario estimados: **${diasInventario.toFixed(0)}**.`,
-      criticos.length ? `**${criticos.length}** materiales críticos por debajo o cerca del mínimo.` : 'Los materiales críticos están en nivel adecuado.',
-      comprasRiesgo.length ? `**${comprasRiesgo.length}** compras con fecha de entrega en riesgo.` : 'Ninguna compra está en riesgo de fecha.',
+      incidencias.length ? `**${incidencias.length}** incidencias logísticas siguen abiertas.` : 'Sin incidencias logísticas abiertas.',
+      'Las autorizaciones de cargos extraordinarios quedan en el historial de decisiones, firmadas por quien las aprobó.',
     ],
     administracion: [
-      `Valor de inventario disponible: **${fmtMXNCorto(inv.disponible)}**; en cuarentena: **${fmtMXNCorto(inv.enCuarentena)}**.`,
-      `Material en consignación con clientes: **${fmtMXNCorto(inv.enConsignacion)}** (titularidad jurídica propia, no es venta).`,
-      'El margen por proyecto queda "pend" hasta que exista costeo aprobado por Dirección.',
+      `Cartera vencida: **${vencimientos.filter(v => v.semaforo !== 'verde').length}** facturas en riesgo.`,
+      enRiesgo ? 'La brecha de liquidez proyectada requiere seguimiento de cobranza y pagos comprometidos.' : `Flujo operativo proyectado: **${fmtMXNCorto(flujo)}**.`,
+      'La predicción de retrasos de pago queda "pend" hasta que exista una etapa posterior validada.',
     ],
   };
 

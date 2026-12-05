@@ -2,21 +2,30 @@ import type { Rol } from '../auth/types';
 export type { Rol };
 
 // Formas de mock.json y del store. Cada registro relevante lleva `origen`:
-// 'real' (vendría de Microsoft 365/facturación electrónica/Excel ya conectado), 'importado' (conciliado
-// desde esas fuentes), 'simulado' (dato de ejemplo para esta demo) o 'declarado' (cifra que la empresa
-// reporta de palabra, sin verificación — nunca se trata como dato real).
+// 'real' (vendría de Oorder/Office/correo ya conectado), 'importado' (conciliado desde esas
+// fuentes), 'simulado' (dato de ejemplo para esta demo) o 'declarado' (cifra que la empresa
+// reporta de palabra, sin verificación — nunca se trata como dato real ni como margen).
 export type Origen = 'real' | 'importado' | 'simulado' | 'declarado';
 
-export type LineaNegocio =
-  | 'Fabricación estándar' | 'Fabricación especial' | 'Recubrimientos y vulcanización'
-  | 'Comercialización de suministros' | 'Equipo de protección personal'
-  | 'Material en consignación' | 'Comercio electrónico';
+/** Todo importe conserva su moneda y tipo de cambio originales: nunca se pierde la referencia
+ * para poder auditar cómo se llegó a la cifra en moneda de reporte. */
+export interface Importe {
+  monedaOriginal: 'MXN' | 'USD';
+  importeOriginal: number;
+  tipoCambio: number;
+  fechaReferencia: string;
+  monedaReporte: 'MXN';
+  importeReporte: number;
+}
 
+export type ModalidadTransporte = 'Terrestre' | 'Marítima' | 'Aérea';
+export type TipoCliente = 'Empresa' | 'Distribuidor';
 export type EstatusCliente = 'Activo' | 'Inactivo';
 
 export interface Cliente {
   id: string;
   nombre: string;
+  tipo: TipoCliente;
   sector: string;
   ciudad: string;
   estatus: EstatusCliente;
@@ -24,148 +33,174 @@ export interface Cliente {
   origen: Origen;
 }
 
-export interface Producto {
+export type EstatusSolicitud = 'Nueva' | 'En cotización' | 'Cerrada';
+
+export interface Solicitud {
   id: string;
-  nombre: string;
-  linea: LineaNegocio;
-  unidad: string;
-  precioLista: number;
+  clienteId: string;
+  modalidad: ModalidadTransporte;
+  origenCiudad: string;
+  destinoCiudad: string;
+  fecha: string;
+  estatus: EstatusSolicitud;
   origen: Origen;
 }
 
-export interface Material {
+export type EstatusCotizacion = 'Borrador' | 'Enviada' | 'Aceptada' | 'Rechazada' | 'Vencida';
+
+export interface Cotizacion {
   id: string;
-  nombre: string;
-  unidad: string;
-  stockMinimo: number;
-  stockMaximo: number;
-  critico: boolean;
+  solicitudId: string;
+  clienteId: string;
+  modalidad: ModalidadTransporte;
+  importe: Importe;
+  margenPrevistoPct: number;
+  fecha: string;
+  estatus: EstatusCotizacion;
   origen: Origen;
 }
+
+export type EstatusOperacion = 'Coordinación' | 'En tránsito' | 'Liberada' | 'Conciliada' | 'Facturada' | 'Cobrada';
+
+/** Expediente único: una misma operación debe poder seguirse de la oportunidad comercial al cierre
+ * financiero — origen/destino/modalidad vienen de la cotización que la originó. */
+export interface Operacion {
+  id: string;
+  clienteId: string;
+  cotizacionId: string;
+  proveedorId: string;
+  modalidad: ModalidadTransporte;
+  origenCiudad: string;
+  destinoCiudad: string;
+  fechaInicio: string;
+  fechaEstimadaLiberacion: string;
+  fechaRealLiberacion: string | null;
+  estatus: EstatusOperacion;
+  responsable: string;
+  origen: Origen;
+}
+
+export type ModalidadProveedor = ModalidadTransporte;
 
 export interface Proveedor {
   id: string;
   nombre: string;
-  materiales: string[];
-  tiempoEntregaDias: number;
+  modalidades: ModalidadProveedor[];
+  paisesCobertura: string[];
   origen: Origen;
 }
 
-export type TipoMovimientoInventario = 'Entrada' | 'Salida' | 'Ajuste' | 'Transferencia';
-export type EstadoCalidadMovimiento = 'Aprobado' | 'Cuarentena' | 'Rechazado';
-
-export interface MovimientoInventario {
+export interface Tarifa {
   id: string;
-  codigo: string;
-  descripcion: string;
-  unidad: string;
-  cantidad: number;
-  ubicacion: string;
-  tipoMovimiento: TipoMovimientoInventario;
-  fecha: string;
-  responsable: string;
-  documento: string;
-  lote: string;
-  estadoCalidad: EstadoCalidadMovimiento;
-  costoAutorizado: number;
-  motivoAjuste: string | null;
-  origen: Origen;
-}
-
-export type EstatusConsignacion = 'Entregado' | 'Confirmado' | 'Conciliado' | 'Facturado' | 'Devuelto';
-
-/** La consignación nunca es venta definitiva ni existencia en planta: el material sale físicamente
- * pero la titularidad jurídica y el momento económico (facturación) quedan separados hasta conciliar. */
-export interface Consignacion {
-  id: string;
-  clienteId: string;
-  productoId: string;
-  cantidadEntregada: number;
-  cantidadConsumida: number;
-  cantidadDisponible: number;
-  fechaEntrega: string;
-  estatus: EstatusConsignacion;
-  origen: Origen;
-}
-
-export type EstatusCompra = 'Solicitada' | 'Confirmada' | 'Recibida' | 'Retrasada';
-
-export interface Compra {
-  id: string;
-  materialId: string;
   proveedorId: string;
-  cantidad: number;
-  fechaSolicitud: string;
-  fechaEntregaEstimada: string;
-  fechaEntregaReal: string | null;
-  estatus: EstatusCompra;
+  modalidad: ModalidadTransporte;
+  origenCiudad: string;
+  destinoCiudad: string;
+  monto: Importe;
+  vigenciaInicio: string;
+  vigenciaFin: string;
   origen: Origen;
 }
 
-export type CanalVenta = 'Directo' | 'Comercio electrónico';
-
-export interface Venta {
+export interface CostoPrevisto {
   id: string;
-  clienteId: string;
-  productoId: string;
-  linea: LineaNegocio;
-  cantidad: number;
-  importe: number;
-  fecha: string;
-  canal: CanalVenta;
+  operacionId: string;
+  concepto: string;
+  monto: Importe;
   origen: Origen;
 }
 
-export type TipoCosto = 'Directo' | 'Indirecto';
-
-export interface Costo {
+export interface CostoReal {
   id: string;
-  ventaId: string;
-  tipo: TipoCosto;
-  monto: number;
+  operacionId: string;
+  concepto: string;
+  monto: Importe;
   origen: Origen;
 }
 
-export type TipoDocumentoCalidad = 'Procedimiento' | 'Ficha técnica' | 'Registro de calidad';
-
-export interface DocumentoCalidad {
+export interface CargoAdicional {
   id: string;
+  operacionId: string;
+  concepto: string;
+  monto: Importe;
+  autorizado: boolean;
+  origen: Origen;
+}
+
+export type TipoDocumentoOperacion = 'BL / Guía' | 'Factura de proveedor' | 'Packing list' | 'Pedimento' | 'Comprobante de entrega';
+
+export interface DocumentoOperacion {
+  id: string;
+  operacionId: string;
+  tipo: TipoDocumentoOperacion;
   nombre: string;
-  tipo: TipoDocumentoCalidad;
-  version: string;
-  vigente: boolean;
-  fechaVigencia: string;
-  permisos: Rol[];
+  fecha: string;
   origen: Origen;
 }
 
-export type EstatusNoConformidad = 'Abierta' | 'En acción correctiva' | 'Cerrada';
+export type EstatusFactura = 'Pendiente' | 'Validada' | 'Enviada' | 'Rechazada' | 'Refacturada' | 'Pagada';
 
-export interface NoConformidad {
+export interface Factura {
   id: string;
-  descripcion: string;
-  fecha: string;
-  estatus: EstatusNoConformidad;
+  operacionId: string;
+  clienteId: string;
+  importe: Importe;
+  fechaEmision: string;
+  fechaVencimiento: string;
+  estatus: EstatusFactura;
   origen: Origen;
 }
 
-export type EstatusAccionCorrectiva = 'Pendiente' | 'En proceso' | 'Completada';
-
-export interface AccionCorrectiva {
+export interface Cobro {
   id: string;
-  noConformidadId: string;
-  descripcion: string;
-  responsable: string;
+  facturaId: string;
+  monto: Importe;
   fecha: string;
-  estatus: EstatusAccionCorrectiva;
+  metodo: string;
+  origen: Origen;
+}
+
+export type EstatusPagoProveedor = 'Programado' | 'Pagado' | 'Vencido';
+
+export interface PagoProveedor {
+  id: string;
+  proveedorId: string;
+  operacionId: string;
+  monto: Importe;
+  fechaCompromiso: string;
+  fechaPago: string | null;
+  estatus: EstatusPagoProveedor;
+  origen: Origen;
+}
+
+export type EstatusCompromiso = 'Pendiente' | 'Cumplido' | 'Incumplido';
+
+export interface CompromisoPago {
+  id: string;
+  facturaId: string;
+  fechaCompromiso: string;
+  monto: Importe;
+  estatus: EstatusCompromiso;
+  origen: Origen;
+}
+
+export type EstatusIncidencia = 'Abierta' | 'En seguimiento' | 'Resuelta';
+
+export interface Incidencia {
+  id: string;
+  operacionId: string;
+  descripcion: string;
+  fecha: string;
+  estatus: EstatusIncidencia;
   origen: Origen;
 }
 
 export type EstadoVersion = 'pendiente' | 'aprobada' | 'rechazada';
 
-/** Registro versionable genérico (documento técnico/de calidad en revisión): lo usa Calidad y
- * conocimiento técnico, y Ejecutiva para aprobaciones pendientes. `contratoId` enlaza con el id de un
- * Documento de calidad o Consignación cuando el borrador ya tiene un avance asociado. */
+/** Registro versionable genérico (autorización/decisión en revisión): lo usan Operación y
+ * seguimiento logístico (historial de decisiones y autorizaciones), y Ejecutiva (aprobaciones
+ * pendientes). `contratoId` enlaza con el id de una Operación o Factura cuando el borrador ya
+ * tiene un avance asociado. */
 export interface Version {
   id: string;
   origen: Origen;
@@ -184,7 +219,7 @@ export interface Version {
   restaurada_de?: string;
 }
 
-/** Una línea de la bitácora de actividad — "Laura (Dirección General) aprobó el documento X, 14:32". */
+/** Una línea de la bitácora de actividad — "Laura (Dirección) autorizó el pago X, 14:32". */
 export interface BitacoraEntry {
   id: string;
   fecha: string;
@@ -196,21 +231,24 @@ export interface BitacoraEntry {
 export interface MockData {
   meta: { generado_en: string; fuentes: string[] };
   clientes: Cliente[];
-  productos: Producto[];
-  materiales: Material[];
+  solicitudes: Solicitud[];
+  cotizaciones: Cotizacion[];
+  operaciones: Operacion[];
   proveedores: Proveedor[];
-  movimientosInventario: MovimientoInventario[];
-  consignaciones: Consignacion[];
-  compras: Compra[];
-  ventas: Venta[];
-  costos: Costo[];
-  documentosCalidad: DocumentoCalidad[];
-  noConformidades: NoConformidad[];
-  accionesCorrectivas: AccionCorrectiva[];
+  tarifas: Tarifa[];
+  costosPrevistos: CostoPrevisto[];
+  costosReales: CostoReal[];
+  cargosAdicionales: CargoAdicional[];
+  documentos: DocumentoOperacion[];
+  facturas: Factura[];
+  cobros: Cobro[];
+  pagosProveedor: PagoProveedor[];
+  compromisosPago: CompromisoPago[];
+  incidencias: Incidencia[];
   versiones: Version[];
 }
 
 export const ACTOR_POR_ROL: Record<Rol, string> = {
-  direccion: 'Laura (Dirección General)', ventas: 'Marco (Ventas)', operaciones: 'Raúl (Operaciones)', administracion: 'Sofía (Administración)',
+  direccion: 'Laura (Dirección)', comercial: 'Marco (Comercial)', operaciones: 'Raúl (Operaciones)', administracion: 'Sofía (Administración)',
 };
-export const INICIALES_POR_ROL: Record<Rol, string> = { direccion: 'LD', ventas: 'MV', operaciones: 'RO', administracion: 'SA' };
+export const INICIALES_POR_ROL: Record<Rol, string> = { direccion: 'LD', comercial: 'MC', operaciones: 'RO', administracion: 'SA' };
