@@ -1,6 +1,6 @@
 import { Sparkles } from 'lucide-react';
 import type { Rol } from '../../../domain/auth/types';
-import { alertasDeActividadesPendientes, alertasDeVariaciones, indicadorRector, margenPorLineaNegocio, programacionProyectos, seguimientoOportunidades } from '../../../application/planeacion/consultas';
+import { alertasDeVariacionesCostos, faltantesAnticipados, indicadoresRectores, rentabilidadPorProductoOPedido, seguimientoComercial, seguimientoPlanEjecutado } from '../../../application/planeacion/consultas';
 import { listaVersiones, useOverrides } from '../../../infrastructure/planeacion/store';
 import { Card } from '../../../ui/widgets';
 import { ConNegritas } from './util';
@@ -8,34 +8,40 @@ import { ConNegritas } from './util';
 /** "Lo que detectamos": frases por plantilla, cada una con la cifra que la respalda. */
 export function InsightsCard({ rol }: { rol: Rol }) {
   const o = useOverrides();
-  const { pctAlDia, conversion } = indicadorRector(o);
-  const margenes = margenPorLineaNegocio();
-  const proyectosRiesgo = programacionProyectos(o).filter(p => p.semaforo !== 'verde');
+  const rectores = indicadoresRectores(o);
+  const margenes = rentabilidadPorProductoOPedido();
+  const ordenesRiesgo = seguimientoPlanEjecutado(o).filter(x => x.semaforo !== 'verde');
   const ultima = [...listaVersiones(o)].sort((a, b) => (b.fecha + (b.hora ?? '')).localeCompare(a.fecha + (a.hora ?? '')))[0];
 
   const frases: Record<Rol, string[]> = {
     direccion: [
-      `**${pctAlDia.toFixed(0)}%** de las oportunidades activas tienen responsable y siguiente actividad al día.`,
-      `Conversión de oportunidades a proyectos: **${conversion.toFixed(0)}%**.`,
-      proyectosRiesgo.length ? `**${proyectosRiesgo.length}** proyectos están en riesgo de retraso.` : 'Sin proyectos en riesgo de retraso.',
+      `**${rectores[0].valor}** cambios no programados en el último mes — indicador rector principal.`,
+      `**${ordenesRiesgo.length}** órdenes en riesgo de fecha comprometida.`,
+      `Margen promedio por producto: **${(margenes.reduce((s, m) => s + m.margenPct, 0) / Math.max(margenes.length, 1)).toFixed(1)}%**.`,
       ultima ? `Última decisión registrada: "${ultima.etiqueta}" (${ultima.estado}).` : 'Sin decisiones registradas todavía en esta sesión.',
     ],
-    comercial: [
-      seguimientoOportunidades(o).filter(s => s.semaforo !== 'verde').length ? `**${seguimientoOportunidades(o).filter(s => s.semaforo !== 'verde').length}** oportunidades requieren seguimiento.` : 'Sin oportunidades en riesgo de seguimiento.',
-      alertasDeActividadesPendientes(o).length ? `**${alertasDeActividadesPendientes(o).length}** actividades comerciales están pendientes.` : 'Sin actividades comerciales pendientes.',
-    ],
-    ingenieria: [
-      'La estimación de costos usa reglas verificables; cálculos estructurales y capacidades de carga requieren validación humana especializada.',
+    produccion: [
+      `**${ordenesRiesgo.length}** órdenes están en riesgo de retraso frente a la fecha comprometida.`,
+      `Cambios no programados (mes actual): **${rectores[0].valor}**.`,
     ],
     operaciones: [
-      proyectosRiesgo.length ? `**${proyectosRiesgo.length}** proyectos están en riesgo de retraso.` : 'Sin proyectos en riesgo de retraso.',
+      ordenesRiesgo.length ? `**${ordenesRiesgo.length}** órdenes necesitan atención de capacidad o programación.` : 'Sin órdenes en riesgo de retraso.',
+    ],
+    compras: [
+      `**${faltantesAnticipados().length}** materiales con faltante proyectado — revisar en Inventarios y compras.`,
+    ],
+    ventas: [
+      `**${seguimientoComercial(o).filter(c => c.diasDesdeEmision > 10).length}** cotizaciones llevan más de 10 días sin cierre.`,
     ],
     finanzas: [
-      `Margen promedio por línea de negocio: **${(margenes.reduce((s, m) => s + m.margenPct, 0) / Math.max(margenes.length, 1)).toFixed(1)}%**.`,
-      alertasDeVariaciones().length ? `**${alertasDeVariaciones().length}** proyectos tienen variaciones de costo relevantes.` : 'Sin variaciones de costo relevantes.',
+      `Margen promedio por producto: **${(margenes.reduce((s, m) => s + m.margenPct, 0) / Math.max(margenes.length, 1)).toFixed(1)}%**.`,
+      alertasDeVariacionesCostos().length ? `**${alertasDeVariacionesCostos().length}** órdenes tienen variaciones de costo relevantes.` : 'Sin variaciones de costo relevantes.',
+    ],
+    calidad: [
+      'El scrap y sus causas se revisan en Calidad y scrap — las recomendaciones automáticas requieren revisión antes de aplicarse.',
     ],
     tecnologia: [
-      'Roles, permisos y respaldos se revisan en Datos y gobierno — algunos controles siguen "pend" hasta confirmarse.',
+      'Fuentes, integraciones y seguridad se revisan en Datos y gobierno — varios controles siguen "pend" hasta confirmarse.',
     ],
   };
 

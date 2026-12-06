@@ -1,26 +1,26 @@
 // Capa de datos única del front: mock.json + los cambios del usuario, guardados
 // en localStorage. Ningún componente importa mock.json directo — todos pasan
 // por los selectores de aquí, para que "Restablecer datos" se vea consistente
-// en toda la plataforma. Listo para swap a Microsoft 365/Excel/WhatsApp reales
+// en toda la plataforma. Listo para swap a Aspel/Excel/bases de datos reales
 // sin tocar domain/ ni features/.
 import { useSyncExternalStore } from 'react';
 import mockRaw from './mock.json';
-import type { MockData, Version, EstadoVersion, Rol, BitacoraEntry, EtapaOportunidad, EstadoCotizacion, EstadoProyecto } from '../../domain/planeacion/types';
+import type { MockData, Version, EstadoVersion, Rol, BitacoraEntry, EstadoOrdenProduccion, EstadoCompra, EstadoCotizacion } from '../../domain/planeacion/types';
 import { ACTOR_POR_ROL } from '../../domain/planeacion/types';
 
 const mock = mockRaw as unknown as MockData;
 export { mock };
 
-const STORAGE_KEY = 'rackinsa:overrides';
+const STORAGE_KEY = 'temaplax:overrides';
 
 export interface OverridesState {
   rol: Rol;
   bitacora: BitacoraEntry[];
   versionesExtra: Version[];
   versionEstados: Record<string, { estado: EstadoVersion; comentario?: string }>;
-  oportunidadEtapaOverrides: Record<string, EtapaOportunidad>;
+  ordenEstadoOverrides: Record<string, EstadoOrdenProduccion>;
+  compraEstadoOverrides: Record<string, EstadoCompra>;
   cotizacionEstadoOverrides: Record<string, EstadoCotizacion>;
-  proyectoEstadoOverrides: Record<string, EstadoProyecto>;
 }
 
 const ESTADO_INICIAL: OverridesState = {
@@ -28,9 +28,9 @@ const ESTADO_INICIAL: OverridesState = {
   bitacora: [],
   versionesExtra: [],
   versionEstados: {},
-  oportunidadEtapaOverrides: {},
+  ordenEstadoOverrides: {},
+  compraEstadoOverrides: {},
   cotizacionEstadoOverrides: {},
-  proyectoEstadoOverrides: {},
 };
 
 import { ROLES } from '../../domain/auth/types';
@@ -100,8 +100,8 @@ export function setRol(rol: Rol) {
 }
 
 // ── Autorizaciones / decisiones (registro versionable genérico) ──
-// Regla de control: la IA no autoriza cotizaciones ni cierra proyectos por su cuenta — toda
-// versión requiere esta llamada explícita, hecha por una persona autorizada.
+// Regla de control: la IA no libera programas ni autoriza compras o cotizaciones por su cuenta —
+// toda versión requiere esta llamada explícita, hecha por una persona autorizada.
 
 export function listaVersiones(o: OverridesState): Version[] {
   return [...mock.versiones, ...o.versionesExtra].map(v => {
@@ -156,15 +156,26 @@ export function restaurarVersion(id: string): Version {
   return version;
 }
 
-// ── Oportunidades: avance de etapa ──
+// ── Órdenes de producción: avance de etapa ──
 
-export function getOportunidades(o: OverridesState) {
-  return mock.oportunidades.map(op => ({ ...op, etapa: o.oportunidadEtapaOverrides[op.id] ?? op.etapa }));
+export function getOrdenes(o: OverridesState) {
+  return mock.ordenes.map(ord => ({ ...ord, estado: o.ordenEstadoOverrides[ord.id] ?? ord.estado }));
 }
 
-export function avanzarEtapaOportunidad(oportunidadId: string, nuevaEtapa: EtapaOportunidad) {
-  registrar(`${ACTOR_POR_ROL[estado.rol]} movió la oportunidad ${oportunidadId} a ${nuevaEtapa}, ${horaActual()}`);
-  set({ oportunidadEtapaOverrides: { ...estado.oportunidadEtapaOverrides, [oportunidadId]: nuevaEtapa } });
+export function avanzarEstadoOrden(ordenId: string, nuevoEstado: EstadoOrdenProduccion) {
+  registrar(`${ACTOR_POR_ROL[estado.rol]} movió la orden ${ordenId} a ${nuevoEstado}, ${horaActual()}`);
+  set({ ordenEstadoOverrides: { ...estado.ordenEstadoOverrides, [ordenId]: nuevoEstado } });
+}
+
+// ── Compras: avance de estado ──
+
+export function getCompras(o: OverridesState) {
+  return mock.compras.map(c => ({ ...c, estado: o.compraEstadoOverrides[c.id] ?? c.estado }));
+}
+
+export function avanzarEstadoCompra(compraId: string, nuevoEstado: EstadoCompra) {
+  registrar(`${ACTOR_POR_ROL[estado.rol]} movió la compra ${compraId} a ${nuevoEstado}, ${horaActual()}`);
+  set({ compraEstadoOverrides: { ...estado.compraEstadoOverrides, [compraId]: nuevoEstado } });
 }
 
 // ── Cotizaciones: avance de estado ──
@@ -176,15 +187,4 @@ export function getCotizaciones(o: OverridesState) {
 export function avanzarEstadoCotizacion(cotizacionId: string, nuevoEstado: EstadoCotizacion) {
   registrar(`${ACTOR_POR_ROL[estado.rol]} movió la cotización ${cotizacionId} a ${nuevoEstado}, ${horaActual()}`);
   set({ cotizacionEstadoOverrides: { ...estado.cotizacionEstadoOverrides, [cotizacionId]: nuevoEstado } });
-}
-
-// ── Proyectos: avance de estado ──
-
-export function getProyectos(o: OverridesState) {
-  return mock.proyectos.map(p => ({ ...p, estado: o.proyectoEstadoOverrides[p.id] ?? p.estado }));
-}
-
-export function avanzarEstadoProyecto(proyectoId: string, nuevoEstado: EstadoProyecto) {
-  registrar(`${ACTOR_POR_ROL[estado.rol]} movió el proyecto ${proyectoId} a ${nuevoEstado}, ${horaActual()}`);
-  set({ proyectoEstadoOverrides: { ...estado.proyectoEstadoOverrides, [proyectoId]: nuevoEstado } });
 }

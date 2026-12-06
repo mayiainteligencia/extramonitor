@@ -1,37 +1,39 @@
 // ÚNICO archivo de marca: cambia colores y tipografía aquí y toda la UI se actualiza.
 // El ítem activo del sidebar usa el color de fondo de la página (bg) para fundirse con ella.
-// Paleta de RACKINSA: violeta + naranja sobre grafito. SIN logo — logo queda null; donde el base
-// pinta el logo, se renderiza el nombre "RACKINSA" como texto (ver AuthLayout.tsx y
-// DashboardLayout.tsx). El naranja se parece al ámbar de alerta — el semáforo y las alertas
-// siempre llevan etiqueta de texto además del color para no confundirse.
+// Paleta de TEMAPLAX: blancos y negros, con azul solo como acento (no hay colores de marca
+// secundarios de sobra — casi todo es neutro). El logo (logo-tpx-new.svg) es un trazo negro
+// puro, ya incluye el nombre como wordmark: se usa como <img> sin recolorear, dentro de un
+// contenedor blanco redondeado donde el fondo es oscuro (sidebar, login) para que se lea.
 // Si cambias la tipografía, importa su @fontsource en app/main.tsx.
 export const branding = {
-  nombre: 'RACKINSA',
-  subtitulo: 'Soluciones de almacenamiento industrial',
+  nombre: 'TEMAPLAX',
+  subtitulo: 'Planeación inteligente y rentabilidad industrial',
   logo: null,
   fuentes: {
     titulo: "'Poppins', sans-serif",
     cuerpo: "'Poppins', 'Inter', sans-serif",
   },
-  // rojo/rojoHover se mantienen con estos nombres porque Shell.tsx (intocable) los referencia directo; aquí guardan el naranja secundario de marca.
-  marca: { rojo: '#D45A0E', rojoHover: '#B84C0C', negro: '#17142B', blanco: '#FFFFFF' },
+  // rojo/rojoHover se mantienen con estos nombres porque Shell.tsx (intocable) los referencia
+  // directo; aquí guardan el azul de marca (no hay segundo color de acento aparte del negro).
+  marca: { rojo: '#1E4FD6', rojoHover: '#173FAD', negro: '#0B0D12', blanco: '#FFFFFF' },
   temas: {
-    // Claro: fondo blanco, primario violeta, secundario naranja, sidebar grafito violáceo.
+    // Claro: fondo blanco, superficies gris muy claro, acento azul, sidebar negro.
     claro: {
-      bg: '#FFFFFF', surface: '#F5F4FA', surface2: '#EBE9F5',
-      text: '#16141F', textMuted: '#5B5770', title: '#17142B', border: 'rgba(22,20,31,0.12)',
-      accent: '#5B3FD1', accentHover: '#4A32B0', onAccent: '#FFFFFF',
-      sidebarBg: '#17142B', sidebarText: 'rgba(255,255,255,0.78)', sidebarActiveText: '#FFFFFF',
-      // Paleta de gráficas: luminosidades bien separadas para distinguir series sin depender solo del tono.
-      serie1: '#5B3FD1', serie2: '#D45A0E', serie3: '#0E8FB5', serie4: '#C2338A', serie5: '#5E6B85', serie6: '#7A9A1E',
+      bg: '#FFFFFF', surface: '#F3F5F9', surface2: '#E7EAF1',
+      text: '#0B0D12', textMuted: '#5B6372', title: '#0B0D12', border: '#D9DEE8',
+      accent: '#1E4FD6', accentHover: '#173FAD', onAccent: '#FFFFFF',
+      sidebarBg: '#0B0D12', sidebarText: 'rgba(255,255,255,0.78)', sidebarActiveText: '#FFFFFF',
+      // Paleta de gráficas: casi neutra a propósito — se distingue por luminosidad bien
+      // separada, no solo por tono, y los widgets ya llevan leyenda/marcador.
+      serie1: '#0B0D12', serie2: '#1E4FD6', serie3: '#7C8596', serie4: '#6C9CFF', serie5: '#3C4558', serie6: '#B8C1D3',
     },
-    // Oscuro: fondo casi negro violáceo, superficies oscuras, primario violeta claro, secundario naranja claro.
+    // Oscuro: fondo casi negro, superficies oscuras, acento azul claro, sidebar negro puro.
     oscuro: {
-      bg: '#0E0C1A', surface: '#1A1730', surface2: '#232040',
-      text: '#F2F1F8', textMuted: 'rgba(242,241,248,0.64)', title: '#FFFFFF', border: 'rgba(142,123,255,0.22)',
-      accent: '#8E7BFF', accentHover: '#A596FF', onAccent: '#0E0C1A',
-      sidebarBg: '#090717', sidebarText: 'rgba(255,255,255,0.85)', sidebarActiveText: '#FFFFFF',
-      serie1: '#8E7BFF', serie2: '#FF8A4C', serie3: '#4CC3E6', serie4: '#F06BB3', serie5: '#9AA7C2', serie6: '#B5D84A',
+      bg: '#0B0D12', surface: '#151922', surface2: '#1C212C',
+      text: '#F5F7FA', textMuted: 'rgba(245,247,250,0.64)', title: '#FFFFFF', border: 'rgba(245,247,250,0.14)',
+      accent: '#5C8DFF', accentHover: '#7CA2FF', onAccent: '#0B0D12',
+      sidebarBg: '#000000', sidebarText: 'rgba(255,255,255,0.85)', sidebarActiveText: '#FFFFFF',
+      serie1: '#F5F7FA', serie2: '#5C8DFF', serie3: '#8D96A8', serie4: '#2F5FE0', serie5: '#C3CBDA', serie6: '#5A6478',
     },
   },
 } as const;

@@ -7,197 +7,233 @@ export type { Rol };
 // pueblan con datos completos y creíbles.
 export type Origen = 'mock';
 
-export type Mercado = 'México' | 'Estados Unidos';
-export type TipoClienteRackinsa = 'Empresa B2B' | 'Intermediario' | 'Consumidor final';
+export type Sector = 'Automotriz' | 'Médico' | 'Industrial';
+export type TipoCliente = 'Tier 1 automotriz' | 'Distribuidor médico' | 'Tier 1 industrial';
 export type EstatusCliente = 'Activo' | 'Inactivo';
 
 export interface Cliente {
   id: string;
   nombre: string;
-  tipo: TipoClienteRackinsa;
-  mercado: Mercado;
+  tipo: TipoCliente;
+  sector: Sector;
   ciudad: string;
   estatus: EstatusCliente;
   fechaAlta: string;
   origen: Origen;
 }
 
-export type SegmentoIndustrial = 'Logística' | 'Manufactura automotriz' | 'Alimentos y bebidas' | 'Retail' | 'Agroindustria' | 'Farmacéutica';
-export type CanalProspecto = 'Referido' | 'Sitio web' | 'Llamada en frío' | 'Feria industrial' | 'LinkedIn';
-export type EstatusProspecto = 'Nuevo' | 'Contactado' | 'Calificado' | 'Descartado';
-
-export interface Prospecto {
+export interface ProductoPieza {
   id: string;
+  codigo: string;
   nombre: string;
-  empresa: string;
-  mercado: Mercado;
-  segmento: SegmentoIndustrial;
-  canal: CanalProspecto;
-  fecha: string;
-  estatus: EstatusProspecto;
+  sector: Sector;
+  moldeId: string;
+  piezasPorHora: number;
   origen: Origen;
 }
 
-export interface CuentaObjetivo {
+export type EstatusMolde = 'Operativo' | 'En mantenimiento' | 'Fuera de servicio';
+
+export interface MoldeHerramental {
   id: string;
+  codigo: string;
   nombre: string;
-  segmento: SegmentoIndustrial;
-  mercado: Mercado;
-  prioridad: 'Alta' | 'Media' | 'Baja';
+  estatus: EstatusMolde;
   origen: Origen;
 }
 
-/** Embudo comercial — estados exactos: Prospecto → Contactado → Requerimiento recibido →
- * Cotización en elaboración → Cotización enviada → Negociación → Ganada (proyecto) / Perdida. */
-export type EtapaOportunidad =
-  | 'Prospecto' | 'Contactado' | 'Requerimiento recibido' | 'Cotización en elaboración'
-  | 'Cotización enviada' | 'Negociación' | 'Ganada' | 'Perdida';
+export type EstatusMaquina = 'Operativa' | 'En mantenimiento' | 'Detenida';
 
-export interface Oportunidad {
+export interface Maquina {
+  id: string;
+  nombre: string;
+  turnoCapacidadHoras: number;
+  estatus: EstatusMaquina;
+  utilizacionPct: number;
+  origen: Origen;
+}
+
+export type TipoMaterial = 'Resina' | 'Pigmento' | 'Aditivo' | 'Empaque';
+
+export interface Material {
+  id: string;
+  nombre: string;
+  tipo: TipoMaterial;
+  unidad: string;
+  existencia: number;
+  comprometido: number;
+  faltanteProyectado: number;
+  origen: Origen;
+}
+
+export type TipoRestriccion = 'Material' | 'Capacidad' | 'Personal' | 'Técnica';
+
+export interface Restriccion {
+  id: string;
+  descripcion: string;
+  tipo: TipoRestriccion;
+  activa: boolean;
+  origen: Origen;
+}
+
+/** Pedido de cliente — punto de entrada del flujo productivo. */
+export type PrioridadPedido = 'Alta' | 'Media' | 'Baja';
+export type EstatusPedido = 'Activo' | 'Cerrado';
+
+export interface Pedido {
   id: string;
   clienteId: string;
-  segmento: SegmentoIndustrial;
-  mercado: Mercado;
-  responsable: string;
-  etapa: EtapaOportunidad;
-  siguienteActividad: string | null;
-  fecha: string;
+  piezaId: string;
+  cantidad: number;
+  fechaSolicitud: string;
+  fechaCompromiso: string;
+  prioridad: PrioridadPedido;
+  estatus: EstatusPedido;
   origen: Origen;
 }
 
-export interface Requerimiento {
+export interface RequerimientoProduccion {
   id: string;
-  oportunidadId: string;
+  pedidoId: string;
   descripcion: string;
   completo: boolean;
   fecha: string;
   origen: Origen;
 }
 
-/** Estados de cotización — distintos de la etapa de la oportunidad. */
-export type EstadoCotizacion = 'Borrador' | 'En revisión' | 'Autorizada' | 'Enviada' | 'Ganada' | 'Perdida';
-export type Moneda = 'MXN' | 'USD';
+/** Escenario de planeación — comparable entre sí, nunca ejecuta cambios por sí solo. */
+export type TipoEscenario = 'Base' | 'Alternativa';
 
-export interface Cotizacion {
+export interface Escenario {
   id: string;
-  oportunidadId: string;
-  clienteId: string;
-  version: number;
-  monto: number;
-  moneda: Moneda;
-  condicion: 'Nuevo' | 'Seminuevo';
-  estado: EstadoCotizacion;
-  fecha: string;
+  nombre: string;
+  tipo: TipoEscenario;
+  cumplimientoPct: number;
+  horasExtra: number;
+  cambiosNoProgramados: number;
+  costoEstimado: number;
+  utilizacionPct: number;
   origen: Origen;
 }
 
-export type LineaNegocio = 'Fabricación' | 'Instalación' | 'Venta de nuevos' | 'Venta de seminuevos' | 'Mantenimiento';
-export type EstadoProyecto = 'Planeado' | 'En fabricación' | 'En instalación' | 'Entregado' | 'En servicio posterior';
+/** Orden de producción — el programa autorizado se mueve por estas etapas; la simulación nunca
+ * cambia el programa directamente, solo una persona autorizada avanza una orden real. */
+export type EstadoOrdenProduccion = 'Planeada' | 'En producción' | 'En inspección de calidad' | 'Entregada';
 
-export interface Proyecto {
+export interface OrdenProduccion {
   id: string;
-  cotizacionId: string;
-  clienteId: string;
-  lineaNegocio: LineaNegocio;
-  mercado: Mercado;
-  responsable: string;
+  pedidoId: string;
+  maquinaId: string;
+  moldeId: string;
+  piezaId: string;
+  cantidad: number;
   fechaInicio: string;
   fechaEntregaEstimada: string;
   fechaEntregaReal: string | null;
-  estado: EstadoProyecto;
+  estado: EstadoOrdenProduccion;
   origen: Origen;
 }
 
-export type TipoRack = 'Selectivo' | 'Push back' | 'Drive-in' | 'Cantilever' | 'Dinámico';
-export type CondicionRack = 'Nuevo' | 'Seminuevo';
+export type TipoCompra = 'Normal' | 'Urgente';
+export type EstadoCompra = 'Solicitada' | 'Autorizada' | 'Pedida' | 'Recibida';
 
-export interface Rack {
+export interface Proveedor {
   id: string;
   nombre: string;
-  tipo: TipoRack;
-  condicion: CondicionRack;
-  stock: number;
-  ubicacion: string;
+  materialPrincipal: string;
+  confiabilidadPct: number;
+  tiempoEntregaDias: number;
   origen: Origen;
 }
 
-export type EstatusInstalacion = 'Programada' | 'En proceso' | 'Concluida';
-
-export interface Instalacion {
+export interface Compra {
   id: string;
-  proyectoId: string;
-  clienteId: string;
+  materialId: string;
+  proveedorId: string;
+  tipo: TipoCompra;
+  cantidad: number;
+  fechaSolicitud: string;
+  estado: EstadoCompra;
+  origen: Origen;
+}
+
+export interface LoteCalidad {
+  id: string;
+  ordenId: string;
+  piezaId: string;
+  cantidadProducida: number;
+  conformes: number;
+  rechazados: number;
   fecha: string;
-  direccion: string;
-  estatus: EstatusInstalacion;
   origen: Origen;
 }
 
-export type TipoServicioPosterior = 'Inspección' | 'Reparación' | 'Reconfiguración';
-export type EstatusServicioPosterior = 'Programado' | 'En proceso' | 'Realizado';
+export type TipoCausaScrap = 'Rechupe' | 'Flash' | 'Quemadura' | 'Alabeo' | 'Contaminación' | 'Corto de llenado';
 
-export interface ServicioPosterior {
+export interface CausaScrap {
   id: string;
-  instalacionId: string;
-  clienteId: string;
-  tipo: TipoServicioPosterior;
-  fecha: string;
-  estatus: EstatusServicioPosterior;
+  loteId: string;
+  causa: TipoCausaScrap;
+  cantidad: number;
   origen: Origen;
 }
 
-export type MedioInteraccion = 'Correo' | 'Teléfono' | 'WhatsApp' | 'Visita' | 'Videollamada';
+export type TipoIncidencia = 'Paro no programado' | 'Cambio urgente' | 'Falla de molde';
 
-export interface Interaccion {
+export interface Incidencia {
   id: string;
-  oportunidadId: string;
-  fecha: string;
-  medio: MedioInteraccion;
-  nota: string;
-  origen: Origen;
-}
-
-export interface Actividad {
-  id: string;
-  oportunidadId: string;
+  maquinaId: string;
   descripcion: string;
-  fechaCompromiso: string;
-  responsable: string;
-  completada: boolean;
+  tipo: TipoIncidencia;
+  fecha: string;
+  resuelta: boolean;
   origen: Origen;
 }
 
-export type TipoCostoProyecto = 'Materiales' | 'Mano de obra' | 'Instalación' | 'Transporte';
+export type TipoCosto = 'Materiales' | 'Mano de obra' | 'Operación' | 'Extraordinario';
 
-export interface CostoProyecto {
+export interface Costo {
   id: string;
-  proyectoId: string;
-  tipo: TipoCostoProyecto;
+  ordenId: string;
+  tipo: TipoCosto;
   presupuestado: number;
   real: number;
   origen: Origen;
 }
 
-export type CategoriaDocumento = 'Contrato' | 'Cotización firmada' | 'Plano técnico' | 'Factura' | 'Expediente de cliente';
-export type EstatusDocumento = 'Vigente' | 'En revisión' | 'Incompleto';
+/** Cotizador industrial — borradores sujetos a revisión comercial y técnica. */
+export type EstadoCotizacion = 'Borrador' | 'En revisión' | 'Autorizada' | 'Enviada' | 'Ganada' | 'Perdida';
 
-export interface Documento {
+export interface Cotizacion {
+  id: string;
+  clienteId: string;
+  piezaId: string;
+  cantidad: number;
+  monto: number;
+  estado: EstadoCotizacion;
+  fecha: string;
+  origen: Origen;
+}
+
+/** Escenario de inversión (cuarto limpio) — comparación, no un beneficio ya demostrado. */
+export interface EscenarioInversion {
   id: string;
   nombre: string;
-  categoria: CategoriaDocumento;
-  clienteId: string | null;
-  proyectoId: string | null;
-  fecha: string;
-  responsable: string;
-  estatus: EstatusDocumento;
+  inversionInicial: number;
+  adecuacion: number;
+  operacionMantenimientoAnual: number;
+  capacidadAdicionalPct: number;
+  margenEsperadoPct: number;
+  periodoRecuperacionMeses: number;
+  riesgos: string[];
   origen: Origen;
 }
 
 export type EstadoVersion = 'pendiente' | 'aprobada' | 'rechazada';
 
-/** Registro versionable genérico (autorización/decisión en revisión): lo usa Cotizador
- * técnico-comercial (revisiones y autorizaciones) y Proyectos e instalación (seguimiento por
- * etapa). `contratoId` enlaza con el id de una Cotización o Proyecto. */
+/** Registro versionable genérico (autorización/decisión en revisión): lo usa Planeador
+ * inteligente (aprobación de programa), Clientes y cotizaciones (revisión comercial/técnica) y
+ * Costos y rentabilidad (escenarios de inversión). `contratoId` enlaza con el id del registro. */
 export interface Version {
   id: string;
   origen: Origen;
@@ -216,7 +252,7 @@ export interface Version {
   restaurada_de?: string;
 }
 
-/** Una línea de la bitácora de actividad — "Dirección autorizó la cotización X, 14:32". */
+/** Una línea de la bitácora de actividad — "Producción autorizó el programa X, 14:32". */
 export interface BitacoraEntry {
   id: string;
   fecha: string;
@@ -227,33 +263,41 @@ export interface BitacoraEntry {
 
 export interface SerieMensual {
   mes: string;
-  pipeline: number;
-  conversionPct: number;
-  cotizaciones: number;
+  scrapPct: number;
+  horasExtra: number;
+  cumplimientoPct: number;
+  cambiosNoProgramados: number;
+  inventarioDias: number;
   margenPct: number;
+  ventasActual: number;
+  ventasAnioAnterior: number;
 }
 
 export interface MockData {
-  meta: { generado_en: string; fuentes: string[] };
+  meta: { generado_en: string; fuentes: string[]; cobranzaPromedioDias: number };
   clientes: Cliente[];
-  prospectos: Prospecto[];
-  cuentasObjetivo: CuentaObjetivo[];
-  oportunidades: Oportunidad[];
-  requerimientos: Requerimiento[];
+  piezas: ProductoPieza[];
+  moldes: MoldeHerramental[];
+  maquinas: Maquina[];
+  materiales: Material[];
+  restricciones: Restriccion[];
+  pedidos: Pedido[];
+  requerimientos: RequerimientoProduccion[];
+  escenarios: Escenario[];
+  ordenes: OrdenProduccion[];
+  proveedores: Proveedor[];
+  compras: Compra[];
+  lotesCalidad: LoteCalidad[];
+  causasScrap: CausaScrap[];
+  incidencias: Incidencia[];
+  costos: Costo[];
   cotizaciones: Cotizacion[];
-  proyectos: Proyecto[];
-  racks: Rack[];
-  instalaciones: Instalacion[];
-  serviciosPosteriores: ServicioPosterior[];
-  interacciones: Interaccion[];
-  actividades: Actividad[];
-  costosProyecto: CostoProyecto[];
-  documentos: Documento[];
+  inversiones: EscenarioInversion[];
   serieMensual: SerieMensual[];
   versiones: Version[];
 }
 
 export const ACTOR_POR_ROL: Record<Rol, string> = {
-  direccion: 'Dirección', comercial: 'Comercial', ingenieria: 'Ingeniería y cotización', operaciones: 'Operaciones', finanzas: 'Finanzas y administración', tecnologia: 'Tecnología y datos',
+  direccion: 'Dirección General', produccion: 'Producción', operaciones: 'Operaciones', compras: 'Compras y almacén', ventas: 'Ventas', finanzas: 'Finanzas', calidad: 'Calidad', tecnologia: 'Tecnología',
 };
-export const INICIALES_POR_ROL: Record<Rol, string> = { direccion: 'DI', comercial: 'CO', ingenieria: 'IC', operaciones: 'OP', finanzas: 'FA', tecnologia: 'TD' };
+export const INICIALES_POR_ROL: Record<Rol, string> = { direccion: 'DG', produccion: 'PR', operaciones: 'OP', compras: 'CA', ventas: 'VE', finanzas: 'FI', calidad: 'CL', tecnologia: 'TE' };

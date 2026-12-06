@@ -1,337 +1,404 @@
 // Agregaciones de solo lectura sobre el store: lo que las vistas pintan, calculado en un solo lugar.
-import { diasEntre, semaforoDesviacion, semaforoFechaComprometida, semaforoSeguimiento } from '../../domain/planeacion/metricas';
-import { getCotizaciones, getOportunidades, getProyectos, mock, type OverridesState } from '../../infrastructure/planeacion/store';
+import { diasEntre, semaforoDesviacion, semaforoFechaComprometida, semaforoScrap } from '../../domain/planeacion/metricas';
+import { getCompras, getCotizaciones, getOrdenes, listaVersiones, mock, type OverridesState } from '../../infrastructure/planeacion/store';
 
-const HOY = () => new Date().toISOString().slice(0, 10);
+const HOY = () => '2026-12-05';
 
 const nombreCliente = (id: string) => mock.clientes.find(c => c.id === id)?.nombre ?? id;
+const nombrePieza = (id: string) => mock.piezas.find(p => p.id === id)?.nombre ?? id;
+const nombreMaquina = (id: string) => mock.maquinas.find(m => m.id === id)?.nombre ?? id;
+const nombreProveedor = (id: string) => mock.proveedores.find(p => p.id === id)?.nombre ?? id;
+const nombreMaterial = (id: string) => mock.materiales.find(m => m.id === id)?.nombre ?? id;
+
+const ordenesConDetalle = (o: OverridesState) => getOrdenes(o).map(ord => ({
+  ...ord, cliente: nombreCliente(mock.pedidos.find(p => p.id === ord.pedidoId)?.clienteId ?? ''), pieza: nombrePieza(ord.piezaId), maquina: nombreMaquina(ord.maquinaId),
+}));
+
+const costosDeOrden = (ordenId: string) => mock.costos.filter(c => c.ordenId === ordenId);
+const costoTotal = (ordenId: string, campo: 'presupuestado' | 'real') => costosDeOrden(ordenId).reduce((s, c) => s + c[campo], 0);
 
 // ── Dashboard ejecutivo ──
 
-export function indicadorRector(o: OverridesState) {
-  const oportunidades = getOportunidades(o).filter(op => op.etapa !== 'Ganada' && op.etapa !== 'Perdida');
-  const alDia = oportunidades.filter(op => op.siguienteActividad !== null);
-  const pctAlDia = oportunidades.length > 0 ? (alDia.length / oportunidades.length) * 100 : 0;
-  const totalCerradas = mock.oportunidades.filter(op => op.etapa === 'Ganada' || op.etapa === 'Perdida').length;
-  const ganadas = mock.oportunidades.filter(op => op.etapa === 'Ganada').length;
-  const conversion = totalCerradas > 0 ? (ganadas / totalCerradas) * 100 : 0;
+export function tableroKpis(o: OverridesState) {
+  const ordenes = ordenesConDetalle(o);
+  const entregadas = ordenes.filter(x => x.estado === 'Entregada');
+  const aTiempo = entregadas.filter(x => x.fechaEntregaReal && x.fechaEntregaReal <= x.fechaEntregaEstimada);
+  const lotes = mock.lotesCalidad;
+  const producidas = lotes.reduce((s, l) => s + l.cantidadProducida, 0);
+  const conformes = lotes.reduce((s, l) => s + l.conformes, 0);
+  const rechazadas = lotes.reduce((s, l) => s + l.rechazados, 0);
+  const costoMateriales = mock.costos.filter(c => c.tipo !== 'Extraordinario').reduce((s, c) => s + c.real, 0);
+  const costoUnidadConforme = conformes > 0 ? costoMateriales / conformes : 0;
+  const scrapPct = producidas > 0 ? (rechazadas / producidas) * 100 : 0;
+  const utilizacionCapacidad = mock.maquinas.reduce((s, m) => s + m.utilizacionPct, 0) / Math.max(mock.maquinas.length, 1);
+  const horasExtra = mock.serieMensual.at(-1)?.horasExtra ?? 0;
+  const cambiosNoProgramados = mock.incidencias.filter(i => i.tipo === 'Cambio urgente').length;
+  const comprasUrgentes = getCompras(o).filter(c => c.tipo === 'Urgente').length;
+  const existenciaTotal = mock.materiales.reduce((s, m) => s + m.existencia, 0);
   const margenes = margenPorLineaNegocio();
-  const margenPromedio = margenes.length ? margenes.reduce((s, m) => s + m.margenPct, 0) / margenes.length : 0;
-  return { pctAlDia, conversion, margenPromedio };
-}
-
-export function pipelineResumen() {
-  return mock.serieMensual;
-}
-
-export function cotizacionesResumenEjecutivo(o: OverridesState) {
-  const cotizaciones = getCotizaciones(o);
+  const margenPorProducto = margenes.length ? margenes.reduce((s, m) => s + m.margenPct, 0) / margenes.length : 0;
   return {
-    enProceso: cotizaciones.filter(c => c.estado === 'Borrador' || c.estado === 'En revisión').length,
-    autorizadas: cotizaciones.filter(c => c.estado === 'Autorizada' || c.estado === 'Enviada').length,
-    ganadas: cotizaciones.filter(c => c.estado === 'Ganada').length,
+    costoUnidadConforme, cumplimientoPlan: mock.escenarios.find(e => e.tipo === 'Base')?.cumplimientoPct ?? 0,
+    cambiosNoProgramados, horasExtra, scrapPct, utilizacionCapacidad, comprasUrgentes,
+    inventarioDias: mock.serieMensual.at(-1)?.inventarioDias ?? 0, existenciaTotal,
+    margenPorProducto, entregasATiempoPct: entregadas.length > 0 ? (aTiempo.length / entregadas.length) * 100 : 0,
   };
 }
 
-export function proyectosActivosResumen(o: OverridesState) {
-  return getProyectos(o).filter(p => p.estado !== 'En servicio posterior').map(p => ({ ...p, cliente: nombreCliente(p.clienteId) }));
-}
-
-export function rentabilidadResumenEjecutivo() {
-  const margenes = margenPorLineaNegocio();
-  return { margenPromedio: margenes.length ? margenes.reduce((s, m) => s + m.margenPct, 0) / margenes.length : 0 };
-}
-
-export function serviciosPosterioresResumen() {
-  return {
-    programados: mock.serviciosPosteriores.filter(s => s.estatus === 'Programado').length,
-    enProceso: mock.serviciosPosteriores.filter(s => s.estatus === 'En proceso').length,
-    realizados: mock.serviciosPosteriores.filter(s => s.estatus === 'Realizado').length,
-  };
-}
-
-export function mercadoMxUsResumen(o: OverridesState) {
-  const oportunidades = getOportunidades(o);
-  const mx = oportunidades.filter(op => op.mercado === 'México').length;
-  const us = oportunidades.filter(op => op.mercado === 'Estados Unidos').length;
-  return { mx, us };
-}
-
-export function alertasEjecutivo(o: OverridesState) {
-  const seguimientoRiesgo = seguimientoOportunidades(o).filter(s => s.semaforo !== 'verde');
-  const proyectosRiesgo = programacionProyectos(o).filter(p => p.semaforo !== 'verde');
-  return { seguimientoRiesgo, proyectosRiesgo };
-}
-
-// ── CRM inteligente B2B ──
-
-export function prospectosConDetalle() {
-  return mock.prospectos;
-}
-
-export function oportunidadesConDetalle(o: OverridesState) {
-  return getOportunidades(o).map(op => ({ ...op, cliente: nombreCliente(op.clienteId) }));
-}
-
-export function pipelinePorEtapa(o: OverridesState) {
-  const acc: Record<string, number> = {};
-  getOportunidades(o).forEach(op => { acc[op.etapa] = (acc[op.etapa] ?? 0) + 1; });
-  return Object.entries(acc).map(([etapa, cantidad]) => ({ etapa, cantidad }));
-}
-
-export function historialInteracciones() {
-  return mock.interacciones.map(i => {
-    const op = mock.oportunidades.find(o => o.id === i.oportunidadId);
-    return { ...i, cliente: op ? nombreCliente(op.clienteId) : '—' };
-  }).sort((a, b) => b.fecha.localeCompare(a.fecha));
-}
-
-export function clasificacionSolicitudes() {
-  const acc: Record<string, number> = {};
-  mock.oportunidades.forEach(op => { acc[op.segmento] = (acc[op.segmento] ?? 0) + 1; });
-  return Object.entries(acc).map(([segmento, cantidad]) => ({ segmento, cantidad }));
-}
-
-export function seguimientoCotizaciones(o: OverridesState) {
-  return getCotizaciones(o).map(c => ({ ...c, cliente: nombreCliente(c.clienteId) }));
-}
-
-export function seguimientoOportunidades(o: OverridesState) {
-  const hoy = HOY();
-  return oportunidadesConDetalle(o).filter(op => op.etapa !== 'Ganada' && op.etapa !== 'Perdida').map(op => {
-    const dias = diasEntre(op.fecha, hoy);
-    return { ...op, diasSinActividad: dias, semaforo: op.siguienteActividad ? 'verde' as const : semaforoSeguimiento(dias) };
-  });
-}
-
-export function alertasDeActividadesPendientes(o: OverridesState) {
-  return mock.actividades.filter(a => !a.completada).map(a => {
-    const op = getOportunidades(o).find(x => x.id === a.oportunidadId);
-    return { ...a, cliente: op ? nombreCliente(op.clienteId) : '—' };
-  });
-}
-
-export function responsablesComercialesResumen(o: OverridesState) {
-  const acc: Record<string, { total: number; activas: number }> = {};
-  oportunidadesConDetalle(o).forEach(op => {
-    acc[op.responsable] ??= { total: 0, activas: 0 };
-    acc[op.responsable].total++;
-    if (op.etapa !== 'Ganada' && op.etapa !== 'Perdida') acc[op.responsable].activas++;
-  });
-  return Object.entries(acc).map(([responsable, v]) => ({ responsable, ...v }));
-}
-
-export function indicadoresConversion() {
-  const total = mock.oportunidades.length;
-  const ganadas = mock.oportunidades.filter(op => op.etapa === 'Ganada').length;
-  return { total, ganadas, pct: total > 0 ? (ganadas / total) * 100 : 0 };
-}
-
-export function clientesRecurrentes() {
-  const acc: Record<string, number> = {};
-  mock.proyectos.forEach(p => { acc[p.clienteId] = (acc[p.clienteId] ?? 0) + 1; });
-  mock.serviciosPosteriores.forEach(s => { acc[s.clienteId] = (acc[s.clienteId] ?? 0) + 1; });
-  return Object.entries(acc).map(([id, cantidad]) => ({ cliente: nombreCliente(id), cantidad, recurrente: cantidad > 1 })).filter(c => c.cantidad > 0);
-}
-
-// ── Prospección industrial ──
-
-export function segmentosPorIndustria() {
-  const acc: Record<string, number> = {};
-  mock.prospectos.forEach(p => { acc[p.segmento] = (acc[p.segmento] ?? 0) + 1; });
-  return Object.entries(acc).map(([segmento, cantidad]) => ({ segmento, cantidad }));
-}
-
-export function cuentasObjetivoConDetalle() {
-  return mock.cuentasObjetivo;
-}
-
-export function mercadosRegionales() {
-  const acc: Record<string, number> = {};
-  mock.prospectos.forEach(p => { acc[p.mercado] = (acc[p.mercado] ?? 0) + 1; });
-  return Object.entries(acc).map(([mercado, cantidad]) => ({ mercado, cantidad }));
-}
-
-export function fichasComerciales() {
-  return mock.prospectos.map(p => ({ ...p }));
-}
-
-export function seguimientoProspeccion() {
-  const hoy = HOY();
-  return mock.prospectos.filter(p => p.estatus !== 'Descartado').map(p => {
-    const dias = diasEntre(p.fecha, hoy);
-    return { ...p, diasSinContacto: dias, semaforo: semaforoSeguimiento(dias) };
-  });
-}
-
-export function referentesDeMercado() {
+export function indicadoresRectores(o: OverridesState) {
+  const serie = mock.serieMensual;
+  const ultimo = serie.at(-1)!, previo = serie.at(-7) ?? serie[0];
   return [
-    { nombre: 'Empire Mex', oferta: 'Estantería industrial y soluciones de almacenamiento — oferta publicada en sitio web.' },
-    { nombre: 'RC Racks', oferta: 'Fabricación de racks selectivos y especiales — oferta publicada en sitio web.' },
-    { nombre: 'JAGA Sistemas de Almacenaje', oferta: 'Sistemas de almacenaje industrial — oferta publicada en sitio web.' },
+    { etiqueta: 'Cambios no programados', valor: ultimo.cambiosNoProgramados, anterior: previo.cambiosNoProgramados, destacado: true },
+    { etiqueta: 'Horas extra evitables', valor: ultimo.horasExtra, anterior: previo.horasExtra, destacado: false },
+    { etiqueta: 'Costo por unidad conforme', valor: tableroKpis(o).costoUnidadConforme, anterior: undefined, destacado: false },
+    { etiqueta: 'Aprovechamiento de recursos', valor: mock.maquinas.reduce((s, m) => s + m.utilizacionPct, 0) / mock.maquinas.length, anterior: undefined, destacado: false },
+    { etiqueta: 'Scrap', valor: ultimo.scrapPct, anterior: previo.scrapPct, destacado: false },
   ];
 }
 
-// ── Cotizador técnico-comercial ──
-
-export function requerimientosConDetalle() {
-  return mock.requerimientos.map(r => {
-    const op = mock.oportunidades.find(o => o.id === r.oportunidadId);
-    return { ...r, cliente: op ? nombreCliente(op.clienteId) : '—' };
-  });
+export function cumplimientoSerie() {
+  return mock.serieMensual;
 }
 
-export function catalogosAutorizados() {
-  return mock.racks;
+export function alertasEjecutivo(o: OverridesState) {
+  const ordenesRiesgo = seguimientoPlanEjecutado(o).filter(x => x.semaforo !== 'verde');
+  const faltantes = faltantesAnticipados();
+  const scrapAlto = conformesRechazados().filter(l => semaforoScrap(l.scrapPct) !== 'verde');
+  return { ordenesRiesgo, faltantes, scrapAlto };
 }
 
-export function borradoresCotizacion(o: OverridesState) {
-  return seguimientoCotizaciones(o).filter(c => c.estado === 'Borrador' || c.estado === 'En revisión');
-}
+// ── Planeador inteligente ──
 
-export function alternativasNuevoSeminuevo(o: OverridesState) {
-  return seguimientoCotizaciones(o);
-}
-
-export function informacionFaltanteCotizador() {
-  return requerimientosConDetalle().filter(r => !r.completo);
-}
-
-// ── Proyectos e instalación ──
-
-export function proyectosConDetalle(o: OverridesState) {
-  return getProyectos(o).map(p => ({ ...p, cliente: nombreCliente(p.clienteId) }));
-}
-
-export function programacionProyectos(o: OverridesState) {
-  const hoy = HOY();
-  return proyectosConDetalle(o).map(p => {
-    const dias = diasEntre(hoy, p.fechaEntregaEstimada);
-    return { ...p, diasParaVencer: dias, semaforo: p.estado === 'Entregado' || p.estado === 'En servicio posterior' ? 'verde' as const : semaforoFechaComprometida(dias) };
-  });
-}
-
-export function capacidadDeEjecucion(o: OverridesState) {
-  const acc: Record<string, number> = {};
-  getProyectos(o).forEach(p => { if (p.estado !== 'Entregado' && p.estado !== 'En servicio posterior') acc[p.responsable] = (acc[p.responsable] ?? 0) + 1; });
-  return Object.entries(acc).map(([responsable, proyectosActivos]) => ({ responsable, proyectosActivos }));
-}
-
-export function catalogoRacksDisponibilidad() {
-  return mock.racks;
-}
-
-// ── Mantenimiento y servicios posteriores ──
-
-export function instalacionesRegistradas() {
-  return mock.instalaciones.map(i => ({ ...i, cliente: nombreCliente(i.clienteId) }));
-}
-
-export function serviciosPosterioresConDetalle() {
-  return mock.serviciosPosteriores.map(s => ({ ...s, cliente: nombreCliente(s.clienteId) }));
-}
-
-export function antecedentesDeServicio() {
-  const acc: Record<string, number> = {};
-  mock.serviciosPosteriores.forEach(s => { acc[s.clienteId] = (acc[s.clienteId] ?? 0) + 1; });
-  return Object.entries(acc).map(([id, cantidad]) => ({ cliente: nombreCliente(id), cantidad }));
-}
-
-export function oportunidadesDeRecurrencia() {
-  return clientesRecurrentes().filter(c => c.recurrente);
-}
-
-// ── Rentabilidad por proyecto ──
-
-export function costosPorProyectoConDetalle() {
-  return mock.costosProyecto.map(c => {
-    const p = mock.proyectos.find(py => py.id === c.proyectoId);
-    return { ...c, cliente: p ? nombreCliente(p.clienteId) : '—', desviacionPct: c.presupuestado > 0 ? ((c.real - c.presupuestado) / c.presupuestado) * 100 : 0 };
-  });
-}
-
-export function presupuestoVsReal() {
-  const acc: Record<string, { presupuestado: number; real: number }> = {};
-  mock.costosProyecto.forEach(c => {
-    acc[c.proyectoId] ??= { presupuestado: 0, real: 0 };
-    acc[c.proyectoId].presupuestado += c.presupuestado;
-    acc[c.proyectoId].real += c.real;
-  });
-  return Object.entries(acc).map(([proyectoId, v]) => {
-    const p = mock.proyectos.find(py => py.id === proyectoId);
-    return { proyectoId, cliente: p ? nombreCliente(p.clienteId) : '—', ...v };
-  });
-}
-
-export function desviacionesConSemaforo() {
-  return costosPorProyectoConDetalle().map(c => ({ ...c, semaforo: semaforoDesviacion(c.desviacionPct) }));
-}
-
-export function margenPorLineaNegocio() {
-  const acc: Record<string, { ingreso: number; costo: number }> = {};
-  mock.proyectos.forEach(p => {
-    const cot = mock.cotizaciones.find(c => c.id === p.cotizacionId);
-    const ingreso = cot ? (cot.moneda === 'USD' ? cot.monto * 18.5 : cot.monto) : 0;
-    const costo = mock.costosProyecto.filter(c => c.proyectoId === p.id).reduce((s, c) => s + c.real, 0);
-    acc[p.lineaNegocio] ??= { ingreso: 0, costo: 0 };
-    acc[p.lineaNegocio].ingreso += ingreso;
-    acc[p.lineaNegocio].costo += costo;
-  });
-  return Object.entries(acc).map(([lineaNegocio, v]) => ({
-    lineaNegocio, margen: v.ingreso - v.costo, margenPct: v.ingreso > 0 ? ((v.ingreso - v.costo) / v.ingreso) * 100 : 0,
+export function pedidosConRequerimientos() {
+  return mock.pedidos.filter(p => p.estatus === 'Activo').map(p => ({
+    ...p, cliente: nombreCliente(p.clienteId), pieza: nombrePieza(p.piezaId),
+    requerimientos: mock.requerimientos.filter(r => r.pedidoId === p.id),
   }));
 }
 
-export function alertasDeVariaciones() {
-  return desviacionesConSemaforo().filter(d => d.semaforo !== 'verde');
+export function modeloCapacidad() {
+  return mock.maquinas;
 }
 
-// ── Documentos y administración ──
-
-export function repositorioAutorizado() {
-  return mock.documentos.map(d => ({ ...d, cliente: d.clienteId ? nombreCliente(d.clienteId) : '—' }));
+export function moldesHerramentales() {
+  return mock.moldes;
 }
 
-export function clasificacionDocumental() {
+export function restriccionesActivas() {
+  return mock.restricciones.filter(r => r.activa);
+}
+
+export function todasRestricciones() {
+  return mock.restricciones;
+}
+
+export function generadorEscenarios() {
+  return mock.escenarios;
+}
+
+export function comparadorEconomico() {
+  return mock.escenarios.map(e => ({ ...e }));
+}
+
+export function aprobacionHumanaPlan(o: OverridesState) {
+  return listaVersiones(o).filter(v => v.contratoId?.startsWith('PLAN'));
+}
+
+export function seguimientoPlanEjecutado(o: OverridesState) {
+  const hoy = HOY();
+  return ordenesConDetalle(o).map(ord => {
+    const dias = diasEntre(hoy, ord.fechaEntregaEstimada);
+    return { ...ord, diasParaVencer: dias, semaforo: ord.estado === 'Entregada' ? 'verde' as const : semaforoFechaComprometida(dias) };
+  });
+}
+
+export function programaAutorizado(o: OverridesState) {
+  return ordenesConDetalle(o).filter(x => x.estado !== 'Planeada');
+}
+
+// ── Simulador de escenarios ──
+
+export function escenarioBase() {
+  return mock.escenarios.find(e => e.tipo === 'Base')!;
+}
+
+export function cambioDePedidos() {
+  return mock.pedidos.filter(p => p.estatus === 'Activo' && p.prioridad === 'Alta').map(p => ({ ...p, cliente: nombreCliente(p.clienteId), pieza: nombrePieza(p.piezaId) }));
+}
+
+export function capacidadDisponible() {
+  return mock.maquinas.map(m => ({ ...m, horasDisponiblesTurno: m.turnoCapacidadHoras * (1 - m.utilizacionPct / 100) }));
+}
+
+export function materialesEnRiesgo() {
+  return mock.materiales.filter(m => m.faltanteProyectado > 0);
+}
+
+export function personalRestricciones() {
+  return mock.restricciones.filter(r => r.tipo === 'Personal');
+}
+
+export function costosPorEscenario() {
+  return mock.escenarios.map(e => ({ nombre: e.nombre, costoEstimado: e.costoEstimado, horasExtra: e.horasExtra }));
+}
+
+export function riesgosDePlaneacion() {
+  return restriccionesActivas();
+}
+
+export function comparadorEjecutivoEscenarios() {
+  const base = escenarioBase();
+  return mock.escenarios.filter(e => e.tipo === 'Alternativa').map(alt => ({
+    ...alt,
+    ventaja: alt.cumplimientoPct > base.cumplimientoPct ? `+${(alt.cumplimientoPct - base.cumplimientoPct).toFixed(1)} pts de cumplimiento vs base` : 'Sin ventaja de cumplimiento vs base',
+    desventaja: alt.cambiosNoProgramados > base.cambiosNoProgramados ? `+${alt.cambiosNoProgramados - base.cambiosNoProgramados} cambios no programados vs base` : `${base.horasExtra - alt.horasExtra} horas extra menos que la base`,
+  }));
+}
+
+// ── Inventarios y compras ──
+
+export function inventarioDisponible() {
+  return mock.materiales.map(m => ({ ...m, disponible: m.existencia - m.comprometido }));
+}
+
+export function inventarioComprometido() {
+  return mock.materiales.filter(m => m.comprometido > 0);
+}
+
+export function requerimientosPorPrograma() {
+  return mock.materiales.map(m => ({ ...m, cubreRequerimiento: m.existencia >= m.comprometido }));
+}
+
+export function faltantesAnticipados() {
+  return mock.materiales.filter(m => m.faltanteProyectado > 0).map(m => ({ ...m }));
+}
+
+export function alertasDeCompra() {
+  return faltantesAnticipados();
+}
+
+export function comprasUrgentesConDetalle(o: OverridesState) {
+  return getCompras(o).filter(c => c.tipo === 'Urgente').map(c => ({ ...c, material: nombreMaterial(c.materialId), proveedor: nombreProveedor(c.proveedorId) }));
+}
+
+export function comparacionProveedores() {
+  return mock.proveedores.map(p => ({ ...p }));
+}
+
+export function rotacionCapitalInmovilizado() {
+  const serie = mock.serieMensual;
+  return serie.map(s => ({ mes: s.mes, inventarioDias: s.inventarioDias }));
+}
+
+// ── Producción y productividad ──
+
+export function avancePlaneadoVsReal(o: OverridesState) {
+  return seguimientoPlanEjecutado(o);
+}
+
+export function tiemposYDesviaciones(o: OverridesState) {
+  return ordenesConDetalle(o).map(ord => {
+    const diasPlan = diasEntre(ord.fechaInicio, ord.fechaEntregaEstimada);
+    const diasReal = ord.fechaEntregaReal ? diasEntre(ord.fechaInicio, ord.fechaEntregaReal) : null;
+    return { ...ord, diasPlan, diasReal, desviacionDias: diasReal !== null ? diasReal - diasPlan : null };
+  });
+}
+
+export function utilizacionPorMaquina() {
+  return mock.maquinas;
+}
+
+export function horasExtraSerie() {
+  return mock.serieMensual.map(s => ({ mes: s.mes, horasExtra: s.horasExtra }));
+}
+
+export function cambiosNoProgramadosSerie() {
+  return mock.serieMensual.map(s => ({ mes: s.mes, cambios: s.cambiosNoProgramados }));
+}
+
+export function incidenciasConDetalle() {
+  return mock.incidencias.map(i => ({ ...i, maquina: nombreMaquina(i.maquinaId) }));
+}
+
+// ── Calidad y scrap ──
+
+export function conformesRechazados() {
+  return mock.lotesCalidad.map(l => ({ ...l, pieza: nombrePieza(l.piezaId), scrapPct: l.cantidadProducida > 0 ? (l.rechazados / l.cantidadProducida) * 100 : 0 }));
+}
+
+export function causasDeScrapPareto() {
   const acc: Record<string, number> = {};
-  mock.documentos.forEach(d => { acc[d.categoria] = (acc[d.categoria] ?? 0) + 1; });
-  return Object.entries(acc).map(([categoria, cantidad]) => ({ categoria, cantidad }));
+  mock.causasScrap.forEach(c => { acc[c.causa] = (acc[c.causa] ?? 0) + c.cantidad; });
+  const entradas = Object.entries(acc).sort((a, b) => b[1] - a[1]);
+  const total = entradas.reduce((s, [, n]) => s + n, 0) || 1;
+  let acumulado = 0;
+  return entradas.map(([causa, cantidad]) => {
+    acumulado += cantidad;
+    return { causa, cantidad, pctAcumulado: (acumulado / total) * 100 };
+  });
 }
 
-export function expedientesPorCliente() {
-  const acc: Record<string, number> = {};
-  mock.documentos.forEach(d => { if (d.clienteId) acc[d.clienteId] = (acc[d.clienteId] ?? 0) + 1; });
-  return Object.entries(acc).map(([id, cantidad]) => ({ cliente: nombreCliente(id), cantidad }));
+export function analisisPorProductoProceso() {
+  const acc: Record<string, { producida: number; rechazada: number }> = {};
+  conformesRechazados().forEach(l => {
+    acc[l.pieza] ??= { producida: 0, rechazada: 0 };
+    acc[l.pieza].producida += l.cantidadProducida;
+    acc[l.pieza].rechazada += l.rechazados;
+  });
+  return Object.entries(acc).map(([pieza, v]) => ({ pieza, ...v, scrapPct: v.producida > 0 ? (v.rechazada / v.producida) * 100 : 0 }));
 }
 
-export function informacionFaltanteDocumentos() {
-  return repositorioAutorizado().filter(d => d.estatus === 'Incompleto');
+export function comparacionPeriodosScrap() {
+  return mock.serieMensual.map(s => ({ mes: s.mes, scrapPct: s.scrapPct }));
 }
 
-export function requisitosYActividadesPendientes(o: OverridesState) {
-  return alertasDeActividadesPendientes(o);
+export function alertasDesviacionesCalidad() {
+  return conformesRechazados().filter(l => semaforoScrap(l.scrapPct) !== 'verde');
+}
+
+export function recomendacionesSupervisadasCalidad() {
+  return analisisPorProductoProceso().filter(a => a.scrapPct > 5).map(a => ({
+    pieza: a.pieza, recomendacion: `Revisar parámetros de proceso para ${a.pieza} — scrap por encima del objetivo (${a.scrapPct.toFixed(1)}%).`,
+  }));
+}
+
+// ── Costos y rentabilidad ──
+
+export function costosPorTipo(tipo: string) {
+  return mock.costos.filter(c => c.tipo === tipo).map(c => ({ ...c, orden: c.ordenId }));
+}
+
+export function presupuestoVsRealGeneral() {
+  const acc: Record<string, { presupuestado: number; real: number }> = {};
+  mock.costos.forEach(c => {
+    acc[c.ordenId] ??= { presupuestado: 0, real: 0 };
+    acc[c.ordenId].presupuestado += c.presupuestado;
+    acc[c.ordenId].real += c.real;
+  });
+  return Object.entries(acc).map(([ordenId, v]) => ({ ordenId, ...v, desviacionPct: v.presupuestado > 0 ? ((v.real - v.presupuestado) / v.presupuestado) * 100 : 0 }));
+}
+
+export function rentabilidadPorProductoOPedido() {
+  const acc: Record<string, { ingreso: number; costo: number }> = {};
+  mock.ordenes.forEach(ord => {
+    const cot = mock.cotizaciones.find(c => c.piezaId === ord.piezaId);
+    const ingreso = cot ? (cot.monto / cot.cantidad) * ord.cantidad : ord.cantidad * 15;
+    const costo = costoTotal(ord.id, 'real');
+    const pieza = nombrePieza(ord.piezaId);
+    acc[pieza] ??= { ingreso: 0, costo: 0 };
+    acc[pieza].ingreso += ingreso;
+    acc[pieza].costo += costo;
+  });
+  return Object.entries(acc).map(([pieza, v]) => ({ pieza, margen: v.ingreso - v.costo, margenPct: v.ingreso > 0 ? ((v.ingreso - v.costo) / v.ingreso) * 100 : 0 }));
+}
+
+export const margenPorLineaNegocio = rentabilidadPorProductoOPedido;
+
+export function costoPorUnidadConformeSerie() {
+  return mock.serieMensual.map(s => ({ mes: s.mes, margenPct: s.margenPct }));
+}
+
+export function flujoYCapitalDeTrabajo() {
+  return { cobranzaPromedioDias: mock.meta.cobranzaPromedioDias, inventarioDiasPromedio: mock.serieMensual.reduce((s, m) => s + m.inventarioDias, 0) / mock.serieMensual.length };
+}
+
+export function escenariosDeInversion() {
+  return mock.inversiones;
+}
+
+export function alertasDeVariacionesCostos() {
+  return presupuestoVsRealGeneral().map(p => ({ ...p, semaforo: semaforoDesviacion(p.desviacionPct) })).filter(p => p.semaforo !== 'verde');
+}
+
+// ── Clientes y cotizaciones ──
+
+export function cotizacionesConDetalle(o: OverridesState) {
+  return getCotizaciones(o).map(c => ({ ...c, cliente: nombreCliente(c.clienteId), pieza: nombrePieza(c.piezaId) }));
+}
+
+export function pedidosYCumplimiento(o: OverridesState) {
+  return seguimientoPlanEjecutado(o);
+}
+
+export function dashboardPorCliente() {
+  const acc: Record<string, { ventas: number; margen: number; pedidos: number }> = {};
+  mock.cotizaciones.filter(c => c.estado === 'Ganada').forEach(c => {
+    const cliente = nombreCliente(c.clienteId);
+    acc[cliente] ??= { ventas: 0, margen: 0, pedidos: 0 };
+    acc[cliente].ventas += c.monto;
+    acc[cliente].pedidos += 1;
+  });
+  return Object.entries(acc).map(([cliente, v]) => ({ cliente, ...v }));
+}
+
+export function concentracionDeClientes() {
+  const total = mock.cotizaciones.filter(c => c.estado === 'Ganada').reduce((s, c) => s + c.monto, 0) || 1;
+  const porCliente = dashboardPorCliente();
+  return porCliente.map(c => ({ ...c, pctDelTotal: (c.ventas / total) * 100 })).sort((a, b) => b.ventas - a.ventas);
+}
+
+export function seguimientoComercial(o: OverridesState) {
+  const hoy = HOY();
+  return cotizacionesConDetalle(o).filter(c => c.estado !== 'Ganada' && c.estado !== 'Perdida').map(c => ({ ...c, diasDesdeEmision: diasEntre(c.fecha, hoy) }));
 }
 
 // ── Datos y gobierno ──
 
 export function fuentesDatos() {
   return [
-    { nombre: 'Microsoft 365 (correo, documentos, hojas de cálculo)', estado: 'Conectada (adaptador genérico)' as const },
+    { nombre: 'Aspel (ERP declarado)', estado: 'Conectada (adaptador genérico, sin asumir módulos)' as const },
+    { nombre: 'Bases de datos internas', estado: 'Conectada (adaptador genérico)' as const },
     { nombre: 'Excel (registros e información)', estado: 'Conectada (adaptador genérico)' as const },
-    { nombre: 'WhatsApp (comunicación comercial)', estado: 'Conciliando' as const },
+    { nombre: 'Aplicaciones complementarias', estado: 'Conciliando' as const },
   ];
 }
 
-export function prospectosDuplicados() {
-  const acc: Record<string, number> = {};
-  mock.prospectos.forEach(p => { const k = p.empresa.trim().toLowerCase(); acc[k] = (acc[k] ?? 0) + 1; });
-  return Object.entries(acc).filter(([, n]) => n > 1).map(([empresa, veces]) => ({ empresa, veces }));
+export function integracionesDeclaradas() {
+  return [
+    { integracion: 'Aspel ↔ Excel', estado: 'Carga manual por archivo, sin sincronización automática.' },
+    { integracion: 'Excel ↔ aplicaciones complementarias', estado: 'Importación periódica por adaptador, sujeta a revisión.' },
+  ];
 }
 
-export function calidadDatos(o: OverridesState) {
-  return {
-    duplicados: prospectosDuplicados(),
-    oportunidadesSinResponsable: getOportunidades(o).filter(op => !op.responsable).length,
-    documentosIncompletos: mock.documentos.filter(d => d.estatus === 'Incompleto').length,
-  };
+export function registrosDuplicadosOIncompletos() {
+  const acc: Record<string, number> = {};
+  mock.pedidos.forEach(p => { const k = `${p.clienteId}-${p.piezaId}-${p.cantidad}`; acc[k] = (acc[k] ?? 0) + 1; });
+  const duplicados = Object.values(acc).filter(n => n > 1).length;
+  const requerimientosIncompletos = mock.requerimientos.filter(r => !r.completo).length;
+  return { duplicados, requerimientosIncompletos, diferenciasEntreSistemas: Math.max(0, Math.round(mock.pedidos.length * 0.08)) };
 }
+
+export const FORTALEZAS_SEGURIDAD = [
+  'Políticas de seguridad', 'Inventario tecnológico', 'Roles y permisos', 'Autenticación multifactor',
+  'Protección de equipos y redes', 'Respuesta a incidentes', 'Respaldos protegidos', 'Evaluación de proveedores',
+];
+export const BRECHAS_SEGURIDAD = [
+  'Sin procedimiento formal de altas y bajas de usuarios', 'Sin cifrado conforme a los criterios consultados',
+  'Sin gestión documentada de parches', 'Sin registro y supervisión de accesos relevantes',
+  'Sin plan formal de respuesta a incidentes', 'Sin RTO/RPO definidos', 'Sin pruebas periódicas completas de continuidad',
+  'Sin reglas sobre uso de IA',
+];
+export const CONTROLES_RECOMENDADOS = ['Roles', 'Auditoría de accesos', 'Parches', 'Respaldos y restauración', 'Cifrado', 'Política de IA'];
+
+export const HOJA_DE_RUTA = [
+  { etapa: 'Etapa 1', nombre: 'Optimizar', detalle: 'Estructurar pedidos, materiales, maquinaria, recursos, restricciones e indicadores.' },
+  { etapa: 'Etapa 2', nombre: 'Modernizar', detalle: 'Integración, datos de capacidad, disponibilidad, dashboard, reglas de negocio.' },
+  { etapa: 'Etapa 3', nombre: 'Inteligencia aplicada', detalle: 'Optimización, simulación, recomendaciones, análisis de costos, evaluación de restricciones.' },
+  { etapa: 'Etapa 4', nombre: 'Inteligencia industrial integrada', detalle: 'Inventarios, compras, calidad, costos, cumplimiento, analítica predictiva.' },
+];
+
+export const SSAC_MADUREZ = [
+  { nivel: 1, nombre: 'Visibilidad' }, { nivel: 2, nombre: 'Diagnóstico' }, { nivel: 3, nombre: 'Predicción' },
+  { nivel: 4, nombre: 'Recomendaciones (nivel objetivo)' }, { nivel: 5, nombre: 'IA generativa' }, { nivel: 6, nombre: 'IA integrada' },
+  { nivel: 7, nombre: 'Automatización avanzada' }, { nivel: 8, nombre: 'Orquestación industrial' },
+];
+
+export const PILOTO = {
+  alcance: 'Una familia de productos o un conjunto controlado de máquinas, comparando la planeación actual con las alternativas del sistema sin modificar automáticamente la producción.',
+  responsable: 'Gerente de Producción',
+  criteriosExito: ['Recomendaciones viables', 'Que respeten restricciones', 'Que mejoren indicadores', 'Que se entiendan fácilmente', 'Que puedan aplicarse sin comprometer calidad ni seguridad'],
+  riesgoPrincipal: 'Resistencia al cambio',
+  fechaRevisionDeclarada: '2026-12-04',
+  fechaEvidenciaDeclarada: '2026-12-07',
+};

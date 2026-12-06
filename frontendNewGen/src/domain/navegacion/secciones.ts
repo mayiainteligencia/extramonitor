@@ -4,41 +4,43 @@ import { norm } from '../comun/texto';
 export interface SubSeccion { id: string; titulo: string }
 export type IconoSeccion = 'inicio' | 'plan' | 'flow' | 'check' | 'dinero' | 'grafica' | 'widgets';
 export interface Seccion { id: string; titulo: string; alias: string[]; icono: IconoSeccion; subsecciones: SubSeccion[] }
-/** Cualquier lugar al que se puede navegar: una sección ('cotizador') o una subsección ('cotizador:borradores'). */
+/** Cualquier lugar al que se puede navegar: una sección ('planeador') o una subsección ('planeador:capacidad'). */
 export interface Destino { id: string; titulo: string; alias: string[] }
 
 const sub = (id: string, titulo: string): SubSeccion => ({ id, titulo });
 
 const S: Record<string, Seccion> = {
   ejecutivo: { id: 'ejecutivo', titulo: 'Dashboard ejecutivo', alias: ['direccion', 'resumen', 'inicio'], icono: 'inicio',
-    subsecciones: [sub('resumen', 'Resumen'), sub('indicadores-rectores', 'Indicadores rectores'), sub('pipeline', 'Pipeline'), sub('cotizaciones', 'Cotizaciones'), sub('proyectos-activos', 'Proyectos activos'), sub('rentabilidad', 'Rentabilidad'), sub('servicios-posteriores', 'Servicios posteriores'), sub('mercado-mx-us', 'Mercado México / Estados Unidos'), sub('alertas', 'Alertas')] },
-  crm: { id: 'crm', titulo: 'CRM inteligente B2B', alias: ['prospectos', 'oportunidades', 'pipeline'], icono: 'grafica',
-    subsecciones: [sub('prospectos', 'Prospectos'), sub('oportunidades', 'Oportunidades'), sub('historial-interacciones', 'Historial de interacciones'), sub('clasificacion-solicitudes', 'Clasificación de solicitudes'), sub('seguimiento-cotizaciones', 'Seguimiento de cotizaciones'), sub('alertas-pendientes', 'Alertas de actividades pendientes'), sub('responsables', 'Responsables'), sub('indicadores-conversion', 'Indicadores de conversión'), sub('clientes-recurrentes', 'Clientes recurrentes'), sub('asistente-seguimiento', 'Asistente de seguimiento')] },
-  prospeccion: { id: 'prospeccion', titulo: 'Prospección industrial', alias: ['segmentos', 'cuentas objetivo', 'bajio'], icono: 'plan',
-    subsecciones: [sub('segmentos-industria', 'Segmentos por industria'), sub('cuentas-objetivo', 'Cuentas objetivo'), sub('mercados-regionales', 'Mercados regionales'), sub('clasificacion-oportunidades', 'Clasificación de oportunidades'), sub('fichas-comerciales', 'Fichas comerciales'), sub('seguimiento-prospeccion', 'Seguimiento de prospección'), sub('referentes-mercado', 'Referentes de mercado')] },
-  cotizador: { id: 'cotizador', titulo: 'Cotizador técnico-comercial', alias: ['cotizar', 'requerimientos', 'alternativas'], icono: 'plan',
-    subsecciones: [sub('formulario-requerimientos', 'Formulario de requerimientos'), sub('biblioteca-tecnica', 'Biblioteca de información técnica'), sub('catalogos-autorizados', 'Catálogos autorizados'), sub('borradores-cotizacion', 'Borradores de cotización'), sub('alternativas', 'Alternativas (nuevo vs seminuevo)'), sub('informacion-faltante', 'Información faltante'), sub('revisiones-autorizaciones', 'Revisiones y autorizaciones')] },
-  proyectos: { id: 'proyectos', titulo: 'Proyectos e instalación', alias: ['fabricacion', 'instalacion', 'programacion'], icono: 'flow',
-    subsecciones: [sub('proyectos', 'Proyectos'), sub('programacion', 'Programación'), sub('capacidad-ejecucion', 'Capacidad de ejecución'), sub('seguimiento-etapa', 'Seguimiento por etapa'), sub('catalogo-racks', 'Catálogo y disponibilidad de racks')] },
-  mantenimiento: { id: 'mantenimiento', titulo: 'Mantenimiento y servicios posteriores', alias: ['inspecciones', 'reparaciones', 'reconfiguraciones'], icono: 'check',
-    subsecciones: [sub('instalaciones-registradas', 'Instalaciones registradas'), sub('inspecciones', 'Inspecciones'), sub('reparaciones', 'Reparaciones'), sub('reconfiguraciones', 'Reconfiguraciones'), sub('antecedentes-servicio', 'Antecedentes de servicio'), sub('oportunidades-recurrencia', 'Oportunidades de recurrencia')] },
-  rentabilidad: { id: 'rentabilidad', titulo: 'Rentabilidad por proyecto', alias: ['costos', 'margen', 'desviaciones'], icono: 'dinero',
-    subsecciones: [sub('costos-proyecto', 'Costos por proyecto'), sub('presupuesto-real', 'Presupuesto vs real'), sub('desviaciones', 'Desviaciones'), sub('margen-linea-negocio', 'Margen por línea de negocio'), sub('alertas-variaciones', 'Alertas de variaciones relevantes')] },
-  documentos: { id: 'documentos', titulo: 'Documentos y administración', alias: ['expedientes', 'repositorio', 'contratos'], icono: 'check',
-    subsecciones: [sub('repositorio-autorizado', 'Repositorio autorizado'), sub('clasificacion-documental', 'Clasificación documental'), sub('expedientes', 'Expedientes'), sub('informacion-faltante', 'Información faltante'), sub('requisitos-pendientes', 'Requisitos y actividades pendientes')] },
-  datos: { id: 'datos', titulo: 'Datos y gobierno', alias: ['microsoft 365', 'excel', 'whatsapp', 'seguridad'], icono: 'grafica',
-    subsecciones: [sub('fuentes', 'Fuentes'), sub('calidad-datos', 'Calidad de datos'), sub('permisos-rol', 'Permisos por rol'), sub('seguridad-respaldos', 'Seguridad y respaldos')] },
+    subsecciones: [sub('tablero-kpis', 'Tablero ejecutivo'), sub('indicadores-rectores', 'Indicadores rectores'), sub('cumplimiento', 'Cumplimiento'), sub('alertas', 'Alertas')] },
+  planeador: { id: 'planeador', titulo: 'Planeador inteligente', alias: ['pedidos', 'capacidad', 'programa'], icono: 'plan',
+    subsecciones: [sub('pedidos-requerimientos', 'Pedidos y requerimientos'), sub('modelo-capacidad', 'Modelo de capacidad'), sub('moldes-herramentales', 'Moldes y herramentales'), sub('restricciones', 'Restricciones'), sub('generador-escenarios', 'Generador de escenarios'), sub('comparador-economico', 'Comparador económico'), sub('recomendador-planes', 'Recomendador de planes'), sub('aprobacion-humana', 'Aprobación humana'), sub('seguimiento-plan-ejecutado', 'Seguimiento plan vs ejecutado'), sub('programa-autorizado', 'Programa autorizado')] },
+  simulador: { id: 'simulador', titulo: 'Simulador de escenarios', alias: ['escenarios', 'alternativas'], icono: 'flow',
+    subsecciones: [sub('escenario-base', 'Escenario base'), sub('cambio-pedidos', 'Cambio de pedidos'), sub('capacidad', 'Capacidad'), sub('materiales', 'Materiales'), sub('personal', 'Personal'), sub('costos', 'Costos'), sub('riesgos', 'Riesgos'), sub('comparador-ejecutivo', 'Comparador ejecutivo')] },
+  inventarios: { id: 'inventarios', titulo: 'Inventarios y compras', alias: ['materiales', 'proveedores', 'compras urgentes'], icono: 'grafica',
+    subsecciones: [sub('inventario-disponible', 'Inventario disponible'), sub('inventario-comprometido', 'Inventario comprometido'), sub('requerimientos-programa', 'Requerimientos por programa'), sub('faltantes-anticipados', 'Faltantes anticipados'), sub('alertas-compra', 'Alertas de compra'), sub('compras-urgentes', 'Compras urgentes'), sub('comparacion-proveedores', 'Comparación de proveedores'), sub('rotacion-capital', 'Rotación y capital inmovilizado')] },
+  produccion: { id: 'produccion', titulo: 'Producción y productividad', alias: ['avance', 'maquinas', 'inyectoras'], icono: 'flow',
+    subsecciones: [sub('avance-planeado-real', 'Avance planeado vs real'), sub('tiempos-desviaciones', 'Tiempos y desviaciones'), sub('utilizacion-maquina', 'Utilización por máquina o línea'), sub('horas-extra', 'Horas y horas extra'), sub('cambios-no-programados', 'Cambios no programados'), sub('incidencias', 'Incidencias')] },
+  calidad: { id: 'calidad', titulo: 'Calidad y scrap', alias: ['rechazos', 'pareto', 'causas'], icono: 'check',
+    subsecciones: [sub('conformes-rechazadas', 'Unidades conformes y rechazadas'), sub('causas', 'Registro de causas'), sub('analisis-producto-proceso', 'Análisis por producto y proceso'), sub('comparacion-periodos', 'Comparación de periodos'), sub('alertas-desviaciones', 'Alertas de desviaciones'), sub('recomendaciones-supervisadas', 'Recomendaciones supervisadas'), sub('inspeccion-visual', 'Inspección visual por visión computacional')] },
+  costos: { id: 'costos', titulo: 'Costos y rentabilidad', alias: ['margen', 'presupuesto', 'inversion'], icono: 'dinero',
+    subsecciones: [sub('costos-materiales', 'Costos de materiales'), sub('mano-obra', 'Mano de obra'), sub('costos-operacion', 'Costos de operación'), sub('costos-extraordinarios', 'Costos extraordinarios'), sub('presupuesto-real', 'Presupuesto vs real'), sub('rentabilidad-producto', 'Rentabilidad por producto o pedido'), sub('costo-unidad-conforme', 'Costo por unidad conforme'), sub('flujo-capital', 'Flujo y capital de trabajo'), sub('escenarios-inversion', 'Escenarios de inversión')] },
+  clientes: { id: 'clientes', titulo: 'Clientes y cotizaciones', alias: ['cotizador', 'ventas', 'pedidos cliente'], icono: 'dinero',
+    subsecciones: [sub('cotizador-industrial', 'Cotizador industrial inteligente'), sub('pedidos-cumplimiento', 'Pedidos y cumplimiento'), sub('dashboard-cliente', 'Dashboard por cliente'), sub('concentracion-clientes', 'Concentración de clientes'), sub('seguimiento-comercial', 'Seguimiento comercial')] },
+  datos: { id: 'datos', titulo: 'Datos y gobierno', alias: ['aspel', 'excel', 'seguridad', 'piloto'], icono: 'grafica',
+    subsecciones: [sub('fuentes', 'Fuentes'), sub('integraciones', 'Integraciones'), sub('calidad-datos', 'Calidad de datos'), sub('seguridad-continuidad', 'Seguridad y continuidad'), sub('reglas-ia', 'Reglas de uso de IA'), sub('hoja-ruta-piloto', 'Hoja de ruta y piloto')] },
   widgets: { id: 'widgets', titulo: 'Widgets', alias: ['galeria', 'graficas'], icono: 'widgets', subsecciones: [] },
 };
 
 /** Visibilidad de cada sección por rol, igual a la notación [Rol, Rol] del encargo. Una persona
  * puede tener varios roles; no son uno por persona. */
 export const SECCIONES_POR_ROL: Record<Rol, Seccion[]> = {
-  direccion: ['ejecutivo', 'crm', 'prospeccion', 'proyectos', 'rentabilidad', 'documentos', 'datos', 'widgets'].map(k => S[k]),
-  comercial: ['crm', 'prospeccion', 'cotizador', 'mantenimiento', 'widgets'].map(k => S[k]),
-  ingenieria: ['cotizador', 'proyectos', 'widgets'].map(k => S[k]),
-  operaciones: ['proyectos', 'mantenimiento', 'widgets'].map(k => S[k]),
-  finanzas: ['rentabilidad', 'documentos', 'widgets'].map(k => S[k]),
+  direccion: ['ejecutivo', 'planeador', 'simulador', 'inventarios', 'costos', 'clientes', 'datos', 'widgets'].map(k => S[k]),
+  produccion: ['ejecutivo', 'planeador', 'simulador', 'inventarios', 'produccion', 'calidad', 'widgets'].map(k => S[k]),
+  operaciones: ['ejecutivo', 'planeador', 'simulador', 'produccion', 'widgets'].map(k => S[k]),
+  compras: ['inventarios', 'widgets'].map(k => S[k]),
+  ventas: ['clientes', 'widgets'].map(k => S[k]),
+  finanzas: ['ejecutivo', 'inventarios', 'costos', 'widgets'].map(k => S[k]),
+  calidad: ['calidad', 'widgets'].map(k => S[k]),
   tecnologia: ['datos', 'widgets'].map(k => S[k]),
 };
 

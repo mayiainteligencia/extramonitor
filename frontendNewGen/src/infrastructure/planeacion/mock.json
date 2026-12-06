@@ -2,2918 +2,4129 @@
   "meta": {
     "generado_en": "2026-12-05",
     "fuentes": [
-      "mock"
-    ]
+      "Aspel",
+      "Bases de datos",
+      "Excel",
+      "Aplicaciones complementarias"
+    ],
+    "cobranzaPromedioDias": 60
   },
   "clientes": [
     {
-      "id": "CL1",
-      "nombre": "Logística Integral del Bajío",
-      "tipo": "Empresa B2B",
-      "mercado": "México",
-      "ciudad": "Irapuato, Gto.",
+      "id": "cli-001",
+      "nombre": "Autopartes Delco Bajío",
+      "tipo": "Tier 1 automotriz",
+      "sector": "Automotriz",
+      "ciudad": "León",
       "estatus": "Activo",
-      "fechaAlta": "2022-04-05",
+      "fechaAlta": "2024-02-02",
       "origen": "mock"
     },
     {
-      "id": "CL2",
-      "nombre": "Distribuidora Agroindustrial Irapuato",
-      "tipo": "Empresa B2B",
-      "mercado": "México",
-      "ciudad": "Querétaro, Qro.",
+      "id": "cli-002",
+      "nombre": "Sistemas Veloz Tier 1",
+      "tipo": "Tier 1 automotriz",
+      "sector": "Automotriz",
+      "ciudad": "León",
       "estatus": "Activo",
-      "fechaAlta": "2021-10-14",
+      "fechaAlta": "2025-03-03",
       "origen": "mock"
     },
     {
-      "id": "CL3",
-      "nombre": "Alimentos Procesados Celaya",
-      "tipo": "Empresa B2B",
-      "mercado": "México",
-      "ciudad": "Irapuato, Gto.",
+      "id": "cli-003",
+      "nombre": "Componentes Rioverde",
+      "tipo": "Tier 1 automotriz",
+      "sector": "Automotriz",
+      "ciudad": "Celaya",
       "estatus": "Activo",
-      "fechaAlta": "2022-09-20",
+      "fechaAlta": "2023-04-04",
       "origen": "mock"
     },
     {
-      "id": "CL4",
-      "nombre": "Retail Express del Centro",
-      "tipo": "Empresa B2B",
-      "mercado": "México",
-      "ciudad": "Salamanca, Gto.",
+      "id": "cli-004",
+      "nombre": "Grupo Mextronic Automotriz",
+      "tipo": "Tier 1 automotriz",
+      "sector": "Automotriz",
+      "ciudad": "Silao",
       "estatus": "Activo",
-      "fechaAlta": "2024-04-15",
+      "fechaAlta": "2024-05-05",
       "origen": "mock"
     },
     {
-      "id": "CL5",
-      "nombre": "Manufacturas Automotrices Silao",
-      "tipo": "Intermediario",
-      "mercado": "México",
-      "ciudad": "Irapuato, Gto.",
+      "id": "cli-005",
+      "nombre": "Ensambles Litoral",
+      "tipo": "Tier 1 automotriz",
+      "sector": "Automotriz",
+      "ciudad": "Silao",
       "estatus": "Activo",
-      "fechaAlta": "2022-12-14",
+      "fechaAlta": "2025-06-06",
       "origen": "mock"
     },
     {
-      "id": "CL6",
-      "nombre": "Farmacéutica Guanajuato",
-      "tipo": "Intermediario",
-      "mercado": "México",
-      "ciudad": "León, Gto.",
+      "id": "cli-006",
+      "nombre": "Distribuidora Médica Alfaro",
+      "tipo": "Distribuidor médico",
+      "sector": "Médico",
+      "ciudad": "Querétaro",
       "estatus": "Activo",
-      "fechaAlta": "2023-02-03",
+      "fechaAlta": "2023-07-07",
       "origen": "mock"
     },
     {
-      "id": "CL7",
-      "nombre": "Almacenes del Bajío SA",
-      "tipo": "Consumidor final",
-      "mercado": "México",
-      "ciudad": "Irapuato, Gto.",
+      "id": "cli-007",
+      "nombre": "Insumos Clínicos del Centro",
+      "tipo": "Distribuidor médico",
+      "sector": "Médico",
+      "ciudad": "León",
       "estatus": "Activo",
-      "fechaAlta": "2023-10-09",
+      "fechaAlta": "2024-08-08",
       "origen": "mock"
     },
     {
-      "id": "CL8",
-      "nombre": "Transportes y Carga Irapuato",
-      "tipo": "Empresa B2B",
-      "mercado": "México",
-      "ciudad": "Querétaro, Qro.",
+      "id": "cli-008",
+      "nombre": "Grupo Sanamed Distribución",
+      "tipo": "Distribuidor médico",
+      "sector": "Médico",
+      "ciudad": "León",
       "estatus": "Activo",
-      "fechaAlta": "2021-07-03",
+      "fechaAlta": "2025-09-09",
       "origen": "mock"
     },
     {
-      "id": "CL9",
-      "nombre": "Grupo Agroexportador Salamanca",
-      "tipo": "Intermediario",
-      "mercado": "México",
-      "ciudad": "Querétaro, Qro.",
+      "id": "cli-009",
+      "nombre": "Vitalia Equipos Médicos",
+      "tipo": "Distribuidor médico",
+      "sector": "Médico",
+      "ciudad": "CDMX",
       "estatus": "Activo",
-      "fechaAlta": "2023-10-07",
+      "fechaAlta": "2023-10-10",
       "origen": "mock"
     },
     {
-      "id": "CL10",
-      "nombre": "Comercializadora Industrial León",
-      "tipo": "Empresa B2B",
-      "mercado": "México",
-      "ciudad": "Irapuato, Gto.",
+      "id": "cli-010",
+      "nombre": "Industrias Combex",
+      "tipo": "Tier 1 industrial",
+      "sector": "Industrial",
+      "ciudad": "León",
       "estatus": "Activo",
-      "fechaAlta": "2023-02-28",
+      "fechaAlta": "2024-11-11",
       "origen": "mock"
     },
     {
-      "id": "CL11",
-      "nombre": "Empaques y Logística del Bajío",
-      "tipo": "Empresa B2B",
-      "mercado": "México",
-      "ciudad": "Irapuato, Gto.",
+      "id": "cli-011",
+      "nombre": "Procesos Industriales Norsur",
+      "tipo": "Tier 1 industrial",
+      "sector": "Industrial",
+      "ciudad": "León",
       "estatus": "Activo",
-      "fechaAlta": "2024-11-27",
+      "fechaAlta": "2025-12-12",
       "origen": "mock"
     },
     {
-      "id": "CL12",
-      "nombre": "Distribuidora Retail Querétaro",
-      "tipo": "Intermediario",
-      "mercado": "México",
-      "ciudad": "Celaya, Gto.",
+      "id": "cli-012",
+      "nombre": "Grupo Maquinados Tultec",
+      "tipo": "Tier 1 industrial",
+      "sector": "Industrial",
+      "ciudad": "León",
       "estatus": "Activo",
-      "fechaAlta": "2022-11-09",
+      "fechaAlta": "2023-01-13",
       "origen": "mock"
     },
     {
-      "id": "CL13",
-      "nombre": "Procesadora de Alimentos Celaya",
-      "tipo": "Empresa B2B",
-      "mercado": "México",
-      "ciudad": "Salamanca, Gto.",
+      "id": "cli-013",
+      "nombre": "Ensambles Industriales Alamo",
+      "tipo": "Tier 1 industrial",
+      "sector": "Industrial",
+      "ciudad": "Salamanca",
       "estatus": "Activo",
-      "fechaAlta": "2022-03-15",
+      "fechaAlta": "2024-02-14",
       "origen": "mock"
     },
     {
-      "id": "CL14",
-      "nombre": "Grupo Industrial Irapuato",
-      "tipo": "Consumidor final",
-      "mercado": "México",
-      "ciudad": "León, Gto.",
+      "id": "cli-014",
+      "nombre": "Componentes Técnicos Dovela",
+      "tipo": "Tier 1 industrial",
+      "sector": "Industrial",
+      "ciudad": "Salamanca",
       "estatus": "Activo",
-      "fechaAlta": "2022-11-11",
+      "fechaAlta": "2025-03-15",
       "origen": "mock"
     },
     {
-      "id": "CL15",
-      "nombre": "Bajio Logistics Group",
-      "tipo": "Empresa B2B",
-      "mercado": "Estados Unidos",
-      "ciudad": "San Antonio, TX",
-      "estatus": "Activo",
-      "fechaAlta": "2023-07-09",
-      "origen": "mock"
-    },
-    {
-      "id": "CL16",
-      "nombre": "Texas Cold Storage Solutions",
-      "tipo": "Empresa B2B",
-      "mercado": "Estados Unidos",
-      "ciudad": "San Antonio, TX",
-      "estatus": "Activo",
-      "fechaAlta": "2023-04-21",
-      "origen": "mock"
-    },
-    {
-      "id": "CL17",
-      "nombre": "Lone Star Distribution Co",
-      "tipo": "Consumidor final",
-      "mercado": "Estados Unidos",
-      "ciudad": "Dallas, TX",
-      "estatus": "Activo",
-      "fechaAlta": "2024-03-09",
-      "origen": "mock"
-    },
-    {
-      "id": "CL18",
-      "nombre": "Rio Grande Industrial Supply",
-      "tipo": "Empresa B2B",
-      "mercado": "Estados Unidos",
-      "ciudad": "San Antonio, TX",
-      "estatus": "Activo",
-      "fechaAlta": "2023-12-19",
-      "origen": "mock"
-    },
-    {
-      "id": "CL19",
-      "nombre": "Southwest Retail Partners",
-      "tipo": "Consumidor final",
-      "mercado": "Estados Unidos",
-      "ciudad": "El Paso, TX",
-      "estatus": "Activo",
-      "fechaAlta": "2022-03-17",
-      "origen": "mock"
-    },
-    {
-      "id": "CL20",
-      "nombre": "Austin Automotive Components",
-      "tipo": "Consumidor final",
-      "mercado": "Estados Unidos",
-      "ciudad": "Laredo, TX",
-      "estatus": "Activo",
-      "fechaAlta": "2021-03-21",
-      "origen": "mock"
-    },
-    {
-      "id": "CL21",
-      "nombre": "Houston Food Processing Inc",
-      "tipo": "Empresa B2B",
-      "mercado": "Estados Unidos",
-      "ciudad": "McAllen, TX",
-      "estatus": "Activo",
-      "fechaAlta": "2021-07-13",
-      "origen": "mock"
-    },
-    {
-      "id": "CL22",
-      "nombre": "Dallas Pharma Logistics",
-      "tipo": "Consumidor final",
-      "mercado": "Estados Unidos",
-      "ciudad": "El Paso, TX",
-      "estatus": "Activo",
-      "fechaAlta": "2021-11-24",
+      "id": "cli-015",
+      "nombre": "Procesadora Lomas Industrial",
+      "tipo": "Tier 1 industrial",
+      "sector": "Industrial",
+      "ciudad": "Celaya",
+      "estatus": "Inactivo",
+      "fechaAlta": "2022-05-14",
       "origen": "mock"
     }
   ],
-  "prospectos": [
+  "piezas": [
     {
-      "id": "PR1",
-      "nombre": "Héctor Villanueva",
-      "empresa": "Border Industrial Equipment",
-      "mercado": "Estados Unidos",
-      "segmento": "Farmacéutica",
-      "canal": "Llamada en frío",
-      "fecha": "2026-11-04",
-      "estatus": "Calificado",
+      "id": "pz-001",
+      "codigo": "PZ-1001",
+      "nombre": "Conector eléctrico 001",
+      "sector": "Automotriz",
+      "moldeId": "mol-001",
+      "piezasPorHora": 340,
       "origen": "mock"
     },
     {
-      "id": "PR2",
-      "nombre": "Fernando Ruiz",
-      "empresa": "Retail Express del Centro",
-      "mercado": "México",
-      "segmento": "Farmacéutica",
-      "canal": "Llamada en frío",
-      "fecha": "2026-07-17",
-      "estatus": "Nuevo",
+      "id": "pz-002",
+      "codigo": "PZ-1002",
+      "nombre": "Ducto de aire 002",
+      "sector": "Automotriz",
+      "moldeId": "mol-002",
+      "piezasPorHora": 400,
       "origen": "mock"
     },
     {
-      "id": "PR3",
-      "nombre": "Sofía Reyes",
-      "empresa": "Grupo Retail del Centro",
-      "mercado": "México",
-      "segmento": "Farmacéutica",
-      "canal": "Llamada en frío",
-      "fecha": "2026-03-27",
-      "estatus": "Contactado",
+      "id": "pz-003",
+      "codigo": "PZ-1003",
+      "nombre": "Clip de arnés 003",
+      "sector": "Automotriz",
+      "moldeId": "mol-003",
+      "piezasPorHora": 180,
       "origen": "mock"
     },
     {
-      "id": "PR4",
-      "nombre": "Daniela Vega",
-      "empresa": "Bajio Logistics Group",
-      "mercado": "Estados Unidos",
-      "segmento": "Agroindustria",
-      "canal": "LinkedIn",
-      "fecha": "2026-03-01",
-      "estatus": "Contactado",
+      "id": "pz-004",
+      "codigo": "PZ-1004",
+      "nombre": "Ducto de aire 004",
+      "sector": "Automotriz",
+      "moldeId": "mol-004",
+      "piezasPorHora": 260,
       "origen": "mock"
     },
     {
-      "id": "PR5",
-      "nombre": "Sofía Reyes",
-      "empresa": "Grupo Industrial Irapuato",
-      "mercado": "México",
-      "segmento": "Alimentos y bebidas",
-      "canal": "Llamada en frío",
-      "fecha": "2026-06-08",
-      "estatus": "Contactado",
+      "id": "pz-005",
+      "codigo": "PZ-1005",
+      "nombre": "Clip de arnés 005",
+      "sector": "Automotriz",
+      "moldeId": "mol-005",
+      "piezasPorHora": 220,
       "origen": "mock"
     },
     {
-      "id": "PR6",
-      "nombre": "Carlos Delgado",
-      "empresa": "Logística Automotriz Silao",
-      "mercado": "México",
-      "segmento": "Logística",
-      "canal": "Feria industrial",
-      "fecha": "2026-04-27",
-      "estatus": "Calificado",
+      "id": "pz-006",
+      "codigo": "PZ-1006",
+      "nombre": "Clip de arnés 006",
+      "sector": "Automotriz",
+      "moldeId": "mol-006",
+      "piezasPorHora": 300,
       "origen": "mock"
     },
     {
-      "id": "PR7",
-      "nombre": "Luis Ángel Torres",
-      "empresa": "McAllen Industrial Storage",
-      "mercado": "Estados Unidos",
-      "segmento": "Farmacéutica",
-      "canal": "Feria industrial",
-      "fecha": "2026-09-18",
-      "estatus": "Calificado",
+      "id": "pz-007",
+      "codigo": "PZ-1007",
+      "nombre": "Base de faro 007",
+      "sector": "Automotriz",
+      "moldeId": "mol-007",
+      "piezasPorHora": 300,
       "origen": "mock"
     },
     {
-      "id": "PR8",
-      "nombre": "David Lin",
-      "empresa": "Manufactura y Ensamble Guanajuato",
-      "mercado": "México",
-      "segmento": "Manufactura automotriz",
-      "canal": "LinkedIn",
-      "fecha": "2026-05-25",
-      "estatus": "Contactado",
+      "id": "pz-008",
+      "codigo": "PZ-1008",
+      "nombre": "Conector eléctrico 008",
+      "sector": "Automotriz",
+      "moldeId": "mol-008",
+      "piezasPorHora": 220,
       "origen": "mock"
     },
     {
-      "id": "PR9",
-      "nombre": "Gabriela Soto",
-      "empresa": "Comercializadora Agroindustrial SA",
-      "mercado": "México",
-      "segmento": "Retail",
-      "canal": "Llamada en frío",
-      "fecha": "2026-12-15",
-      "estatus": "Nuevo",
+      "id": "pz-009",
+      "codigo": "PZ-1009",
+      "nombre": "Conector eléctrico 009",
+      "sector": "Automotriz",
+      "moldeId": "mol-009",
+      "piezasPorHora": 260,
       "origen": "mock"
     },
     {
-      "id": "PR10",
-      "nombre": "Carlos Delgado",
-      "empresa": "Texas Retail Distribution",
-      "mercado": "Estados Unidos",
-      "segmento": "Alimentos y bebidas",
-      "canal": "Referido",
-      "fecha": "2026-02-19",
-      "estatus": "Nuevo",
+      "id": "pz-010",
+      "codigo": "PZ-1010",
+      "nombre": "Ducto de aire 010",
+      "sector": "Automotriz",
+      "moldeId": "mol-010",
+      "piezasPorHora": 400,
       "origen": "mock"
     },
     {
-      "id": "PR11",
-      "nombre": "Fernando Ruiz",
-      "empresa": "Distribuidora Retail Querétaro",
-      "mercado": "México",
-      "segmento": "Logística",
-      "canal": "Referido",
-      "fecha": "2026-04-08",
-      "estatus": "Contactado",
+      "id": "pz-011",
+      "codigo": "PZ-1011",
+      "nombre": "Base de faro 011",
+      "sector": "Automotriz",
+      "moldeId": "mol-011",
+      "piezasPorHora": 400,
       "origen": "mock"
     },
     {
-      "id": "PR12",
-      "nombre": "Carlos Delgado",
-      "empresa": "Centro de Distribución Bajío",
-      "mercado": "México",
-      "segmento": "Agroindustria",
-      "canal": "Sitio web",
-      "fecha": "2026-01-09",
-      "estatus": "Calificado",
+      "id": "pz-012",
+      "codigo": "PZ-1012",
+      "nombre": "Clip de arnés 012",
+      "sector": "Automotriz",
+      "moldeId": "mol-012",
+      "piezasPorHora": 340,
       "origen": "mock"
     },
     {
-      "id": "PR13",
-      "nombre": "John Alvarez",
-      "empresa": "Gateway Freight Solutions",
-      "mercado": "Estados Unidos",
-      "segmento": "Manufactura automotriz",
-      "canal": "Feria industrial",
-      "fecha": "2026-04-26",
-      "estatus": "Contactado",
+      "id": "pz-013",
+      "codigo": "PZ-1013",
+      "nombre": "Carcasa de sensor 013",
+      "sector": "Automotriz",
+      "moldeId": "mol-013",
+      "piezasPorHora": 340,
       "origen": "mock"
     },
     {
-      "id": "PR14",
-      "nombre": "David Lin",
-      "empresa": "Transportes y Carga Irapuato",
-      "mercado": "México",
-      "segmento": "Alimentos y bebidas",
-      "canal": "Feria industrial",
-      "fecha": "2026-04-14",
-      "estatus": "Nuevo",
+      "id": "pz-014",
+      "codigo": "PZ-1014",
+      "nombre": "Ducto de aire 014",
+      "sector": "Automotriz",
+      "moldeId": "mol-014",
+      "piezasPorHora": 220,
       "origen": "mock"
     },
     {
-      "id": "PR15",
-      "nombre": "Sofía Reyes",
-      "empresa": "Grupo Agroexportador Salamanca",
-      "mercado": "México",
-      "segmento": "Logística",
-      "canal": "Feria industrial",
-      "fecha": "2026-12-24",
-      "estatus": "Nuevo",
+      "id": "pz-015",
+      "codigo": "PZ-1015",
+      "nombre": "Soporte de monitor 015",
+      "sector": "Médico",
+      "moldeId": "mol-015",
+      "piezasPorHora": 300,
       "origen": "mock"
     },
     {
-      "id": "PR16",
-      "nombre": "Ricardo Montes",
-      "empresa": "El Paso Cross-Border Freight",
-      "mercado": "Estados Unidos",
-      "segmento": "Agroindustria",
-      "canal": "Feria industrial",
-      "fecha": "2026-02-05",
-      "estatus": "Nuevo",
+      "id": "pz-016",
+      "codigo": "PZ-1016",
+      "nombre": "Conector de línea IV 016",
+      "sector": "Médico",
+      "moldeId": "mol-016",
+      "piezasPorHora": 400,
       "origen": "mock"
     },
     {
-      "id": "PR17",
-      "nombre": "Paola Jiménez",
-      "empresa": "Transportes y Carga Irapuato",
-      "mercado": "México",
-      "segmento": "Logística",
-      "canal": "Feria industrial",
-      "fecha": "2026-03-26",
-      "estatus": "Nuevo",
+      "id": "pz-017",
+      "codigo": "PZ-1017",
+      "nombre": "Caja de insumo estéril 017",
+      "sector": "Médico",
+      "moldeId": "mol-017",
+      "piezasPorHora": 220,
       "origen": "mock"
     },
     {
-      "id": "PR18",
-      "nombre": "Fernando Ruiz",
-      "empresa": "Distribuidora Retail Querétaro",
-      "mercado": "México",
-      "segmento": "Logística",
-      "canal": "Sitio web",
-      "fecha": "2026-02-06",
-      "estatus": "Nuevo",
+      "id": "pz-018",
+      "codigo": "PZ-1018",
+      "nombre": "Conector de línea IV 018",
+      "sector": "Médico",
+      "moldeId": "mol-018",
+      "piezasPorHora": 180,
       "origen": "mock"
     },
     {
-      "id": "PR19",
-      "nombre": "Jessica Ramirez",
-      "empresa": "Rio Bravo Export Services",
-      "mercado": "Estados Unidos",
-      "segmento": "Logística",
-      "canal": "Sitio web",
-      "fecha": "2026-08-13",
-      "estatus": "Contactado",
+      "id": "pz-019",
+      "codigo": "PZ-1019",
+      "nombre": "Tapa de jeringa 019",
+      "sector": "Médico",
+      "moldeId": "mol-019",
+      "piezasPorHora": 180,
       "origen": "mock"
     },
     {
-      "id": "PR20",
-      "nombre": "Sarah Thompson",
-      "empresa": "Almacenaje y Distribución SA",
-      "mercado": "México",
-      "segmento": "Alimentos y bebidas",
-      "canal": "Feria industrial",
-      "fecha": "2026-07-23",
-      "estatus": "Nuevo",
+      "id": "pz-020",
+      "codigo": "PZ-1020",
+      "nombre": "Conector de línea IV 020",
+      "sector": "Médico",
+      "moldeId": "mol-020",
+      "piezasPorHora": 300,
       "origen": "mock"
     },
     {
-      "id": "PR21",
-      "nombre": "John Alvarez",
-      "empresa": "Comercializadora Agroindustrial SA",
-      "mercado": "México",
-      "segmento": "Manufactura automotriz",
-      "canal": "Sitio web",
-      "fecha": "2026-09-10",
-      "estatus": "Calificado",
+      "id": "pz-021",
+      "codigo": "PZ-1021",
+      "nombre": "Conector de línea IV 021",
+      "sector": "Médico",
+      "moldeId": "mol-021",
+      "piezasPorHora": 180,
       "origen": "mock"
     },
     {
-      "id": "PR22",
-      "nombre": "Mariana Cabrera",
-      "empresa": "Texas Cold Storage Solutions",
-      "mercado": "Estados Unidos",
-      "segmento": "Farmacéutica",
-      "canal": "Llamada en frío",
-      "fecha": "2026-01-02",
-      "estatus": "Contactado",
+      "id": "pz-022",
+      "codigo": "PZ-1022",
+      "nombre": "Tapa de jeringa 022",
+      "sector": "Médico",
+      "moldeId": "mol-022",
+      "piezasPorHora": 340,
       "origen": "mock"
     },
     {
-      "id": "PR23",
-      "nombre": "Daniela Vega",
-      "empresa": "Logística Automotriz Silao",
-      "mercado": "México",
-      "segmento": "Logística",
-      "canal": "LinkedIn",
-      "fecha": "2026-10-03",
-      "estatus": "Contactado",
+      "id": "pz-023",
+      "codigo": "PZ-1023",
+      "nombre": "Conector de línea IV 023",
+      "sector": "Médico",
+      "moldeId": "mol-023",
+      "piezasPorHora": 220,
       "origen": "mock"
     },
     {
-      "id": "PR24",
-      "nombre": "Paola Jiménez",
-      "empresa": "Manufactura y Ensamble Guanajuato",
-      "mercado": "México",
-      "segmento": "Retail",
-      "canal": "Referido",
-      "fecha": "2026-02-19",
-      "estatus": "Contactado",
+      "id": "pz-024",
+      "codigo": "PZ-1024",
+      "nombre": "Soporte de monitor 024",
+      "sector": "Médico",
+      "moldeId": "mol-024",
+      "piezasPorHora": 300,
       "origen": "mock"
     },
     {
-      "id": "PR25",
-      "nombre": "Carlos Delgado",
-      "empresa": "Rio Grande Industrial Supply",
-      "mercado": "Estados Unidos",
-      "segmento": "Retail",
-      "canal": "LinkedIn",
-      "fecha": "2026-10-19",
-      "estatus": "Contactado",
+      "id": "pz-025",
+      "codigo": "PZ-1025",
+      "nombre": "Soporte de monitor 025",
+      "sector": "Médico",
+      "moldeId": "mol-025",
+      "piezasPorHora": 220,
       "origen": "mock"
     },
     {
-      "id": "PR26",
-      "nombre": "Ricardo Montes",
-      "empresa": "Empaques y Logística del Bajío",
-      "mercado": "México",
-      "segmento": "Farmacéutica",
-      "canal": "Llamada en frío",
-      "fecha": "2026-06-08",
-      "estatus": "Descartado",
+      "id": "pz-026",
+      "codigo": "PZ-1026",
+      "nombre": "Conector de línea IV 026",
+      "sector": "Médico",
+      "moldeId": "mol-001",
+      "piezasPorHora": 220,
       "origen": "mock"
     },
     {
-      "id": "PR27",
-      "nombre": "Gabriela Soto",
-      "empresa": "Alimentos Procesados Celaya",
-      "mercado": "México",
-      "segmento": "Retail",
-      "canal": "Llamada en frío",
-      "fecha": "2026-07-25",
-      "estatus": "Nuevo",
+      "id": "pz-027",
+      "codigo": "PZ-1027",
+      "nombre": "Tapa de jeringa 027",
+      "sector": "Médico",
+      "moldeId": "mol-002",
+      "piezasPorHora": 400,
       "origen": "mock"
     },
     {
-      "id": "PR28",
-      "nombre": "Sofía Reyes",
-      "empresa": "McAllen Industrial Storage",
-      "mercado": "Estados Unidos",
-      "segmento": "Logística",
-      "canal": "LinkedIn",
-      "fecha": "2026-01-07",
-      "estatus": "Contactado",
+      "id": "pz-028",
+      "codigo": "PZ-1028",
+      "nombre": "Guía de rodillo 028",
+      "sector": "Industrial",
+      "moldeId": "mol-003",
+      "piezasPorHora": 340,
       "origen": "mock"
     },
     {
-      "id": "PR29",
-      "nombre": "Michael Carter",
-      "empresa": "Empaques y Logística del Bajío",
-      "mercado": "México",
-      "segmento": "Logística",
-      "canal": "Sitio web",
-      "fecha": "2026-05-12",
-      "estatus": "Nuevo",
+      "id": "pz-029",
+      "codigo": "PZ-1029",
+      "nombre": "Soporte de banda 029",
+      "sector": "Industrial",
+      "moldeId": "mol-004",
+      "piezasPorHora": 400,
       "origen": "mock"
     },
     {
-      "id": "PR30",
-      "nombre": "Gabriela Soto",
-      "empresa": "Retail Express del Centro",
-      "mercado": "México",
-      "segmento": "Agroindustria",
-      "canal": "LinkedIn",
-      "fecha": "2026-03-01",
-      "estatus": "Contactado",
+      "id": "pz-030",
+      "codigo": "PZ-1030",
+      "nombre": "Guía de rodillo 030",
+      "sector": "Industrial",
+      "moldeId": "mol-005",
+      "piezasPorHora": 300,
       "origen": "mock"
     },
     {
-      "id": "PR31",
-      "nombre": "Luis Ángel Torres",
-      "empresa": "Dallas Pharma Logistics",
-      "mercado": "Estados Unidos",
-      "segmento": "Alimentos y bebidas",
-      "canal": "Referido",
-      "fecha": "2026-11-04",
-      "estatus": "Nuevo",
+      "id": "pz-031",
+      "codigo": "PZ-1031",
+      "nombre": "Guía de rodillo 031",
+      "sector": "Industrial",
+      "moldeId": "mol-006",
+      "piezasPorHora": 300,
       "origen": "mock"
     },
     {
-      "id": "PR32",
-      "nombre": "Gabriela Soto",
-      "empresa": "Comercializadora Agroindustrial SA",
-      "mercado": "México",
-      "segmento": "Agroindustria",
-      "canal": "Sitio web",
-      "fecha": "2026-09-23",
-      "estatus": "Nuevo",
+      "id": "pz-032",
+      "codigo": "PZ-1032",
+      "nombre": "Soporte de banda 032",
+      "sector": "Industrial",
+      "moldeId": "mol-007",
+      "piezasPorHora": 220,
       "origen": "mock"
     },
     {
-      "id": "PR33",
-      "nombre": "Héctor Villanueva",
-      "empresa": "Manufacturas Automotrices Silao",
-      "mercado": "México",
-      "segmento": "Agroindustria",
-      "canal": "Feria industrial",
-      "fecha": "2026-04-09",
-      "estatus": "Calificado",
+      "id": "pz-033",
+      "codigo": "PZ-1033",
+      "nombre": "Carcasa de tablero 033",
+      "sector": "Industrial",
+      "moldeId": "mol-008",
+      "piezasPorHora": 340,
       "origen": "mock"
     },
     {
-      "id": "PR34",
-      "nombre": "Héctor Villanueva",
-      "empresa": "Laredo Trade Logistics",
-      "mercado": "Estados Unidos",
-      "segmento": "Logística",
-      "canal": "Referido",
-      "fecha": "2026-02-11",
-      "estatus": "Calificado",
+      "id": "pz-034",
+      "codigo": "PZ-1034",
+      "nombre": "Tapa protectora 034",
+      "sector": "Industrial",
+      "moldeId": "mol-009",
+      "piezasPorHora": 180,
       "origen": "mock"
     },
     {
-      "id": "PR35",
-      "nombre": "Héctor Villanueva",
-      "empresa": "Grupo Retail del Centro",
-      "mercado": "México",
-      "segmento": "Manufactura automotriz",
-      "canal": "Feria industrial",
-      "fecha": "2026-03-18",
-      "estatus": "Calificado",
+      "id": "pz-035",
+      "codigo": "PZ-1035",
+      "nombre": "Engrane plástico 035",
+      "sector": "Industrial",
+      "moldeId": "mol-010",
+      "piezasPorHora": 180,
       "origen": "mock"
     },
     {
-      "id": "PR36",
-      "nombre": "Sofía Reyes",
-      "empresa": "Centro de Distribución Bajío",
-      "mercado": "México",
-      "segmento": "Logística",
-      "canal": "Sitio web",
-      "fecha": "2026-07-18",
-      "estatus": "Contactado",
+      "id": "pz-036",
+      "codigo": "PZ-1036",
+      "nombre": "Carcasa de tablero 036",
+      "sector": "Industrial",
+      "moldeId": "mol-011",
+      "piezasPorHora": 400,
       "origen": "mock"
     },
     {
-      "id": "PR37",
-      "nombre": "Luis Ángel Torres",
-      "empresa": "Gulf Coast Distribution LLC",
-      "mercado": "Estados Unidos",
-      "segmento": "Retail",
-      "canal": "Sitio web",
-      "fecha": "2026-06-02",
-      "estatus": "Contactado",
+      "id": "pz-037",
+      "codigo": "PZ-1037",
+      "nombre": "Carcasa de tablero 037",
+      "sector": "Industrial",
+      "moldeId": "mol-012",
+      "piezasPorHora": 400,
       "origen": "mock"
     },
     {
-      "id": "PR38",
-      "nombre": "Mariana Cabrera",
-      "empresa": "Retail Express del Centro",
-      "mercado": "México",
-      "segmento": "Alimentos y bebidas",
-      "canal": "Sitio web",
-      "fecha": "2026-06-22",
-      "estatus": "Calificado",
+      "id": "pz-038",
+      "codigo": "PZ-1038",
+      "nombre": "Tapa protectora 038",
+      "sector": "Industrial",
+      "moldeId": "mol-013",
+      "piezasPorHora": 340,
       "origen": "mock"
     },
     {
-      "id": "PR39",
-      "nombre": "David Lin",
-      "empresa": "Distribuidora Agroindustrial Irapuato",
-      "mercado": "México",
-      "segmento": "Agroindustria",
-      "canal": "Sitio web",
-      "fecha": "2026-11-08",
-      "estatus": "Nuevo",
+      "id": "pz-039",
+      "codigo": "PZ-1039",
+      "nombre": "Engrane plástico 039",
+      "sector": "Industrial",
+      "moldeId": "mol-014",
+      "piezasPorHora": 300,
       "origen": "mock"
     },
     {
-      "id": "PR40",
-      "nombre": "Fernando Ruiz",
-      "empresa": "West Texas Logistics Group",
-      "mercado": "Estados Unidos",
-      "segmento": "Manufactura automotriz",
-      "canal": "Llamada en frío",
-      "fecha": "2026-03-26",
-      "estatus": "Calificado",
+      "id": "pz-040",
+      "codigo": "PZ-1040",
+      "nombre": "Tapa protectora 040",
+      "sector": "Industrial",
+      "moldeId": "mol-015",
+      "piezasPorHora": 340,
       "origen": "mock"
     }
   ],
-  "cuentasObjetivo": [
+  "moldes": [
     {
-      "id": "CO1",
-      "nombre": "Transportes y Carga Irapuato",
-      "segmento": "Farmacéutica",
-      "mercado": "México",
-      "prioridad": "Baja",
+      "id": "mol-001",
+      "codigo": "MLD-001",
+      "nombre": "Molde 001",
+      "estatus": "Operativo",
       "origen": "mock"
     },
     {
-      "id": "CO2",
-      "nombre": "Rio Grande Industrial Supply",
-      "segmento": "Alimentos y bebidas",
-      "mercado": "Estados Unidos",
-      "prioridad": "Alta",
+      "id": "mol-002",
+      "codigo": "MLD-002",
+      "nombre": "Molde 002",
+      "estatus": "Operativo",
       "origen": "mock"
     },
     {
-      "id": "CO3",
-      "nombre": "Manufactura y Ensamble Guanajuato",
-      "segmento": "Farmacéutica",
-      "mercado": "México",
-      "prioridad": "Alta",
+      "id": "mol-003",
+      "codigo": "MLD-003",
+      "nombre": "Molde 003",
+      "estatus": "Operativo",
       "origen": "mock"
     },
     {
-      "id": "CO4",
-      "nombre": "McAllen Industrial Storage",
-      "segmento": "Logística",
-      "mercado": "Estados Unidos",
-      "prioridad": "Media",
+      "id": "mol-004",
+      "codigo": "MLD-004",
+      "nombre": "Molde 004",
+      "estatus": "Operativo",
       "origen": "mock"
     },
     {
-      "id": "CO5",
-      "nombre": "Distribuidora Agroindustrial Irapuato",
-      "segmento": "Manufactura automotriz",
-      "mercado": "México",
-      "prioridad": "Media",
+      "id": "mol-005",
+      "codigo": "MLD-005",
+      "nombre": "Molde 005",
+      "estatus": "Operativo",
       "origen": "mock"
     },
     {
-      "id": "CO6",
-      "nombre": "Gulf Coast Distribution LLC",
-      "segmento": "Alimentos y bebidas",
-      "mercado": "Estados Unidos",
-      "prioridad": "Alta",
+      "id": "mol-006",
+      "codigo": "MLD-006",
+      "nombre": "Molde 006",
+      "estatus": "Operativo",
       "origen": "mock"
     },
     {
-      "id": "CO7",
-      "nombre": "Distribuidora Agroindustrial Irapuato",
-      "segmento": "Logística",
-      "mercado": "México",
-      "prioridad": "Baja",
+      "id": "mol-007",
+      "codigo": "MLD-007",
+      "nombre": "Molde 007",
+      "estatus": "Operativo",
       "origen": "mock"
     },
     {
-      "id": "CO8",
-      "nombre": "Bajio Logistics Group",
-      "segmento": "Retail",
-      "mercado": "Estados Unidos",
-      "prioridad": "Media",
+      "id": "mol-008",
+      "codigo": "MLD-008",
+      "nombre": "Molde 008",
+      "estatus": "En mantenimiento",
       "origen": "mock"
     },
     {
-      "id": "CO9",
-      "nombre": "Alimentos Procesados Celaya",
-      "segmento": "Logística",
-      "mercado": "México",
-      "prioridad": "Media",
+      "id": "mol-009",
+      "codigo": "MLD-009",
+      "nombre": "Molde 009",
+      "estatus": "Operativo",
       "origen": "mock"
     },
     {
-      "id": "CO10",
-      "nombre": "Gulf Coast Distribution LLC",
-      "segmento": "Farmacéutica",
-      "mercado": "Estados Unidos",
-      "prioridad": "Baja",
+      "id": "mol-010",
+      "codigo": "MLD-010",
+      "nombre": "Molde 010",
+      "estatus": "En mantenimiento",
+      "origen": "mock"
+    },
+    {
+      "id": "mol-011",
+      "codigo": "MLD-011",
+      "nombre": "Molde 011",
+      "estatus": "Operativo",
+      "origen": "mock"
+    },
+    {
+      "id": "mol-012",
+      "codigo": "MLD-012",
+      "nombre": "Molde 012",
+      "estatus": "Operativo",
+      "origen": "mock"
+    },
+    {
+      "id": "mol-013",
+      "codigo": "MLD-013",
+      "nombre": "Molde 013",
+      "estatus": "Operativo",
+      "origen": "mock"
+    },
+    {
+      "id": "mol-014",
+      "codigo": "MLD-014",
+      "nombre": "Molde 014",
+      "estatus": "Fuera de servicio",
+      "origen": "mock"
+    },
+    {
+      "id": "mol-015",
+      "codigo": "MLD-015",
+      "nombre": "Molde 015",
+      "estatus": "Operativo",
+      "origen": "mock"
+    },
+    {
+      "id": "mol-016",
+      "codigo": "MLD-016",
+      "nombre": "Molde 016",
+      "estatus": "Operativo",
+      "origen": "mock"
+    },
+    {
+      "id": "mol-017",
+      "codigo": "MLD-017",
+      "nombre": "Molde 017",
+      "estatus": "Operativo",
+      "origen": "mock"
+    },
+    {
+      "id": "mol-018",
+      "codigo": "MLD-018",
+      "nombre": "Molde 018",
+      "estatus": "En mantenimiento",
+      "origen": "mock"
+    },
+    {
+      "id": "mol-019",
+      "codigo": "MLD-019",
+      "nombre": "Molde 019",
+      "estatus": "Operativo",
+      "origen": "mock"
+    },
+    {
+      "id": "mol-020",
+      "codigo": "MLD-020",
+      "nombre": "Molde 020",
+      "estatus": "En mantenimiento",
+      "origen": "mock"
+    },
+    {
+      "id": "mol-021",
+      "codigo": "MLD-021",
+      "nombre": "Molde 021",
+      "estatus": "Operativo",
+      "origen": "mock"
+    },
+    {
+      "id": "mol-022",
+      "codigo": "MLD-022",
+      "nombre": "Molde 022",
+      "estatus": "Operativo",
+      "origen": "mock"
+    },
+    {
+      "id": "mol-023",
+      "codigo": "MLD-023",
+      "nombre": "Molde 023",
+      "estatus": "Fuera de servicio",
+      "origen": "mock"
+    },
+    {
+      "id": "mol-024",
+      "codigo": "MLD-024",
+      "nombre": "Molde 024",
+      "estatus": "Operativo",
+      "origen": "mock"
+    },
+    {
+      "id": "mol-025",
+      "codigo": "MLD-025",
+      "nombre": "Molde 025",
+      "estatus": "Operativo",
       "origen": "mock"
     }
   ],
-  "oportunidades": [
+  "maquinas": [
     {
-      "id": "OP1",
-      "clienteId": "CL1",
-      "segmento": "Farmacéutica",
-      "mercado": "México",
-      "responsable": "Ana Torres",
-      "etapa": "Prospecto",
-      "siguienteActividad": "Llamada de seguimiento 2026-01-26",
-      "fecha": "2026-01-11",
+      "id": "maq-01",
+      "nombre": "Inyectora 01",
+      "turnoCapacidadHoras": 8,
+      "estatus": "Detenida",
+      "utilizacionPct": 76.0,
       "origen": "mock"
     },
     {
-      "id": "OP2",
-      "clienteId": "CL2",
-      "segmento": "Logística",
-      "mercado": "México",
-      "responsable": "Jorge Salinas",
-      "etapa": "Contactado",
-      "siguienteActividad": "Llamada de seguimiento 2026-02-20",
-      "fecha": "2026-02-06",
+      "id": "maq-02",
+      "nombre": "Inyectora 02",
+      "turnoCapacidadHoras": 8,
+      "estatus": "Detenida",
+      "utilizacionPct": 87.3,
       "origen": "mock"
     },
     {
-      "id": "OP3",
-      "clienteId": "CL3",
-      "segmento": "Logística",
-      "mercado": "México",
-      "responsable": "Laura Méndez",
-      "etapa": "Requerimiento recibido",
-      "siguienteActividad": "Llamada de seguimiento 2026-03-24",
-      "fecha": "2026-03-20",
+      "id": "maq-03",
+      "nombre": "Inyectora 03",
+      "turnoCapacidadHoras": 8,
+      "estatus": "Operativa",
+      "utilizacionPct": 82.5,
       "origen": "mock"
     },
     {
-      "id": "OP4",
-      "clienteId": "CL4",
-      "segmento": "Alimentos y bebidas",
-      "mercado": "México",
-      "responsable": "Ana Torres",
-      "etapa": "Cotización en elaboración",
-      "siguienteActividad": "Llamada de seguimiento 2026-04-26",
-      "fecha": "2026-04-26",
+      "id": "maq-04",
+      "nombre": "Inyectora 04",
+      "turnoCapacidadHoras": 8,
+      "estatus": "Operativa",
+      "utilizacionPct": 76.3,
       "origen": "mock"
     },
     {
-      "id": "OP5",
-      "clienteId": "CL5",
-      "segmento": "Retail",
-      "mercado": "México",
-      "responsable": "Ana Torres",
-      "etapa": "Cotización enviada",
-      "siguienteActividad": "Llamada de seguimiento 2026-05-25",
-      "fecha": "2026-05-17",
+      "id": "maq-05",
+      "nombre": "Inyectora 05",
+      "turnoCapacidadHoras": 8,
+      "estatus": "Operativa",
+      "utilizacionPct": 79.8,
       "origen": "mock"
     },
     {
-      "id": "OP6",
-      "clienteId": "CL6",
-      "segmento": "Retail",
-      "mercado": "México",
-      "responsable": "Ana Torres",
-      "etapa": "Negociación",
-      "siguienteActividad": "Llamada de seguimiento 2026-06-21",
-      "fecha": "2026-06-07",
+      "id": "maq-06",
+      "nombre": "Inyectora 06",
+      "turnoCapacidadHoras": 8,
+      "estatus": "Operativa",
+      "utilizacionPct": 72.8,
       "origen": "mock"
     },
     {
-      "id": "OP7",
-      "clienteId": "CL7",
-      "segmento": "Alimentos y bebidas",
-      "mercado": "México",
-      "responsable": "Laura Méndez",
-      "etapa": "Ganada",
-      "siguienteActividad": null,
-      "fecha": "2026-07-23",
+      "id": "maq-07",
+      "nombre": "Inyectora 07",
+      "turnoCapacidadHoras": 8,
+      "estatus": "Operativa",
+      "utilizacionPct": 90.4,
       "origen": "mock"
     },
     {
-      "id": "OP8",
-      "clienteId": "CL8",
-      "segmento": "Retail",
-      "mercado": "México",
-      "responsable": "Laura Méndez",
-      "etapa": "Perdida",
-      "siguienteActividad": null,
-      "fecha": "2026-08-17",
+      "id": "maq-08",
+      "nombre": "Inyectora 08",
+      "turnoCapacidadHoras": 8,
+      "estatus": "En mantenimiento",
+      "utilizacionPct": 67.0,
       "origen": "mock"
     },
     {
-      "id": "OP9",
-      "clienteId": "CL9",
-      "segmento": "Retail",
-      "mercado": "México",
-      "responsable": "Laura Méndez",
-      "etapa": "Cotización en elaboración",
-      "siguienteActividad": "Llamada de seguimiento 2026-09-25",
-      "fecha": "2026-09-22",
+      "id": "maq-09",
+      "nombre": "Inyectora 09",
+      "turnoCapacidadHoras": 8,
+      "estatus": "Operativa",
+      "utilizacionPct": 64.1,
       "origen": "mock"
     },
     {
-      "id": "OP10",
-      "clienteId": "CL10",
-      "segmento": "Farmacéutica",
-      "mercado": "México",
-      "responsable": "Laura Méndez",
-      "etapa": "Negociación",
-      "siguienteActividad": "Llamada de seguimiento 2026-10-25",
-      "fecha": "2026-10-24",
+      "id": "maq-10",
+      "nombre": "Inyectora 10",
+      "turnoCapacidadHoras": 8,
+      "estatus": "En mantenimiento",
+      "utilizacionPct": 87.6,
       "origen": "mock"
     },
     {
-      "id": "OP11",
-      "clienteId": "CL11",
-      "segmento": "Alimentos y bebidas",
-      "mercado": "México",
-      "responsable": "Ana Torres",
-      "etapa": "Cotización enviada",
-      "siguienteActividad": "Llamada de seguimiento 2026-11-28",
-      "fecha": "2026-11-14",
+      "id": "maq-11",
+      "nombre": "Inyectora 11",
+      "turnoCapacidadHoras": 8,
+      "estatus": "Operativa",
+      "utilizacionPct": 79.7,
       "origen": "mock"
     },
     {
-      "id": "OP12",
-      "clienteId": "CL12",
-      "segmento": "Farmacéutica",
-      "mercado": "México",
-      "responsable": "Jorge Salinas",
-      "etapa": "Negociación",
-      "siguienteActividad": "Llamada de seguimiento 2026-12-26",
-      "fecha": "2026-12-18",
+      "id": "maq-12",
+      "nombre": "Inyectora 12",
+      "turnoCapacidadHoras": 8,
+      "estatus": "Operativa",
+      "utilizacionPct": 63.2,
+      "origen": "mock"
+    }
+  ],
+  "materiales": [
+    {
+      "id": "mat-001",
+      "nombre": "Polipropileno natural",
+      "tipo": "Resina",
+      "unidad": "kg",
+      "existencia": 3446,
+      "comprometido": 3242,
+      "faltanteProyectado": 139,
       "origen": "mock"
     },
     {
-      "id": "OP13",
-      "clienteId": "CL13",
-      "segmento": "Retail",
-      "mercado": "México",
-      "responsable": "Ana Torres",
-      "etapa": "Requerimiento recibido",
-      "siguienteActividad": "Llamada de seguimiento 2026-01-23",
-      "fecha": "2026-01-13",
+      "id": "mat-002",
+      "nombre": "Polipropileno copolímero",
+      "tipo": "Resina",
+      "unidad": "kg",
+      "existencia": 809,
+      "comprometido": 573,
+      "faltanteProyectado": 64,
       "origen": "mock"
     },
     {
-      "id": "OP14",
-      "clienteId": "CL14",
-      "segmento": "Retail",
-      "mercado": "México",
-      "responsable": "Ana Torres",
-      "etapa": "Requerimiento recibido",
-      "siguienteActividad": "Llamada de seguimiento 2026-02-24",
-      "fecha": "2026-02-27",
+      "id": "mat-003",
+      "nombre": "ABS",
+      "tipo": "Resina",
+      "unidad": "kg",
+      "existencia": 1119,
+      "comprometido": 449,
+      "faltanteProyectado": 0,
       "origen": "mock"
     },
     {
-      "id": "OP15",
-      "clienteId": "CL15",
-      "segmento": "Alimentos y bebidas",
-      "mercado": "Estados Unidos",
-      "responsable": "Laura Méndez",
-      "etapa": "Prospecto",
-      "siguienteActividad": "Llamada de seguimiento 2026-03-24",
-      "fecha": "2026-03-14",
+      "id": "mat-004",
+      "nombre": "Policarbonato",
+      "tipo": "Resina",
+      "unidad": "kg",
+      "existencia": 5838,
+      "comprometido": 2731,
+      "faltanteProyectado": 0,
       "origen": "mock"
     },
     {
-      "id": "OP16",
-      "clienteId": "CL16",
-      "segmento": "Retail",
-      "mercado": "Estados Unidos",
-      "responsable": "Jorge Salinas",
-      "etapa": "Negociación",
-      "siguienteActividad": "Llamada de seguimiento 2026-04-27",
-      "fecha": "2026-04-22",
+      "id": "mat-005",
+      "nombre": "Nylon 6",
+      "tipo": "Resina",
+      "unidad": "kg",
+      "existencia": 4746,
+      "comprometido": 3746,
+      "faltanteProyectado": 0,
       "origen": "mock"
     },
     {
-      "id": "OP17",
-      "clienteId": "CL17",
-      "segmento": "Retail",
-      "mercado": "Estados Unidos",
-      "responsable": "Ana Torres",
-      "etapa": "Cotización en elaboración",
-      "siguienteActividad": "Llamada de seguimiento 2026-05-28",
-      "fecha": "2026-05-06",
+      "id": "mat-006",
+      "nombre": "POM Delrin",
+      "tipo": "Resina",
+      "unidad": "kg",
+      "existencia": 2203,
+      "comprometido": 1655,
+      "faltanteProyectado": 0,
       "origen": "mock"
     },
     {
-      "id": "OP18",
-      "clienteId": "CL18",
-      "segmento": "Agroindustria",
-      "mercado": "Estados Unidos",
-      "responsable": "Ana Torres",
-      "etapa": "Contactado",
-      "siguienteActividad": "Llamada de seguimiento 2026-06-24",
-      "fecha": "2026-06-21",
+      "id": "mat-007",
+      "nombre": "PVC rígido",
+      "tipo": "Resina",
+      "unidad": "kg",
+      "existencia": 2860,
+      "comprometido": 1120,
+      "faltanteProyectado": 0,
+      "origen": "mock"
+    },
+    {
+      "id": "mat-008",
+      "nombre": "TPE",
+      "tipo": "Resina",
+      "unidad": "kg",
+      "existencia": 3505,
+      "comprometido": 2136,
+      "faltanteProyectado": 0,
+      "origen": "mock"
+    },
+    {
+      "id": "mat-009",
+      "nombre": "Polipropileno natural (grado médico)",
+      "tipo": "Resina",
+      "unidad": "kg",
+      "existencia": 7732,
+      "comprometido": 4054,
+      "faltanteProyectado": 0,
+      "origen": "mock"
+    },
+    {
+      "id": "mat-010",
+      "nombre": "Polipropileno copolímero (grado médico)",
+      "tipo": "Resina",
+      "unidad": "kg",
+      "existencia": 4095,
+      "comprometido": 2504,
+      "faltanteProyectado": 0,
+      "origen": "mock"
+    },
+    {
+      "id": "mat-011",
+      "nombre": "ABS (grado médico)",
+      "tipo": "Resina",
+      "unidad": "kg",
+      "existencia": 6918,
+      "comprometido": 5663,
+      "faltanteProyectado": 0,
+      "origen": "mock"
+    },
+    {
+      "id": "mat-012",
+      "nombre": "Policarbonato (grado médico)",
+      "tipo": "Resina",
+      "unidad": "kg",
+      "existencia": 8197,
+      "comprometido": 3450,
+      "faltanteProyectado": 0,
+      "origen": "mock"
+    },
+    {
+      "id": "mat-013",
+      "nombre": "Nylon 6 (grado médico)",
+      "tipo": "Resina",
+      "unidad": "kg",
+      "existencia": 4481,
+      "comprometido": 1606,
+      "faltanteProyectado": 0,
+      "origen": "mock"
+    },
+    {
+      "id": "mat-014",
+      "nombre": "POM Delrin (grado médico)",
+      "tipo": "Resina",
+      "unidad": "kg",
+      "existencia": 1144,
+      "comprometido": 945,
+      "faltanteProyectado": 168,
+      "origen": "mock"
+    },
+    {
+      "id": "mat-015",
+      "nombre": "PVC rígido (grado médico)",
+      "tipo": "Resina",
+      "unidad": "kg",
+      "existencia": 4570,
+      "comprometido": 3781,
+      "faltanteProyectado": 0,
+      "origen": "mock"
+    },
+    {
+      "id": "mat-016",
+      "nombre": "TPE (grado médico)",
+      "tipo": "Resina",
+      "unidad": "kg",
+      "existencia": 917,
+      "comprometido": 347,
+      "faltanteProyectado": 0,
+      "origen": "mock"
+    },
+    {
+      "id": "mat-017",
+      "nombre": "Pigmento negro",
+      "tipo": "Pigmento",
+      "unidad": "kg",
+      "existencia": 4550,
+      "comprometido": 1641,
+      "faltanteProyectado": 0,
+      "origen": "mock"
+    },
+    {
+      "id": "mat-018",
+      "nombre": "Pigmento blanco",
+      "tipo": "Pigmento",
+      "unidad": "kg",
+      "existencia": 6213,
+      "comprometido": 2153,
+      "faltanteProyectado": 0,
+      "origen": "mock"
+    },
+    {
+      "id": "mat-019",
+      "nombre": "Pigmento gris RAL7035",
+      "tipo": "Pigmento",
+      "unidad": "kg",
+      "existencia": 4699,
+      "comprometido": 2549,
+      "faltanteProyectado": 0,
+      "origen": "mock"
+    },
+    {
+      "id": "mat-020",
+      "nombre": "Pigmento azul RAL5015",
+      "tipo": "Pigmento",
+      "unidad": "kg",
+      "existencia": 4310,
+      "comprometido": 3501,
+      "faltanteProyectado": 0,
+      "origen": "mock"
+    },
+    {
+      "id": "mat-021",
+      "nombre": "Antiestático",
+      "tipo": "Aditivo",
+      "unidad": "kg",
+      "existencia": 8544,
+      "comprometido": 4553,
+      "faltanteProyectado": 0,
+      "origen": "mock"
+    },
+    {
+      "id": "mat-022",
+      "nombre": "Retardante de flama",
+      "tipo": "Aditivo",
+      "unidad": "kg",
+      "existencia": 7469,
+      "comprometido": 3799,
+      "faltanteProyectado": 0,
+      "origen": "mock"
+    },
+    {
+      "id": "mat-023",
+      "nombre": "Antioxidante",
+      "tipo": "Aditivo",
+      "unidad": "kg",
+      "existencia": 2388,
+      "comprometido": 2065,
+      "faltanteProyectado": 0,
+      "origen": "mock"
+    },
+    {
+      "id": "mat-024",
+      "nombre": "Deslizante UV",
+      "tipo": "Aditivo",
+      "unidad": "kg",
+      "existencia": 6604,
+      "comprometido": 5450,
+      "faltanteProyectado": 0,
+      "origen": "mock"
+    },
+    {
+      "id": "mat-025",
+      "nombre": "Caja corrugada chica",
+      "tipo": "Empaque",
+      "unidad": "pza",
+      "existencia": 8451,
+      "comprometido": 2978,
+      "faltanteProyectado": 0,
+      "origen": "mock"
+    },
+    {
+      "id": "mat-026",
+      "nombre": "Caja corrugada grande",
+      "tipo": "Empaque",
+      "unidad": "pza",
+      "existencia": 1793,
+      "comprometido": 1361,
+      "faltanteProyectado": 0,
+      "origen": "mock"
+    },
+    {
+      "id": "mat-027",
+      "nombre": "Bolsa antiestática",
+      "tipo": "Empaque",
+      "unidad": "pza",
+      "existencia": 2590,
+      "comprometido": 1286,
+      "faltanteProyectado": 0,
+      "origen": "mock"
+    },
+    {
+      "id": "mat-028",
+      "nombre": "Separador de cartón",
+      "tipo": "Empaque",
+      "unidad": "pza",
+      "existencia": 3916,
+      "comprometido": 3370,
+      "faltanteProyectado": 0,
+      "origen": "mock"
+    }
+  ],
+  "restricciones": [
+    {
+      "id": "res-01",
+      "descripcion": "La resina grado médico solo corre en Inyectoras 03, 07 y 09 (línea limpia parcial).",
+      "tipo": "Técnica",
+      "activa": true,
+      "origen": "mock"
+    },
+    {
+      "id": "res-02",
+      "descripcion": "El molde de carcasa de sensor requiere cambio de formato de 90 minutos.",
+      "tipo": "Técnica",
+      "activa": true,
+      "origen": "mock"
+    },
+    {
+      "id": "res-03",
+      "descripcion": "Turno nocturno opera con 60% del personal calificado para ajuste de proceso.",
+      "tipo": "Personal",
+      "activa": true,
+      "origen": "mock"
+    },
+    {
+      "id": "res-04",
+      "descripcion": "Pigmento azul RAL5015 depende de un solo proveedor con 12 días de entrega.",
+      "tipo": "Material",
+      "activa": true,
+      "origen": "mock"
+    },
+    {
+      "id": "res-05",
+      "descripcion": "Inyectoras 05 y 11 están en mantenimiento preventivo programado esta semana.",
+      "tipo": "Capacidad",
+      "activa": true,
+      "origen": "mock"
+    },
+    {
+      "id": "res-06",
+      "descripcion": "Piezas automotrices Tier 1 requieren trazabilidad de lote completa (no aplica a todas las líneas).",
+      "tipo": "Técnica",
+      "activa": true,
+      "origen": "mock"
+    },
+    {
+      "id": "res-07",
+      "descripcion": "Capacitación de ajustador en turno vespertino concluye en dos semanas.",
+      "tipo": "Personal",
+      "activa": false,
+      "origen": "mock"
+    },
+    {
+      "id": "res-08",
+      "descripcion": "Empaque antiestático con inventario ajustado para pedidos médicos de este mes.",
+      "tipo": "Material",
+      "activa": true,
+      "origen": "mock"
+    }
+  ],
+  "pedidos": [
+    {
+      "id": "ped-001",
+      "clienteId": "cli-003",
+      "piezaId": "pz-007",
+      "cantidad": 3506,
+      "fechaSolicitud": "2026-05-15",
+      "fechaCompromiso": "2026-06-01",
+      "prioridad": "Baja",
+      "estatus": "Cerrado",
+      "origen": "mock"
+    },
+    {
+      "id": "ped-002",
+      "clienteId": "cli-002",
+      "piezaId": "pz-008",
+      "cantidad": 9516,
+      "fechaSolicitud": "2026-02-02",
+      "fechaCompromiso": "2026-03-04",
+      "prioridad": "Baja",
+      "estatus": "Cerrado",
+      "origen": "mock"
+    },
+    {
+      "id": "ped-003",
+      "clienteId": "cli-014",
+      "piezaId": "pz-028",
+      "cantidad": 2028,
+      "fechaSolicitud": "2026-04-06",
+      "fechaCompromiso": "2026-04-29",
+      "prioridad": "Media",
+      "estatus": "Cerrado",
+      "origen": "mock"
+    },
+    {
+      "id": "ped-004",
+      "clienteId": "cli-004",
+      "piezaId": "pz-014",
+      "cantidad": 7070,
+      "fechaSolicitud": "2026-01-06",
+      "fechaCompromiso": "2026-01-28",
+      "prioridad": "Alta",
+      "estatus": "Cerrado",
+      "origen": "mock"
+    },
+    {
+      "id": "ped-005",
+      "clienteId": "cli-007",
+      "piezaId": "pz-019",
+      "cantidad": 7954,
+      "fechaSolicitud": "2026-05-14",
+      "fechaCompromiso": "2026-06-15",
+      "prioridad": "Baja",
+      "estatus": "Cerrado",
+      "origen": "mock"
+    },
+    {
+      "id": "ped-006",
+      "clienteId": "cli-013",
+      "piezaId": "pz-036",
+      "cantidad": 11344,
+      "fechaSolicitud": "2026-08-05",
+      "fechaCompromiso": "2026-08-21",
+      "prioridad": "Alta",
+      "estatus": "Cerrado",
+      "origen": "mock"
+    },
+    {
+      "id": "ped-007",
+      "clienteId": "cli-001",
+      "piezaId": "pz-010",
+      "cantidad": 9383,
+      "fechaSolicitud": "2026-01-24",
+      "fechaCompromiso": "2026-02-13",
+      "prioridad": "Alta",
+      "estatus": "Activo",
+      "origen": "mock"
+    },
+    {
+      "id": "ped-008",
+      "clienteId": "cli-010",
+      "piezaId": "pz-035",
+      "cantidad": 8738,
+      "fechaSolicitud": "2026-09-06",
+      "fechaCompromiso": "2026-09-17",
+      "prioridad": "Baja",
+      "estatus": "Activo",
+      "origen": "mock"
+    },
+    {
+      "id": "ped-009",
+      "clienteId": "cli-002",
+      "piezaId": "pz-014",
+      "cantidad": 3544,
+      "fechaSolicitud": "2026-02-20",
+      "fechaCompromiso": "2026-03-04",
+      "prioridad": "Media",
+      "estatus": "Activo",
+      "origen": "mock"
+    },
+    {
+      "id": "ped-010",
+      "clienteId": "cli-004",
+      "piezaId": "pz-007",
+      "cantidad": 2464,
+      "fechaSolicitud": "2026-10-08",
+      "fechaCompromiso": "2026-11-05",
+      "prioridad": "Media",
+      "estatus": "Activo",
+      "origen": "mock"
+    },
+    {
+      "id": "ped-011",
+      "clienteId": "cli-010",
+      "piezaId": "pz-029",
+      "cantidad": 7368,
+      "fechaSolicitud": "2026-11-19",
+      "fechaCompromiso": "2026-12-17",
+      "prioridad": "Media",
+      "estatus": "Activo",
+      "origen": "mock"
+    },
+    {
+      "id": "ped-012",
+      "clienteId": "cli-015",
+      "piezaId": "pz-032",
+      "cantidad": 3846,
+      "fechaSolicitud": "2026-11-23",
+      "fechaCompromiso": "2026-12-13",
+      "prioridad": "Alta",
+      "estatus": "Activo",
+      "origen": "mock"
+    },
+    {
+      "id": "ped-013",
+      "clienteId": "cli-007",
+      "piezaId": "pz-017",
+      "cantidad": 11504,
+      "fechaSolicitud": "2026-11-10",
+      "fechaCompromiso": "2026-12-04",
+      "prioridad": "Media",
+      "estatus": "Activo",
+      "origen": "mock"
+    },
+    {
+      "id": "ped-014",
+      "clienteId": "cli-013",
+      "piezaId": "pz-029",
+      "cantidad": 652,
+      "fechaSolicitud": "2026-08-20",
+      "fechaCompromiso": "2026-09-17",
+      "prioridad": "Baja",
+      "estatus": "Activo",
+      "origen": "mock"
+    },
+    {
+      "id": "ped-015",
+      "clienteId": "cli-002",
+      "piezaId": "pz-009",
+      "cantidad": 3992,
+      "fechaSolicitud": "2026-09-09",
+      "fechaCompromiso": "2026-09-23",
+      "prioridad": "Baja",
+      "estatus": "Activo",
+      "origen": "mock"
+    },
+    {
+      "id": "ped-016",
+      "clienteId": "cli-015",
+      "piezaId": "pz-029",
+      "cantidad": 4502,
+      "fechaSolicitud": "2026-06-10",
+      "fechaCompromiso": "2026-06-25",
+      "prioridad": "Media",
+      "estatus": "Activo",
+      "origen": "mock"
+    },
+    {
+      "id": "ped-017",
+      "clienteId": "cli-009",
+      "piezaId": "pz-026",
+      "cantidad": 5456,
+      "fechaSolicitud": "2026-10-26",
+      "fechaCompromiso": "2026-11-25",
+      "prioridad": "Media",
+      "estatus": "Activo",
+      "origen": "mock"
+    },
+    {
+      "id": "ped-018",
+      "clienteId": "cli-011",
+      "piezaId": "pz-036",
+      "cantidad": 5405,
+      "fechaSolicitud": "2026-11-04",
+      "fechaCompromiso": "2026-11-18",
+      "prioridad": "Alta",
+      "estatus": "Activo",
+      "origen": "mock"
+    },
+    {
+      "id": "ped-019",
+      "clienteId": "cli-015",
+      "piezaId": "pz-029",
+      "cantidad": 9564,
+      "fechaSolicitud": "2026-03-09",
+      "fechaCompromiso": "2026-03-28",
+      "prioridad": "Media",
+      "estatus": "Activo",
+      "origen": "mock"
+    },
+    {
+      "id": "ped-020",
+      "clienteId": "cli-012",
+      "piezaId": "pz-033",
+      "cantidad": 3835,
+      "fechaSolicitud": "2026-11-21",
+      "fechaCompromiso": "2026-12-09",
+      "prioridad": "Media",
+      "estatus": "Activo",
+      "origen": "mock"
+    },
+    {
+      "id": "ped-021",
+      "clienteId": "cli-005",
+      "piezaId": "pz-014",
+      "cantidad": 1332,
+      "fechaSolicitud": "2026-02-21",
+      "fechaCompromiso": "2026-03-16",
+      "prioridad": "Baja",
+      "estatus": "Activo",
       "origen": "mock"
     }
   ],
   "requerimientos": [
     {
-      "id": "REQ1",
-      "oportunidadId": "OP3",
-      "descripcion": "Tipo de montacargas a utilizar",
+      "id": "req-001",
+      "pedidoId": "ped-001",
+      "descripcion": "Especificación de color aprobada por cliente",
+      "completo": true,
+      "fecha": "2026-05-15",
+      "origen": "mock"
+    },
+    {
+      "id": "req-002",
+      "pedidoId": "ped-002",
+      "descripcion": "Validación dimensional CMM",
+      "completo": true,
+      "fecha": "2026-02-02",
+      "origen": "mock"
+    },
+    {
+      "id": "req-003",
+      "pedidoId": "ped-003",
+      "descripcion": "Validación dimensional CMM",
+      "completo": true,
+      "fecha": "2026-04-06",
+      "origen": "mock"
+    },
+    {
+      "id": "req-004",
+      "pedidoId": "ped-004",
+      "descripcion": "Muestra de aprobación (first article)",
       "completo": false,
-      "fecha": "2026-03-20",
+      "fecha": "2026-01-06",
       "origen": "mock"
     },
     {
-      "id": "REQ2",
-      "oportunidadId": "OP3",
-      "descripcion": "Dimensiones de la nave disponible",
+      "id": "req-005",
+      "pedidoId": "ped-004",
+      "descripcion": "Instrucciones de empaque especial",
+      "completo": true,
+      "fecha": "2026-01-06",
+      "origen": "mock"
+    },
+    {
+      "id": "req-006",
+      "pedidoId": "ped-004",
+      "descripcion": "Especificación de color aprobada por cliente",
+      "completo": true,
+      "fecha": "2026-01-06",
+      "origen": "mock"
+    },
+    {
+      "id": "req-007",
+      "pedidoId": "ped-005",
+      "descripcion": "Instrucciones de empaque especial",
       "completo": false,
-      "fecha": "2026-03-20",
+      "fecha": "2026-05-14",
       "origen": "mock"
     },
     {
-      "id": "REQ3",
-      "oportunidadId": "OP3",
-      "descripcion": "Plano de distribución actual",
+      "id": "req-008",
+      "pedidoId": "ped-006",
+      "descripcion": "Instrucciones de empaque especial",
       "completo": false,
-      "fecha": "2026-03-20",
+      "fecha": "2026-08-05",
       "origen": "mock"
     },
     {
-      "id": "REQ4",
-      "oportunidadId": "OP3",
-      "descripcion": "Capacidad de carga por nivel requerida",
+      "id": "req-009",
+      "pedidoId": "ped-006",
+      "descripcion": "Validación dimensional CMM",
       "completo": false,
-      "fecha": "2026-03-20",
+      "fecha": "2026-08-05",
       "origen": "mock"
     },
     {
-      "id": "REQ5",
-      "oportunidadId": "OP4",
-      "descripcion": "Fecha límite de instalación",
+      "id": "req-010",
+      "pedidoId": "ped-007",
+      "descripcion": "Plano técnico actualizado",
       "completo": true,
-      "fecha": "2026-04-26",
+      "fecha": "2026-01-24",
       "origen": "mock"
     },
     {
-      "id": "REQ6",
-      "oportunidadId": "OP4",
-      "descripcion": "Dimensiones de la nave disponible",
-      "completo": true,
-      "fecha": "2026-04-26",
-      "origen": "mock"
-    },
-    {
-      "id": "REQ7",
-      "oportunidadId": "OP4",
-      "descripcion": "Capacidad de carga por nivel requerida",
+      "id": "req-011",
+      "pedidoId": "ped-007",
+      "descripcion": "Especificación de color aprobada por cliente",
       "completo": false,
-      "fecha": "2026-04-26",
+      "fecha": "2026-01-24",
       "origen": "mock"
     },
     {
-      "id": "REQ8",
-      "oportunidadId": "OP5",
-      "descripcion": "Plano de distribución actual",
+      "id": "req-012",
+      "pedidoId": "ped-008",
+      "descripcion": "Validación dimensional CMM",
       "completo": false,
-      "fecha": "2026-05-17",
+      "fecha": "2026-09-06",
       "origen": "mock"
     },
     {
-      "id": "REQ9",
-      "oportunidadId": "OP5",
-      "descripcion": "Fecha límite de instalación",
+      "id": "req-013",
+      "pedidoId": "ped-009",
+      "descripcion": "Muestra de aprobación (first article)",
       "completo": true,
-      "fecha": "2026-05-17",
+      "fecha": "2026-02-20",
       "origen": "mock"
     },
     {
-      "id": "REQ10",
-      "oportunidadId": "OP5",
-      "descripcion": "Capacidad de carga por nivel requerida",
-      "completo": true,
-      "fecha": "2026-05-17",
-      "origen": "mock"
-    },
-    {
-      "id": "REQ11",
-      "oportunidadId": "OP5",
-      "descripcion": "Dimensiones de la nave disponible",
-      "completo": true,
-      "fecha": "2026-05-17",
-      "origen": "mock"
-    },
-    {
-      "id": "REQ12",
-      "oportunidadId": "OP6",
-      "descripcion": "Plano de distribución actual",
+      "id": "req-014",
+      "pedidoId": "ped-009",
+      "descripcion": "Instrucciones de empaque especial",
       "completo": false,
-      "fecha": "2026-06-07",
+      "fecha": "2026-02-20",
       "origen": "mock"
     },
     {
-      "id": "REQ13",
-      "oportunidadId": "OP6",
-      "descripcion": "Capacidad de carga por nivel requerida",
-      "completo": true,
-      "fecha": "2026-06-07",
-      "origen": "mock"
-    },
-    {
-      "id": "REQ14",
-      "oportunidadId": "OP7",
-      "descripcion": "Plano de distribución actual",
-      "completo": true,
-      "fecha": "2026-07-23",
-      "origen": "mock"
-    },
-    {
-      "id": "REQ15",
-      "oportunidadId": "OP7",
-      "descripcion": "Dimensiones de la nave disponible",
+      "id": "req-015",
+      "pedidoId": "ped-009",
+      "descripcion": "Certificado de materia prima",
       "completo": false,
-      "fecha": "2026-07-23",
+      "fecha": "2026-02-20",
       "origen": "mock"
     },
     {
-      "id": "REQ16",
-      "oportunidadId": "OP7",
-      "descripcion": "Tipo de montacargas a utilizar",
+      "id": "req-016",
+      "pedidoId": "ped-010",
+      "descripcion": "Muestra de aprobación (first article)",
       "completo": false,
-      "fecha": "2026-07-23",
+      "fecha": "2026-10-08",
       "origen": "mock"
     },
     {
-      "id": "REQ17",
-      "oportunidadId": "OP7",
-      "descripcion": "Fecha límite de instalación",
-      "completo": true,
-      "fecha": "2026-07-23",
-      "origen": "mock"
-    },
-    {
-      "id": "REQ18",
-      "oportunidadId": "OP8",
-      "descripcion": "Fecha límite de instalación",
-      "completo": true,
-      "fecha": "2026-08-17",
-      "origen": "mock"
-    },
-    {
-      "id": "REQ19",
-      "oportunidadId": "OP8",
-      "descripcion": "Tipo de montacargas a utilizar",
-      "completo": true,
-      "fecha": "2026-08-17",
-      "origen": "mock"
-    },
-    {
-      "id": "REQ20",
-      "oportunidadId": "OP8",
-      "descripcion": "Capacidad de carga por nivel requerida",
-      "completo": true,
-      "fecha": "2026-08-17",
-      "origen": "mock"
-    },
-    {
-      "id": "REQ21",
-      "oportunidadId": "OP8",
-      "descripcion": "Plano de distribución actual",
-      "completo": true,
-      "fecha": "2026-08-17",
-      "origen": "mock"
-    },
-    {
-      "id": "REQ22",
-      "oportunidadId": "OP9",
-      "descripcion": "Plano de distribución actual",
-      "completo": true,
-      "fecha": "2026-09-22",
-      "origen": "mock"
-    },
-    {
-      "id": "REQ23",
-      "oportunidadId": "OP9",
-      "descripcion": "Tipo de montacargas a utilizar",
-      "completo": true,
-      "fecha": "2026-09-22",
-      "origen": "mock"
-    },
-    {
-      "id": "REQ24",
-      "oportunidadId": "OP9",
-      "descripcion": "Dimensiones de la nave disponible",
-      "completo": true,
-      "fecha": "2026-09-22",
-      "origen": "mock"
-    },
-    {
-      "id": "REQ25",
-      "oportunidadId": "OP10",
-      "descripcion": "Capacidad de carga por nivel requerida",
+      "id": "req-017",
+      "pedidoId": "ped-011",
+      "descripcion": "Plano técnico actualizado",
       "completo": false,
-      "fecha": "2026-10-24",
+      "fecha": "2026-11-19",
       "origen": "mock"
     },
     {
-      "id": "REQ26",
-      "oportunidadId": "OP10",
-      "descripcion": "Tipo de montacargas a utilizar",
+      "id": "req-018",
+      "pedidoId": "ped-011",
+      "descripcion": "Muestra de aprobación (first article)",
       "completo": true,
-      "fecha": "2026-10-24",
+      "fecha": "2026-11-19",
       "origen": "mock"
     },
     {
-      "id": "REQ27",
-      "oportunidadId": "OP10",
-      "descripcion": "Fecha límite de instalación",
-      "completo": true,
-      "fecha": "2026-10-24",
-      "origen": "mock"
-    },
-    {
-      "id": "REQ28",
-      "oportunidadId": "OP11",
-      "descripcion": "Fecha límite de instalación",
+      "id": "req-019",
+      "pedidoId": "ped-011",
+      "descripcion": "Certificado de materia prima",
       "completo": false,
-      "fecha": "2026-11-14",
+      "fecha": "2026-11-19",
       "origen": "mock"
     },
     {
-      "id": "REQ29",
-      "oportunidadId": "OP11",
-      "descripcion": "Dimensiones de la nave disponible",
-      "completo": true,
-      "fecha": "2026-11-14",
-      "origen": "mock"
-    },
-    {
-      "id": "REQ30",
-      "oportunidadId": "OP11",
-      "descripcion": "Plano de distribución actual",
+      "id": "req-020",
+      "pedidoId": "ped-012",
+      "descripcion": "Muestra de aprobación (first article)",
       "completo": false,
-      "fecha": "2026-11-14",
+      "fecha": "2026-11-23",
       "origen": "mock"
     },
     {
-      "id": "REQ31",
-      "oportunidadId": "OP12",
-      "descripcion": "Dimensiones de la nave disponible",
+      "id": "req-021",
+      "pedidoId": "ped-013",
+      "descripcion": "Plano técnico actualizado",
       "completo": true,
-      "fecha": "2026-12-18",
+      "fecha": "2026-11-10",
       "origen": "mock"
     },
     {
-      "id": "REQ32",
-      "oportunidadId": "OP12",
-      "descripcion": "Plano de distribución actual",
+      "id": "req-022",
+      "pedidoId": "ped-013",
+      "descripcion": "Validación dimensional CMM",
       "completo": true,
-      "fecha": "2026-12-18",
+      "fecha": "2026-11-10",
       "origen": "mock"
     },
     {
-      "id": "REQ33",
-      "oportunidadId": "OP13",
-      "descripcion": "Dimensiones de la nave disponible",
+      "id": "req-023",
+      "pedidoId": "ped-014",
+      "descripcion": "Especificación de color aprobada por cliente",
       "completo": true,
-      "fecha": "2026-01-13",
+      "fecha": "2026-08-20",
       "origen": "mock"
     },
     {
-      "id": "REQ34",
-      "oportunidadId": "OP13",
-      "descripcion": "Capacidad de carga por nivel requerida",
+      "id": "req-024",
+      "pedidoId": "ped-015",
+      "descripcion": "Plano técnico actualizado",
       "completo": true,
-      "fecha": "2026-01-13",
+      "fecha": "2026-09-09",
       "origen": "mock"
     },
     {
-      "id": "REQ35",
-      "oportunidadId": "OP13",
-      "descripcion": "Plano de distribución actual",
+      "id": "req-025",
+      "pedidoId": "ped-015",
+      "descripcion": "Validación dimensional CMM",
       "completo": true,
-      "fecha": "2026-01-13",
+      "fecha": "2026-09-09",
       "origen": "mock"
     },
     {
-      "id": "REQ36",
-      "oportunidadId": "OP14",
-      "descripcion": "Fecha límite de instalación",
+      "id": "req-026",
+      "pedidoId": "ped-016",
+      "descripcion": "Plano técnico actualizado",
       "completo": true,
-      "fecha": "2026-02-27",
+      "fecha": "2026-06-10",
       "origen": "mock"
     },
     {
-      "id": "REQ37",
-      "oportunidadId": "OP14",
-      "descripcion": "Plano de distribución actual",
+      "id": "req-027",
+      "pedidoId": "ped-016",
+      "descripcion": "Instrucciones de empaque especial",
       "completo": true,
-      "fecha": "2026-02-27",
+      "fecha": "2026-06-10",
       "origen": "mock"
     },
     {
-      "id": "REQ38",
-      "oportunidadId": "OP16",
-      "descripcion": "Plano de distribución actual",
+      "id": "req-028",
+      "pedidoId": "ped-017",
+      "descripcion": "Plano técnico actualizado",
       "completo": true,
-      "fecha": "2026-04-22",
+      "fecha": "2026-10-26",
       "origen": "mock"
     },
     {
-      "id": "REQ39",
-      "oportunidadId": "OP16",
-      "descripcion": "Fecha límite de instalación",
-      "completo": true,
-      "fecha": "2026-04-22",
+      "id": "req-029",
+      "pedidoId": "ped-017",
+      "descripcion": "Especificación de color aprobada por cliente",
+      "completo": false,
+      "fecha": "2026-10-26",
       "origen": "mock"
     },
     {
-      "id": "REQ40",
-      "oportunidadId": "OP16",
-      "descripcion": "Tipo de montacargas a utilizar",
+      "id": "req-030",
+      "pedidoId": "ped-017",
+      "descripcion": "Instrucciones de empaque especial",
       "completo": true,
-      "fecha": "2026-04-22",
+      "fecha": "2026-10-26",
       "origen": "mock"
     },
     {
-      "id": "REQ41",
-      "oportunidadId": "OP17",
-      "descripcion": "Plano de distribución actual",
+      "id": "req-031",
+      "pedidoId": "ped-018",
+      "descripcion": "Especificación de color aprobada por cliente",
       "completo": true,
-      "fecha": "2026-05-06",
+      "fecha": "2026-11-04",
       "origen": "mock"
     },
     {
-      "id": "REQ42",
-      "oportunidadId": "OP17",
-      "descripcion": "Capacidad de carga por nivel requerida",
+      "id": "req-032",
+      "pedidoId": "ped-018",
+      "descripcion": "Validación dimensional CMM",
       "completo": true,
-      "fecha": "2026-05-06",
+      "fecha": "2026-11-04",
+      "origen": "mock"
+    },
+    {
+      "id": "req-033",
+      "pedidoId": "ped-019",
+      "descripcion": "Muestra de aprobación (first article)",
+      "completo": true,
+      "fecha": "2026-03-09",
+      "origen": "mock"
+    },
+    {
+      "id": "req-034",
+      "pedidoId": "ped-019",
+      "descripcion": "Instrucciones de empaque especial",
+      "completo": false,
+      "fecha": "2026-03-09",
+      "origen": "mock"
+    },
+    {
+      "id": "req-035",
+      "pedidoId": "ped-020",
+      "descripcion": "Certificado de materia prima",
+      "completo": true,
+      "fecha": "2026-11-21",
+      "origen": "mock"
+    },
+    {
+      "id": "req-036",
+      "pedidoId": "ped-020",
+      "descripcion": "Plano técnico actualizado",
+      "completo": false,
+      "fecha": "2026-11-21",
+      "origen": "mock"
+    },
+    {
+      "id": "req-037",
+      "pedidoId": "ped-020",
+      "descripcion": "Especificación de color aprobada por cliente",
+      "completo": true,
+      "fecha": "2026-11-21",
+      "origen": "mock"
+    },
+    {
+      "id": "req-038",
+      "pedidoId": "ped-021",
+      "descripcion": "Validación dimensional CMM",
+      "completo": true,
+      "fecha": "2026-02-21",
+      "origen": "mock"
+    },
+    {
+      "id": "req-039",
+      "pedidoId": "ped-021",
+      "descripcion": "Certificado de materia prima",
+      "completo": true,
+      "fecha": "2026-02-21",
+      "origen": "mock"
+    },
+    {
+      "id": "req-040",
+      "pedidoId": "ped-021",
+      "descripcion": "Plano técnico actualizado",
+      "completo": true,
+      "fecha": "2026-02-21",
+      "origen": "mock"
+    }
+  ],
+  "escenarios": [
+    {
+      "id": "esc-base",
+      "nombre": "Plan actual (base)",
+      "tipo": "Base",
+      "cumplimientoPct": 81.4,
+      "horasExtra": 312,
+      "cambiosNoProgramados": 9,
+      "costoEstimado": 1840000,
+      "utilizacionPct": 71.2,
+      "origen": "mock"
+    },
+    {
+      "id": "esc-alt1",
+      "nombre": "Alternativa 1 — nivelar turnos",
+      "tipo": "Alternativa",
+      "cumplimientoPct": 88.6,
+      "horasExtra": 198,
+      "cambiosNoProgramados": 6,
+      "costoEstimado": 1705000,
+      "utilizacionPct": 77.8,
+      "origen": "mock"
+    },
+    {
+      "id": "esc-alt2",
+      "nombre": "Alternativa 2 — priorizar automotriz",
+      "tipo": "Alternativa",
+      "cumplimientoPct": 85.1,
+      "horasExtra": 240,
+      "cambiosNoProgramados": 11,
+      "costoEstimado": 1770000,
+      "utilizacionPct": 74.9,
+      "origen": "mock"
+    }
+  ],
+  "ordenes": [
+    {
+      "id": "ord-001",
+      "pedidoId": "ped-001",
+      "maquinaId": "maq-10",
+      "moldeId": "mol-007",
+      "piezaId": "pz-007",
+      "cantidad": 3506,
+      "fechaInicio": "2026-05-18",
+      "fechaEntregaEstimada": "2026-05-26",
+      "fechaEntregaReal": null,
+      "estado": "En inspección de calidad",
+      "origen": "mock"
+    },
+    {
+      "id": "ord-002",
+      "pedidoId": "ped-002",
+      "maquinaId": "maq-05",
+      "moldeId": "mol-008",
+      "piezaId": "pz-008",
+      "cantidad": 9516,
+      "fechaInicio": "2026-02-07",
+      "fechaEntregaEstimada": "2026-02-21",
+      "fechaEntregaReal": null,
+      "estado": "En inspección de calidad",
+      "origen": "mock"
+    },
+    {
+      "id": "ord-003",
+      "pedidoId": "ped-003",
+      "maquinaId": "maq-06",
+      "moldeId": "mol-003",
+      "piezaId": "pz-028",
+      "cantidad": 2028,
+      "fechaInicio": "2026-04-10",
+      "fechaEntregaEstimada": "2026-04-24",
+      "fechaEntregaReal": null,
+      "estado": "En inspección de calidad",
+      "origen": "mock"
+    },
+    {
+      "id": "ord-004",
+      "pedidoId": "ped-004",
+      "maquinaId": "maq-04",
+      "moldeId": "mol-014",
+      "piezaId": "pz-014",
+      "cantidad": 7070,
+      "fechaInicio": "2026-01-10",
+      "fechaEntregaEstimada": "2026-01-27",
+      "fechaEntregaReal": null,
+      "estado": "En inspección de calidad",
+      "origen": "mock"
+    },
+    {
+      "id": "ord-005",
+      "pedidoId": "ped-005",
+      "maquinaId": "maq-03",
+      "moldeId": "mol-019",
+      "piezaId": "pz-019",
+      "cantidad": 7954,
+      "fechaInicio": "2026-05-19",
+      "fechaEntregaEstimada": "2026-06-02",
+      "fechaEntregaReal": null,
+      "estado": "En producción",
+      "origen": "mock"
+    },
+    {
+      "id": "ord-006",
+      "pedidoId": "ped-006",
+      "maquinaId": "maq-01",
+      "moldeId": "mol-011",
+      "piezaId": "pz-036",
+      "cantidad": 11344,
+      "fechaInicio": "2026-08-08",
+      "fechaEntregaEstimada": "2026-08-22",
+      "fechaEntregaReal": null,
+      "estado": "Planeada",
+      "origen": "mock"
+    },
+    {
+      "id": "ord-007",
+      "pedidoId": "ped-007",
+      "maquinaId": "maq-10",
+      "moldeId": "mol-010",
+      "piezaId": "pz-010",
+      "cantidad": 9383,
+      "fechaInicio": "2026-01-29",
+      "fechaEntregaEstimada": "2026-02-13",
+      "fechaEntregaReal": null,
+      "estado": "En producción",
+      "origen": "mock"
+    },
+    {
+      "id": "ord-008",
+      "pedidoId": "ped-008",
+      "maquinaId": "maq-08",
+      "moldeId": "mol-010",
+      "piezaId": "pz-035",
+      "cantidad": 8738,
+      "fechaInicio": "2026-09-08",
+      "fechaEntregaEstimada": "2026-09-28",
+      "fechaEntregaReal": "2026-10-02",
+      "estado": "Entregada",
+      "origen": "mock"
+    },
+    {
+      "id": "ord-009",
+      "pedidoId": "ped-009",
+      "maquinaId": "maq-12",
+      "moldeId": "mol-014",
+      "piezaId": "pz-014",
+      "cantidad": 3544,
+      "fechaInicio": "2026-02-22",
+      "fechaEntregaEstimada": "2026-03-01",
+      "fechaEntregaReal": null,
+      "estado": "En producción",
+      "origen": "mock"
+    },
+    {
+      "id": "ord-010",
+      "pedidoId": "ped-010",
+      "maquinaId": "maq-11",
+      "moldeId": "mol-007",
+      "piezaId": "pz-007",
+      "cantidad": 2464,
+      "fechaInicio": "2026-10-13",
+      "fechaEntregaEstimada": "2026-10-28",
+      "fechaEntregaReal": null,
+      "estado": "Planeada",
+      "origen": "mock"
+    },
+    {
+      "id": "ord-011",
+      "pedidoId": "ped-011",
+      "maquinaId": "maq-04",
+      "moldeId": "mol-004",
+      "piezaId": "pz-029",
+      "cantidad": 7368,
+      "fechaInicio": "2026-11-22",
+      "fechaEntregaEstimada": "2026-12-04",
+      "fechaEntregaReal": "2026-12-03",
+      "estado": "Entregada",
+      "origen": "mock"
+    },
+    {
+      "id": "ord-012",
+      "pedidoId": "ped-012",
+      "maquinaId": "maq-01",
+      "moldeId": "mol-007",
+      "piezaId": "pz-032",
+      "cantidad": 3846,
+      "fechaInicio": "2026-11-24",
+      "fechaEntregaEstimada": "2026-12-06",
+      "fechaEntregaReal": "2026-12-08",
+      "estado": "Entregada",
+      "origen": "mock"
+    },
+    {
+      "id": "ord-013",
+      "pedidoId": "ped-013",
+      "maquinaId": "maq-02",
+      "moldeId": "mol-017",
+      "piezaId": "pz-017",
+      "cantidad": 11504,
+      "fechaInicio": "2026-11-14",
+      "fechaEntregaEstimada": "2026-12-02",
+      "fechaEntregaReal": "2026-12-04",
+      "estado": "Entregada",
+      "origen": "mock"
+    },
+    {
+      "id": "ord-014",
+      "pedidoId": "ped-014",
+      "maquinaId": "maq-04",
+      "moldeId": "mol-004",
+      "piezaId": "pz-029",
+      "cantidad": 652,
+      "fechaInicio": "2026-08-24",
+      "fechaEntregaEstimada": "2026-09-13",
+      "fechaEntregaReal": null,
+      "estado": "En producción",
+      "origen": "mock"
+    },
+    {
+      "id": "ord-015",
+      "pedidoId": "ped-015",
+      "maquinaId": "maq-03",
+      "moldeId": "mol-009",
+      "piezaId": "pz-009",
+      "cantidad": 3992,
+      "fechaInicio": "2026-09-10",
+      "fechaEntregaEstimada": "2026-09-18",
+      "fechaEntregaReal": "2026-09-17",
+      "estado": "Entregada",
+      "origen": "mock"
+    },
+    {
+      "id": "ord-016",
+      "pedidoId": "ped-016",
+      "maquinaId": "maq-03",
+      "moldeId": "mol-004",
+      "piezaId": "pz-029",
+      "cantidad": 4502,
+      "fechaInicio": "2026-06-15",
+      "fechaEntregaEstimada": "2026-07-04",
+      "fechaEntregaReal": null,
+      "estado": "Planeada",
+      "origen": "mock"
+    },
+    {
+      "id": "ord-017",
+      "pedidoId": "ped-017",
+      "maquinaId": "maq-04",
+      "moldeId": "mol-001",
+      "piezaId": "pz-026",
+      "cantidad": 5456,
+      "fechaInicio": "2026-10-27",
+      "fechaEntregaEstimada": "2026-11-15",
+      "fechaEntregaReal": null,
+      "estado": "Planeada",
+      "origen": "mock"
+    },
+    {
+      "id": "ord-018",
+      "pedidoId": "ped-018",
+      "maquinaId": "maq-08",
+      "moldeId": "mol-011",
+      "piezaId": "pz-036",
+      "cantidad": 5405,
+      "fechaInicio": "2026-11-09",
+      "fechaEntregaEstimada": "2026-11-24",
+      "fechaEntregaReal": "2026-11-25",
+      "estado": "Entregada",
+      "origen": "mock"
+    },
+    {
+      "id": "ord-019",
+      "pedidoId": "ped-019",
+      "maquinaId": "maq-10",
+      "moldeId": "mol-004",
+      "piezaId": "pz-029",
+      "cantidad": 9564,
+      "fechaInicio": "2026-03-14",
+      "fechaEntregaEstimada": "2026-04-01",
+      "fechaEntregaReal": "2026-04-03",
+      "estado": "Entregada",
+      "origen": "mock"
+    },
+    {
+      "id": "ord-020",
+      "pedidoId": "ped-020",
+      "maquinaId": "maq-08",
+      "moldeId": "mol-008",
+      "piezaId": "pz-033",
+      "cantidad": 3835,
+      "fechaInicio": "2026-11-23",
+      "fechaEntregaEstimada": "2026-12-13",
+      "fechaEntregaReal": null,
+      "estado": "En producción",
+      "origen": "mock"
+    },
+    {
+      "id": "ord-021",
+      "pedidoId": "ped-021",
+      "maquinaId": "maq-04",
+      "moldeId": "mol-014",
+      "piezaId": "pz-014",
+      "cantidad": 1332,
+      "fechaInicio": "2026-02-24",
+      "fechaEntregaEstimada": "2026-03-16",
+      "fechaEntregaReal": null,
+      "estado": "En inspección de calidad",
+      "origen": "mock"
+    },
+    {
+      "id": "ord-022",
+      "pedidoId": "ped-001",
+      "maquinaId": "maq-05",
+      "moldeId": "mol-007",
+      "piezaId": "pz-007",
+      "cantidad": 3506,
+      "fechaInicio": "2026-05-19",
+      "fechaEntregaEstimada": "2026-05-26",
+      "fechaEntregaReal": null,
+      "estado": "En inspección de calidad",
+      "origen": "mock"
+    }
+  ],
+  "proveedores": [
+    {
+      "id": "prov-01",
+      "nombre": "Polímeros del Bajío",
+      "materialPrincipal": "TPE",
+      "confiabilidadPct": 83.4,
+      "tiempoEntregaDias": 8,
+      "origen": "mock"
+    },
+    {
+      "id": "prov-02",
+      "nombre": "Resinas Industriales Alcázar",
+      "materialPrincipal": "Pigmento blanco",
+      "confiabilidadPct": 79.6,
+      "tiempoEntregaDias": 5,
+      "origen": "mock"
+    },
+    {
+      "id": "prov-03",
+      "nombre": "Masterbatch Querétaro",
+      "materialPrincipal": "TPE",
+      "confiabilidadPct": 85.7,
+      "tiempoEntregaDias": 5,
+      "origen": "mock"
+    },
+    {
+      "id": "prov-04",
+      "nombre": "Insumos Técnicos Mavil",
+      "materialPrincipal": "Antioxidante",
+      "confiabilidadPct": 82.3,
+      "tiempoEntregaDias": 9,
+      "origen": "mock"
+    },
+    {
+      "id": "prov-05",
+      "nombre": "Empaques Centro Occidente",
+      "materialPrincipal": "POM Delrin (grado médico)",
+      "confiabilidadPct": 84.6,
+      "tiempoEntregaDias": 10,
+      "origen": "mock"
+    },
+    {
+      "id": "prov-06",
+      "nombre": "Distribuidora de Aditivos Soler",
+      "materialPrincipal": "POM Delrin (grado médico)",
+      "confiabilidadPct": 79.2,
+      "tiempoEntregaDias": 9,
+      "origen": "mock"
+    },
+    {
+      "id": "prov-07",
+      "nombre": "Polímeros Técnicos Loreto",
+      "materialPrincipal": "Nylon 6 (grado médico)",
+      "confiabilidadPct": 96.1,
+      "tiempoEntregaDias": 12,
+      "origen": "mock"
+    },
+    {
+      "id": "prov-08",
+      "nombre": "Suministros Industriales Vanti",
+      "materialPrincipal": "Antioxidante",
+      "confiabilidadPct": 78.4,
+      "tiempoEntregaDias": 15,
+      "origen": "mock"
+    },
+    {
+      "id": "prov-09",
+      "nombre": "Resinas Médicas Clarent",
+      "materialPrincipal": "Pigmento gris RAL7035",
+      "confiabilidadPct": 85.6,
+      "tiempoEntregaDias": 3,
+      "origen": "mock"
+    }
+  ],
+  "compras": [
+    {
+      "id": "com-001",
+      "materialId": "mat-012",
+      "proveedorId": "prov-05",
+      "tipo": "Urgente",
+      "cantidad": 2436,
+      "fechaSolicitud": "2026-07-18",
+      "estado": "Recibida",
+      "origen": "mock"
+    },
+    {
+      "id": "com-002",
+      "materialId": "mat-026",
+      "proveedorId": "prov-04",
+      "tipo": "Normal",
+      "cantidad": 1792,
+      "fechaSolicitud": "2026-08-01",
+      "estado": "Autorizada",
+      "origen": "mock"
+    },
+    {
+      "id": "com-003",
+      "materialId": "mat-011",
+      "proveedorId": "prov-07",
+      "tipo": "Urgente",
+      "cantidad": 2387,
+      "fechaSolicitud": "2026-03-20",
+      "estado": "Recibida",
+      "origen": "mock"
+    },
+    {
+      "id": "com-004",
+      "materialId": "mat-001",
+      "proveedorId": "prov-07",
+      "tipo": "Normal",
+      "cantidad": 1955,
+      "fechaSolicitud": "2026-02-21",
+      "estado": "Pedida",
+      "origen": "mock"
+    },
+    {
+      "id": "com-005",
+      "materialId": "mat-005",
+      "proveedorId": "prov-08",
+      "tipo": "Normal",
+      "cantidad": 2062,
+      "fechaSolicitud": "2026-06-07",
+      "estado": "Autorizada",
+      "origen": "mock"
+    },
+    {
+      "id": "com-006",
+      "materialId": "mat-011",
+      "proveedorId": "prov-06",
+      "tipo": "Urgente",
+      "cantidad": 535,
+      "fechaSolicitud": "2026-07-09",
+      "estado": "Autorizada",
+      "origen": "mock"
+    },
+    {
+      "id": "com-007",
+      "materialId": "mat-016",
+      "proveedorId": "prov-01",
+      "tipo": "Urgente",
+      "cantidad": 2862,
+      "fechaSolicitud": "2026-06-08",
+      "estado": "Solicitada",
+      "origen": "mock"
+    },
+    {
+      "id": "com-008",
+      "materialId": "mat-003",
+      "proveedorId": "prov-01",
+      "tipo": "Urgente",
+      "cantidad": 283,
+      "fechaSolicitud": "2026-04-27",
+      "estado": "Recibida",
+      "origen": "mock"
+    },
+    {
+      "id": "com-009",
+      "materialId": "mat-020",
+      "proveedorId": "prov-03",
+      "tipo": "Normal",
+      "cantidad": 1092,
+      "fechaSolicitud": "2026-02-19",
+      "estado": "Pedida",
+      "origen": "mock"
+    },
+    {
+      "id": "com-010",
+      "materialId": "mat-015",
+      "proveedorId": "prov-05",
+      "tipo": "Urgente",
+      "cantidad": 669,
+      "fechaSolicitud": "2026-10-24",
+      "estado": "Solicitada",
+      "origen": "mock"
+    },
+    {
+      "id": "com-011",
+      "materialId": "mat-025",
+      "proveedorId": "prov-03",
+      "tipo": "Urgente",
+      "cantidad": 2558,
+      "fechaSolicitud": "2026-01-10",
+      "estado": "Solicitada",
+      "origen": "mock"
+    },
+    {
+      "id": "com-012",
+      "materialId": "mat-022",
+      "proveedorId": "prov-07",
+      "tipo": "Normal",
+      "cantidad": 2769,
+      "fechaSolicitud": "2026-02-19",
+      "estado": "Recibida",
+      "origen": "mock"
+    },
+    {
+      "id": "com-013",
+      "materialId": "mat-008",
+      "proveedorId": "prov-02",
+      "tipo": "Urgente",
+      "cantidad": 695,
+      "fechaSolicitud": "2026-11-20",
+      "estado": "Autorizada",
+      "origen": "mock"
+    },
+    {
+      "id": "com-014",
+      "materialId": "mat-026",
+      "proveedorId": "prov-01",
+      "tipo": "Normal",
+      "cantidad": 2272,
+      "fechaSolicitud": "2026-06-03",
+      "estado": "Autorizada",
+      "origen": "mock"
+    },
+    {
+      "id": "com-015",
+      "materialId": "mat-021",
+      "proveedorId": "prov-06",
+      "tipo": "Normal",
+      "cantidad": 1975,
+      "fechaSolicitud": "2026-08-04",
+      "estado": "Autorizada",
+      "origen": "mock"
+    },
+    {
+      "id": "com-016",
+      "materialId": "mat-012",
+      "proveedorId": "prov-08",
+      "tipo": "Urgente",
+      "cantidad": 1306,
+      "fechaSolicitud": "2026-09-21",
+      "estado": "Autorizada",
+      "origen": "mock"
+    },
+    {
+      "id": "com-017",
+      "materialId": "mat-020",
+      "proveedorId": "prov-09",
+      "tipo": "Urgente",
+      "cantidad": 1520,
+      "fechaSolicitud": "2026-10-09",
+      "estado": "Pedida",
+      "origen": "mock"
+    },
+    {
+      "id": "com-018",
+      "materialId": "mat-028",
+      "proveedorId": "prov-04",
+      "tipo": "Urgente",
+      "cantidad": 2103,
+      "fechaSolicitud": "2026-08-08",
+      "estado": "Solicitada",
+      "origen": "mock"
+    },
+    {
+      "id": "com-019",
+      "materialId": "mat-019",
+      "proveedorId": "prov-07",
+      "tipo": "Normal",
+      "cantidad": 2197,
+      "fechaSolicitud": "2026-06-06",
+      "estado": "Pedida",
+      "origen": "mock"
+    },
+    {
+      "id": "com-020",
+      "materialId": "mat-007",
+      "proveedorId": "prov-06",
+      "tipo": "Urgente",
+      "cantidad": 1331,
+      "fechaSolicitud": "2026-10-23",
+      "estado": "Autorizada",
+      "origen": "mock"
+    },
+    {
+      "id": "com-021",
+      "materialId": "mat-018",
+      "proveedorId": "prov-01",
+      "tipo": "Normal",
+      "cantidad": 1864,
+      "fechaSolicitud": "2026-04-24",
+      "estado": "Solicitada",
+      "origen": "mock"
+    },
+    {
+      "id": "com-022",
+      "materialId": "mat-016",
+      "proveedorId": "prov-09",
+      "tipo": "Urgente",
+      "cantidad": 2210,
+      "fechaSolicitud": "2026-11-23",
+      "estado": "Pedida",
+      "origen": "mock"
+    }
+  ],
+  "lotesCalidad": [
+    {
+      "id": "lot-001",
+      "ordenId": "ord-001",
+      "piezaId": "pz-007",
+      "cantidadProducida": 3506,
+      "conformes": 3375,
+      "rechazados": 131,
+      "fecha": "2026-05-26",
+      "origen": "mock"
+    },
+    {
+      "id": "lot-002",
+      "ordenId": "ord-002",
+      "piezaId": "pz-008",
+      "cantidadProducida": 9516,
+      "conformes": 9102,
+      "rechazados": 414,
+      "fecha": "2026-02-21",
+      "origen": "mock"
+    },
+    {
+      "id": "lot-003",
+      "ordenId": "ord-003",
+      "piezaId": "pz-028",
+      "cantidadProducida": 2028,
+      "conformes": 1958,
+      "rechazados": 70,
+      "fecha": "2026-04-24",
+      "origen": "mock"
+    },
+    {
+      "id": "lot-004",
+      "ordenId": "ord-004",
+      "piezaId": "pz-014",
+      "cantidadProducida": 7070,
+      "conformes": 6593,
+      "rechazados": 477,
+      "fecha": "2026-01-27",
+      "origen": "mock"
+    },
+    {
+      "id": "lot-005",
+      "ordenId": "ord-008",
+      "piezaId": "pz-035",
+      "cantidadProducida": 8738,
+      "conformes": 8357,
+      "rechazados": 381,
+      "fecha": "2026-09-28",
+      "origen": "mock"
+    },
+    {
+      "id": "lot-006",
+      "ordenId": "ord-011",
+      "piezaId": "pz-029",
+      "cantidadProducida": 7368,
+      "conformes": 6776,
+      "rechazados": 592,
+      "fecha": "2026-12-04",
+      "origen": "mock"
+    },
+    {
+      "id": "lot-007",
+      "ordenId": "ord-012",
+      "piezaId": "pz-032",
+      "cantidadProducida": 3846,
+      "conformes": 3771,
+      "rechazados": 75,
+      "fecha": "2026-12-06",
+      "origen": "mock"
+    },
+    {
+      "id": "lot-008",
+      "ordenId": "ord-013",
+      "piezaId": "pz-017",
+      "cantidadProducida": 11504,
+      "conformes": 10742,
+      "rechazados": 762,
+      "fecha": "2026-12-02",
+      "origen": "mock"
+    },
+    {
+      "id": "lot-009",
+      "ordenId": "ord-015",
+      "piezaId": "pz-009",
+      "cantidadProducida": 3992,
+      "conformes": 3972,
+      "rechazados": 20,
+      "fecha": "2026-09-18",
+      "origen": "mock"
+    },
+    {
+      "id": "lot-010",
+      "ordenId": "ord-018",
+      "piezaId": "pz-036",
+      "cantidadProducida": 5405,
+      "conformes": 4784,
+      "rechazados": 621,
+      "fecha": "2026-11-24",
+      "origen": "mock"
+    },
+    {
+      "id": "lot-011",
+      "ordenId": "ord-019",
+      "piezaId": "pz-029",
+      "cantidadProducida": 9564,
+      "conformes": 9382,
+      "rechazados": 182,
+      "fecha": "2026-04-01",
+      "origen": "mock"
+    },
+    {
+      "id": "lot-012",
+      "ordenId": "ord-021",
+      "piezaId": "pz-014",
+      "cantidadProducida": 1332,
+      "conformes": 1286,
+      "rechazados": 46,
+      "fecha": "2026-03-16",
+      "origen": "mock"
+    },
+    {
+      "id": "lot-013",
+      "ordenId": "ord-022",
+      "piezaId": "pz-007",
+      "cantidadProducida": 3506,
+      "conformes": 3433,
+      "rechazados": 73,
+      "fecha": "2026-05-26",
+      "origen": "mock"
+    }
+  ],
+  "causasScrap": [
+    {
+      "id": "cs-001",
+      "loteId": "lot-001",
+      "causa": "Rechupe",
+      "cantidad": 52,
+      "origen": "mock"
+    },
+    {
+      "id": "cs-002",
+      "loteId": "lot-001",
+      "causa": "Flash",
+      "cantidad": 31,
+      "origen": "mock"
+    },
+    {
+      "id": "cs-003",
+      "loteId": "lot-001",
+      "causa": "Quemadura",
+      "cantidad": 18,
+      "origen": "mock"
+    },
+    {
+      "id": "cs-004",
+      "loteId": "lot-001",
+      "causa": "Alabeo",
+      "cantidad": 13,
+      "origen": "mock"
+    },
+    {
+      "id": "cs-005",
+      "loteId": "lot-001",
+      "causa": "Contaminación",
+      "cantidad": 9,
+      "origen": "mock"
+    },
+    {
+      "id": "cs-006",
+      "loteId": "lot-001",
+      "causa": "Corto de llenado",
+      "cantidad": 7,
+      "origen": "mock"
+    },
+    {
+      "id": "cs-007",
+      "loteId": "lot-002",
+      "causa": "Rechupe",
+      "cantidad": 166,
+      "origen": "mock"
+    },
+    {
+      "id": "cs-008",
+      "loteId": "lot-002",
+      "causa": "Flash",
+      "cantidad": 99,
+      "origen": "mock"
+    },
+    {
+      "id": "cs-009",
+      "loteId": "lot-002",
+      "causa": "Quemadura",
+      "cantidad": 58,
+      "origen": "mock"
+    },
+    {
+      "id": "cs-010",
+      "loteId": "lot-002",
+      "causa": "Alabeo",
+      "cantidad": 41,
+      "origen": "mock"
+    },
+    {
+      "id": "cs-011",
+      "loteId": "lot-002",
+      "causa": "Contaminación",
+      "cantidad": 29,
+      "origen": "mock"
+    },
+    {
+      "id": "cs-012",
+      "loteId": "lot-002",
+      "causa": "Corto de llenado",
+      "cantidad": 21,
+      "origen": "mock"
+    },
+    {
+      "id": "cs-013",
+      "loteId": "lot-003",
+      "causa": "Rechupe",
+      "cantidad": 28,
+      "origen": "mock"
+    },
+    {
+      "id": "cs-014",
+      "loteId": "lot-003",
+      "causa": "Flash",
+      "cantidad": 17,
+      "origen": "mock"
+    },
+    {
+      "id": "cs-015",
+      "loteId": "lot-003",
+      "causa": "Quemadura",
+      "cantidad": 10,
+      "origen": "mock"
+    },
+    {
+      "id": "cs-016",
+      "loteId": "lot-003",
+      "causa": "Alabeo",
+      "cantidad": 7,
+      "origen": "mock"
+    },
+    {
+      "id": "cs-017",
+      "loteId": "lot-003",
+      "causa": "Contaminación",
+      "cantidad": 5,
+      "origen": "mock"
+    },
+    {
+      "id": "cs-018",
+      "loteId": "lot-003",
+      "causa": "Corto de llenado",
+      "cantidad": 3,
+      "origen": "mock"
+    },
+    {
+      "id": "cs-019",
+      "loteId": "lot-004",
+      "causa": "Rechupe",
+      "cantidad": 191,
+      "origen": "mock"
+    },
+    {
+      "id": "cs-020",
+      "loteId": "lot-004",
+      "causa": "Flash",
+      "cantidad": 114,
+      "origen": "mock"
+    },
+    {
+      "id": "cs-021",
+      "loteId": "lot-004",
+      "causa": "Quemadura",
+      "cantidad": 67,
+      "origen": "mock"
+    },
+    {
+      "id": "cs-022",
+      "loteId": "lot-004",
+      "causa": "Alabeo",
+      "cantidad": 48,
+      "origen": "mock"
+    },
+    {
+      "id": "cs-023",
+      "loteId": "lot-004",
+      "causa": "Contaminación",
+      "cantidad": 33,
+      "origen": "mock"
+    },
+    {
+      "id": "cs-024",
+      "loteId": "lot-004",
+      "causa": "Corto de llenado",
+      "cantidad": 24,
+      "origen": "mock"
+    },
+    {
+      "id": "cs-025",
+      "loteId": "lot-005",
+      "causa": "Rechupe",
+      "cantidad": 152,
+      "origen": "mock"
+    },
+    {
+      "id": "cs-026",
+      "loteId": "lot-005",
+      "causa": "Flash",
+      "cantidad": 91,
+      "origen": "mock"
+    },
+    {
+      "id": "cs-027",
+      "loteId": "lot-005",
+      "causa": "Quemadura",
+      "cantidad": 53,
+      "origen": "mock"
+    },
+    {
+      "id": "cs-028",
+      "loteId": "lot-005",
+      "causa": "Alabeo",
+      "cantidad": 38,
+      "origen": "mock"
+    },
+    {
+      "id": "cs-029",
+      "loteId": "lot-005",
+      "causa": "Contaminación",
+      "cantidad": 27,
+      "origen": "mock"
+    },
+    {
+      "id": "cs-030",
+      "loteId": "lot-005",
+      "causa": "Corto de llenado",
+      "cantidad": 19,
+      "origen": "mock"
+    },
+    {
+      "id": "cs-031",
+      "loteId": "lot-006",
+      "causa": "Rechupe",
+      "cantidad": 237,
+      "origen": "mock"
+    },
+    {
+      "id": "cs-032",
+      "loteId": "lot-006",
+      "causa": "Flash",
+      "cantidad": 142,
+      "origen": "mock"
+    },
+    {
+      "id": "cs-033",
+      "loteId": "lot-006",
+      "causa": "Quemadura",
+      "cantidad": 83,
+      "origen": "mock"
+    },
+    {
+      "id": "cs-034",
+      "loteId": "lot-006",
+      "causa": "Alabeo",
+      "cantidad": 59,
+      "origen": "mock"
+    },
+    {
+      "id": "cs-035",
+      "loteId": "lot-006",
+      "causa": "Contaminación",
+      "cantidad": 41,
+      "origen": "mock"
+    },
+    {
+      "id": "cs-036",
+      "loteId": "lot-006",
+      "causa": "Corto de llenado",
+      "cantidad": 30,
+      "origen": "mock"
+    },
+    {
+      "id": "cs-037",
+      "loteId": "lot-007",
+      "causa": "Rechupe",
+      "cantidad": 30,
+      "origen": "mock"
+    },
+    {
+      "id": "cs-038",
+      "loteId": "lot-007",
+      "causa": "Flash",
+      "cantidad": 18,
+      "origen": "mock"
+    },
+    {
+      "id": "cs-039",
+      "loteId": "lot-007",
+      "causa": "Quemadura",
+      "cantidad": 10,
+      "origen": "mock"
+    },
+    {
+      "id": "cs-040",
+      "loteId": "lot-007",
+      "causa": "Alabeo",
+      "cantidad": 8,
+      "origen": "mock"
+    },
+    {
+      "id": "cs-041",
+      "loteId": "lot-007",
+      "causa": "Contaminación",
+      "cantidad": 5,
+      "origen": "mock"
+    },
+    {
+      "id": "cs-042",
+      "loteId": "lot-007",
+      "causa": "Corto de llenado",
+      "cantidad": 4,
+      "origen": "mock"
+    },
+    {
+      "id": "cs-043",
+      "loteId": "lot-008",
+      "causa": "Rechupe",
+      "cantidad": 305,
+      "origen": "mock"
+    },
+    {
+      "id": "cs-044",
+      "loteId": "lot-008",
+      "causa": "Flash",
+      "cantidad": 183,
+      "origen": "mock"
+    },
+    {
+      "id": "cs-045",
+      "loteId": "lot-008",
+      "causa": "Quemadura",
+      "cantidad": 107,
+      "origen": "mock"
+    },
+    {
+      "id": "cs-046",
+      "loteId": "lot-008",
+      "causa": "Alabeo",
+      "cantidad": 76,
+      "origen": "mock"
+    },
+    {
+      "id": "cs-047",
+      "loteId": "lot-008",
+      "causa": "Contaminación",
+      "cantidad": 53,
+      "origen": "mock"
+    },
+    {
+      "id": "cs-048",
+      "loteId": "lot-008",
+      "causa": "Corto de llenado",
+      "cantidad": 38,
+      "origen": "mock"
+    },
+    {
+      "id": "cs-049",
+      "loteId": "lot-009",
+      "causa": "Rechupe",
+      "cantidad": 8,
+      "origen": "mock"
+    },
+    {
+      "id": "cs-050",
+      "loteId": "lot-009",
+      "causa": "Flash",
+      "cantidad": 5,
+      "origen": "mock"
+    },
+    {
+      "id": "cs-051",
+      "loteId": "lot-009",
+      "causa": "Quemadura",
+      "cantidad": 3,
+      "origen": "mock"
+    },
+    {
+      "id": "cs-052",
+      "loteId": "lot-009",
+      "causa": "Alabeo",
+      "cantidad": 2,
+      "origen": "mock"
+    },
+    {
+      "id": "cs-053",
+      "loteId": "lot-009",
+      "causa": "Contaminación",
+      "cantidad": 1,
+      "origen": "mock"
+    },
+    {
+      "id": "cs-054",
+      "loteId": "lot-009",
+      "causa": "Corto de llenado",
+      "cantidad": 1,
+      "origen": "mock"
+    },
+    {
+      "id": "cs-055",
+      "loteId": "lot-010",
+      "causa": "Rechupe",
+      "cantidad": 248,
+      "origen": "mock"
+    },
+    {
+      "id": "cs-056",
+      "loteId": "lot-010",
+      "causa": "Flash",
+      "cantidad": 149,
+      "origen": "mock"
+    },
+    {
+      "id": "cs-057",
+      "loteId": "lot-010",
+      "causa": "Quemadura",
+      "cantidad": 87,
+      "origen": "mock"
+    },
+    {
+      "id": "cs-058",
+      "loteId": "lot-010",
+      "causa": "Alabeo",
+      "cantidad": 62,
+      "origen": "mock"
+    },
+    {
+      "id": "cs-059",
+      "loteId": "lot-010",
+      "causa": "Contaminación",
+      "cantidad": 43,
+      "origen": "mock"
+    },
+    {
+      "id": "cs-060",
+      "loteId": "lot-010",
+      "causa": "Corto de llenado",
+      "cantidad": 31,
+      "origen": "mock"
+    },
+    {
+      "id": "cs-061",
+      "loteId": "lot-011",
+      "causa": "Rechupe",
+      "cantidad": 73,
+      "origen": "mock"
+    },
+    {
+      "id": "cs-062",
+      "loteId": "lot-011",
+      "causa": "Flash",
+      "cantidad": 44,
+      "origen": "mock"
+    },
+    {
+      "id": "cs-063",
+      "loteId": "lot-011",
+      "causa": "Quemadura",
+      "cantidad": 25,
+      "origen": "mock"
+    },
+    {
+      "id": "cs-064",
+      "loteId": "lot-011",
+      "causa": "Alabeo",
+      "cantidad": 18,
+      "origen": "mock"
+    },
+    {
+      "id": "cs-065",
+      "loteId": "lot-011",
+      "causa": "Contaminación",
+      "cantidad": 13,
+      "origen": "mock"
+    },
+    {
+      "id": "cs-066",
+      "loteId": "lot-011",
+      "causa": "Corto de llenado",
+      "cantidad": 9,
+      "origen": "mock"
+    },
+    {
+      "id": "cs-067",
+      "loteId": "lot-012",
+      "causa": "Rechupe",
+      "cantidad": 18,
+      "origen": "mock"
+    },
+    {
+      "id": "cs-068",
+      "loteId": "lot-012",
+      "causa": "Flash",
+      "cantidad": 11,
+      "origen": "mock"
+    },
+    {
+      "id": "cs-069",
+      "loteId": "lot-012",
+      "causa": "Quemadura",
+      "cantidad": 6,
+      "origen": "mock"
+    },
+    {
+      "id": "cs-070",
+      "loteId": "lot-012",
+      "causa": "Alabeo",
+      "cantidad": 5,
+      "origen": "mock"
+    },
+    {
+      "id": "cs-071",
+      "loteId": "lot-012",
+      "causa": "Contaminación",
+      "cantidad": 3,
+      "origen": "mock"
+    },
+    {
+      "id": "cs-072",
+      "loteId": "lot-012",
+      "causa": "Corto de llenado",
+      "cantidad": 2,
+      "origen": "mock"
+    },
+    {
+      "id": "cs-073",
+      "loteId": "lot-013",
+      "causa": "Rechupe",
+      "cantidad": 29,
+      "origen": "mock"
+    },
+    {
+      "id": "cs-074",
+      "loteId": "lot-013",
+      "causa": "Flash",
+      "cantidad": 18,
+      "origen": "mock"
+    },
+    {
+      "id": "cs-075",
+      "loteId": "lot-013",
+      "causa": "Quemadura",
+      "cantidad": 10,
+      "origen": "mock"
+    },
+    {
+      "id": "cs-076",
+      "loteId": "lot-013",
+      "causa": "Alabeo",
+      "cantidad": 7,
+      "origen": "mock"
+    },
+    {
+      "id": "cs-077",
+      "loteId": "lot-013",
+      "causa": "Contaminación",
+      "cantidad": 5,
+      "origen": "mock"
+    },
+    {
+      "id": "cs-078",
+      "loteId": "lot-013",
+      "causa": "Corto de llenado",
+      "cantidad": 4,
+      "origen": "mock"
+    }
+  ],
+  "incidencias": [
+    {
+      "id": "inc-001",
+      "maquinaId": "maq-04",
+      "descripcion": "Falla eléctrica en tablero de control",
+      "tipo": "Paro no programado",
+      "fecha": "2026-04-11",
+      "resuelta": true,
+      "origen": "mock"
+    },
+    {
+      "id": "inc-002",
+      "maquinaId": "maq-12",
+      "descripcion": "Fuga de aceite hidráulico",
+      "tipo": "Paro no programado",
+      "fecha": "2026-04-07",
+      "resuelta": true,
+      "origen": "mock"
+    },
+    {
+      "id": "inc-003",
+      "maquinaId": "maq-12",
+      "descripcion": "Fuga en canal de enfriamiento",
+      "tipo": "Falla de molde",
+      "fecha": "2026-09-20",
+      "resuelta": true,
+      "origen": "mock"
+    },
+    {
+      "id": "inc-004",
+      "maquinaId": "maq-04",
+      "descripcion": "Pedido prioritario de cliente automotriz",
+      "tipo": "Cambio urgente",
+      "fecha": "2026-04-12",
+      "resuelta": true,
+      "origen": "mock"
+    },
+    {
+      "id": "inc-005",
+      "maquinaId": "maq-12",
+      "descripcion": "Desalineación de cavidad",
+      "tipo": "Falla de molde",
+      "fecha": "2026-03-09",
+      "resuelta": true,
+      "origen": "mock"
+    },
+    {
+      "id": "inc-006",
+      "maquinaId": "maq-09",
+      "descripcion": "Reprogramación por falta de materia prima",
+      "tipo": "Cambio urgente",
+      "fecha": "2026-03-21",
+      "resuelta": false,
+      "origen": "mock"
+    },
+    {
+      "id": "inc-007",
+      "maquinaId": "maq-01",
+      "descripcion": "Fuga en canal de enfriamiento",
+      "tipo": "Falla de molde",
+      "fecha": "2026-05-16",
+      "resuelta": true,
+      "origen": "mock"
+    },
+    {
+      "id": "inc-008",
+      "maquinaId": "maq-03",
+      "descripcion": "Falla eléctrica en tablero de control",
+      "tipo": "Paro no programado",
+      "fecha": "2026-05-16",
+      "resuelta": true,
+      "origen": "mock"
+    },
+    {
+      "id": "inc-009",
+      "maquinaId": "maq-07",
+      "descripcion": "Cambio de color solicitado por cliente",
+      "tipo": "Cambio urgente",
+      "fecha": "2026-02-19",
+      "resuelta": true,
+      "origen": "mock"
+    },
+    {
+      "id": "inc-010",
+      "maquinaId": "maq-03",
+      "descripcion": "Falla eléctrica en tablero de control",
+      "tipo": "Paro no programado",
+      "fecha": "2026-10-10",
+      "resuelta": true,
+      "origen": "mock"
+    },
+    {
+      "id": "inc-011",
+      "maquinaId": "maq-02",
+      "descripcion": "Desgaste en sistema de expulsión",
+      "tipo": "Falla de molde",
+      "fecha": "2026-07-20",
+      "resuelta": true,
+      "origen": "mock"
+    },
+    {
+      "id": "inc-012",
+      "maquinaId": "maq-04",
+      "descripcion": "Fuga en canal de enfriamiento",
+      "tipo": "Falla de molde",
+      "fecha": "2026-07-15",
+      "resuelta": true,
+      "origen": "mock"
+    },
+    {
+      "id": "inc-013",
+      "maquinaId": "maq-10",
+      "descripcion": "Cambio de color solicitado por cliente",
+      "tipo": "Cambio urgente",
+      "fecha": "2026-05-19",
+      "resuelta": false,
+      "origen": "mock"
+    },
+    {
+      "id": "inc-014",
+      "maquinaId": "maq-12",
+      "descripcion": "Falla eléctrica en tablero de control",
+      "tipo": "Paro no programado",
+      "fecha": "2026-04-21",
+      "resuelta": true,
+      "origen": "mock"
+    },
+    {
+      "id": "inc-015",
+      "maquinaId": "maq-02",
+      "descripcion": "Fuga de aceite hidráulico",
+      "tipo": "Paro no programado",
+      "fecha": "2026-04-06",
+      "resuelta": false,
+      "origen": "mock"
+    },
+    {
+      "id": "inc-016",
+      "maquinaId": "maq-01",
+      "descripcion": "Cambio de color solicitado por cliente",
+      "tipo": "Cambio urgente",
+      "fecha": "2026-08-23",
+      "resuelta": true,
+      "origen": "mock"
+    }
+  ],
+  "costos": [
+    {
+      "id": "cos-001",
+      "ordenId": "ord-001",
+      "tipo": "Materiales",
+      "presupuestado": 15418.05,
+      "real": 15871.76,
+      "origen": "mock"
+    },
+    {
+      "id": "cos-002",
+      "ordenId": "ord-001",
+      "tipo": "Mano de obra",
+      "presupuestado": 7116.02,
+      "real": 6950.94,
+      "origen": "mock"
+    },
+    {
+      "id": "cos-003",
+      "ordenId": "ord-001",
+      "tipo": "Operación",
+      "presupuestado": 5040.52,
+      "real": 5519.55,
+      "origen": "mock"
+    },
+    {
+      "id": "cos-004",
+      "ordenId": "ord-002",
+      "tipo": "Materiales",
+      "presupuestado": 44517.64,
+      "real": 44953.03,
+      "origen": "mock"
+    },
+    {
+      "id": "cos-005",
+      "ordenId": "ord-002",
+      "tipo": "Mano de obra",
+      "presupuestado": 20546.6,
+      "real": 22469.0,
+      "origen": "mock"
+    },
+    {
+      "id": "cos-006",
+      "ordenId": "ord-002",
+      "tipo": "Operación",
+      "presupuestado": 14553.84,
+      "real": 15151.34,
+      "origen": "mock"
+    },
+    {
+      "id": "cos-007",
+      "ordenId": "ord-003",
+      "tipo": "Materiales",
+      "presupuestado": 11357.05,
+      "real": 9598.44,
+      "origen": "mock"
+    },
+    {
+      "id": "cos-008",
+      "ordenId": "ord-003",
+      "tipo": "Mano de obra",
+      "presupuestado": 5241.72,
+      "real": 5578.85,
+      "origen": "mock"
+    },
+    {
+      "id": "cos-009",
+      "ordenId": "ord-003",
+      "tipo": "Operación",
+      "presupuestado": 3712.88,
+      "real": 3922.82,
+      "origen": "mock"
+    },
+    {
+      "id": "cos-010",
+      "ordenId": "ord-003",
+      "tipo": "Extraordinario",
+      "presupuestado": 1965.64,
+      "real": 1952.83,
+      "origen": "mock"
+    },
+    {
+      "id": "cos-011",
+      "ordenId": "ord-004",
+      "tipo": "Materiales",
+      "presupuestado": 32480.75,
+      "real": 34629.44,
+      "origen": "mock"
+    },
+    {
+      "id": "cos-012",
+      "ordenId": "ord-004",
+      "tipo": "Mano de obra",
+      "presupuestado": 14991.11,
+      "real": 15631.26,
+      "origen": "mock"
+    },
+    {
+      "id": "cos-013",
+      "ordenId": "ord-004",
+      "tipo": "Operación",
+      "presupuestado": 10618.71,
+      "real": 8966.45,
+      "origen": "mock"
+    },
+    {
+      "id": "cos-014",
+      "ordenId": "ord-005",
+      "tipo": "Materiales",
+      "presupuestado": 86430.4,
+      "real": 75607.99,
+      "origen": "mock"
+    },
+    {
+      "id": "cos-015",
+      "ordenId": "ord-005",
+      "tipo": "Mano de obra",
+      "presupuestado": 39890.96,
+      "real": 41899.4,
+      "origen": "mock"
+    },
+    {
+      "id": "cos-016",
+      "ordenId": "ord-005",
+      "tipo": "Operación",
+      "presupuestado": 28256.09,
+      "real": 27108.91,
+      "origen": "mock"
+    },
+    {
+      "id": "cos-017",
+      "ordenId": "ord-005",
+      "tipo": "Extraordinario",
+      "presupuestado": 14959.11,
+      "real": 16676.75,
+      "origen": "mock"
+    },
+    {
+      "id": "cos-018",
+      "ordenId": "ord-006",
+      "tipo": "Materiales",
+      "presupuestado": 91785.05,
+      "real": 78037.39,
+      "origen": "mock"
+    },
+    {
+      "id": "cos-019",
+      "ordenId": "ord-006",
+      "tipo": "Mano de obra",
+      "presupuestado": 42362.33,
+      "real": 44978.46,
+      "origen": "mock"
+    },
+    {
+      "id": "cos-020",
+      "ordenId": "ord-006",
+      "tipo": "Operación",
+      "presupuestado": 30006.65,
+      "real": 34511.72,
+      "origen": "mock"
+    },
+    {
+      "id": "cos-021",
+      "ordenId": "ord-007",
+      "tipo": "Materiales",
+      "presupuestado": 40800.07,
+      "real": 35695.05,
+      "origen": "mock"
+    },
+    {
+      "id": "cos-022",
+      "ordenId": "ord-007",
+      "tipo": "Mano de obra",
+      "presupuestado": 18830.8,
+      "real": 19277.7,
+      "origen": "mock"
+    },
+    {
+      "id": "cos-023",
+      "ordenId": "ord-007",
+      "tipo": "Operación",
+      "presupuestado": 13338.48,
+      "real": 15714.97,
+      "origen": "mock"
+    },
+    {
+      "id": "cos-024",
+      "ordenId": "ord-008",
+      "tipo": "Materiales",
+      "presupuestado": 73698.52,
+      "real": 88616.57,
+      "origen": "mock"
+    },
+    {
+      "id": "cos-025",
+      "ordenId": "ord-008",
+      "tipo": "Mano de obra",
+      "presupuestado": 34014.7,
+      "real": 34917.29,
+      "origen": "mock"
+    },
+    {
+      "id": "cos-026",
+      "ordenId": "ord-008",
+      "tipo": "Operación",
+      "presupuestado": 24093.75,
+      "real": 25737.47,
+      "origen": "mock"
+    },
+    {
+      "id": "cos-027",
+      "ordenId": "ord-009",
+      "tipo": "Materiales",
+      "presupuestado": 19263.02,
+      "real": 16533.81,
+      "origen": "mock"
+    },
+    {
+      "id": "cos-028",
+      "ordenId": "ord-009",
+      "tipo": "Mano de obra",
+      "presupuestado": 8890.62,
+      "real": 7745.97,
+      "origen": "mock"
+    },
+    {
+      "id": "cos-029",
+      "ordenId": "ord-009",
+      "tipo": "Operación",
+      "presupuestado": 6297.52,
+      "real": 6200.45,
+      "origen": "mock"
+    },
+    {
+      "id": "cos-030",
+      "ordenId": "ord-009",
+      "tipo": "Extraordinario",
+      "presupuestado": 3333.98,
+      "real": 3762.0,
+      "origen": "mock"
+    },
+    {
+      "id": "cos-031",
+      "ordenId": "ord-010",
+      "tipo": "Materiales",
+      "presupuestado": 24856.1,
+      "real": 24794.85,
+      "origen": "mock"
+    },
+    {
+      "id": "cos-032",
+      "ordenId": "ord-010",
+      "tipo": "Mano de obra",
+      "presupuestado": 11472.05,
+      "real": 12994.1,
+      "origen": "mock"
+    },
+    {
+      "id": "cos-033",
+      "ordenId": "ord-010",
+      "tipo": "Operación",
+      "presupuestado": 8126.03,
+      "real": 7913.73,
+      "origen": "mock"
+    },
+    {
+      "id": "cos-034",
+      "ordenId": "ord-011",
+      "tipo": "Materiales",
+      "presupuestado": 47872.14,
+      "real": 50565.36,
+      "origen": "mock"
+    },
+    {
+      "id": "cos-035",
+      "ordenId": "ord-011",
+      "tipo": "Mano de obra",
+      "presupuestado": 22094.83,
+      "real": 23054.02,
+      "origen": "mock"
+    },
+    {
+      "id": "cos-036",
+      "ordenId": "ord-011",
+      "tipo": "Operación",
+      "presupuestado": 15650.51,
+      "real": 13783.61,
+      "origen": "mock"
+    },
+    {
+      "id": "cos-037",
+      "ordenId": "ord-012",
+      "tipo": "Materiales",
+      "presupuestado": 27211.57,
+      "real": 29224.77,
+      "origen": "mock"
+    },
+    {
+      "id": "cos-038",
+      "ordenId": "ord-012",
+      "tipo": "Mano de obra",
+      "presupuestado": 12559.19,
+      "real": 12586.36,
+      "origen": "mock"
+    },
+    {
+      "id": "cos-039",
+      "ordenId": "ord-012",
+      "tipo": "Operación",
+      "presupuestado": 8896.09,
+      "real": 8604.81,
+      "origen": "mock"
+    },
+    {
+      "id": "cos-040",
+      "ordenId": "ord-012",
+      "tipo": "Extraordinario",
+      "presupuestado": 4709.7,
+      "real": 4705.47,
+      "origen": "mock"
+    },
+    {
+      "id": "cos-041",
+      "ordenId": "ord-013",
+      "tipo": "Materiales",
+      "presupuestado": 112556.85,
+      "real": 119260.96,
+      "origen": "mock"
+    },
+    {
+      "id": "cos-042",
+      "ordenId": "ord-013",
+      "tipo": "Mano de obra",
+      "presupuestado": 51949.31,
+      "real": 59640.59,
+      "origen": "mock"
+    },
+    {
+      "id": "cos-043",
+      "ordenId": "ord-013",
+      "tipo": "Operación",
+      "presupuestado": 36797.43,
+      "real": 30610.9,
+      "origen": "mock"
+    },
+    {
+      "id": "cos-044",
+      "ordenId": "ord-013",
+      "tipo": "Extraordinario",
+      "presupuestado": 19480.99,
+      "real": 21255.22,
+      "origen": "mock"
+    },
+    {
+      "id": "cos-045",
+      "ordenId": "ord-014",
+      "tipo": "Materiales",
+      "presupuestado": 2969.6,
+      "real": 2679.29,
+      "origen": "mock"
+    },
+    {
+      "id": "cos-046",
+      "ordenId": "ord-014",
+      "tipo": "Mano de obra",
+      "presupuestado": 1370.59,
+      "real": 1142.51,
+      "origen": "mock"
+    },
+    {
+      "id": "cos-047",
+      "ordenId": "ord-014",
+      "tipo": "Operación",
+      "presupuestado": 970.83,
+      "real": 952.03,
+      "origen": "mock"
+    },
+    {
+      "id": "cos-048",
+      "ordenId": "ord-015",
+      "tipo": "Materiales",
+      "presupuestado": 29453.21,
+      "real": 32094.05,
+      "origen": "mock"
+    },
+    {
+      "id": "cos-049",
+      "ordenId": "ord-015",
+      "tipo": "Mano de obra",
+      "presupuestado": 13593.79,
+      "real": 14003.51,
+      "origen": "mock"
+    },
+    {
+      "id": "cos-050",
+      "ordenId": "ord-015",
+      "tipo": "Operación",
+      "presupuestado": 9628.93,
+      "real": 10276.48,
+      "origen": "mock"
+    },
+    {
+      "id": "cos-051",
+      "ordenId": "ord-016",
+      "tipo": "Materiales",
+      "presupuestado": 34614.54,
+      "real": 37125.29,
+      "origen": "mock"
+    },
+    {
+      "id": "cos-052",
+      "ordenId": "ord-016",
+      "tipo": "Mano de obra",
+      "presupuestado": 15975.94,
+      "real": 18635.07,
+      "origen": "mock"
+    },
+    {
+      "id": "cos-053",
+      "ordenId": "ord-016",
+      "tipo": "Operación",
+      "presupuestado": 11316.29,
+      "real": 11661.75,
+      "origen": "mock"
+    },
+    {
+      "id": "cos-054",
+      "ordenId": "ord-017",
+      "tipo": "Materiales",
+      "presupuestado": 50889.31,
+      "real": 50511.82,
+      "origen": "mock"
+    },
+    {
+      "id": "cos-055",
+      "ordenId": "ord-017",
+      "tipo": "Mano de obra",
+      "presupuestado": 23487.37,
+      "real": 23921.42,
+      "origen": "mock"
+    },
+    {
+      "id": "cos-056",
+      "ordenId": "ord-017",
+      "tipo": "Operación",
+      "presupuestado": 16636.89,
+      "real": 15444.0,
+      "origen": "mock"
+    },
+    {
+      "id": "cos-057",
+      "ordenId": "ord-018",
+      "tipo": "Materiales",
+      "presupuestado": 26949.31,
+      "real": 28210.09,
+      "origen": "mock"
+    },
+    {
+      "id": "cos-058",
+      "ordenId": "ord-018",
+      "tipo": "Mano de obra",
+      "presupuestado": 12438.14,
+      "real": 14476.0,
+      "origen": "mock"
+    },
+    {
+      "id": "cos-059",
+      "ordenId": "ord-018",
+      "tipo": "Operación",
+      "presupuestado": 8810.35,
+      "real": 8311.68,
+      "origen": "mock"
+    },
+    {
+      "id": "cos-060",
+      "ordenId": "ord-018",
+      "tipo": "Extraordinario",
+      "presupuestado": 4664.3,
+      "real": 5088.3,
+      "origen": "mock"
+    },
+    {
+      "id": "cos-061",
+      "ordenId": "ord-019",
+      "tipo": "Materiales",
+      "presupuestado": 88901.17,
+      "real": 85261.64,
+      "origen": "mock"
+    },
+    {
+      "id": "cos-062",
+      "ordenId": "ord-019",
+      "tipo": "Mano de obra",
+      "presupuestado": 41031.31,
+      "real": 36157.91,
+      "origen": "mock"
+    },
+    {
+      "id": "cos-063",
+      "ordenId": "ord-019",
+      "tipo": "Operación",
+      "presupuestado": 29063.85,
+      "real": 31091.02,
+      "origen": "mock"
+    },
+    {
+      "id": "cos-064",
+      "ordenId": "ord-020",
+      "tipo": "Materiales",
+      "presupuestado": 28706.53,
+      "real": 30083.6,
+      "origen": "mock"
+    },
+    {
+      "id": "cos-065",
+      "ordenId": "ord-020",
+      "tipo": "Mano de obra",
+      "presupuestado": 13249.17,
+      "real": 14064.75,
+      "origen": "mock"
+    },
+    {
+      "id": "cos-066",
+      "ordenId": "ord-020",
+      "tipo": "Operación",
+      "presupuestado": 9384.83,
+      "real": 7871.55,
+      "origen": "mock"
+    },
+    {
+      "id": "cos-067",
+      "ordenId": "ord-020",
+      "tipo": "Extraordinario",
+      "presupuestado": 4968.44,
+      "real": 4391.15,
+      "origen": "mock"
+    },
+    {
+      "id": "cos-068",
+      "ordenId": "ord-021",
+      "tipo": "Materiales",
+      "presupuestado": 6218.07,
+      "real": 6426.06,
+      "origen": "mock"
+    },
+    {
+      "id": "cos-069",
+      "ordenId": "ord-021",
+      "tipo": "Mano de obra",
+      "presupuestado": 2869.88,
+      "real": 2200.65,
+      "origen": "mock"
+    },
+    {
+      "id": "cos-070",
+      "ordenId": "ord-021",
+      "tipo": "Operación",
+      "presupuestado": 2032.83,
+      "real": 1802.99,
+      "origen": "mock"
+    },
+    {
+      "id": "cos-071",
+      "ordenId": "ord-021",
+      "tipo": "Extraordinario",
+      "presupuestado": 1076.2,
+      "real": 1268.27,
+      "origen": "mock"
+    },
+    {
+      "id": "cos-072",
+      "ordenId": "ord-022",
+      "tipo": "Materiales",
+      "presupuestado": 14650.43,
+      "real": 14148.04,
+      "origen": "mock"
+    },
+    {
+      "id": "cos-073",
+      "ordenId": "ord-022",
+      "tipo": "Mano de obra",
+      "presupuestado": 6761.74,
+      "real": 5232.46,
+      "origen": "mock"
+    },
+    {
+      "id": "cos-074",
+      "ordenId": "ord-022",
+      "tipo": "Operación",
+      "presupuestado": 4789.57,
+      "real": 4049.62,
       "origen": "mock"
     }
   ],
   "cotizaciones": [
     {
-      "id": "COT1",
-      "oportunidadId": "OP4",
-      "clienteId": "CL4",
-      "version": 3,
-      "monto": 461085.76,
-      "moneda": "MXN",
-      "condicion": "Seminuevo",
-      "estado": "Borrador",
-      "fecha": "2026-04-26",
-      "origen": "mock"
-    },
-    {
-      "id": "COT2",
-      "oportunidadId": "OP5",
-      "clienteId": "CL5",
-      "version": 2,
-      "monto": 729345.1,
-      "moneda": "MXN",
-      "condicion": "Nuevo",
-      "estado": "En revisión",
-      "fecha": "2026-05-17",
-      "origen": "mock"
-    },
-    {
-      "id": "COT3",
-      "oportunidadId": "OP6",
-      "clienteId": "CL6",
-      "version": 3,
-      "monto": 934577.58,
-      "moneda": "MXN",
-      "condicion": "Nuevo",
-      "estado": "Autorizada",
-      "fecha": "2026-06-07",
-      "origen": "mock"
-    },
-    {
-      "id": "COT4",
-      "oportunidadId": "OP7",
-      "clienteId": "CL7",
-      "version": 3,
-      "monto": 875543.09,
-      "moneda": "MXN",
-      "condicion": "Nuevo",
+      "id": "cot-001",
+      "clienteId": "cli-008",
+      "piezaId": "pz-023",
+      "cantidad": 8435,
+      "monto": 125404.05,
       "estado": "Enviada",
-      "fecha": "2026-07-23",
+      "fecha": "2026-09-25",
       "origen": "mock"
     },
     {
-      "id": "COT5",
-      "oportunidadId": "OP8",
-      "clienteId": "CL8",
-      "version": 2,
-      "monto": 217157.97,
-      "moneda": "MXN",
-      "condicion": "Nuevo",
-      "estado": "Ganada",
-      "fecha": "2026-08-17",
-      "origen": "mock"
-    },
-    {
-      "id": "COT6",
-      "oportunidadId": "OP9",
-      "clienteId": "CL9",
-      "version": 1,
-      "monto": 843481.08,
-      "moneda": "MXN",
-      "condicion": "Nuevo",
-      "estado": "Perdida",
-      "fecha": "2026-09-22",
-      "origen": "mock"
-    },
-    {
-      "id": "COT7",
-      "oportunidadId": "OP10",
-      "clienteId": "CL10",
-      "version": 2,
-      "monto": 358125.05,
-      "moneda": "MXN",
-      "condicion": "Nuevo",
-      "estado": "Borrador",
-      "fecha": "2026-10-24",
-      "origen": "mock"
-    },
-    {
-      "id": "COT8",
-      "oportunidadId": "OP11",
-      "clienteId": "CL11",
-      "version": 2,
-      "monto": 513759.46,
-      "moneda": "MXN",
-      "condicion": "Seminuevo",
-      "estado": "En revisión",
-      "fecha": "2026-11-14",
-      "origen": "mock"
-    },
-    {
-      "id": "COT9",
-      "oportunidadId": "OP12",
-      "clienteId": "CL12",
-      "version": 2,
-      "monto": 372605.29,
-      "moneda": "MXN",
-      "condicion": "Seminuevo",
+      "id": "cot-002",
+      "clienteId": "cli-008",
+      "piezaId": "pz-020",
+      "cantidad": 3590,
+      "monto": 92166.68,
       "estado": "Autorizada",
-      "fecha": "2026-12-18",
+      "fecha": "2026-04-19",
       "origen": "mock"
     },
     {
-      "id": "COT10",
-      "oportunidadId": "OP16",
-      "clienteId": "CL16",
-      "version": 2,
-      "monto": 38891.7,
-      "moneda": "USD",
-      "condicion": "Nuevo",
-      "estado": "Enviada",
-      "fecha": "2026-04-22",
-      "origen": "mock"
-    },
-    {
-      "id": "COT11",
-      "oportunidadId": "OP17",
-      "clienteId": "CL17",
-      "version": 1,
-      "monto": 35713.9,
-      "moneda": "USD",
-      "condicion": "Seminuevo",
-      "estado": "Ganada",
-      "fecha": "2026-05-06",
-      "origen": "mock"
-    },
-    {
-      "id": "COT12",
-      "oportunidadId": "OP4",
-      "clienteId": "CL4",
-      "version": 1,
-      "monto": 329377.73,
-      "moneda": "MXN",
-      "condicion": "Nuevo",
+      "id": "cot-003",
+      "clienteId": "cli-014",
+      "piezaId": "pz-040",
+      "cantidad": 7230,
+      "monto": 70434.69,
       "estado": "Perdida",
-      "fecha": "2026-04-26",
-      "origen": "mock"
-    }
-  ],
-  "proyectos": [
-    {
-      "id": "PY1",
-      "cotizacionId": "COT3",
-      "clienteId": "CL6",
-      "lineaNegocio": "Fabricación",
-      "mercado": "México",
-      "responsable": "Raúl Peña",
-      "fechaInicio": "2026-01-05",
-      "fechaEntregaEstimada": "2026-02-20",
-      "fechaEntregaReal": null,
-      "estado": "Planeado",
+      "fecha": "2026-08-23",
       "origen": "mock"
     },
     {
-      "id": "PY2",
-      "cotizacionId": "COT4",
-      "clienteId": "CL7",
-      "lineaNegocio": "Instalación",
-      "mercado": "México",
-      "responsable": "Raúl Peña",
-      "fechaInicio": "2026-02-05",
-      "fechaEntregaEstimada": "2026-03-20",
-      "fechaEntregaReal": null,
-      "estado": "En fabricación",
+      "id": "cot-004",
+      "clienteId": "cli-007",
+      "piezaId": "pz-021",
+      "cantidad": 2992,
+      "monto": 52122.4,
+      "estado": "Autorizada",
+      "fecha": "2026-01-05",
       "origen": "mock"
     },
     {
-      "id": "PY3",
-      "cotizacionId": "COT5",
-      "clienteId": "CL8",
-      "lineaNegocio": "Venta de nuevos",
-      "mercado": "México",
-      "responsable": "Raúl Peña",
-      "fechaInicio": "2026-03-05",
-      "fechaEntregaEstimada": "2026-04-20",
-      "fechaEntregaReal": null,
-      "estado": "En instalación",
+      "id": "cot-005",
+      "clienteId": "cli-010",
+      "piezaId": "pz-033",
+      "cantidad": 2144,
+      "monto": 51158.49,
+      "estado": "Enviada",
+      "fecha": "2026-08-04",
       "origen": "mock"
     },
     {
-      "id": "PY4",
-      "cotizacionId": "COT9",
-      "clienteId": "CL12",
-      "lineaNegocio": "Venta de seminuevos",
-      "mercado": "México",
-      "responsable": "Raúl Peña",
-      "fechaInicio": "2026-04-05",
-      "fechaEntregaEstimada": "2026-05-20",
-      "fechaEntregaReal": "2026-05-18",
-      "estado": "Entregado",
+      "id": "cot-006",
+      "clienteId": "cli-008",
+      "piezaId": "pz-015",
+      "cantidad": 2861,
+      "monto": 45689.13,
+      "estado": "Borrador",
+      "fecha": "2026-11-05",
       "origen": "mock"
     },
     {
-      "id": "PY5",
-      "cotizacionId": "COT10",
-      "clienteId": "CL16",
-      "lineaNegocio": "Mantenimiento",
-      "mercado": "Estados Unidos",
-      "responsable": "Raúl Peña",
-      "fechaInicio": "2026-05-05",
-      "fechaEntregaEstimada": "2026-06-20",
-      "fechaEntregaReal": "2026-06-18",
-      "estado": "En servicio posterior",
+      "id": "cot-007",
+      "clienteId": "cli-013",
+      "piezaId": "pz-032",
+      "cantidad": 6046,
+      "monto": 118473.85,
+      "estado": "Borrador",
+      "fecha": "2026-07-21",
       "origen": "mock"
     },
     {
-      "id": "PY6",
-      "cotizacionId": "COT11",
-      "clienteId": "CL17",
-      "lineaNegocio": "Fabricación",
-      "mercado": "Estados Unidos",
-      "responsable": "Raúl Peña",
-      "fechaInicio": "2026-06-05",
-      "fechaEntregaEstimada": "2026-07-20",
-      "fechaEntregaReal": null,
-      "estado": "Planeado",
+      "id": "cot-008",
+      "clienteId": "cli-006",
+      "piezaId": "pz-025",
+      "cantidad": 9242,
+      "monto": 142882.8,
+      "estado": "Ganada",
+      "fecha": "2026-06-21",
       "origen": "mock"
     },
     {
-      "id": "PY7",
-      "cotizacionId": "COT3",
-      "clienteId": "CL6",
-      "lineaNegocio": "Instalación",
-      "mercado": "México",
-      "responsable": "Raúl Peña",
-      "fechaInicio": "2026-07-05",
-      "fechaEntregaEstimada": "2026-08-20",
-      "fechaEntregaReal": null,
-      "estado": "En fabricación",
+      "id": "cot-009",
+      "clienteId": "cli-013",
+      "piezaId": "pz-035",
+      "cantidad": 9364,
+      "monto": 89990.71,
+      "estado": "Enviada",
+      "fecha": "2026-02-08",
       "origen": "mock"
     },
     {
-      "id": "PY8",
-      "cotizacionId": "COT4",
-      "clienteId": "CL7",
-      "lineaNegocio": "Venta de nuevos",
-      "mercado": "México",
-      "responsable": "Marcos Iturbide",
-      "fechaInicio": "2026-08-05",
-      "fechaEntregaEstimada": "2026-09-20",
-      "fechaEntregaReal": null,
-      "estado": "En instalación",
-      "origen": "mock"
-    }
-  ],
-  "racks": [
-    {
-      "id": "RK1",
-      "nombre": "Rack Selectivo nuevo",
-      "tipo": "Selectivo",
-      "condicion": "Nuevo",
-      "stock": 46,
-      "ubicacion": "Planta Irapuato",
+      "id": "cot-010",
+      "clienteId": "cli-015",
+      "piezaId": "pz-032",
+      "cantidad": 4227,
+      "monto": 91704.88,
+      "estado": "Ganada",
+      "fecha": "2026-07-04",
       "origen": "mock"
     },
     {
-      "id": "RK2",
-      "nombre": "Rack Selectivo seminuevo",
-      "tipo": "Selectivo",
-      "condicion": "Seminuevo",
-      "stock": 11,
-      "ubicacion": "Planta Irapuato",
+      "id": "cot-011",
+      "clienteId": "cli-012",
+      "piezaId": "pz-029",
+      "cantidad": 7769,
+      "monto": 91893.3,
+      "estado": "Borrador",
+      "fecha": "2026-05-01",
       "origen": "mock"
     },
     {
-      "id": "RK3",
-      "nombre": "Rack Push back nuevo",
-      "tipo": "Push back",
-      "condicion": "Nuevo",
-      "stock": 40,
-      "ubicacion": "Planta Irapuato",
+      "id": "cot-012",
+      "clienteId": "cli-013",
+      "piezaId": "pz-028",
+      "cantidad": 5306,
+      "monto": 80088.11,
+      "estado": "En revisión",
+      "fecha": "2026-07-05",
       "origen": "mock"
     },
     {
-      "id": "RK4",
-      "nombre": "Rack Push back seminuevo",
-      "tipo": "Push back",
-      "condicion": "Seminuevo",
-      "stock": 17,
-      "ubicacion": "Planta Irapuato",
-      "origen": "mock"
-    },
-    {
-      "id": "RK5",
-      "nombre": "Rack Drive-in nuevo",
-      "tipo": "Drive-in",
-      "condicion": "Nuevo",
-      "stock": 33,
-      "ubicacion": "Planta Irapuato",
-      "origen": "mock"
-    },
-    {
-      "id": "RK6",
-      "nombre": "Rack Drive-in seminuevo",
-      "tipo": "Drive-in",
-      "condicion": "Seminuevo",
-      "stock": 48,
-      "ubicacion": "Planta Irapuato",
-      "origen": "mock"
-    },
-    {
-      "id": "RK7",
-      "nombre": "Rack Cantilever nuevo",
-      "tipo": "Cantilever",
-      "condicion": "Nuevo",
-      "stock": 20,
-      "ubicacion": "Planta Irapuato",
-      "origen": "mock"
-    },
-    {
-      "id": "RK8",
-      "nombre": "Rack Cantilever seminuevo",
-      "tipo": "Cantilever",
-      "condicion": "Seminuevo",
-      "stock": 53,
-      "ubicacion": "Planta Irapuato",
-      "origen": "mock"
-    },
-    {
-      "id": "RK9",
-      "nombre": "Rack Dinámico nuevo",
-      "tipo": "Dinámico",
-      "condicion": "Nuevo",
-      "stock": 27,
-      "ubicacion": "Planta Irapuato",
-      "origen": "mock"
-    },
-    {
-      "id": "RK10",
-      "nombre": "Rack Dinámico seminuevo",
-      "tipo": "Dinámico",
-      "condicion": "Seminuevo",
-      "stock": 14,
-      "ubicacion": "Planta Irapuato",
-      "origen": "mock"
-    }
-  ],
-  "instalaciones": [
-    {
-      "id": "IN3",
-      "proyectoId": "PY3",
-      "clienteId": "CL8",
-      "fecha": "2026-04-20",
-      "direccion": "Nave industrial, México",
-      "estatus": "En proceso",
-      "origen": "mock"
-    },
-    {
-      "id": "IN4",
-      "proyectoId": "PY4",
-      "clienteId": "CL12",
-      "fecha": "2026-05-18",
-      "direccion": "Nave industrial, México",
-      "estatus": "Concluida",
-      "origen": "mock"
-    },
-    {
-      "id": "IN5",
-      "proyectoId": "PY5",
-      "clienteId": "CL16",
-      "fecha": "2026-06-18",
-      "direccion": "Nave industrial, Estados Unidos",
-      "estatus": "Concluida",
-      "origen": "mock"
-    },
-    {
-      "id": "IN8",
-      "proyectoId": "PY8",
-      "clienteId": "CL7",
-      "fecha": "2026-09-20",
-      "direccion": "Nave industrial, México",
-      "estatus": "En proceso",
-      "origen": "mock"
-    }
-  ],
-  "serviciosPosteriores": [
-    {
-      "id": "SP1",
-      "instalacionId": "IN3",
-      "clienteId": "CL8",
-      "tipo": "Inspección",
-      "fecha": "2026-01-20",
-      "estatus": "Programado",
-      "origen": "mock"
-    },
-    {
-      "id": "SP2",
-      "instalacionId": "IN4",
-      "clienteId": "CL12",
-      "tipo": "Reparación",
+      "id": "cot-013",
+      "clienteId": "cli-007",
+      "piezaId": "pz-024",
+      "cantidad": 3450,
+      "monto": 41019.54,
+      "estado": "Ganada",
       "fecha": "2026-02-20",
-      "estatus": "En proceso",
       "origen": "mock"
     },
     {
-      "id": "SP3",
-      "instalacionId": "IN5",
-      "clienteId": "CL16",
-      "tipo": "Reconfiguración",
-      "fecha": "2026-03-24",
-      "estatus": "Realizado",
+      "id": "cot-014",
+      "clienteId": "cli-010",
+      "piezaId": "pz-038",
+      "cantidad": 4445,
+      "monto": 77611.23,
+      "estado": "En revisión",
+      "fecha": "2026-10-05",
       "origen": "mock"
     },
     {
-      "id": "SP4",
-      "instalacionId": "IN8",
-      "clienteId": "CL7",
-      "tipo": "Inspección",
-      "fecha": "2026-04-23",
-      "estatus": "Programado",
+      "id": "cot-015",
+      "clienteId": "cli-011",
+      "piezaId": "pz-032",
+      "cantidad": 8029,
+      "monto": 107111.31,
+      "estado": "Autorizada",
+      "fecha": "2026-01-26",
       "origen": "mock"
     },
     {
-      "id": "SP5",
-      "instalacionId": "IN3",
-      "clienteId": "CL8",
-      "tipo": "Reparación",
-      "fecha": "2026-05-04",
-      "estatus": "En proceso",
-      "origen": "mock"
-    },
-    {
-      "id": "SP6",
-      "instalacionId": "IN4",
-      "clienteId": "CL12",
-      "tipo": "Reconfiguración",
-      "fecha": "2026-06-25",
-      "estatus": "Realizado",
-      "origen": "mock"
-    },
-    {
-      "id": "SP7",
-      "instalacionId": "IN5",
-      "clienteId": "CL16",
-      "tipo": "Inspección",
-      "fecha": "2026-07-27",
-      "estatus": "Programado",
-      "origen": "mock"
-    },
-    {
-      "id": "SP8",
-      "instalacionId": "IN8",
-      "clienteId": "CL7",
-      "tipo": "Reparación",
-      "fecha": "2026-08-06",
-      "estatus": "En proceso",
-      "origen": "mock"
-    },
-    {
-      "id": "SP9",
-      "instalacionId": "IN3",
-      "clienteId": "CL8",
-      "tipo": "Reconfiguración",
-      "fecha": "2026-09-10",
-      "estatus": "Realizado",
-      "origen": "mock"
-    },
-    {
-      "id": "SP10",
-      "instalacionId": "IN4",
-      "clienteId": "CL12",
-      "tipo": "Inspección",
-      "fecha": "2026-10-04",
-      "estatus": "Programado",
-      "origen": "mock"
-    },
-    {
-      "id": "SP11",
-      "instalacionId": "IN5",
-      "clienteId": "CL16",
-      "tipo": "Reparación",
-      "fecha": "2026-11-19",
-      "estatus": "En proceso",
-      "origen": "mock"
-    },
-    {
-      "id": "SP12",
-      "instalacionId": "IN8",
-      "clienteId": "CL7",
-      "tipo": "Reconfiguración",
-      "fecha": "2026-12-01",
-      "estatus": "Realizado",
-      "origen": "mock"
-    },
-    {
-      "id": "SP13",
-      "instalacionId": "IN3",
-      "clienteId": "CL8",
-      "tipo": "Inspección",
-      "fecha": "2026-01-10",
-      "estatus": "Programado",
-      "origen": "mock"
-    },
-    {
-      "id": "SP14",
-      "instalacionId": "IN4",
-      "clienteId": "CL12",
-      "tipo": "Reparación",
-      "fecha": "2026-02-19",
-      "estatus": "En proceso",
-      "origen": "mock"
-    },
-    {
-      "id": "SP15",
-      "instalacionId": "IN5",
-      "clienteId": "CL16",
-      "tipo": "Reconfiguración",
-      "fecha": "2026-03-22",
-      "estatus": "Realizado",
-      "origen": "mock"
-    },
-    {
-      "id": "SP16",
-      "instalacionId": "IN8",
-      "clienteId": "CL7",
-      "tipo": "Inspección",
-      "fecha": "2026-04-13",
-      "estatus": "Programado",
-      "origen": "mock"
-    },
-    {
-      "id": "SP17",
-      "instalacionId": "IN3",
-      "clienteId": "CL8",
-      "tipo": "Reparación",
-      "fecha": "2026-05-13",
-      "estatus": "En proceso",
-      "origen": "mock"
-    },
-    {
-      "id": "SP18",
-      "instalacionId": "IN4",
-      "clienteId": "CL12",
-      "tipo": "Reconfiguración",
-      "fecha": "2026-06-23",
-      "estatus": "Realizado",
-      "origen": "mock"
-    },
-    {
-      "id": "SP19",
-      "instalacionId": "IN5",
-      "clienteId": "CL16",
-      "tipo": "Inspección",
-      "fecha": "2026-07-07",
-      "estatus": "Programado",
-      "origen": "mock"
-    },
-    {
-      "id": "SP20",
-      "instalacionId": "IN8",
-      "clienteId": "CL7",
-      "tipo": "Reparación",
-      "fecha": "2026-08-03",
-      "estatus": "En proceso",
+      "id": "cot-016",
+      "clienteId": "cli-005",
+      "piezaId": "pz-011",
+      "cantidad": 9455,
+      "monto": 110487.21,
+      "estado": "Perdida",
+      "fecha": "2026-08-12",
       "origen": "mock"
     }
   ],
-  "interacciones": [
-    {
-      "id": "IT1",
-      "oportunidadId": "OP1",
-      "fecha": "2026-01-11",
-      "medio": "Teléfono",
-      "nota": "Seguimiento comercial registrado.",
-      "origen": "mock"
-    },
-    {
-      "id": "IT2",
-      "oportunidadId": "OP1",
-      "fecha": "2026-01-11",
-      "medio": "Correo",
-      "nota": "Seguimiento comercial registrado.",
-      "origen": "mock"
-    },
-    {
-      "id": "IT3",
-      "oportunidadId": "OP1",
-      "fecha": "2026-01-11",
-      "medio": "WhatsApp",
-      "nota": "Seguimiento comercial registrado.",
-      "origen": "mock"
-    },
-    {
-      "id": "IT4",
-      "oportunidadId": "OP2",
-      "fecha": "2026-02-06",
-      "medio": "Videollamada",
-      "nota": "Seguimiento comercial registrado.",
-      "origen": "mock"
-    },
-    {
-      "id": "IT5",
-      "oportunidadId": "OP2",
-      "fecha": "2026-02-06",
-      "medio": "Correo",
-      "nota": "Seguimiento comercial registrado.",
-      "origen": "mock"
-    },
-    {
-      "id": "IT6",
-      "oportunidadId": "OP2",
-      "fecha": "2026-02-06",
-      "medio": "Videollamada",
-      "nota": "Seguimiento comercial registrado.",
-      "origen": "mock"
-    },
-    {
-      "id": "IT7",
-      "oportunidadId": "OP3",
-      "fecha": "2026-03-20",
-      "medio": "WhatsApp",
-      "nota": "Seguimiento comercial registrado.",
-      "origen": "mock"
-    },
-    {
-      "id": "IT8",
-      "oportunidadId": "OP4",
-      "fecha": "2026-04-26",
-      "medio": "Visita",
-      "nota": "Seguimiento comercial registrado.",
-      "origen": "mock"
-    },
-    {
-      "id": "IT9",
-      "oportunidadId": "OP4",
-      "fecha": "2026-04-26",
-      "medio": "WhatsApp",
-      "nota": "Seguimiento comercial registrado.",
-      "origen": "mock"
-    },
-    {
-      "id": "IT10",
-      "oportunidadId": "OP4",
-      "fecha": "2026-04-26",
-      "medio": "Correo",
-      "nota": "Seguimiento comercial registrado.",
-      "origen": "mock"
-    },
-    {
-      "id": "IT11",
-      "oportunidadId": "OP5",
-      "fecha": "2026-05-17",
-      "medio": "WhatsApp",
-      "nota": "Seguimiento comercial registrado.",
-      "origen": "mock"
-    },
-    {
-      "id": "IT12",
-      "oportunidadId": "OP5",
-      "fecha": "2026-05-17",
-      "medio": "Correo",
-      "nota": "Seguimiento comercial registrado.",
-      "origen": "mock"
-    },
-    {
-      "id": "IT13",
-      "oportunidadId": "OP5",
-      "fecha": "2026-05-17",
-      "medio": "Visita",
-      "nota": "Seguimiento comercial registrado.",
-      "origen": "mock"
-    },
-    {
-      "id": "IT14",
-      "oportunidadId": "OP6",
-      "fecha": "2026-06-07",
-      "medio": "Correo",
-      "nota": "Seguimiento comercial registrado.",
-      "origen": "mock"
-    },
-    {
-      "id": "IT15",
-      "oportunidadId": "OP6",
-      "fecha": "2026-06-07",
-      "medio": "Visita",
-      "nota": "Seguimiento comercial registrado.",
-      "origen": "mock"
-    },
-    {
-      "id": "IT16",
-      "oportunidadId": "OP7",
-      "fecha": "2026-07-23",
-      "medio": "Visita",
-      "nota": "Seguimiento comercial registrado.",
-      "origen": "mock"
-    },
-    {
-      "id": "IT17",
-      "oportunidadId": "OP7",
-      "fecha": "2026-07-23",
-      "medio": "Teléfono",
-      "nota": "Seguimiento comercial registrado.",
-      "origen": "mock"
-    },
-    {
-      "id": "IT18",
-      "oportunidadId": "OP8",
-      "fecha": "2026-08-17",
-      "medio": "Teléfono",
-      "nota": "Seguimiento comercial registrado.",
-      "origen": "mock"
-    },
-    {
-      "id": "IT19",
-      "oportunidadId": "OP8",
-      "fecha": "2026-08-17",
-      "medio": "Videollamada",
-      "nota": "Seguimiento comercial registrado.",
-      "origen": "mock"
-    },
-    {
-      "id": "IT20",
-      "oportunidadId": "OP9",
-      "fecha": "2026-09-22",
-      "medio": "WhatsApp",
-      "nota": "Seguimiento comercial registrado.",
-      "origen": "mock"
-    },
-    {
-      "id": "IT21",
-      "oportunidadId": "OP9",
-      "fecha": "2026-09-22",
-      "medio": "Videollamada",
-      "nota": "Seguimiento comercial registrado.",
-      "origen": "mock"
-    },
-    {
-      "id": "IT22",
-      "oportunidadId": "OP9",
-      "fecha": "2026-09-22",
-      "medio": "Videollamada",
-      "nota": "Seguimiento comercial registrado.",
-      "origen": "mock"
-    },
-    {
-      "id": "IT23",
-      "oportunidadId": "OP10",
-      "fecha": "2026-10-24",
-      "medio": "Visita",
-      "nota": "Seguimiento comercial registrado.",
-      "origen": "mock"
-    },
-    {
-      "id": "IT24",
-      "oportunidadId": "OP10",
-      "fecha": "2026-10-24",
-      "medio": "Visita",
-      "nota": "Seguimiento comercial registrado.",
-      "origen": "mock"
-    },
-    {
-      "id": "IT25",
-      "oportunidadId": "OP11",
-      "fecha": "2026-11-14",
-      "medio": "Videollamada",
-      "nota": "Seguimiento comercial registrado.",
-      "origen": "mock"
-    },
-    {
-      "id": "IT26",
-      "oportunidadId": "OP11",
-      "fecha": "2026-11-14",
-      "medio": "WhatsApp",
-      "nota": "Seguimiento comercial registrado.",
-      "origen": "mock"
-    },
-    {
-      "id": "IT27",
-      "oportunidadId": "OP11",
-      "fecha": "2026-11-14",
-      "medio": "WhatsApp",
-      "nota": "Seguimiento comercial registrado.",
-      "origen": "mock"
-    },
-    {
-      "id": "IT28",
-      "oportunidadId": "OP12",
-      "fecha": "2026-12-18",
-      "medio": "Correo",
-      "nota": "Seguimiento comercial registrado.",
-      "origen": "mock"
-    },
-    {
-      "id": "IT29",
-      "oportunidadId": "OP13",
-      "fecha": "2026-01-13",
-      "medio": "Visita",
-      "nota": "Seguimiento comercial registrado.",
-      "origen": "mock"
-    },
-    {
-      "id": "IT30",
-      "oportunidadId": "OP13",
-      "fecha": "2026-01-13",
-      "medio": "Teléfono",
-      "nota": "Seguimiento comercial registrado.",
-      "origen": "mock"
-    },
-    {
-      "id": "IT31",
-      "oportunidadId": "OP14",
-      "fecha": "2026-02-27",
-      "medio": "Videollamada",
-      "nota": "Seguimiento comercial registrado.",
-      "origen": "mock"
-    },
-    {
-      "id": "IT32",
-      "oportunidadId": "OP14",
-      "fecha": "2026-02-27",
-      "medio": "Videollamada",
-      "nota": "Seguimiento comercial registrado.",
-      "origen": "mock"
-    },
-    {
-      "id": "IT33",
-      "oportunidadId": "OP15",
-      "fecha": "2026-03-14",
-      "medio": "Visita",
-      "nota": "Seguimiento comercial registrado.",
-      "origen": "mock"
-    },
-    {
-      "id": "IT34",
-      "oportunidadId": "OP15",
-      "fecha": "2026-03-14",
-      "medio": "WhatsApp",
-      "nota": "Seguimiento comercial registrado.",
-      "origen": "mock"
-    },
-    {
-      "id": "IT35",
-      "oportunidadId": "OP15",
-      "fecha": "2026-03-14",
-      "medio": "Correo",
-      "nota": "Seguimiento comercial registrado.",
-      "origen": "mock"
-    },
-    {
-      "id": "IT36",
-      "oportunidadId": "OP16",
-      "fecha": "2026-04-22",
-      "medio": "WhatsApp",
-      "nota": "Seguimiento comercial registrado.",
-      "origen": "mock"
-    },
-    {
-      "id": "IT37",
-      "oportunidadId": "OP16",
-      "fecha": "2026-04-22",
-      "medio": "Teléfono",
-      "nota": "Seguimiento comercial registrado.",
-      "origen": "mock"
-    },
-    {
-      "id": "IT38",
-      "oportunidadId": "OP17",
-      "fecha": "2026-05-06",
-      "medio": "Teléfono",
-      "nota": "Seguimiento comercial registrado.",
-      "origen": "mock"
-    },
-    {
-      "id": "IT39",
-      "oportunidadId": "OP17",
-      "fecha": "2026-05-06",
-      "medio": "WhatsApp",
-      "nota": "Seguimiento comercial registrado.",
-      "origen": "mock"
-    },
-    {
-      "id": "IT40",
-      "oportunidadId": "OP18",
-      "fecha": "2026-06-21",
-      "medio": "WhatsApp",
-      "nota": "Seguimiento comercial registrado.",
-      "origen": "mock"
-    },
-    {
-      "id": "IT41",
-      "oportunidadId": "OP18",
-      "fecha": "2026-06-21",
-      "medio": "WhatsApp",
-      "nota": "Seguimiento comercial registrado.",
-      "origen": "mock"
-    }
-  ],
-  "actividades": [
-    {
-      "id": "AC1",
-      "oportunidadId": "OP1",
-      "descripcion": "Dar seguimiento a la propuesta enviada.",
-      "fechaCompromiso": "2026-01-11",
-      "responsable": "Ana Torres",
-      "completada": true,
-      "origen": "mock"
-    },
-    {
-      "id": "AC2",
-      "oportunidadId": "OP2",
-      "descripcion": "Dar seguimiento a la propuesta enviada.",
-      "fechaCompromiso": "2026-02-06",
-      "responsable": "Jorge Salinas",
-      "completada": true,
-      "origen": "mock"
-    },
-    {
-      "id": "AC3",
-      "oportunidadId": "OP3",
-      "descripcion": "Dar seguimiento a la propuesta enviada.",
-      "fechaCompromiso": "2026-03-20",
-      "responsable": "Laura Méndez",
-      "completada": false,
-      "origen": "mock"
-    },
-    {
-      "id": "AC4",
-      "oportunidadId": "OP4",
-      "descripcion": "Dar seguimiento a la propuesta enviada.",
-      "fechaCompromiso": "2026-04-26",
-      "responsable": "Ana Torres",
-      "completada": false,
-      "origen": "mock"
-    },
-    {
-      "id": "AC5",
-      "oportunidadId": "OP5",
-      "descripcion": "Dar seguimiento a la propuesta enviada.",
-      "fechaCompromiso": "2026-05-17",
-      "responsable": "Ana Torres",
-      "completada": true,
-      "origen": "mock"
-    },
-    {
-      "id": "AC6",
-      "oportunidadId": "OP6",
-      "descripcion": "Dar seguimiento a la propuesta enviada.",
-      "fechaCompromiso": "2026-06-07",
-      "responsable": "Ana Torres",
-      "completada": false,
-      "origen": "mock"
-    },
-    {
-      "id": "AC7",
-      "oportunidadId": "OP9",
-      "descripcion": "Dar seguimiento a la propuesta enviada.",
-      "fechaCompromiso": "2026-09-22",
-      "responsable": "Laura Méndez",
-      "completada": true,
-      "origen": "mock"
-    },
-    {
-      "id": "AC8",
-      "oportunidadId": "OP10",
-      "descripcion": "Dar seguimiento a la propuesta enviada.",
-      "fechaCompromiso": "2026-10-24",
-      "responsable": "Laura Méndez",
-      "completada": true,
-      "origen": "mock"
-    },
-    {
-      "id": "AC9",
-      "oportunidadId": "OP11",
-      "descripcion": "Dar seguimiento a la propuesta enviada.",
-      "fechaCompromiso": "2026-11-14",
-      "responsable": "Ana Torres",
-      "completada": true,
-      "origen": "mock"
-    },
-    {
-      "id": "AC10",
-      "oportunidadId": "OP12",
-      "descripcion": "Dar seguimiento a la propuesta enviada.",
-      "fechaCompromiso": "2026-12-18",
-      "responsable": "Jorge Salinas",
-      "completada": true,
-      "origen": "mock"
-    },
-    {
-      "id": "AC11",
-      "oportunidadId": "OP13",
-      "descripcion": "Dar seguimiento a la propuesta enviada.",
-      "fechaCompromiso": "2026-01-13",
-      "responsable": "Ana Torres",
-      "completada": true,
-      "origen": "mock"
-    },
-    {
-      "id": "AC12",
-      "oportunidadId": "OP14",
-      "descripcion": "Dar seguimiento a la propuesta enviada.",
-      "fechaCompromiso": "2026-02-27",
-      "responsable": "Ana Torres",
-      "completada": true,
-      "origen": "mock"
-    },
-    {
-      "id": "AC13",
-      "oportunidadId": "OP15",
-      "descripcion": "Dar seguimiento a la propuesta enviada.",
-      "fechaCompromiso": "2026-03-14",
-      "responsable": "Laura Méndez",
-      "completada": true,
-      "origen": "mock"
-    },
-    {
-      "id": "AC14",
-      "oportunidadId": "OP16",
-      "descripcion": "Dar seguimiento a la propuesta enviada.",
-      "fechaCompromiso": "2026-04-22",
-      "responsable": "Jorge Salinas",
-      "completada": false,
-      "origen": "mock"
-    },
-    {
-      "id": "AC15",
-      "oportunidadId": "OP17",
-      "descripcion": "Dar seguimiento a la propuesta enviada.",
-      "fechaCompromiso": "2026-05-06",
-      "responsable": "Ana Torres",
-      "completada": false,
-      "origen": "mock"
-    },
-    {
-      "id": "AC16",
-      "oportunidadId": "OP18",
-      "descripcion": "Dar seguimiento a la propuesta enviada.",
-      "fechaCompromiso": "2026-06-21",
-      "responsable": "Ana Torres",
-      "completada": true,
-      "origen": "mock"
-    }
-  ],
-  "costosProyecto": [
-    {
-      "id": "CP1",
-      "proyectoId": "PY1",
-      "tipo": "Materiales",
-      "presupuestado": 65523.99,
-      "real": 68972.01,
-      "origen": "mock"
-    },
-    {
-      "id": "CP2",
-      "proyectoId": "PY1",
-      "tipo": "Mano de obra",
-      "presupuestado": 93087.98,
-      "real": 96101.12,
-      "origen": "mock"
-    },
-    {
-      "id": "CP3",
-      "proyectoId": "PY1",
-      "tipo": "Instalación",
-      "presupuestado": 85208.13,
-      "real": 95294.57,
-      "origen": "mock"
-    },
-    {
-      "id": "CP4",
-      "proyectoId": "PY1",
-      "tipo": "Transporte",
-      "presupuestado": 69580.56,
-      "real": 76618.08,
-      "origen": "mock"
-    },
-    {
-      "id": "CP5",
-      "proyectoId": "PY2",
-      "tipo": "Materiales",
-      "presupuestado": 59701.21,
-      "real": 54958.63,
-      "origen": "mock"
-    },
-    {
-      "id": "CP6",
-      "proyectoId": "PY2",
-      "tipo": "Mano de obra",
-      "presupuestado": 34908.22,
-      "real": 31313.85,
-      "origen": "mock"
-    },
-    {
-      "id": "CP7",
-      "proyectoId": "PY2",
-      "tipo": "Instalación",
-      "presupuestado": 34726.53,
-      "real": 35919.23,
-      "origen": "mock"
-    },
-    {
-      "id": "CP8",
-      "proyectoId": "PY2",
-      "tipo": "Transporte",
-      "presupuestado": 140761.29,
-      "real": 125849.03,
-      "origen": "mock"
-    },
-    {
-      "id": "CP9",
-      "proyectoId": "PY3",
-      "tipo": "Materiales",
-      "presupuestado": 50703.47,
-      "real": 51397.06,
-      "origen": "mock"
-    },
-    {
-      "id": "CP10",
-      "proyectoId": "PY3",
-      "tipo": "Mano de obra",
-      "presupuestado": 134556.53,
-      "real": 162899.9,
-      "origen": "mock"
-    },
-    {
-      "id": "CP11",
-      "proyectoId": "PY3",
-      "tipo": "Instalación",
-      "presupuestado": 101565.08,
-      "real": 94780.48,
-      "origen": "mock"
-    },
-    {
-      "id": "CP12",
-      "proyectoId": "PY3",
-      "tipo": "Transporte",
-      "presupuestado": 31586.81,
-      "real": 28353.81,
-      "origen": "mock"
-    },
-    {
-      "id": "CP13",
-      "proyectoId": "PY4",
-      "tipo": "Materiales",
-      "presupuestado": 52534.72,
-      "real": 46849.23,
-      "origen": "mock"
-    },
-    {
-      "id": "CP14",
-      "proyectoId": "PY4",
-      "tipo": "Mano de obra",
-      "presupuestado": 17334.48,
-      "real": 17917.86,
-      "origen": "mock"
-    },
-    {
-      "id": "CP15",
-      "proyectoId": "PY4",
-      "tipo": "Instalación",
-      "presupuestado": 60261.37,
-      "real": 72899.26,
-      "origen": "mock"
-    },
-    {
-      "id": "CP16",
-      "proyectoId": "PY4",
-      "tipo": "Transporte",
-      "presupuestado": 106304.23,
-      "real": 116824.84,
-      "origen": "mock"
-    },
-    {
-      "id": "CP17",
-      "proyectoId": "PY5",
-      "tipo": "Materiales",
-      "presupuestado": 35836.12,
-      "real": 41834.53,
-      "origen": "mock"
-    },
-    {
-      "id": "CP18",
-      "proyectoId": "PY5",
-      "tipo": "Mano de obra",
-      "presupuestado": 95994.98,
-      "real": 112226.57,
-      "origen": "mock"
-    },
-    {
-      "id": "CP19",
-      "proyectoId": "PY5",
-      "tipo": "Instalación",
-      "presupuestado": 109720.6,
-      "real": 110571.9,
-      "origen": "mock"
-    },
-    {
-      "id": "CP20",
-      "proyectoId": "PY5",
-      "tipo": "Transporte",
-      "presupuestado": 87677.35,
-      "real": 78361.23,
-      "origen": "mock"
-    },
-    {
-      "id": "CP21",
-      "proyectoId": "PY6",
-      "tipo": "Materiales",
-      "presupuestado": 23477.16,
-      "real": 28088.67,
-      "origen": "mock"
-    },
-    {
-      "id": "CP22",
-      "proyectoId": "PY6",
-      "tipo": "Mano de obra",
-      "presupuestado": 93825.32,
-      "real": 107790.87,
-      "origen": "mock"
-    },
-    {
-      "id": "CP23",
-      "proyectoId": "PY6",
-      "tipo": "Instalación",
-      "presupuestado": 81116.73,
-      "real": 68919.44,
-      "origen": "mock"
-    },
-    {
-      "id": "CP24",
-      "proyectoId": "PY6",
-      "tipo": "Transporte",
-      "presupuestado": 118858.54,
-      "real": 100012.76,
-      "origen": "mock"
-    },
-    {
-      "id": "CP25",
-      "proyectoId": "PY7",
-      "tipo": "Materiales",
-      "presupuestado": 39617.6,
-      "real": 41405.77,
-      "origen": "mock"
-    },
-    {
-      "id": "CP26",
-      "proyectoId": "PY7",
-      "tipo": "Mano de obra",
-      "presupuestado": 65132.86,
-      "real": 79303.64,
-      "origen": "mock"
-    },
-    {
-      "id": "CP27",
-      "proyectoId": "PY7",
-      "tipo": "Instalación",
-      "presupuestado": 34544.51,
-      "real": 38889.43,
-      "origen": "mock"
-    },
-    {
-      "id": "CP28",
-      "proyectoId": "PY7",
-      "tipo": "Transporte",
-      "presupuestado": 115042.41,
-      "real": 130722.27,
-      "origen": "mock"
-    },
-    {
-      "id": "CP29",
-      "proyectoId": "PY8",
-      "tipo": "Materiales",
-      "presupuestado": 52238.38,
-      "real": 53754.81,
-      "origen": "mock"
-    },
-    {
-      "id": "CP30",
-      "proyectoId": "PY8",
-      "tipo": "Mano de obra",
-      "presupuestado": 89334.89,
-      "real": 89074.78,
-      "origen": "mock"
-    },
-    {
-      "id": "CP31",
-      "proyectoId": "PY8",
-      "tipo": "Instalación",
-      "presupuestado": 156927.5,
-      "real": 190825.8,
-      "origen": "mock"
-    },
-    {
-      "id": "CP32",
-      "proyectoId": "PY8",
-      "tipo": "Transporte",
-      "presupuestado": 65387.74,
-      "real": 69860.98,
-      "origen": "mock"
-    }
-  ],
-  "documentos": [
-    {
-      "id": "DOC1",
-      "nombre": "Expediente de cliente — Farmacéutica Guanajuato",
-      "categoria": "Contrato",
-      "clienteId": "CL6",
-      "proyectoId": "PY1",
-      "fecha": "2026-01-05",
-      "responsable": "Laura Méndez",
-      "estatus": "Incompleto",
-      "origen": "mock"
-    },
-    {
-      "id": "DOC2",
-      "nombre": "Cotización firmada — Almacenes del Bajío SA",
-      "categoria": "Cotización firmada",
-      "clienteId": "CL7",
-      "proyectoId": "PY2",
-      "fecha": "2026-02-05",
-      "responsable": "Jorge Salinas",
-      "estatus": "Vigente",
-      "origen": "mock"
-    },
-    {
-      "id": "DOC3",
-      "nombre": "Contrato — Transportes y Carga Irapuato",
-      "categoria": "Plano técnico",
-      "clienteId": "CL8",
-      "proyectoId": "PY3",
-      "fecha": "2026-03-05",
-      "responsable": "Jorge Salinas",
-      "estatus": "Vigente",
-      "origen": "mock"
-    },
-    {
-      "id": "DOC4",
-      "nombre": "Expediente de cliente — Distribuidora Retail Querétaro",
-      "categoria": "Factura",
-      "clienteId": "CL12",
-      "proyectoId": "PY4",
-      "fecha": "2026-04-05",
-      "responsable": "Laura Méndez",
-      "estatus": "Vigente",
-      "origen": "mock"
-    },
-    {
-      "id": "DOC5",
-      "nombre": "Factura — Texas Cold Storage Solutions",
-      "categoria": "Expediente de cliente",
-      "clienteId": "CL16",
-      "proyectoId": "PY5",
-      "fecha": "2026-05-05",
-      "responsable": "Raúl Peña",
-      "estatus": "En revisión",
-      "origen": "mock"
-    },
-    {
-      "id": "DOC6",
-      "nombre": "Factura — Lone Star Distribution Co",
-      "categoria": "Contrato",
-      "clienteId": "CL17",
-      "proyectoId": "PY6",
-      "fecha": "2026-06-05",
-      "responsable": "Ana Torres",
-      "estatus": "Vigente",
-      "origen": "mock"
-    },
-    {
-      "id": "DOC7",
-      "nombre": "Plano técnico — Farmacéutica Guanajuato",
-      "categoria": "Cotización firmada",
-      "clienteId": "CL6",
-      "proyectoId": "PY7",
-      "fecha": "2026-07-05",
-      "responsable": "Ana Torres",
-      "estatus": "En revisión",
-      "origen": "mock"
-    },
-    {
-      "id": "DOC8",
-      "nombre": "Factura — Almacenes del Bajío SA",
-      "categoria": "Plano técnico",
-      "clienteId": "CL7",
-      "proyectoId": "PY8",
-      "fecha": "2026-08-05",
-      "responsable": "Laura Méndez",
-      "estatus": "En revisión",
-      "origen": "mock"
-    },
-    {
-      "id": "DOC9",
-      "nombre": "Plano técnico — Farmacéutica Guanajuato",
-      "categoria": "Factura",
-      "clienteId": "CL6",
-      "proyectoId": "PY1",
-      "fecha": "2026-01-05",
-      "responsable": "Marcos Iturbide",
-      "estatus": "En revisión",
-      "origen": "mock"
-    },
-    {
-      "id": "DOC10",
-      "nombre": "Cotización firmada — Almacenes del Bajío SA",
-      "categoria": "Expediente de cliente",
-      "clienteId": "CL7",
-      "proyectoId": "PY2",
-      "fecha": "2026-02-05",
-      "responsable": "Raúl Peña",
-      "estatus": "Vigente",
-      "origen": "mock"
-    },
-    {
-      "id": "DOC11",
-      "nombre": "Cotización firmada — Transportes y Carga Irapuato",
-      "categoria": "Contrato",
-      "clienteId": "CL8",
-      "proyectoId": "PY3",
-      "fecha": "2026-03-05",
-      "responsable": "Jorge Salinas",
-      "estatus": "Incompleto",
-      "origen": "mock"
-    },
-    {
-      "id": "DOC12",
-      "nombre": "Cotización firmada — Distribuidora Retail Querétaro",
-      "categoria": "Cotización firmada",
-      "clienteId": "CL12",
-      "proyectoId": "PY4",
-      "fecha": "2026-04-05",
-      "responsable": "Laura Méndez",
-      "estatus": "Vigente",
-      "origen": "mock"
-    },
-    {
-      "id": "DOC13",
-      "nombre": "Plano técnico — Texas Cold Storage Solutions",
-      "categoria": "Plano técnico",
-      "clienteId": "CL16",
-      "proyectoId": "PY5",
-      "fecha": "2026-05-05",
-      "responsable": "Marcos Iturbide",
-      "estatus": "En revisión",
-      "origen": "mock"
-    },
-    {
-      "id": "DOC14",
-      "nombre": "Expediente de cliente — Lone Star Distribution Co",
-      "categoria": "Factura",
-      "clienteId": "CL17",
-      "proyectoId": "PY6",
-      "fecha": "2026-06-05",
-      "responsable": "Ana Torres",
-      "estatus": "Vigente",
-      "origen": "mock"
-    },
-    {
-      "id": "DOC15",
-      "nombre": "Factura — Farmacéutica Guanajuato",
-      "categoria": "Expediente de cliente",
-      "clienteId": "CL6",
-      "proyectoId": "PY7",
-      "fecha": "2026-07-05",
-      "responsable": "Ana Torres",
-      "estatus": "En revisión",
-      "origen": "mock"
-    },
-    {
-      "id": "DOC16",
-      "nombre": "Plano técnico — Almacenes del Bajío SA",
-      "categoria": "Contrato",
-      "clienteId": "CL7",
-      "proyectoId": "PY8",
-      "fecha": "2026-08-05",
-      "responsable": "Marcos Iturbide",
-      "estatus": "Vigente",
+  "inversiones": [
+    {
+      "id": "inv-01",
+      "nombre": "Cuarto limpio ISO 8 — línea médica dedicada",
+      "inversionInicial": 4200000,
+      "adecuacion": 1350000,
+      "operacionMantenimientoAnual": 680000,
+      "capacidadAdicionalPct": 22,
+      "margenEsperadoPct": 31,
+      "periodoRecuperacionMeses": 34,
+      "riesgos": [
+        "Demanda médica por debajo de lo proyectado",
+        "Costo de validación regulatoria mayor al estimado"
+      ],
+      "origen": "mock"
+    },
+    {
+      "id": "inv-02",
+      "nombre": "Cuarto limpio ISO 8 — ampliación parcial de línea actual",
+      "inversionInicial": 2100000,
+      "adecuacion": 720000,
+      "operacionMantenimientoAnual": 410000,
+      "capacidadAdicionalPct": 11,
+      "margenEsperadoPct": 24,
+      "periodoRecuperacionMeses": 29,
+      "riesgos": [
+        "Capacidad insuficiente si crece demanda automotriz en paralelo"
+      ],
       "origen": "mock"
     }
   ],
   "serieMensual": [
     {
       "mes": "2026-01",
-      "pipeline": 15,
-      "conversionPct": 19.6,
-      "cotizaciones": 1,
-      "margenPct": 28.2
+      "scrapPct": 3.5,
+      "horasExtra": 312,
+      "cumplimientoPct": 78.8,
+      "cambiosNoProgramados": 6,
+      "inventarioDias": 39,
+      "margenPct": 26.9,
+      "ventasActual": 1425899,
+      "ventasAnioAnterior": 1782373
     },
     {
       "mes": "2026-02",
-      "pipeline": 19,
-      "conversionPct": 24.4,
-      "cotizaciones": 3,
-      "margenPct": 14.4
+      "scrapPct": 4.3,
+      "horasExtra": 192,
+      "cumplimientoPct": 84.8,
+      "cambiosNoProgramados": 7,
+      "inventarioDias": 47,
+      "margenPct": 26.6,
+      "ventasActual": 1420798,
+      "ventasAnioAnterior": 1775998
     },
     {
       "mes": "2026-03",
-      "pipeline": 11,
-      "conversionPct": 37.2,
-      "cotizaciones": 1,
-      "margenPct": 30.0
+      "scrapPct": 4.6,
+      "horasExtra": 340,
+      "cumplimientoPct": 81.6,
+      "cambiosNoProgramados": 9,
+      "inventarioDias": 22,
+      "margenPct": 25.2,
+      "ventasActual": 1473497,
+      "ventasAnioAnterior": 1841871
     },
     {
       "mes": "2026-04",
-      "pipeline": 18,
-      "conversionPct": 34.4,
-      "cotizaciones": 1,
-      "margenPct": 26.2
+      "scrapPct": 3.3,
+      "horasExtra": 308,
+      "cumplimientoPct": 75.1,
+      "cambiosNoProgramados": 9,
+      "inventarioDias": 49,
+      "margenPct": 21.4,
+      "ventasActual": 1543941,
+      "ventasAnioAnterior": 1929926
     },
     {
       "mes": "2026-05",
-      "pipeline": 10,
-      "conversionPct": 27.4,
-      "cotizaciones": 4,
-      "margenPct": 28.7
+      "scrapPct": 5.0,
+      "horasExtra": 233,
+      "cumplimientoPct": 70.8,
+      "cambiosNoProgramados": 7,
+      "inventarioDias": 35,
+      "margenPct": 24.5,
+      "ventasActual": 1492075,
+      "ventasAnioAnterior": 1865094
     },
     {
       "mes": "2026-06",
-      "pipeline": 10,
-      "conversionPct": 37.9,
-      "cotizaciones": 4,
-      "margenPct": 24.2
+      "scrapPct": 5.2,
+      "horasExtra": 233,
+      "cumplimientoPct": 79.5,
+      "cambiosNoProgramados": 7,
+      "inventarioDias": 40,
+      "margenPct": 23.2,
+      "ventasActual": 1484731,
+      "ventasAnioAnterior": 1855913
     },
     {
       "mes": "2026-07",
-      "pipeline": 15,
-      "conversionPct": 37.4,
-      "cotizaciones": 4,
-      "margenPct": 19.6
+      "scrapPct": 3.8,
+      "horasExtra": 259,
+      "cumplimientoPct": 91.0,
+      "cambiosNoProgramados": 10,
+      "inventarioDias": 34,
+      "margenPct": 18.6,
+      "ventasActual": 1547860,
+      "ventasAnioAnterior": 1934825
     },
     {
       "mes": "2026-08",
-      "pipeline": 13,
-      "conversionPct": 24.4,
-      "cotizaciones": 1,
-      "margenPct": 27.7
+      "scrapPct": 4.3,
+      "horasExtra": 343,
+      "cumplimientoPct": 73.6,
+      "cambiosNoProgramados": 10,
+      "inventarioDias": 37,
+      "margenPct": 24.7,
+      "ventasActual": 1535745,
+      "ventasAnioAnterior": 1919682
     },
     {
       "mes": "2026-09",
-      "pipeline": 13,
-      "conversionPct": 26.2,
-      "cotizaciones": 4,
-      "margenPct": 18.6
+      "scrapPct": 2.9,
+      "horasExtra": 312,
+      "cumplimientoPct": 85.6,
+      "cambiosNoProgramados": 9,
+      "inventarioDias": 47,
+      "margenPct": 19.6,
+      "ventasActual": 1590200,
+      "ventasAnioAnterior": 1987750
     },
     {
       "mes": "2026-10",
-      "pipeline": 14,
-      "conversionPct": 34.3,
-      "cotizaciones": 1,
-      "margenPct": 21.3
+      "scrapPct": 3.3,
+      "horasExtra": 208,
+      "cumplimientoPct": 80.1,
+      "cambiosNoProgramados": 6,
+      "inventarioDias": 41,
+      "margenPct": 23.1,
+      "ventasActual": 1653489,
+      "ventasAnioAnterior": 2066862
     },
     {
       "mes": "2026-11",
-      "pipeline": 13,
-      "conversionPct": 23.0,
-      "cotizaciones": 1,
-      "margenPct": 29.5
+      "scrapPct": 5.0,
+      "horasExtra": 226,
+      "cumplimientoPct": 86.9,
+      "cambiosNoProgramados": 6,
+      "inventarioDias": 34,
+      "margenPct": 19.5,
+      "ventasActual": 1659881,
+      "ventasAnioAnterior": 2074852
     },
     {
       "mes": "2026-12",
-      "pipeline": 14,
-      "conversionPct": 35.3,
-      "cotizaciones": 1,
-      "margenPct": 24.5
+      "scrapPct": 3.2,
+      "horasExtra": 276,
+      "cumplimientoPct": 79.1,
+      "cambiosNoProgramados": 5,
+      "inventarioDias": 32,
+      "margenPct": 18.8,
+      "ventasActual": 1662346,
+      "ventasAnioAnterior": 2077932
     }
   ],
   "versiones": [
     {
-      "id": "v-1",
+      "id": "v-seed-01",
       "origen": "mock",
-      "contratoId": "COT2",
-      "etiqueta": "Autorización de cotización — COT2",
-      "motivo": "Cotización en revisión técnica antes de enviarse al cliente.",
-      "autor": "Dirección",
+      "contratoId": "PLAN-ESC-ALT1",
+      "etiqueta": "Aprobación de programa — Alternativa 1 (nivelar turnos)",
+      "motivo": "Mejor cumplimiento y menor horas extra frente al plan base.",
+      "autor": "Producción",
+      "rol": "produccion",
+      "fecha": "2026-11-18",
+      "hora": "10:20",
+      "estado": "pendiente",
+      "delta_inversion": -135000
+    },
+    {
+      "id": "v-seed-02",
+      "origen": "mock",
+      "contratoId": "COT-004",
+      "etiqueta": "Autorización de cotización — COT-004",
+      "motivo": "Precio y condiciones revisados por Ventas y Producción.",
+      "autor": "Ventas",
+      "rol": "ventas",
+      "fecha": "2026-11-10",
+      "hora": "09:05",
+      "estado": "aprobada",
+      "delta_inversion": 182000
+    },
+    {
+      "id": "v-seed-03",
+      "origen": "mock",
+      "contratoId": "INV-01",
+      "etiqueta": "Evaluación de escenario de inversión — Cuarto limpio ISO 8 dedicado",
+      "motivo": "Decisión de Dirección General pendiente de mayor evidencia de demanda.",
+      "autor": "Dirección General",
       "rol": "direccion",
       "fecha": "2026-11-20",
-      "hora": "10:30",
-      "estado": "pendiente",
-      "delta_inversion": 729345.1
-    },
-    {
-      "id": "v-2",
-      "origen": "mock",
-      "contratoId": "COT1",
-      "etiqueta": "Autorización de cotización — COT1",
-      "motivo": "Cotización revisada y lista para autorizar envío.",
-      "autor": "Dirección",
-      "rol": "direccion",
-      "fecha": "2026-11-10",
-      "hora": "09:15",
-      "estado": "aprobada",
-      "delta_inversion": 461085.76
-    },
-    {
-      "id": "v-3",
-      "origen": "mock",
-      "contratoId": "PY3",
-      "etiqueta": "Autorización de cambio de fecha de entrega — PY3",
-      "motivo": "Ajuste de programación por disponibilidad de materiales.",
-      "autor": "Operaciones",
-      "rol": "operaciones",
-      "fecha": "2026-11-22",
-      "hora": "14:00",
-      "estado": "pendiente"
-    },
-    {
-      "id": "v-4",
-      "origen": "mock",
-      "contratoId": "COT6",
-      "etiqueta": "Rechazo de autorización de cotización — COT6",
-      "motivo": "Condiciones de precio fuera de los márgenes autorizados.",
-      "autor": "Dirección",
-      "rol": "direccion",
-      "fecha": "2026-09-05",
       "hora": "16:40",
-      "estado": "rechazada",
-      "comentarioResolucion": "Se solicita recalcular con lista de precios vigente."
+      "estado": "pendiente",
+      "delta_inversion": 4200000
     },
     {
-      "id": "v-5",
+      "id": "v-seed-04",
       "origen": "mock",
-      "contratoId": "PY6",
-      "etiqueta": "Autorización de cierre de proyecto — PY6",
-      "motivo": "Proyecto entregado, pendiente de validar cierre administrativo.",
-      "autor": "Finanzas y administración",
-      "rol": "finanzas",
-      "fecha": "2026-11-28",
-      "hora": "11:20",
-      "estado": "pendiente"
+      "contratoId": "COM-014",
+      "etiqueta": "Autorización de compra urgente — COM-014",
+      "motivo": "Faltante proyectado de resina grado médico.",
+      "autor": "Compras y almacén",
+      "rol": "compras",
+      "fecha": "2026-11-22",
+      "hora": "08:15",
+      "estado": "rechazada",
+      "comentarioResolucion": "Se cubre con inventario comprometido reasignado.",
+      "delta_inversion": 64000
+    },
+    {
+      "id": "v-seed-05",
+      "origen": "mock",
+      "contratoId": "PLAN-ESC-BASE",
+      "etiqueta": "Aprobación de programa — Plan base (noviembre)",
+      "motivo": "Programa autorizado sin cambios frente al mes anterior.",
+      "autor": "Producción",
+      "rol": "produccion",
+      "fecha": "2026-11-01",
+      "hora": "07:50",
+      "estado": "aprobada",
+      "delta_inversion": 0
     }
   ]
 }

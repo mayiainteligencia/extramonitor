@@ -1,6 +1,5 @@
-// Reglas de semáforo — funciones puras, sin estado, para que Ejecutivo, CRM y Proyectos usen
-// siempre el mismo criterio. El naranja de marca se parece al ámbar de alerta: el semáforo y las
-// alertas siempre llevan etiqueta de texto además del color.
+// Reglas de semáforo — funciones puras, sin estado, para que Ejecutivo, Planeador y Producción
+// usen siempre el mismo criterio. El semáforo siempre lleva etiqueta de texto además del color.
 
 export type NivelSemaforo = 'verde' | 'amarillo' | 'rojo';
 
@@ -12,16 +11,9 @@ export function diasEntre(desdeISO: string, hastaISO: string = new Date().toISOS
   return Math.round((b - a) / 86_400_000);
 }
 
-/** Oportunidad sin actividad reciente: verde ≤7 días, amarillo 8–15, rojo >15. */
-export function semaforoSeguimiento(diasSinActividad: number): NivelSemaforo {
-  if (diasSinActividad <= 7) return 'verde';
-  if (diasSinActividad <= 15) return 'amarillo';
-  return 'rojo';
-}
-
-/** Cumplimiento de fecha comprometida de un proyecto: verde con holgura, amarillo cerca, rojo retrasado. */
+/** Cumplimiento de fecha comprometida de una orden: verde con holgura, amarillo cerca, rojo retrasada. */
 export function semaforoFechaComprometida(diasParaVencer: number): NivelSemaforo {
-  if (diasParaVencer > 5) return 'verde';
+  if (diasParaVencer > 3) return 'verde';
   if (diasParaVencer >= 0) return 'amarillo';
   return 'rojo';
 }
@@ -34,22 +26,28 @@ export function semaforoDesviacion(desviacionPct: number): NivelSemaforo {
   return 'rojo';
 }
 
+/** Scrap de un lote: verde ≤3%, amarillo 3–8%, rojo >8%. */
+export function semaforoScrap(scrapPct: number): NivelSemaforo {
+  if (scrapPct <= 3) return 'verde';
+  if (scrapPct <= 8) return 'amarillo';
+  return 'rojo';
+}
+
 // ── Controles de IA: qué nivel de autorización requiere cada tipo de acción (semáforo MAYIA) ──
-// Catálogo fijo, no calculado. La IA prepara borradores y no envía cotizaciones ni respuestas a
-// clientes sin aprobación; no inventa precios, disponibilidad ni especificaciones — trabaja con
-// catálogos y condiciones autorizados.
+// Catálogo fijo, no calculado. La IA es apoyo a la decisión, no un sistema autónomo de control de
+// maquinaria: no libera programas, no autoriza cambios productivos ni compras por su cuenta.
 
 export type AccionIA =
-  | 'consulta' | 'reporte' | 'alerta_regla' | 'clasificacion_documental'
-  | 'borrador_cotizacion' | 'borrador_respuesta' | 'segmentacion_priorizacion'
-  | 'calculo_estructural' | 'capacidad_carga' | 'especificacion_seguridad' | 'precios_condiciones' | 'compromiso_comercial' | 'asunto_legal_fiscal';
+  | 'consulta' | 'reporte' | 'analisis'
+  | 'simulacion_escenario' | 'recomendacion_plan'
+  | 'liberacion_programa' | 'cambio_productivo' | 'compra' | 'modificacion_parametro_critico';
 
 export const NIVEL_AUTORIZACION: Record<AccionIA, NivelSemaforo> = {
-  consulta: 'verde', reporte: 'verde', alerta_regla: 'verde', clasificacion_documental: 'verde',
-  borrador_cotizacion: 'amarillo', borrador_respuesta: 'amarillo', segmentacion_priorizacion: 'amarillo',
-  calculo_estructural: 'rojo', capacidad_carga: 'rojo', especificacion_seguridad: 'rojo', precios_condiciones: 'rojo', compromiso_comercial: 'rojo', asunto_legal_fiscal: 'rojo',
+  consulta: 'verde', reporte: 'verde', analisis: 'verde',
+  simulacion_escenario: 'amarillo', recomendacion_plan: 'amarillo',
+  liberacion_programa: 'rojo', cambio_productivo: 'rojo', compra: 'rojo', modificacion_parametro_critico: 'rojo',
 };
 
 export const LABEL_AUTORIZACION: Record<NivelSemaforo, string> = {
-  verde: 'Automático (consulta, reporte o alerta por reglas)', amarillo: 'Borrador, requiere supervisión de personal autorizado', rojo: 'Requiere validación humana especializada',
+  verde: 'Automático (consulta, reporte o análisis — verificación básica)', amarillo: 'Simulación o recomendación, requiere revisión técnica', rojo: 'Requiere autorización humana expresa',
 };

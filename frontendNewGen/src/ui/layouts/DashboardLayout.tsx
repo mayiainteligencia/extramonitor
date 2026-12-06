@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { Menu, X, LayoutDashboard, ClipboardList, Workflow, CheckSquare, Wallet, BarChart3, Boxes, PanelLeftClose, PanelLeftOpen } from 'lucide-react';
+import logo from '../../../assets/logo-tpx-new.svg';
 import { IconButton, Panel } from '../widgets';
 import './DashboardLayout.css';
 
@@ -24,7 +25,7 @@ interface Props {
 }
 
 /** Sidebar de color de marca + tarjeta de cabecera + área de contenido. En móvil el sidebar es un cajón. */
-const KEY_COLAPSO = 'rackinsa:sidebar-colapsado';
+const KEY_COLAPSO = 'temaplax:sidebar-colapsado';
 
 export function DashboardLayout({ items, activo, titulo, onNavegar, buscador, acciones, subnav, pie, children }: Props) {
   const [abierto, setAbierto] = useState(false);
@@ -40,8 +41,12 @@ export function DashboardLayout({ items, activo, titulo, onNavegar, buscador, ac
       <div className={`dash__scrim ${abierto ? 'is-open' : ''}`} onClick={() => setAbierto(false)} />
       <aside className={`dash__side ${abierto ? 'is-open' : ''}`}>
         <div className="dash__brand">
-          {/* RACKINSA no tiene logo: el nombre se renderiza como texto, sin imagen ni ícono. */}
-          <span style={{ fontFamily: 'var(--font-title)', fontSize: 18, fontWeight: 800, letterSpacing: '0.08em', color: '#FFFFFF', padding: '6px 2px' }}>RACKINSA</span>
+          {/* Logo negro puro: contenedor blanco redondeado para leerse sobre el sidebar negro. */}
+          {!colapsado && (
+            <div style={{ background: '#FFFFFF', borderRadius: 8, padding: '6px 10px', width: 'fit-content' }}>
+              <img src={logo} alt="TEMAPLAX" style={{ height: 20, display: 'block' }} />
+            </div>
+          )}
           <button className="dash__collapse" aria-label={colapsado ? 'Expandir menú' : 'Colapsar menú'} onClick={alternarColapso}>
             {colapsado ? <PanelLeftOpen size={20} /> : <PanelLeftClose size={20} />}
           </button>
