@@ -110,6 +110,7 @@ cd frontendNewGen && npm run dev
 Abrir la dirección que muestra Vite. `http://localhost:3001/api/ia/estado` indica si el texto y las fotos están listos.
 
 ### Antes de presentar
+- Correr `npm run ensayo` en `frontendNewGen`: hace 16 preguntas al modelo y guarda un resumen. Guía para un agente: [ENSAYO_DEMO.md](ENSAYO_DEMO.md).
 - Probar una vez **sin internet** y otra con **Ollama cerrado**: debe seguir respondiendo con el aviso "Modo básico".
 - El dictado por voz usa el servicio del navegador y requiere internet; sin él, escribir.
 - "Restablecer demo" (Datos e integración → Fuentes) borra los borradores creados en los ensayos.
