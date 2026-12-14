@@ -9,6 +9,7 @@ import {
   movimientosConDetalle,
   pedidosSeguimientoConDetalle,
 } from '../../application/planeacion/consultas';
+import { hojasExportacion } from '../../application/planeacion/exportarExcel';
 import { fmt, fmtMXNCorto } from '../../domain/comun/formato';
 import { NOMBRE_ROL, ROLES } from '../../domain/auth/types';
 import { SECCIONES_POR_ROL } from '../../domain/navegacion/secciones';
@@ -34,6 +35,13 @@ function descargarCsv(nombre: string, headers: string[], rows: unknown[][]) {
   a.download = nombre;
   a.click();
   URL.revokeObjectURL(url);
+}
+
+async function descargarCopiaExcel() {
+  // La librería se carga solo al descargar, para no engordar la carga inicial.
+  const { default: writeExcelFile } = await import('write-excel-file/browser');
+  const hoy = new Date().toLocaleDateString('sv-SE');
+  await writeExcelFile(hojasExportacion()).toFile(`gid_muestra_sistema_${hoy}.xlsx`);
 }
 
 const EJEMPLO_CSV = `FIL-0099,FIL,Filtro hidráulico alta presión demo,Zona 1,8,2,310
@@ -179,7 +187,14 @@ export function DatosIntegracionVista({ subId }: VistaProps) {
           titulo="Hojas homologadas del libro Excel (GID_INDUSTRIES_Base_Muestra_Anonimizada.xlsx)"
           derecha={
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-              <a className="btn btn--solido" href="/GID_INDUSTRIES_Base_Muestra_Anonimizada.xlsx" download>
+              <button
+                type="button"
+                className="btn btn--solido"
+                onClick={() => descargarCopiaExcel().catch(() => toast({ titulo: 'No se pudo generar el Excel', msg: 'Intenta de nuevo.' }))}
+              >
+                <Download size={14} /> Descargar copia del sistema (.xlsx)
+              </button>
+              <a className="btn btn--borde" href="/GID_INDUSTRIES_Base_Muestra_Anonimizada.xlsx" download>
                 <FileSpreadsheet size={14} /> Descargar Base Excel Muestra (.xlsx)
               </a>
               <button
