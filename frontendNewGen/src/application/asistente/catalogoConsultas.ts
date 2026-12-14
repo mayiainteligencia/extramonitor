@@ -35,7 +35,7 @@ export const CONSULTAS: Consulta[] = [
     claves: ['agotar', 'faltante', 'falta', 'reponer', 'reposicion', 'reordenar', 'comprar', 'minimo', 'stock bajo', 'sin existencia'],
     filas: o => recomendacionesReposicion(o).sort((a, b) => a.stock / a.minimo - b.stock / b.minimo)
       .map(p => ({ producto: p.producto, disponible: p.stock, minimo: p.minimo, sugerido_comprar: p.cantidadSugerida })),
-    resumen: f => `${plural(f.length, 'producto está', 'productos están')} por debajo o cerca de su mínimo.`,
+    resumen: f => `${plural(f.length, 'producto está', 'productos están')} por debajo o cerca de su mínimo; ${f.filter(x => x.disponible === 0).length} sin existencia.`,
   },
   {
     id: 'existencias', ejemplo: '¿Hay filtros de aire?', destino: 'cotizador:disponibilidad-alternativas',
@@ -60,7 +60,7 @@ export const CONSULTAS: Consulta[] = [
     descripcion: 'Pedidos abiertos de clientes, su estatus, fecha de compromiso y saldo',
     claves: ['pedido', 'anticipo', 'compromiso', 'entrega', 'surtir'],
     filas: o => pedidos(o).filter(p => !['Entregado', 'Facturado', 'Cancelado', 'Cotización'].includes(String(p.estatus))),
-    resumen: f => `${plural(f.length, 'pedido abierto', 'pedidos abiertos')}.`,
+    resumen: f => `${plural(f.length, 'pedido abierto', 'pedidos abiertos')}; ${f.filter(x => x.estatus === 'Listo para entrega').length} listos para entrega.`,
   },
   {
     id: 'ordenes-taller', ejemplo: '¿Qué órdenes hay en el taller?', destino: 'ordenes:ordenes-abiertas-concluidas',
@@ -78,7 +78,7 @@ export const CONSULTAS: Consulta[] = [
     claves: ['renta', 'rentas', 'contrato', 'vence', 'vencer', 'renovar'],
     filas: () => contratosConSemaforo().filter(c => c.estatus !== 'Cerrado' && (c.semaforo !== 'verde' || c.estatus !== 'Activo')).sort((a, b) => a.diasParaVencer - b.diasParaVencer)
       .map(c => ({ contrato: c.id, cliente: c.cliente, montacargas: c.montacargas, fecha_fin: c.fechaFin, dias_para_vencer: c.diasParaVencer })),
-    resumen: f => `${plural(f.length, 'contrato de renta vencido o por vencer', 'contratos de renta vencidos o por vencer')}.`,
+    resumen: f => `${plural(f.length, 'contrato de renta vencido o por vencer', 'contratos de renta vencidos o por vencer')}; ${f.filter(x => Number(x.dias_para_vencer) < 0).length} ya con fecha vencida.`,
   },
   {
     id: 'montacargas-disponibles', ejemplo: '¿Qué montacargas están disponibles?', destino: 'renta:disponibilidad-reservaciones',
@@ -94,7 +94,7 @@ export const CONSULTAS: Consulta[] = [
     claves: ['mantenimiento', 'preventivo', 'programado'],
     filas: () => alertasCalendario().sort((a, b) => a.diasParaVencer - b.diasParaVencer)
       .map(m => ({ mantenimiento: m.id, unidad: m.montacargasId ?? m.equipoId ?? '—', tipo: m.tipo, fecha: m.fechaProgramada, dias: m.diasParaVencer, estatus: m.estatus })),
-    resumen: f => `${plural(f.length, 'mantenimiento pendiente', 'mantenimientos pendientes')}.`,
+    resumen: f => `${plural(f.length, 'mantenimiento pendiente', 'mantenimientos pendientes')}; ${f.filter(x => x.estatus === 'Vencido').length} con fecha vencida.`,
   },
   {
     id: 'cobranza', ejemplo: '¿Qué clientes nos deben?', destino: 'facturacion:cobranza',
@@ -102,7 +102,7 @@ export const CONSULTAS: Consulta[] = [
     claves: ['cobrar', 'cobranza', 'debe', 'deben', 'adeudo', 'factura', 'vencida'],
     filas: () => cobranza().sort((a, b) => b.diasVencido - a.diasVencido)
       .map(f => ({ factura: f.id, cliente: f.cliente, importe: fmtMXNExacto(f.importe), vencimiento: f.fechaVencimiento, dias_vencido: Math.max(0, f.diasVencido) })),
-    resumen: f => `${plural(f.length, 'factura por cobrar', 'facturas por cobrar')}: ${sumaMXN(f.map(x => Number(String(x.importe).replace(/[$,]/g, ''))))} en total.`,
+    resumen: f => `${plural(f.length, 'factura por cobrar', 'facturas por cobrar')}: ${sumaMXN(f.map(x => Number(String(x.importe).replace(/[$,]/g, ''))))} en total; ${f.filter(x => Number(x.dias_vencido) > 0).length} con fecha vencida.`,
   },
   {
     id: 'prospectos', ejemplo: '¿Qué prospectos no tienen seguimiento?', destino: 'crm:alertas-seguimiento',

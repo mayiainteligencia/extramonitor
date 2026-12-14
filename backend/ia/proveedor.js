@@ -4,6 +4,11 @@ import { z } from 'zod';
 
 export class ErrorIA extends Error {}
 
+/** Los límites de longitud complican la gramática de Ollama; se quitan del esquema enviado y los sigue validando Zod. */
+export function esquemaParaModelo(esquema) {
+  return JSON.parse(JSON.stringify(z.toJSONSchema(esquema), (k, v) => (['minLength', 'maxLength', '$schema'].includes(k) ? undefined : v)));
+}
+
 export function crearProveedorOllama({
   url = 'http://127.0.0.1:11434',
   modelo = 'qwen3:8b',
@@ -34,7 +39,7 @@ export function crearProveedorOllama({
 
     /** Devuelve un objeto ya validado con el esquema Zod, o lanza ErrorIA. Reintenta una vez si el JSON no cumple. */
     async generarJSON({ sistema, usuario, esquema }) {
-      const jsonSchema = z.toJSONSchema(esquema);
+      const jsonSchema = esquemaParaModelo(esquema);
       for (let intento = 0; intento < 2; intento++) {
         let contenido;
         try {

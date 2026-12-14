@@ -29,8 +29,8 @@ export const clienteIA = {
   },
   interpretar: (pregunta: string, consultas: { id: string; descripcion: string }[]) =>
     post<{ consulta: string | null; termino: string }>('interpretar', { pregunta, consultas }),
-  redactar: (pregunta: string, resumen: string, filas: Fila[]) =>
-    post<{ texto: string }>('redactar', { pregunta, resumen, filas }),
+  redactar: (pregunta: string, resumen: string, filas: Fila[], sinCifras = false) =>
+    post<{ texto: string }>('redactar', { pregunta, resumen, filas, sinCifras }),
   extraerPieza: (descripcion: string, familias: string[]) =>
     post<PiezaExtraida>('extraer-pieza', { descripcion, familias }),
 

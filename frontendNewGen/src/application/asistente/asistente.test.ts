@@ -91,6 +91,9 @@ describe('control de cifras', () => {
     for (const texto of ['Nos deben cien mil pesos.', 'Son treinta piezas.', 'Sí, es compatible con tu Hyster.'])
       expect([texto, await explicar('p', r, ia({ redactar: async () => ({ texto }) }))]).toEqual([texto, null]);
     expect(await explicar('p', { ...r, sinCoincidencia: true }, ia({ redactar: async () => ({ texto: 'Quedan 3 piezas.' }) }))).toBeNull();
+    expect(await explicar('p', r, ia({ redactar: async () => ({ texto: 'Te quedan 3 piezas de FIL-0001.' }) }))).not.toBeNull();
+    // Primer intento con un conteo propio; el segundo, sin cifras, sí se muestra.
+    expect(await explicar('p', r, ia({ redactar: async (_p, _r, _f, sinCifras) => ({ texto: sinCifras ? 'Conviene resurtir FIL-0001.' : 'Hay 7 urgentes.' }) }))).toBe('Conviene resurtir FIL-0001.');
     expect(cifrasRespaldadas('Quedan siete piezas', '3 piezas')).toBe(false);
   });
 });

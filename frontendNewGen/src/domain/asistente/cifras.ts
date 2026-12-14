@@ -6,7 +6,7 @@ const EN_LETRA: Record<string, number> = { dos: 2, tres: 3, cuatro: 4, cinco: 5,
 // Numerales en letra que no se comparan: si el modelo los usa, su texto se descarta.
 const NO_VERIFICABLES = /\b(dieci\w+|veinti\w+|trece|catorce|treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa|cien|cientos?|\w+cient[oa]s|quinient[oa]s|mil|miles|millon(es)?|docenas?|mitad|dobles?|triples?)\b/;
 // La compatibilidad la confirma una persona; el modelo no puede afirmarla ni aunque no use cifras.
-const AFIRMACION_PROHIBIDA = /compatib|garantiz|\b(le|les|te) queda|sirven? para/;
+const AFIRMACION_PROHIBIDA = /compatib|garantiz|\bles? queda (a|al|bien)\b|sirven? para/;
 
 export function numerosDe(texto: string): number[] {
   const digitos = (texto.match(/\d+(?:,\d{3})*(?:\.\d+)?/g) ?? []).map(n => Number(n.replace(/,/g, '')));

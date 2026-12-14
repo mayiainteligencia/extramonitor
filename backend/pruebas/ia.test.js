@@ -51,6 +51,14 @@ test('reintenta cuando el JSON es inválido', async () => {
   assert.equal((await (await post('interpretar', interpretar)).json()).consulta, null);
 });
 
+test('el esquema enviado al modelo no lleva límites de longitud', async () => {
+  preparar(JSON.stringify({ texto: 'Conviene resurtir.' }));
+  const r = await post('redactar', { pregunta: '¿Qué falta?', resumen: '1 producto.', filas: [{ producto: 'FIL-0001', disponible: 0 }], sinCifras: true });
+  assert.equal((await r.json()).texto, 'Conviene resurtir.');
+  assert.doesNotMatch(JSON.stringify(peticiones[0].format), /minLength|maxLength/);
+  assert.match(peticiones[0].messages[0].content, /No escribas cantidades/);
+});
+
 test('con Ollama apagado responde 503 y lo refleja en el estado', async () => {
   preparar();
   apagado = true;

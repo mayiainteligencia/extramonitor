@@ -1,0 +1,67 @@
+# Bitácora de Desarrollo (`CHANGELOG_DEV.md`) — extramonitor
+
+> Registro cronológico inverso (lo más reciente arriba) de hitos técnicos, decisiones tomadas y deuda pendiente.
+> El repositorio es público: no incluir datos de clientes, fotos ni llaves.
+
+---
+
+## 2026-12-14 — Demo de IA local para GID (rama: `gitGuanajuato-demo-ia`)
+
+**Estado:** nivel `L0` (demo con datos de muestra). Probada con un modelo simulado; falta validarla con el modelo y las fotos reales. Instalación y arranque: sección 2 de [COMO_CORRER.md](COMO_CORRER.md).
+
+- **Entregado:**
+  - **Asistente MAYIA:** responde preguntas con 11 consultas (inventario, pedidos, taller, rentas, mantenimientos, cobranza, prospectos y márgenes). Antes solo abría secciones por palabras clave.
+  - **Cotizador por foto o descripción:** propone hasta 5 piezas del catálogo; una persona elige, confirma la compatibilidad y se crea un borrador de cotización.
+  - **Backend de IA local** (`/api/ia`): texto con Ollama y fotos con DINOv2. Se retiró de esta rama el chat con Gemini, hecho para otro cliente.
+  - **Modo básico:** sin Ollama o sin backend, las preguntas y la búsqueda por descripción se resuelven por palabras clave, con aviso en pantalla.
+  - `npm run indexar` prepara las fotos del catálogo y `npm run evaluar` mide los aciertos.
+
+- **Cómo se reparte el trabajo:**
+
+| Tarea | Quién la hace | Dónde |
+| :--- | :--- | :--- |
+| Entender la pregunta o la descripción | Modelo de texto, con respuesta validada por esquema | `backend/ia/asistente.js` |
+| Obtener datos, permisos y cifras | Código | `frontendNewGen/src/application/asistente/catalogoConsultas.ts` |
+| Comentar el resultado | Modelo de texto, con control de cifras | `frontendNewGen/src/domain/asistente/cifras.ts` |
+| Buscar piezas por texto | Código; el modelo solo aporta palabras | `frontendNewGen/src/application/cotizador/buscarPiezas.ts` |
+| Buscar piezas por foto | DINOv2 y similitud coseno | `backend/ia/imagenes.js` |
+| Precio e IVA | Código, en centavos enteros | `frontendNewGen/src/domain/planeacion/cotizacion.ts` |
+| Elegir la pieza y validar compatibilidad | Una persona | `frontendNewGen/src/features/vistas/IdentificacionAsistida.tsx` |
+
+- **Verificado con:**
+  - `npm test`: 19 pruebas en `frontendNewGen` y 7 en `backend`, todas correctas. `npm run build` sin errores.
+  - Recorrido en navegador con Ollama simulado, con Ollama apagado y con el backend apagado, sin conexiones externas.
+  - DINOv2 real en CPU: unos 67 ms por imagen en una Mac; después de descargarse carga sin internet.
+  - Foto: 3 de 3 aciertos con **dibujos sintéticos**. No dice nada sobre la precisión con fotos reales.
+  - Revisión adversarial: 2 hallazgos bloqueantes, 5 importantes y 4 menores. Corregidos, salvo lo indicado en pendientes.
+
+- **Decisiones rápidas:**
+  - **Modelo local en vez de API:** no había llave disponible. El proveedor está aislado en `backend/ia/proveedor.js` para poder cambiarlo.
+  - **Similitud de imágenes en vez de YOLO:** no requiere entrenar, y agregar una pieza es agregar sus fotos.
+  - **El resumen del sistema siempre queda visible.** El comentario de la IA va aparte y se descarta si trae cifras sin respaldo o afirma compatibilidad.
+  - **Permisos por código:** cada rol consulta solo las secciones de su menú; los márgenes requieren `puedeVerCostos`.
+  - **El micrófono ya no se enciende solo:** el dictado del navegador puede enviar el audio a un servicio externo.
+  - **Las cotizaciones guardan el total sin IVA**, como el resto de los datos de muestra.
+
+- **Pendientes / Deuda técnica:**
+  - [ ] Probar `qwen3:8b` en la PC con RTX 4060: calidad, tiempo de respuesta y uso de GPU. Alternativa: `qwen3:4b`.
+  - [ ] Tomar fotos reales, medir con `npm run evaluar` y ajustar `IMAGEN_UMBRAL` (0.60 es provisional).
+  - [ ] Ensayar sin internet y con Ollama cerrado antes del jueves 17.
+  - [ ] Opcional: resumen de diagnóstico y borrador de trabajo adicional.
+- **Límites conocidos (resolver antes de un piloto `L1`):**
+  - El control de cifras no detecta un número correcto atribuido al renglón equivocado; por eso la tabla siempre acompaña al comentario.
+  - No hay flujo de autorización: cualquier perfil con acceso al cotizador puede pasar un borrador a "Enviada".
+  - El inicio de sesión es abierto y los permisos se aplican en el navegador: sirven para la demo, no como seguridad.
+  - Los datos viven en el navegador (`localStorage`), sin base de datos ni registro de las respuestas de la IA.
+
+---
+
+## 2026-12-14 — Exportación a Excel de GID (rama: `gitGuanajuato`)
+- **Entregado:**
+  - Descarga de una copia en Excel de los datos del sistema, con la misma estructura de hojas que el archivo de muestra.
+- **Verificado con:**
+  - Pruebas automáticas, build y comparación de filas y encabezados en 6 hojas. El botón no se probó en navegador.
+- **Decisiones rápidas:**
+  - Solo descarga. La conexión con el Excel que usa el cliente se deja hasta revisar los detalles con ellos.
+- **Pendientes / Deuda técnica:**
+  - [ ] Definir con el cliente dónde vive su archivo, quién lo edita y cuál fuente manda si hay diferencias.

@@ -37,7 +37,7 @@ export function MayiaChat({ rol, abierto, onCerrar, secciones, onNavegar, acento
       const { resultado, modoBasico } = await consultar(texto, rol);
       if (!resultado) {
         const ejemplos = consultasPermitidas(rol).slice(0, 3).map(c => `«${c.ejemplo}»`).join(', ');
-        setMensajes(m => [...m, { rol: 'assistant', texto: ejemplos ? `No tengo datos para responder eso con tu perfil. Prueba con ${ejemplos}.` : r.texto }]);
+        setMensajes(m => [...m, { rol: 'assistant', texto: ejemplos ? `Eso no está entre las consultas que puedo hacer con tu perfil. Prueba con ${ejemplos}.` : r.texto }]);
         return;
       }
       // Primero los datos calculados; la explicación del modelo llega después y no los sustituye.
