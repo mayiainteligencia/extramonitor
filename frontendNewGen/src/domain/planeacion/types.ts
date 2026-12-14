@@ -9,7 +9,14 @@ export type { Rol };
 // como real en esta demo.
 export type Origen = 'real' | 'importado' | 'simulado' | 'declarado';
 
-export type TipoOperacion = 'Venta de refacciones' | 'Venta de llantas' | 'Renta' | 'Mantenimiento preventivo' | 'Mantenimiento correctivo';
+export type TipoOperacion =
+  | 'Venta de refacciones'
+  | 'Venta de llantas'
+  | 'Prensado de llantas'
+  | 'Venta de montacargas'
+  | 'Renta'
+  | 'Mantenimiento preventivo'
+  | 'Mantenimiento correctivo';
 export type TipoClienteGID = 'Empresa' | 'Consumidor final';
 export type EstatusCliente = 'Activo' | 'Inactivo';
 
@@ -64,22 +71,108 @@ export interface Solicitud {
   origen: Origen;
 }
 
-export type CategoriaProducto = 'Refacción' | 'Llanta';
+export type CategoriaProducto = 'Refacción' | 'Llanta' | 'Equipo';
+export type PrefijoSKU = 'FIL' | 'GAS' | 'ENC' | 'ELE' | 'MOT' | 'TRA' | 'HID' | 'FRE' | 'ROD' | 'SEG' | 'LLA' | 'MON' | 'GEN';
+export type UnidadMedida = 'PZA' | 'JGO' | 'KIT' | 'LT' | 'MT' | 'UNIDAD';
+export type EstatusInventarioExcel = 'OK' | 'REORDENAR' | 'SIN EXISTENCIA';
+export type EstatusPedidoSeguimiento = 'Cotización' | 'Confirmado' | 'En espera de proveedor' | 'Listo para entrega' | 'Entregado' | 'Facturado' | 'Cancelado';
 
-/** Catálogo visual: refacciones y llantas con fotografía, código y especificaciones — la
+export interface FamiliaPrefijo {
+  prefijo: PrefijoSKU;
+  categoria: string;
+  zona: string;
+}
+
+export interface ReglaEstatusPedido {
+  estatus: EstatusPedidoSeguimiento;
+  apartaStock: boolean;
+}
+
+export interface ParametrosNegocio {
+  margenVentaPct: number;
+  ivaPct: number;
+  tipoCambioUsd: number;
+  familiasPrefijo: FamiliaPrefijo[];
+  reglasEstatusPedido: ReglaEstatusPedido[];
+}
+
+/** Catálogo visual: refacciones, llantas y montacargas con fotografía, código y especificaciones — la
  * identificación por fotografía no sustituye la validación de compatibilidad por un responsable autorizado. */
 export interface Producto {
   id: string;
   nombre: string;
   codigo: string;
+  prefijo: PrefijoSKU;
+  familia: string;
   categoria: CategoriaProducto;
+  referenciaParte: string;
+  aplicacionTecnica: string;
   especificaciones: string;
-  precio: number;
+  ubicacion: string;
+  unidad: UnidadMedida;
+  existenciaInicial: number;
+  entradas: number;
+  salidas: number;
   stock: number;
+  apartadoPedidos: number;
+  disponible: number;
   stockMinimo: number;
+  estatusExcel: EstatusInventarioExcel;
+  costoUnitario: number;
+  costoUsd: number | null;
+  precio: number;
+  precioConIva: number;
+  valorInventarioCosto: number;
   fotografiaValida: boolean;
   activo: boolean;
   origen: Origen;
+}
+
+export interface PedidoSeguimiento {
+  id: string;
+  folio: string;
+  fechaPedido: string;
+  clienteId: string;
+  contacto: string;
+  telefonoCorreo: string;
+  tipoVenta: TipoOperacion;
+  productoId: string;
+  requerimiento: string;
+  cantidad: number;
+  surtimiento: 'Surtir de stock' | 'Pedir a proveedor';
+  proveedor: string;
+  fechaLlegadaProveedor: string | null;
+  precioListaSinIva: number;
+  precioPactadoSinIva: number;
+  subtotal: number;
+  iva: number;
+  total: number;
+  anticipo: number;
+  saldo: number;
+  fechaCompromiso: string;
+  estatus: EstatusPedidoSeguimiento;
+  apartaStock: boolean;
+  facturaId: string | null;
+  observaciones: string;
+  origen: Origen;
+}
+
+export interface TarifaRentaModelo {
+  id: string;
+  modelo: string;
+  capacidadLb: string;
+  combustible: string;
+  tarifaDia: number;
+  tarifaSemana: number;
+  tarifaMes: number;
+}
+
+export interface TarifaPrensadoLlanta {
+  id: string;
+  medida: string;
+  tipoLlanta: string;
+  precioSinIva: number;
+  notas: string;
 }
 
 export interface ItemCotizacion {
@@ -145,12 +238,19 @@ export type TipoMovimientoInventario = 'Entrada' | 'Salida' | 'Ajuste' | 'Compro
 
 export interface MovimientoInventario {
   id: string;
+  folioVale: string;
   productoId: string;
   tipoMovimiento: TipoMovimientoInventario;
   cantidad: number;
   fecha: string;
+  referencia: string;
+  contraparte: string;
   responsable: string;
+  entregadoPor: string;
+  recibidoPor: string;
   ordenId: string | null;
+  existenciaResultante: number;
+  notas: string;
   origen: Origen;
 }
 
@@ -256,12 +356,14 @@ export interface BitacoraEntry {
 
 export interface MockData {
   meta: { generado_en: string; fuentes: string[] };
+  parametros: ParametrosNegocio;
   clientes: Cliente[];
   leads: Lead[];
   equipos: Equipo[];
   solicitudes: Solicitud[];
   productos: Producto[];
   cotizaciones: Cotizacion[];
+  pedidosSeguimiento: PedidoSeguimiento[];
   ordenes: OrdenTrabajo[];
   hallazgos: HallazgoTecnico[];
   trabajosAdicionales: TrabajoAdicional[];
@@ -269,12 +371,18 @@ export interface MockData {
   montacargasRenta: MontacargasRenta[];
   contratosRenta: ContratoRenta[];
   mantenimientos: ServicioMantenimiento[];
+  tarifarioRenta: TarifaRentaModelo[];
+  tarifarioPrensado: TarifaPrensadoLlanta[];
   facturas: Factura[];
   costos: Costo[];
   versiones: Version[];
 }
 
 export const ACTOR_POR_ROL: Record<Rol, string> = {
-  direccion: 'Verónica Soto (Dirección)', comercial: 'Marco (Comercial)', servicio: 'Raúl (Servicio técnico)', inventarios: 'Sofía (Inventarios)', administracion: 'Lupita (Administración y finanzas)',
+  direccion: 'Alejandro Méndez (Dirección)',
+  comercial: 'Marco Ríos (Comercial)',
+  servicio: 'Raúl Salazar (Servicio técnico)',
+  inventarios: 'Sofía Navarro (Inventarios)',
+  administracion: 'Lucía Paredes (Administración y finanzas)',
 };
-export const INICIALES_POR_ROL: Record<Rol, string> = { direccion: 'VS', comercial: 'MC', servicio: 'RS', inventarios: 'SI', administracion: 'LA' };
+export const INICIALES_POR_ROL: Record<Rol, string> = { direccion: 'AM', comercial: 'MR', servicio: 'RS', inventarios: 'SN', administracion: 'LP' };

@@ -1,9 +1,10 @@
 import { AlertTriangle, ClipboardList, PackageSearch, Truck } from 'lucide-react';
-import { alertasCalendario, cobranza, faltantes, margenContribucionPorOperacion, pendientesFacturacion } from '../../application/planeacion/consultas';
+import { alertasCalendario, cobranza, faltantes, margenContribucionPorOperacion, margenesPorServicioLinea, pedidosSeguimientoConDetalle, pendientesFacturacion, resumenPedidosSeguimiento } from '../../application/planeacion/consultas';
 import { fmt, fmtMXNCorto } from '../../domain/comun/formato';
 import { LABEL_AUTORIZACION, NIVEL_AUTORIZACION } from '../../domain/planeacion/metricas';
 import { listaVersiones, mock, useOverrides } from '../../infrastructure/planeacion/store';
 import { BentoItem } from '../../ui/layouts/BentoGrid';
+import { BarList } from '../../ui/charts/charts';
 import { Aviso, Card, DataTable, Etiqueta } from '../../ui/widgets';
 import { LineaTiempo } from './compartido/LineaTiempo';
 import { Kpis, type VistaProps } from './compartido/util';
@@ -12,17 +13,20 @@ const tonoNivel = (n: 'verde' | 'amarillo' | 'rojo') => (n === 'verde' ? 'ok' : 
 
 export function EjecutivaVista({ subId }: VistaProps) {
   const o = useOverrides();
-  const { sinFactura, pendientes } = pendientesFacturacion();
+  const { sinFactura, pendientes } = pendientesFacturacion(o);
   const cartera = cobranza();
   const vencimientosRenta = alertasCalendario();
-  const faltanteProductos = faltantes();
+  const faltanteProductos = faltantes(o);
+  const resPedidos = resumenPedidosSeguimiento(o);
+  const lineas = margenesPorServicioLinea(o);
+  const pedidos = pedidosSeguimientoConDetalle(o);
 
   const cabecera = (
     <Kpis items={[
-      { etiqueta: 'Leads recibidos', valor: fmt(mock.leads.length), icono: <ClipboardList size={20} /> },
-      { etiqueta: 'Órdenes abiertas', valor: fmt(mock.ordenes.filter(or => or.estatus !== 'Facturada').length), icono: <Truck size={20} /> },
+      { etiqueta: 'Pedidos y órdenes activas', valor: fmt(resPedidos.pedidosAbiertos + mock.ordenes.filter(or => or.estatus !== 'Facturada').length), icono: <Truck size={20} /> },
+      { etiqueta: 'Saldo por cobrar (total)', valor: fmtMXNCorto(resPedidos.saldoPorCobrarTotal + cartera.reduce((s, f) => s + f.importe, 0)), icono: <ClipboardList size={20} /> },
+      { etiqueta: 'En reorden / sin stock', valor: fmt(faltanteProductos.length), icono: <PackageSearch size={20} /> },
       { etiqueta: 'Pendientes de facturación', valor: fmt(sinFactura.length + pendientes.length), icono: <AlertTriangle size={20} /> },
-      { etiqueta: 'Faltantes de inventario', valor: fmt(faltanteProductos.length), icono: <PackageSearch size={20} /> },
     ]} />
   );
 
@@ -88,13 +92,37 @@ export function EjecutivaVista({ subId }: VistaProps) {
   return (
     <>
       {cabecera}
+      <BentoItem size="lg">
+        <Card titulo="Ingresos por línea de negocio (6 líneas GID)">
+          <BarList
+            items={lineas.sort((a, b) => b.ingreso - a.ingreso).map(l => ({
+              label: l.tipoOperacion,
+              valor: l.ingreso,
+              texto: `${fmtMXNCorto(l.ingreso)} (${l.margenPct.toFixed(0)}% mg)`,
+            }))}
+            formato={fmtMXNCorto}
+          />
+        </Card>
+      </BentoItem>
+      <BentoItem size="lg">
+        <Card titulo="Pedidos en seguimiento prioritario" flush>
+          <DataTable keyOf={p => p.id} filas={pedidos.filter(p => p.apartaStock).slice(0, 6)} columnas={[
+            { titulo: 'Pedido', render: p => <b>{p.folio}</b> },
+            { titulo: 'Cliente', render: p => p.cliente },
+            { titulo: 'Saldo', derecha: true, render: p => fmtMXNCorto(p.saldo) },
+            { titulo: 'Estatus', render: p => <Etiqueta tono={p.estatus === 'En espera de proveedor' ? 'alerta' : 'pend'}>{p.estatus}</Etiqueta> },
+          ]} />
+        </Card>
+      </BentoItem>
       <BentoItem size="full">
-        <Card titulo="Faltantes de inventario" flush>
+        <Card titulo="Refacciones y llantas en reorden / sin existencia" flush>
           <DataTable keyOf={p => p.id} vacio="Sin faltantes." filas={faltanteProductos} columnas={[
-            { titulo: 'Producto', render: p => <b>{p.nombre}</b> },
-            { titulo: 'Categoría', render: p => p.categoria },
-            { titulo: 'Stock', derecha: true, render: p => fmt(p.stock) },
+            { titulo: 'Código', render: p => <b>{p.codigo}</b> },
+            { titulo: 'Producto', render: p => p.nombre },
+            { titulo: 'Zona', render: p => p.ubicacion },
+            { titulo: 'Disponible', derecha: true, render: p => fmt(p.disponible) },
             { titulo: 'Mínimo', derecha: true, render: p => fmt(p.stockMinimo) },
+            { titulo: 'Estatus', render: p => <Etiqueta tono={p.estatusExcel === 'SIN EXISTENCIA' ? 'alerta' : 'pend'}>{p.estatusExcel}</Etiqueta> },
           ]} />
         </Card>
       </BentoItem>

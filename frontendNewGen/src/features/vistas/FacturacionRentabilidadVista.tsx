@@ -1,7 +1,8 @@
 import { AlertTriangle, BadgeDollarSign, FileCheck, FileClock } from 'lucide-react';
-import { cobranza, comparativos, facturasConDetalle, importesCostosPorOrden, margenesPorServicioLinea, pendientesFacturacion, validacionDocumental } from '../../application/planeacion/consultas';
+import { cobranza, comparativos, facturasConDetalle, importesCostosPorOrden, margenesPorServicioLinea, pedidosSeguimientoConDetalle, pendientesFacturacion, validacionDocumental } from '../../application/planeacion/consultas';
 import { fmt, fmtMXNCorto } from '../../domain/comun/formato';
 import { LABEL_AUTORIZACION, NIVEL_AUTORIZACION } from '../../domain/planeacion/metricas';
+import { useOverrides } from '../../infrastructure/planeacion/store';
 import { BentoItem } from '../../ui/layouts/BentoGrid';
 import { BarChart } from '../../ui/charts/charts';
 import { Aviso, Card, DataTable, Etiqueta } from '../../ui/widgets';
@@ -10,8 +11,10 @@ import { Kpis, type VistaProps } from './compartido/util';
 const tonoNivel = (n: 'verde' | 'amarillo' | 'rojo') => (n === 'verde' ? 'ok' : n === 'amarillo' ? 'pend' : 'alerta');
 
 export function FacturacionRentabilidadVista({ subId }: VistaProps) {
-  const { sinFactura, pendientes } = pendientesFacturacion();
+  const o = useOverrides();
+  const { sinFactura, pendientes } = pendientesFacturacion(o);
   const cartera = cobranza();
+  const pedidosSaldo = pedidosSeguimientoConDetalle(o).filter(p => p.saldo > 0 && p.estatus !== 'Cancelado');
 
   const cabecera = (
     <Kpis items={[
@@ -63,14 +66,24 @@ export function FacturacionRentabilidadVista({ subId }: VistaProps) {
   if (subId === 'cobranza') return (
     <>
       {cabecera}
-      <BentoItem size="full">
-        <Card titulo="Cobranza" flush>
+      <BentoItem size="lg">
+        <Card titulo="Cobranza de facturas" flush>
           <DataTable keyOf={f => f.id} filas={cartera} columnas={[
             { titulo: 'Cliente', render: f => <b>{f.cliente}</b> },
             { titulo: 'Vence', render: f => f.fechaVencimiento },
             { titulo: 'Días vencido', derecha: true, render: f => fmt(f.diasVencido) },
             { titulo: 'Importe', derecha: true, render: f => fmtMXNCorto(f.importe) },
             { titulo: 'Semáforo', render: f => <Etiqueta tono={tonoNivel(f.semaforo)}>{f.semaforo}</Etiqueta> },
+          ]} />
+        </Card>
+      </BentoItem>
+      <BentoItem size="lg">
+        <Card titulo="Anticipos y saldos por cobrar en pedidos" flush>
+          <DataTable keyOf={p => p.id} filas={pedidosSaldo} columnas={[
+            { titulo: 'Pedido', render: p => <b>{p.folio}</b> },
+            { titulo: 'Cliente', render: p => p.cliente },
+            { titulo: 'Anticipo', derecha: true, render: p => fmtMXNCorto(p.anticipo) },
+            { titulo: 'Saldo', derecha: true, render: p => <b>{fmtMXNCorto(p.saldo)}</b> },
           ]} />
         </Card>
       </BentoItem>

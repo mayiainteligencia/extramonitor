@@ -1,17 +1,30 @@
 // Capa de datos única del front: mock.json + los cambios del usuario, guardados
 // en localStorage. Ningún componente importa mock.json directo — todos pasan
 // por los selectores de aquí, para que "Restablecer datos" se vea consistente
-// en toda la plataforma. Listo para swap a CRM/contabilidad/inventarios reales
-// sin tocar domain/ ni features/.
+// en toda la plataforma.
 import { useSyncExternalStore } from 'react';
 import mockRaw from './mock.json';
-import type { MockData, Version, EstadoVersion, Rol, BitacoraEntry, EstatusOrden, EstatusCotizacion } from '../../domain/planeacion/types';
+import type {
+  BitacoraEntry,
+  EstadoVersion,
+  EstatusCotizacion,
+  EstatusInventarioExcel,
+  EstatusOrden,
+  EstatusPedidoSeguimiento,
+  MockData,
+  MovimientoInventario,
+  PedidoSeguimiento,
+  Producto,
+  Rol,
+  Version,
+} from '../../domain/planeacion/types';
 import { ACTOR_POR_ROL } from '../../domain/planeacion/types';
+import { ROLES } from '../../domain/auth/types';
 
 const mock = mockRaw as unknown as MockData;
 export { mock };
 
-const STORAGE_KEY = 'gid:overrides';
+const STORAGE_KEY = 'gid:overrides:v2';
 
 export interface OverridesState {
   rol: Rol;
@@ -20,6 +33,9 @@ export interface OverridesState {
   versionEstados: Record<string, { estado: EstadoVersion; comentario?: string }>;
   ordenEstadoOverrides: Record<string, EstatusOrden>;
   cotizacionEstadoOverrides: Record<string, EstatusCotizacion>;
+  pedidoEstadoOverrides: Record<string, EstatusPedidoSeguimiento>;
+  valesExtra: MovimientoInventario[];
+  productosExtra: Producto[];
 }
 
 const ESTADO_INICIAL: OverridesState = {
@@ -29,9 +45,10 @@ const ESTADO_INICIAL: OverridesState = {
   versionEstados: {},
   ordenEstadoOverrides: {},
   cotizacionEstadoOverrides: {},
+  pedidoEstadoOverrides: {},
+  valesExtra: [],
+  productosExtra: [],
 };
-
-import { ROLES } from '../../domain/auth/types';
 
 function cargar(): OverridesState {
   try {
@@ -41,12 +58,12 @@ function cargar(): OverridesState {
     if (!ROLES.includes(data.rol)) data.rol = 'direccion';
     return data;
   } catch {
-    return ESTADO_INICIAL; // localStorage bloqueado o dato corrupto: arranca limpio
+    return ESTADO_INICIAL;
   }
 }
 
 function guardar(s: OverridesState) {
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(s)); } catch { /* ventana privada / cuota llena: solo memoria de esta sesión */ }
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(s)); } catch { /* noop */ }
 }
 
 let estado = cargar();
@@ -64,9 +81,12 @@ function subscribe(listener: () => void) {
   return () => listeners.delete(listener);
 }
 
-/** Hook de lectura: cualquier componente que llame esto se vuelve a pintar en cada cambio del store. */
 export function useOverrides(): OverridesState {
   return useSyncExternalStore(subscribe, () => estado, () => estado);
+}
+
+export function getOverridesSnapshot(): OverridesState {
+  return estado;
 }
 
 export function resetearDatos() {
@@ -77,7 +97,6 @@ export function resetearDatos() {
 
 const horaActual = () => new Date().toTimeString().slice(0, 5);
 
-/** Escribe una línea en la bitácora de actividad, firmada por el rol activo. */
 function registrar(mensaje: string) {
   const entry: BitacoraEntry = {
     id: `bit-${Date.now()}-${Math.round(Math.random() * 1e4)}`,
@@ -96,10 +115,6 @@ export function getBitacora(o: OverridesState, limite = 50): BitacoraEntry[] {
 export function setRol(rol: Rol) {
   set({ rol });
 }
-
-// ── Autorizaciones / decisiones (registro versionable genérico) ──
-// Regla de control: la IA no autoriza trabajos adicionales, órdenes ni facturación por su cuenta
-// — toda decisión requiere esta llamada explícita, hecha por una persona autorizada.
 
 export function listaVersiones(o: OverridesState): Version[] {
   return [...mock.versiones, ...o.versionesExtra].map(v => {
@@ -133,7 +148,6 @@ export function setEstadoVersion(id: string, nuevoEstado: EstadoVersion, comenta
   set({ versionEstados: { ...estado.versionEstados, [id]: { estado: nuevoEstado, comentario } } });
 }
 
-/** "Restaurar": crea una versión NUEVA con el mismo contenido — nunca borra ni pisa la anterior. */
 export function restaurarVersion(id: string): Version {
   const v = listaVersiones(estado).find(x => x.id === id)!;
   const version: Version = {
@@ -154,8 +168,6 @@ export function restaurarVersion(id: string): Version {
   return version;
 }
 
-// ── Órdenes de trabajo: avance de estatus ──
-
 export function getOrdenes(o: OverridesState) {
   return mock.ordenes.map(op => ({ ...op, estatus: o.ordenEstadoOverrides[op.id] ?? op.estatus }));
 }
@@ -165,8 +177,6 @@ export function avanzarEstatusOrden(ordenId: string, nuevoEstatus: EstatusOrden)
   set({ ordenEstadoOverrides: { ...estado.ordenEstadoOverrides, [ordenId]: nuevoEstatus } });
 }
 
-// ── Cotizaciones: avance de estatus ──
-
 export function getCotizaciones(o: OverridesState) {
   return mock.cotizaciones.map(c => ({ ...c, estatus: o.cotizacionEstadoOverrides[c.id] ?? c.estatus }));
 }
@@ -174,4 +184,115 @@ export function getCotizaciones(o: OverridesState) {
 export function avanzarEstatusCotizacion(cotizacionId: string, nuevoEstatus: EstatusCotizacion) {
   registrar(`${ACTOR_POR_ROL[estado.rol]} movió la cotización ${cotizacionId} a ${nuevoEstatus}, ${horaActual()}`);
   set({ cotizacionEstadoOverrides: { ...estado.cotizacionEstadoOverrides, [cotizacionId]: nuevoEstatus } });
+}
+
+// ── Seguimiento de pedidos (SEGUIMIENTO_PEDIDOS) ──
+
+const APARTA_POR_ESTATUS = new Map(mock.parametros.reglasEstatusPedido.map(r => [r.estatus, r.apartaStock]));
+
+export function getPedidosSeguimiento(o: OverridesState): PedidoSeguimiento[] {
+  return mock.pedidosSeguimiento.map(p => {
+    const estatus = o.pedidoEstadoOverrides[p.id] ?? p.estatus;
+    const apartaStock = APARTA_POR_ESTATUS.get(estatus) ?? false;
+    return { ...p, estatus, apartaStock };
+  });
+}
+
+export function avanzarEstatusPedido(pedidoId: string, nuevoEstatus: EstatusPedidoSeguimiento) {
+  registrar(`${ACTOR_POR_ROL[estado.rol]} movió el pedido ${pedidoId} a ${nuevoEstatus}, ${horaActual()}`);
+  set({ pedidoEstadoOverrides: { ...estado.pedidoEstadoOverrides, [pedidoId]: nuevoEstatus } });
+}
+
+// ── Movimientos / Vales de almacén y Catálogo reactivo ──
+
+export function getMovimientos(o: OverridesState): MovimientoInventario[] {
+  return [...o.valesExtra, ...mock.movimientosInventario];
+}
+
+export function getProductos(o: OverridesState): Producto[] {
+  const baseMap = new Map<string, Producto>();
+  mock.productos.forEach(p => baseMap.set(p.codigo, p));
+  o.productosExtra.forEach(p => baseMap.set(p.codigo, p));
+
+  const extraEntradas = new Map<string, number>();
+  const extraSalidas = new Map<string, number>();
+  o.valesExtra.forEach(m => {
+    if (m.tipoMovimiento === 'Entrada') extraEntradas.set(m.productoId, (extraEntradas.get(m.productoId) ?? 0) + m.cantidad);
+    if (m.tipoMovimiento === 'Salida') extraSalidas.set(m.productoId, (extraSalidas.get(m.productoId) ?? 0) + m.cantidad);
+  });
+
+  const apartados = new Map<string, number>();
+  getPedidosSeguimiento(o).forEach(p => {
+    if (p.apartaStock && p.tipoVenta !== 'Prensado de llantas' && p.tipoVenta !== 'Renta') {
+      apartados.set(p.productoId, (apartados.get(p.productoId) ?? 0) + p.cantidad);
+    }
+  });
+
+  return Array.from(baseMap.values()).map(p => {
+    const ent = p.entradas + (extraEntradas.get(p.id) ?? 0);
+    const sal = p.salidas + (extraSalidas.get(p.id) ?? 0);
+    const stock = Math.max(0, p.existenciaInicial + ent - sal);
+    const apartadoPedidos = apartados.get(p.id) ?? 0;
+    const disponible = Math.max(0, stock - apartadoPedidos);
+    const estatusExcel: EstatusInventarioExcel = disponible === 0 ? 'SIN EXISTENCIA' : disponible <= p.stockMinimo ? 'REORDENAR' : 'OK';
+    return {
+      ...p,
+      entradas: ent,
+      salidas: sal,
+      stock,
+      apartadoPedidos,
+      disponible,
+      estatusExcel,
+      valorInventarioCosto: Math.round(stock * p.costoUnitario * 100) / 100,
+    };
+  });
+}
+
+export function registrarValeAlmacen(input: {
+  productoId: string;
+  tipoMovimiento: 'Entrada' | 'Salida';
+  cantidad: number;
+  referencia: string;
+  contraparte: string;
+  recibidoPor: string;
+  notas?: string;
+}): MovimientoInventario {
+  const consecutivo = mock.movimientosInventario.length + estado.valesExtra.length + 1;
+  const folioVale = `VALE-${String(consecutivo).padStart(4, '0')}`;
+  const prod = getProductos(estado).find(p => p.id === input.productoId);
+  const stockAntes = prod?.stock ?? 0;
+  const existenciaResultante = input.tipoMovimiento === 'Entrada'
+    ? stockAntes + input.cantidad
+    : Math.max(0, stockAntes - input.cantidad);
+
+  const nuevo: MovimientoInventario = {
+    id: `MOV-${String(consecutivo).padStart(4, '0')}`,
+    folioVale,
+    productoId: input.productoId,
+    tipoMovimiento: input.tipoMovimiento,
+    cantidad: input.cantidad,
+    fecha: new Date().toISOString().slice(0, 10),
+    referencia: input.referencia.trim() || folioVale,
+    contraparte: input.contraparte.trim() || 'Mostrador GID',
+    responsable: ACTOR_POR_ROL[estado.rol],
+    entregadoPor: input.tipoMovimiento === 'Salida' ? ACTOR_POR_ROL[estado.rol] : (input.contraparte.trim() || 'Proveedor'),
+    recibidoPor: input.recibidoPor.trim() || ACTOR_POR_ROL[estado.rol],
+    ordenId: input.referencia.startsWith('OT-') ? input.referencia : null,
+    existenciaResultante,
+    notas: input.notas?.trim() || `${input.tipoMovimiento} registrada en vivo`,
+    origen: 'simulado',
+  };
+
+  registrar(`${ACTOR_POR_ROL[estado.rol]} emitió ${folioVale} (${input.tipoMovimiento} de ${input.cantidad} × ${input.productoId}), ${horaActual()}`);
+  set({ valesExtra: [nuevo, ...estado.valesExtra] });
+  return nuevo;
+}
+
+export function importarProductosDemo(nuevos: Producto[]) {
+  if (!nuevos.length) return;
+  registrar(`${ACTOR_POR_ROL[estado.rol]} importó ${nuevos.length} producto(s) desde plantilla CSV/Excel, ${horaActual()}`);
+  const map = new Map<string, Producto>();
+  estado.productosExtra.forEach(p => map.set(p.codigo, p));
+  nuevos.forEach(p => map.set(p.codigo, p));
+  set({ productosExtra: Array.from(map.values()) });
 }

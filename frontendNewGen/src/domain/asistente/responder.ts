@@ -8,7 +8,8 @@ const VERBOS_NAV = ['ve al', 've a', 'ir al', 'ir a', 'entra', 'llevame', 'vamos
 // ponytail: asistente mock — solo navega y orienta. Respuestas con datos reales llegan con el backend.
 export function responder(texto: string, secciones: Destino[]): Respuesta {
   const t = norm(texto);
-  const mencionada = secciones.find(s => [s.titulo, ...s.alias].some(a => t.includes(norm(a))));
+  const sub = secciones.filter(s => s.id.includes(':')).find(s => [s.titulo, ...s.alias].some(a => t.includes(norm(a))));
+  const mencionada = sub ?? secciones.find(s => [s.titulo, ...s.alias].some(a => t.includes(norm(a))));
   if (mencionada && VERBOS_NAV.some(v => t.includes(v))) {
     return { texto: `Abriendo ${mencionada.titulo}.`, irA: mencionada.id };
   }

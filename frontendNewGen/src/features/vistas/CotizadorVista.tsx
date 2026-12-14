@@ -1,30 +1,115 @@
-import { AlertTriangle, Camera, FileText, PackageSearch } from 'lucide-react';
-import type { EstatusCotizacion } from '../../domain/planeacion/types';
-import { catalogoVisual, costeoPrecio, disponibilidadAlternativas, identificacionAsistida, solicitudesConDetalle, verificacionCompatibilidad } from '../../application/planeacion/consultas';
+import { useMemo, useState } from 'react';
+import { Camera, FileText, PackageSearch, Truck } from 'lucide-react';
+import type { EstatusCotizacion, EstatusPedidoSeguimiento } from '../../domain/planeacion/types';
+import {
+  catalogoVisual,
+  costeoPrecio,
+  disponibilidadAlternativas,
+  identificacionAsistida,
+  pedidosSeguimientoConDetalle,
+  resumenPedidosSeguimiento,
+  solicitudesConDetalle,
+  verificacionCompatibilidad,
+} from '../../application/planeacion/consultas';
 import { fmt, fmtMXNCorto } from '../../domain/comun/formato';
 import { LABEL_AUTORIZACION, NIVEL_AUTORIZACION } from '../../domain/planeacion/metricas';
-import { avanzarEstatusCotizacion, listaVersiones, useOverrides } from '../../infrastructure/planeacion/store';
+import { avanzarEstatusCotizacion, avanzarEstatusPedido, listaVersiones, useOverrides } from '../../infrastructure/planeacion/store';
 import { BentoItem } from '../../ui/layouts/BentoGrid';
-import { Aviso, Card, DataTable, Etiqueta } from '../../ui/widgets';
+import { Aviso, Card, DataTable, Etiqueta, Select } from '../../ui/widgets';
 import { LineaTiempo } from './compartido/LineaTiempo';
 import { Kpis, type VistaProps } from './compartido/util';
 
 const ESTATUS: EstatusCotizacion[] = ['Borrador', 'Enviada', 'Aceptada', 'Rechazada', 'Vencida'];
+const ESTATUS_PEDIDO: EstatusPedidoSeguimiento[] = [
+  'Cotización',
+  'Confirmado',
+  'En espera de proveedor',
+  'Listo para entrega',
+  'Entregado',
+  'Facturado',
+  'Cancelado',
+];
 const tonoNivel = (n: 'verde' | 'amarillo' | 'rojo') => (n === 'verde' ? 'ok' : n === 'amarillo' ? 'pend' : 'alerta');
 
 export function CotizadorVista({ subId }: VistaProps) {
   const o = useOverrides();
   const cotizaciones = costeoPrecio(o);
-  const catalogo = catalogoVisual();
+  const catalogo = catalogoVisual(o);
+  const pedidos = pedidosSeguimientoConDetalle(o);
+  const resPedidos = resumenPedidosSeguimiento(o);
+
+  const [filtroLinea, setFiltroLinea] = useState('TODAS');
+  const [filtroEstatusPed, setFiltroEstatusPed] = useState('TODOS');
+
+  const pedidosFiltrados = useMemo(() => pedidos.filter(p => {
+    if (filtroLinea !== 'TODAS' && p.tipoVenta !== filtroLinea) return false;
+    if (filtroEstatusPed !== 'TODOS' && p.estatus !== filtroEstatusPed) return false;
+    return true;
+  }), [pedidos, filtroLinea, filtroEstatusPed]);
 
   const cabecera = (
     <Kpis items={[
       { etiqueta: 'Solicitudes en cotización', valor: fmt(solicitudesConDetalle().filter(s => s.estatus === 'En cotización').length), icono: <FileText size={20} /> },
-      { etiqueta: 'Cotizaciones emitidas', valor: fmt(cotizaciones.filter(c => c.estatus !== 'Borrador').length) },
+      { etiqueta: 'Pedidos abiertos', valor: fmt(resPedidos.pedidosAbiertos), icono: <Truck size={20} /> },
       { etiqueta: 'Valida inventario', valor: fmt(cotizaciones.filter(c => c.validaInventario).length), icono: <PackageSearch size={20} /> },
-      { etiqueta: 'Sin fotografía válida', valor: fmt(identificacionAsistida().length), icono: <Camera size={20} /> },
+      { etiqueta: 'Sin fotografía válida', valor: fmt(identificacionAsistida(o).length), icono: <Camera size={20} /> },
     ]} />
   );
+
+  if (subId === 'seguimiento-pedidos') {
+    const filtros = (
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+        <Select value={filtroLinea} onChange={e => setFiltroLinea(e.target.value)} aria-label="Filtrar por línea">
+          <option value="TODAS">Todas las líneas (6)</option>
+          <option value="Venta de refacciones">Venta de refacciones</option>
+          <option value="Venta de llantas">Venta de llantas</option>
+          <option value="Prensado de llantas">Prensado de llantas</option>
+          <option value="Venta de montacargas">Venta de montacargas</option>
+          <option value="Renta">Renta</option>
+          <option value="Mantenimiento preventivo">Mantenimiento preventivo</option>
+          <option value="Mantenimiento correctivo">Mantenimiento correctivo</option>
+        </Select>
+        <Select value={filtroEstatusPed} onChange={e => setFiltroEstatusPed(e.target.value)} aria-label="Filtrar por estatus">
+          <option value="TODOS">Todos los estatus</option>
+          {ESTATUS_PEDIDO.map(e => <option key={e} value={e}>{e}</option>)}
+        </Select>
+      </div>
+    );
+
+    return (
+      <>
+        <Kpis items={[
+          { etiqueta: 'Pedidos abiertos', valor: fmt(resPedidos.pedidosAbiertos), icono: <Truck size={20} /> },
+          { etiqueta: 'En espera de proveedor', valor: fmt(resPedidos.enEsperaProveedor) },
+          { etiqueta: 'Cotizaciones abiertas', valor: fmt(resPedidos.cotizacionesAbiertas), icono: <FileText size={20} /> },
+          { etiqueta: 'Saldo por cobrar', valor: fmtMXNCorto(resPedidos.saldoPorCobrarTotal) },
+        ]} />
+        <BentoItem size="full">
+          <Card titulo="Seguimiento de pedidos y requerimientos (SEGUIMIENTO_PEDIDOS)" derecha={filtros} flush>
+            <DataTable keyOf={p => p.id} filas={pedidosFiltrados} columnas={[
+              { titulo: 'Pedido', render: p => <><b>{p.folio}</b><div style={{ fontSize: 11, color: 'var(--text-muted)' }}>{p.fechaPedido}</div></> },
+              { titulo: 'Cliente / Contacto', render: p => <><b>{p.cliente}</b><div style={{ fontSize: 11, color: 'var(--text-muted)' }}>{p.contacto}</div></> },
+              { titulo: 'Línea y SKU', render: p => <><Etiqueta tono="pend">{p.tipoVenta}</Etiqueta><div style={{ fontSize: 11.5, marginTop: 2 }}>{p.productoId} · {p.requerimiento}</div></> },
+              { titulo: 'Cant.', derecha: true, render: p => fmt(p.cantidad) },
+              { titulo: 'Surtimiento', render: p => <Etiqueta tono={p.surtimientoAuto === 'Surtir de stock' ? 'ok' : 'alerta'}>{p.surtimientoAuto}</Etiqueta> },
+              { titulo: 'Total c/IVA', derecha: true, render: p => fmtMXNCorto(p.total) },
+              { titulo: 'Saldo', derecha: true, render: p => <b>{fmtMXNCorto(p.saldo)}</b> },
+              { titulo: 'Aparta', render: p => <Etiqueta tono={p.apartaStock ? 'pend' : 'ok'}>{p.apartaStock ? 'Sí' : 'No'}</Etiqueta> },
+              { titulo: 'Estatus (interactivo)', render: p => (
+                <Select
+                  value={p.estatus}
+                  onChange={e => avanzarEstatusPedido(p.id, e.target.value as EstatusPedidoSeguimiento)}
+                  aria-label={`Estatus pedido ${p.folio}`}
+                >
+                  {ESTATUS_PEDIDO.map(est => <option key={est} value={est}>{est}</option>)}
+                </Select>
+              ) },
+            ]} />
+          </Card>
+        </BentoItem>
+      </>
+    );
+  }
 
   if (subId === 'catalogo-visual') return (
     <>
@@ -34,7 +119,7 @@ export function CotizadorVista({ subId }: VistaProps) {
           <DataTable keyOf={p => p.id} filas={catalogo} columnas={[
             { titulo: 'Código', render: p => <b>{p.codigo}</b> },
             { titulo: 'Producto', render: p => p.nombre },
-            { titulo: 'Categoría', render: p => p.categoria },
+            { titulo: 'Familia', render: p => p.familia },
             { titulo: 'Especificaciones', render: p => p.especificaciones },
             { titulo: 'Fotografía válida', render: p => <Etiqueta tono={p.fotografiaValida ? 'ok' : 'alerta'}>{p.fotografiaValida ? 'Sí' : 'No'}</Etiqueta> },
           ]} />
@@ -53,7 +138,7 @@ export function CotizadorVista({ subId }: VistaProps) {
         </BentoItem>
         <BentoItem size="full">
           <Card titulo="Productos sin fotografía válida" flush>
-            <DataTable keyOf={p => p.id} vacio="Todos los productos tienen fotografía válida." filas={identificacionAsistida()} columnas={[
+            <DataTable keyOf={p => p.id} vacio="Todos los productos tienen fotografía válida." filas={identificacionAsistida(o)} columnas={[
               { titulo: 'Código', render: p => <b>{p.codigo}</b> },
               { titulo: 'Producto', render: p => p.nombre },
               { titulo: 'Categoría', render: p => p.categoria },
@@ -74,10 +159,10 @@ export function CotizadorVista({ subId }: VistaProps) {
         </BentoItem>
         <BentoItem size="full">
           <Card titulo="Verificación técnica de compatibilidad" flush>
-            <DataTable keyOf={e => e.id} filas={verificacionCompatibilidad()} columnas={[
+            <DataTable keyOf={e => e.id} filas={verificacionCompatibilidad(o)} columnas={[
               { titulo: 'Equipo', render: e => <b>{e.marca} {e.modelo}</b> },
               { titulo: 'Cliente', render: e => e.cliente },
-              { titulo: 'Productos compatibles', render: e => e.compatibles.length ? e.compatibles.map(p => p.nombre).join(', ') : '—' },
+              { titulo: 'Productos compatibles', render: e => e.compatibles.length ? e.compatibles.slice(0, 5).map(p => `${p.codigo} (${p.nombre})`).join(', ') : '—' },
             ]} />
           </Card>
         </BentoItem>
@@ -90,9 +175,9 @@ export function CotizadorVista({ subId }: VistaProps) {
       {cabecera}
       <BentoItem size="full">
         <Card titulo="Disponibilidad y alternativas" flush>
-          <DataTable keyOf={p => p.id} filas={disponibilidadAlternativas()} columnas={[
-            { titulo: 'Producto', render: p => <b>{p.nombre}</b> },
-            { titulo: 'Stock', derecha: true, render: p => fmt(p.stock) },
+          <DataTable keyOf={p => p.id} filas={disponibilidadAlternativas(o)} columnas={[
+            { titulo: 'Producto', render: p => <b>{p.codigo} · {p.nombre}</b> },
+            { titulo: 'Disponible', derecha: true, render: p => fmt(p.disponible) },
             { titulo: 'Semáforo', render: p => <Etiqueta tono={tonoNivel(p.semaforo)}>{p.semaforo}</Etiqueta> },
             { titulo: 'Alternativas disponibles', derecha: true, render: p => fmt(p.alternativas) },
           ]} />
