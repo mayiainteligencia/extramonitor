@@ -157,11 +157,12 @@ export function ejecutarConsulta(id: string, termino: string, rol: Rol, o: Overr
   const todas = c.filas(o, rol);
   // El modelo a veces devuelve como filtro una palabra genérica («refacciones», «clientes»). Se ignora si no
   // aparece en los datos; un nombre, medida o código que no aparezca sí se conserva y se avisa.
-  const datos = norm(todas.map(f => Object.values(f).join(' ')).join(' '));
-  const claves = palabras(c.claves.join(' '));
+  const datos = [...new Set(palabras(todas.map(f => Object.values(f).join(' ')).join(' ')))];
+  const claves = palabras(`${c.claves.join(' ')} ${c.descripcion}`);
   const buscadas = palabras(termino).filter(p => {
     const generica = COMUNES_RAIZ.has(p) || claves.some(k => k.length > 3 && p.startsWith(k));
-    return !generica || (p.length > 3 && datos.includes(p));
+    // Palabra completa, salvo la última letra del plural: «renta» no debe coincidir con «rentado».
+    return !generica || (p.length > 3 && datos.some(d => d.startsWith(p) && d.length - p.length <= 1));
   });
   const filtradas = buscadas.length
     ? todas.filter(f => { const t = norm(Object.values(f).join(' ')); return buscadas.every(p => t.includes(p)); })
@@ -173,7 +174,7 @@ export function ejecutarConsulta(id: string, termino: string, rol: Rol, o: Overr
   return { id: c.id, destino: c.destino, resumen, filas: filas.slice(0, MAX_FILAS), total: filas.length, sinCoincidencia };
 }
 
-const COMUNES = new Set(['para', 'por', 'los', 'las', 'del', 'que', 'cual', 'cuales', 'cuanto', 'cuanta', 'cuantos', 'cuantas', 'tiene', 'tienen', 'una', 'uno', 'con', 'estan', 'esta', 'son', 'hay', 'tenemos', 'precio', 'cuesta', 'existencia', 'existencias', 'disponible', 'disponibles', 'donde', 'ubicacion', 'catalogo', 'pieza', 'piezas', 'producto', 'productos', 'dime', 'quiero', 'saber', 'mis', 'nos', 'hoy', 'agotarse', 'agotado', 'agotados', 'agotadas', 'urge', 'urgente', 'urgentes', 'surtir', 'resurtir', 'llevan', 'pedido', 'pedidos', 'refaccion', 'refacciones', 'cliente', 'clientes', 'siguen', 'sigue', 'pendiente', 'pendientes', 'abierto', 'abiertos', 'abierta', 'abiertas', 'muestrame', 'dame', 'lista', 'mas', 'muy', 'linea', 'deja', 'como', 'cuando', 'quien', 'quienes', 'proximo', 'proximos', 'proximas', 'total', 'todo', 'todos', 'todas', 'sin', 'nuestro', 'nuestros', 'ahora', 'actualmente', 'ver', 'necesito', 'favor']);
+const COMUNES = new Set(['para', 'por', 'los', 'las', 'del', 'que', 'cual', 'cuales', 'cuanto', 'cuanta', 'cuantos', 'cuantas', 'tiene', 'tienen', 'una', 'uno', 'con', 'estan', 'esta', 'son', 'hay', 'tenemos', 'precio', 'cuesta', 'existencia', 'existencias', 'disponible', 'disponibles', 'donde', 'ubicacion', 'catalogo', 'pieza', 'piezas', 'producto', 'productos', 'dime', 'quiero', 'saber', 'mis', 'nos', 'hoy', 'mayor', 'mayores', 'menor', 'menores', 'mejor', 'mejores', 'alto', 'alta', 'bajo', 'baja', 'agotarse', 'agotado', 'agotados', 'agotadas', 'urge', 'urgente', 'urgentes', 'surtir', 'resurtir', 'llevan', 'pedido', 'pedidos', 'refaccion', 'refacciones', 'cliente', 'clientes', 'siguen', 'sigue', 'pendiente', 'pendientes', 'abierto', 'abiertos', 'abierta', 'abiertas', 'muestrame', 'dame', 'lista', 'mas', 'muy', 'linea', 'deja', 'como', 'cuando', 'quien', 'quienes', 'proximo', 'proximos', 'proximas', 'total', 'todo', 'todos', 'todas', 'sin', 'nuestro', 'nuestros', 'ahora', 'actualmente', 'ver', 'necesito', 'favor']);
 const COMUNES_RAIZ = new Set([...COMUNES].map(raiz));
 
 /** Modo básico, sin modelo: elige la consulta por palabras clave. */

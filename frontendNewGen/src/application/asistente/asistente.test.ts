@@ -71,12 +71,14 @@ describe('consultas', () => {
   });
 
   it('ignora filtros genéricos del modelo, pero no los nombres que no existen', () => {
-    const casos: [string, string][] = [['stock-bajo', 'refacciones'], ['stock-bajo', 'piezas por agotarse'], ['stock-bajo', 'piezas urgentes'], ['cobranza', 'clientes'], ['rentas-por-vencer', 'rentas por vencer'], ['mantenimientos', 'mantenimientos pendientes']];
+    const casos: [string, string][] = [['stock-bajo', 'refacciones'], ['stock-bajo', 'piezas por agotarse'], ['stock-bajo', 'piezas urgentes'], ['cobranza', 'clientes'], ['rentas-por-vencer', 'rentas por vencer'], ['mantenimientos', 'mantenimientos pendientes'], ['margenes', 'línea de negocio'], ['margenes', 'línea'], ['margenes', 'más margen'], ['margenes', 'mayor rentabilidad'], ['montacargas-disponibles', 'flota de renta'], ['prospectos', 'prospectos sin seguimiento']];
     for (const [id, termino] of casos) {
       const r = ejecutarConsulta(id, termino, 'direccion')!;
       expect([termino, r.sinCoincidencia, r.total]).toEqual([termino, false, ejecutarConsulta(id, '', 'direccion')!.total]);
     }
     expect(ejecutarConsulta('cobranza', 'Zapatería López', 'direccion')!.sinCoincidencia).toBe(true);
+    expect(ejecutarConsulta('margenes', 'línea de renta', 'direccion')!.filas.map(f => f.linea)).toEqual(['Renta']);
+    expect(ejecutarConsulta('existencias', 'llanta 99.99-99', 'direccion')!.sinCoincidencia).toBe(true);
     expect(ejecutarConsulta('cobranza', 'cliente Logística Industrial', 'direccion')!.total).toBe(1);
     expect(ejecutarConsulta('montacargas-disponibles', 'disponibles', 'direccion')!.filas.every(f => f.estado === 'Disponible')).toBe(true);
   });
