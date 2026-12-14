@@ -6,6 +6,7 @@ import { useSyncExternalStore } from 'react';
 import mockRaw from './mock.json';
 import type {
   BitacoraEntry,
+  Cotizacion,
   EstadoVersion,
   EstatusCotizacion,
   EstatusInventarioExcel,
@@ -18,6 +19,7 @@ import type {
   Rol,
   Version,
 } from '../../domain/planeacion/types';
+import { calcularImportes } from '../../domain/planeacion/cotizacion';
 import { ACTOR_POR_ROL } from '../../domain/planeacion/types';
 import { ROLES } from '../../domain/auth/types';
 
@@ -36,6 +38,7 @@ export interface OverridesState {
   pedidoEstadoOverrides: Record<string, EstatusPedidoSeguimiento>;
   valesExtra: MovimientoInventario[];
   productosExtra: Producto[];
+  cotizacionesExtra: Cotizacion[];
 }
 
 const ESTADO_INICIAL: OverridesState = {
@@ -48,6 +51,7 @@ const ESTADO_INICIAL: OverridesState = {
   pedidoEstadoOverrides: {},
   valesExtra: [],
   productosExtra: [],
+  cotizacionesExtra: [],
 };
 
 function cargar(): OverridesState {
@@ -178,12 +182,38 @@ export function avanzarEstatusOrden(ordenId: string, nuevoEstatus: EstatusOrden)
 }
 
 export function getCotizaciones(o: OverridesState) {
-  return mock.cotizaciones.map(c => ({ ...c, estatus: o.cotizacionEstadoOverrides[c.id] ?? c.estatus }));
+  return [...o.cotizacionesExtra, ...mock.cotizaciones].map(c => ({ ...c, estatus: o.cotizacionEstadoOverrides[c.id] ?? c.estatus }));
 }
 
 export function avanzarEstatusCotizacion(cotizacionId: string, nuevoEstatus: EstatusCotizacion) {
   registrar(`${ACTOR_POR_ROL[estado.rol]} movió la cotización ${cotizacionId} a ${nuevoEstatus}, ${horaActual()}`);
   set({ cotizacionEstadoOverrides: { ...estado.cotizacionEstadoOverrides, [cotizacionId]: nuevoEstatus } });
+}
+
+/** Borrador desde el cotizador visual. Precio, IVA, margen y existencia salen del catálogo; exige que una persona
+ * haya revisado la compatibilidad. Siempre nace como Borrador. */
+export function crearCotizacionBorrador(input: { productoId: string; clienteId: string; cantidad: number; compatibilidadRevisada: boolean }): Cotizacion {
+  if (!input.compatibilidadRevisada) throw new Error('Falta la revisión de compatibilidad por una persona');
+  if (!mock.clientes.some(c => c.id === input.clienteId)) throw new Error('Selecciona un cliente');
+  const prod = getProductos(estado).find(p => p.id === input.productoId && p.activo);
+  if (!prod) throw new Error('El producto no existe en el catálogo');
+  // `total` se guarda sin IVA, igual que las demás cotizaciones de la muestra.
+  const { subtotal } = calcularImportes(prod.precio, input.cantidad, mock.parametros.ivaPct);
+  const cotizacion: Cotizacion = {
+    id: `COT${mock.cotizaciones.length + estado.cotizacionesExtra.length + 1}`,
+    solicitudId: null,
+    clienteId: input.clienteId,
+    items: [{ productoId: prod.id, cantidad: input.cantidad, precioUnitario: prod.precio }],
+    total: subtotal,
+    margenPrevistoPct: Math.round(((prod.precio - prod.costoUnitario) / prod.precio) * 100),
+    validaInventario: prod.disponible >= input.cantidad,
+    fecha: new Date().toISOString().slice(0, 10),
+    estatus: 'Borrador',
+    origen: 'simulado',
+  };
+  registrar(`${ACTOR_POR_ROL[estado.rol]} creó el borrador ${cotizacion.id} (${input.cantidad} × ${prod.codigo}) con compatibilidad revisada, ${horaActual()}`);
+  set({ cotizacionesExtra: [cotizacion, ...estado.cotizacionesExtra] });
+  return cotizacion;
 }
 
 // ── Seguimiento de pedidos (SEGUIMIENTO_PEDIDOS) ──

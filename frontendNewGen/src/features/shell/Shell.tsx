@@ -68,7 +68,7 @@ export function Shell({ sesion, onSalir }: Props) {
             <HeroCard
               acento={acento}
               titulo="MAYIA · tu asesor"
-              subtitulo={<>Pulsa y pregunta por voz · di <strong>«MAYIA»</strong> para enviar</>}
+              subtitulo={<>Pulsa y pregunta por inventario, pedidos u órdenes</>}
               onClick={() => setMayiaAbierta(true)}
             />
           </BentoItem>
@@ -76,6 +76,7 @@ export function Shell({ sesion, onSalir }: Props) {
         </BentoGrid>
       </DashboardLayout>
       <MayiaChat
+        rol={sesion.rol}
         abierto={mayiaAbierta}
         onCerrar={() => setMayiaAbierta(false)}
         secciones={destinos}

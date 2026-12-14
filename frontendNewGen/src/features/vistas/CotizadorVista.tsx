@@ -7,6 +7,7 @@ import {
   disponibilidadAlternativas,
   identificacionAsistida,
   pedidosSeguimientoConDetalle,
+  puedeVerCostos,
   resumenPedidosSeguimiento,
   solicitudesConDetalle,
   verificacionCompatibilidad,
@@ -16,6 +17,7 @@ import { LABEL_AUTORIZACION, NIVEL_AUTORIZACION } from '../../domain/planeacion/
 import { avanzarEstatusCotizacion, avanzarEstatusPedido, listaVersiones, useOverrides } from '../../infrastructure/planeacion/store';
 import { BentoItem } from '../../ui/layouts/BentoGrid';
 import { Aviso, Card, DataTable, Etiqueta, Select } from '../../ui/widgets';
+import { IdentificacionAsistida } from './IdentificacionAsistida';
 import { LineaTiempo } from './compartido/LineaTiempo';
 import { Kpis, type VistaProps } from './compartido/util';
 
@@ -31,7 +33,7 @@ const ESTATUS_PEDIDO: EstatusPedidoSeguimiento[] = [
 ];
 const tonoNivel = (n: 'verde' | 'amarillo' | 'rojo') => (n === 'verde' ? 'ok' : n === 'amarillo' ? 'pend' : 'alerta');
 
-export function CotizadorVista({ subId }: VistaProps) {
+export function CotizadorVista({ subId, rol, onNavegar }: VistaProps) {
   const o = useOverrides();
   const cotizaciones = costeoPrecio(o);
   const catalogo = catalogoVisual(o);
@@ -136,6 +138,7 @@ export function CotizadorVista({ subId }: VistaProps) {
         <BentoItem size="strip">
           <Aviso tipo="alerta">La identificación por fotografía no sustituye la validación de compatibilidad por un responsable autorizado. Nivel: <Etiqueta tono={tonoNivel(nivel)}>{LABEL_AUTORIZACION[nivel]}</Etiqueta></Aviso>
         </BentoItem>
+        <IdentificacionAsistida onNavegar={onNavegar} />
         <BentoItem size="full">
           <Card titulo="Productos sin fotografía válida" flush>
             <DataTable keyOf={p => p.id} vacio="Todos los productos tienen fotografía válida." filas={identificacionAsistida(o)} columnas={[
@@ -198,8 +201,8 @@ export function CotizadorVista({ subId }: VistaProps) {
           <Card titulo="Costeo y precio" flush>
             <DataTable keyOf={c => c.id} filas={cotizaciones} columnas={[
               { titulo: 'Cliente', render: c => <b>{c.cliente}</b> },
-              { titulo: 'Total', derecha: true, render: c => fmtMXNCorto(c.total) },
-              { titulo: 'Margen previsto', derecha: true, render: c => `${c.margenPrevistoPct}%` },
+              { titulo: 'Total s/IVA', derecha: true, render: c => fmtMXNCorto(c.total) },
+              ...(puedeVerCostos(rol) ? [{ titulo: 'Margen previsto', derecha: true, render: (c: (typeof cotizaciones)[number]) => `${c.margenPrevistoPct}%` }] : []),
             ]} />
           </Card>
         </BentoItem>
@@ -213,8 +216,9 @@ export function CotizadorVista({ subId }: VistaProps) {
       <BentoItem size="full">
         <Card titulo="Generador de cotización — mover de estatus" flush>
           <DataTable keyOf={c => c.id} filas={cotizaciones} columnas={[
+            { titulo: 'Cotización', render: c => c.id },
             { titulo: 'Cliente', render: c => <b>{c.cliente}</b> },
-            { titulo: 'Total', derecha: true, render: c => fmtMXNCorto(c.total) },
+            { titulo: 'Total s/IVA', derecha: true, render: c => fmtMXNCorto(c.total) },
             { titulo: 'Estatus', render: c => (
               <div className="chips">
                 {ESTATUS.map(e => (
@@ -239,7 +243,7 @@ export function CotizadorVista({ subId }: VistaProps) {
           <Card titulo="Cotizaciones sin validar inventario" flush>
             <DataTable keyOf={c => c.id} vacio="Todas las cotizaciones validaron inventario." filas={cotizaciones.filter(c => !c.validaInventario)} columnas={[
               { titulo: 'Cliente', render: c => <b>{c.cliente}</b> },
-              { titulo: 'Total', derecha: true, render: c => fmtMXNCorto(c.total) },
+              { titulo: 'Total s/IVA', derecha: true, render: c => fmtMXNCorto(c.total) },
               { titulo: 'Estatus', render: c => <Etiqueta tono="alerta">{c.estatus}</Etiqueta> },
             ]} />
           </Card>

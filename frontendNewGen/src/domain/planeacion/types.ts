@@ -185,7 +185,8 @@ export type EstatusCotizacion = 'Borrador' | 'Enviada' | 'Aceptada' | 'Rechazada
 
 export interface Cotizacion {
   id: string;
-  solicitudId: string;
+  /** null cuando el borrador nace del cotizador visual, sin solicitud previa. */
+  solicitudId: string | null;
   clienteId: string;
   items: ItemCotizacion[];
   total: number;
