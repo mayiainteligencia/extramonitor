@@ -5,12 +5,12 @@ Son **3 procesos** independientes. Hay que tener los 3 corriendo a la vez.
 | # | Servicio        | Carpeta              | Puerto | Tecnología        |
 |---|-----------------|----------------------|--------|-------------------|
 | 1 | Monitor (audio) | `backend/monitorsol` | 8001   | Python / FastAPI  |
-| 2 | Backend API     | `backend`            | 3001   | Node / Express    |
+| 2 | Backend IA      | `backend`            | 3001   | Node / Express / Ollama |
 | 3 | Frontend        | `frontend`           | 5173   | React / Vite      |
 
 El front (Vite) hace proxy:
 - `/api/monitor/*` → `localhost:8001/monitor/*` (servicio Python)
-- `/api/chat/*` → `localhost:3001` (Node)
+- `/api/ia/*` → `localhost:3001` (Node)
 - WebSocket → directo, sin proxy. URL en `VITE_MONITOR_WS_URL`
   (`frontend/.env`), default `ws://localhost:8001`
 
@@ -65,27 +65,60 @@ git show "$C:backend/monitorsol/db/testigos.sqlite" > backend/monitorsol/db/test
 
 ---
 
-## 2. Backend Node (API) — puerto 3001
+## 2. Backend Node (IA de la demo GID) — puerto 3001
+
+En esta rama el backend ya no usa Gemini ni llaves de API: el texto lo atiende un modelo local
+en Ollama y las fotos se comparan con DINOv2 en el procesador. **Los datos del tablero son de muestra.**
+
+### Instalación (una sola vez, con internet)
+Requiere Node.js 22 o posterior y [Ollama](https://ollama.com).
 
 ```bash
+ollama pull qwen3:8b
 cd backend
-cp .env.example .env     # solo la primera vez
-# editar .env: GEMINI_API_KEY
-npm install              # solo la primera vez
-npm run dev              # o: npm start
+npm install
+cp .env.example .env        # en Windows: copy .env.example .env
+npm run indexar             # descarga DINOv2 (~90 MB) y genera el índice de fotos
+cd ../frontendNewGen
+npm install
 ```
 
-`.env` requerido:
+Si `ollama ps` no muestra `100% GPU` o responde lento: `ollama pull qwen3:4b` y `OLLAMA_MODEL=qwen3:4b` en `.env`.
+
+### Fotos del catálogo
+Van en `backend/datos/` (fuera de git; **no subirlas, el repositorio es público**). La carpeta lleva el código del producto:
+
 ```
-GEMINI_API_KEY=tu_api_key   # https://aistudio.google.com/app/apikey
-PORT=3001
+backend/datos/fotos/ROD-0003/1.jpg        3 o 4 por pieza, en distintos ángulos
+backend/datos/pruebas/ROD-0003/a.jpg      otra foto de la misma pieza, solo para medir
+backend/datos/pruebas/NINGUNO/x.jpg       objetos que no están en el catálogo
 ```
 
-> **Ya no usa MySQL.** El Node quedó reducido a una sola ruta, `/api/chat/message`,
-> que consume `AsistenteIAChat.tsx`. Se eliminaron `dbService.js`, `config/database.js`,
-> las rutas de departamentos y mayia, y la dependencia `mysql2`.
->
-> El resto del tablero **no necesita este proceso**: solo el chat del header lo usa.
+Solo JPG, PNG o WebP (las HEIC de iPhone hay que convertirlas). Después de agregar fotos:
+
+```bash
+npm run indexar
+npm run evaluar             # aciertos y valores para ajustar IMAGEN_UMBRAL en .env
+```
+
+### Arrancar la demo (dos terminales)
+```bash
+cd backend && npm start
+cd frontendNewGen && npm run dev
+```
+
+Abrir la dirección que muestra Vite. `http://localhost:3001/api/ia/estado` indica si el texto y las fotos están listos.
+
+### Antes de presentar
+- Probar una vez **sin internet** y otra con **Ollama cerrado**: debe seguir respondiendo con el aviso "Modo básico".
+- El dictado por voz usa el servicio del navegador y requiere internet; sin él, escribir.
+- "Restablecer demo" (Datos e integración → Fuentes) borra los borradores creados en los ensayos.
+
+### Pruebas
+```bash
+cd backend && npm test
+cd frontendNewGen && npm test && npm run build
+```
 
 ---
 
@@ -108,9 +141,10 @@ El proxy está en `frontend/vite.config.ts`. Si reinicias el front, toma la conf
 
 | Error | Causa | Solución |
 |-------|-------|----------|
-| `GEMINI_API_KEY no está configurada` | Falta `.env` en `backend` | `cp .env.example .env` y llenar la key |
+| El asistente dice "Modo básico" | Ollama cerrado, modelo sin descargar o backend apagado | `ollama list` y revisar lo que imprime `npm start` |
+| "Búsqueda por foto no disponible" | No hay fotos indexadas | Agregar fotos y `npm run indexar` |
 | `[vite] http proxy error /api/monitor/... ECONNREFUSED` | El monitor Python (:8001) no está corriendo | Levanta el proceso 1 |
-| `[vite] http proxy error /api/chat ECONNREFUSED` | El Node (:3001) no está corriendo | Levanta el proceso 2 (solo afecta al chat del header) |
+| `[vite] http proxy error /api/ia ECONNREFUSED` | El Node (:3001) no está corriendo | Levanta el proceso 2 (solo afecta a la IA) |
 | El WebSocket no conecta en producción | `VITE_MONITOR_WS_URL` sin definir | Ponla en `frontend/.env` apuntando al monitor real |
 | `uvicorn: Could not import module main` | Faltan los `.pyc` o no activaste el venv | `source venv/bin/activate` y revisa la sección de recuperar `.pyc` |
 | uvicorn falla al guardar/recargar | Usaste `--reload` con módulos sourceless | Corre sin `--reload` |
