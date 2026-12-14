@@ -24,7 +24,7 @@ const CASOS = [
   ['¿Qué clientes nos deben?', 'direccion', 'cobranza'],
   ['¿Cuánto nos debe Logística Industrial?', 'direccion', 'cobranza'],
   ['¿Cuánto nos debe Zapatería López?', 'direccion', 'cobranza', true],
-  ['¿Qué prospectos no tienen seguimiento?', 'direccion', 'prospectos'],
+  ['¿Qué prospectos siguen abiertos?', 'direccion', 'prospectos'],
   ['¿Qué línea deja más margen?', 'direccion', 'margenes'],
   ['¿Qué línea deja más margen?', 'comercial', null],
   ['¿Cómo estará el clima mañana?', 'direccion', null],

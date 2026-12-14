@@ -20,6 +20,11 @@ export function textoAceptable(texto: string, ...fuentes: string[]): boolean {
   return !NO_VERIFICABLES.test(t) && !AFIRMACION_PROHIBIDA.test(t) && cifrasRespaldadas(texto, ...fuentes) && plazosRespaldados(texto, ...fuentes);
 }
 
+/** Las filas llegan ordenadas por urgencia: si el comentario señala «lo más urgente», debe incluir la primera. */
+export function urgenciaRespaldada(texto: string, primera: string): boolean {
+  return !/\bmas (urgentes?|importantes?|atrasad[oa]s?)\b|\bprioridad\b/.test(norm(texto)) || norm(texto).includes(norm(primera));
+}
+
 /** «Hace N días» y «en N días» deben aparecer con el mismo sentido en los datos: vencido no es lo mismo que por vencer. */
 export function plazosRespaldados(texto: string, ...fuentes: string[]): boolean {
   const plazos = (t: string) => [...norm(t).matchAll(/\b(hace|en|dentro de|faltan?|quedan?)\s+(\d+)\s+dias?\b/g)].map(m => `${m[1] === 'hace' ? 'hace' : 'en'} ${m[2]}`);

@@ -1,5 +1,5 @@
 import type { Rol } from '../../domain/auth/types';
-import { textoAceptable } from '../../domain/asistente/cifras';
+import { textoAceptable, urgenciaRespaldada } from '../../domain/asistente/cifras';
 import { clienteIA } from '../../infrastructure/ia/clienteIA';
 import { consultasPermitidas, ejecutarConsulta, interpretarSinIA, type ResultadoConsulta } from './catalogoConsultas';
 
@@ -24,14 +24,15 @@ export async function explicar(pregunta: string, r: ResultadoConsulta, ia = clie
     return null;
   }
   // Si el primer texto no pasa el control, se pide uno sin cifras. El control es el mismo en ambos intentos.
+  const primera = String(Object.values(r.filas[0])[0]).split(' · ')[0];
   for (const sinCifras of [false, true]) {
     const texto = (await ia.redactar(pregunta, r.resumen, r.filas, sinCifras))?.texto;
     if (!texto) {
       console.info('[MAYIA] Sin comentario: el backend no devolvió texto.');
       return null;
     }
-    if (textoAceptable(texto, r.resumen, JSON.stringify(r.filas))) return texto;
-    console.info('[MAYIA] Comentario descartado por el control de cifras:', texto);
+    if (textoAceptable(texto, r.resumen, JSON.stringify(r.filas)) && urgenciaRespaldada(texto, primera)) return texto;
+    console.info('[MAYIA] Comentario descartado por el control:', texto);
   }
   return null;
 }

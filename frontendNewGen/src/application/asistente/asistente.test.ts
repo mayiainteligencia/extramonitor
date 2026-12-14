@@ -108,6 +108,28 @@ describe('plazos', () => {
   });
 });
 
+describe('correcciones del ensayo con el modelo real', () => {
+  const resumen = (id: string, t = '') => ejecutarConsulta(id, t, 'direccion')!;
+  it('la flota completa no cambia al filtrar por disponibles', () => {
+    expect(resumen('montacargas-disponibles', 'disponibles').resumen).toContain(`la flota completa tiene ${mock.montacargasRenta.length}`);
+  });
+  it('margen distingue porcentaje de importe', () => {
+    expect(resumen('margenes').resumen).toMatch(/porcentaje: Renta .*importe: Venta de montacargas/);
+  });
+  it('pedidos y órdenes dicen si la fecha ya pasó', () => {
+    expect(resumen('pedidos-abiertos').filas.find(f => f.pedido === 'P-0004')!.situacion).toMatch(/^Venció hace/);
+    const ordenes = resumen('ordenes-taller').filas;
+    expect(ordenes[0].orden).toBe('OT-2026-04');
+    expect(ordenes.at(-1)!.estatus).toBe('Concluida');
+  });
+  it('«lo más urgente» debe ser el primer renglón', async () => {
+    const r = resumen('cobranza');
+    const con = (texto: string) => explicar('p', r, ia({ redactar: async () => ({ texto }) }));
+    expect(await con('La más urgente es FAC4.')).toBeNull();
+    expect(await con('La más urgente es FAC5.')).not.toBeNull();
+  });
+});
+
 describe('control de cifras', () => {
   const r = { id: 'x', destino: 'x', resumen: '2 productos.', filas: [{ producto: 'FIL-0001', disponible: 3, precio: '$1,234.50' }], total: 1, sinCoincidencia: false };
   it('acepta cifras de la fuente y descarta las inventadas', async () => {

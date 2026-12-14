@@ -3,6 +3,7 @@
 import type { Rol } from '../../domain/auth/types';
 import { fmtMXNExacto } from '../../domain/comun/formato';
 import { norm } from '../../domain/comun/texto';
+import { diasEntre } from '../../domain/planeacion/metricas';
 import { SECCIONES_POR_ROL } from '../../domain/navegacion/secciones';
 import type { Fila } from '../../infrastructure/ia/clienteIA';
 import { getOverridesSnapshot, type OverridesState } from '../../infrastructure/planeacion/store';
@@ -19,8 +20,9 @@ export interface Consulta {
   destino: string;
   claves: string[];
   requiereCostos?: boolean;
+  /** Ordenadas: primero lo más urgente o importante. El comentario de la IA se apoya en ese orden. */
   filas: (o: OverridesState, rol: Rol) => Fila[];
-  resumen: (filas: Fila[]) => string;
+  resumen: (filas: Fila[], todas: Fila[]) => string;
 }
 
 const plural = (n: number, uno: string, varios: string) => `${n} ${n === 1 ? uno : varios}`;
@@ -31,6 +33,7 @@ export function plazo(diasRestantes: number): string {
   const dias = plural(Math.abs(diasRestantes), 'día', 'días');
   return diasRestantes < 0 ? `Venció hace ${dias}` : `Vence en ${dias}`;
 }
+const plazoHasta = (fecha: string) => plazo(diasEntre(new Date().toISOString().slice(0, 10), fecha));
 const vencidos = (filas: Fila[]) => filas.filter(f => String(f.situacion).startsWith('Venció')).length;
 
 /** Suma en centavos para no arrastrar error de punto flotante. */
@@ -68,17 +71,19 @@ export const CONSULTAS: Consulta[] = [
     descripcion: 'Pedidos abiertos de clientes, su estatus, fecha de compromiso y saldo',
     claves: ['pedido', 'anticipo', 'compromiso', 'entrega', 'surtir'],
     filas: o => pedidos(o).filter(p => !['Entregado', 'Facturado', 'Cancelado', 'Cotización'].includes(String(p.estatus))),
-    resumen: f => `${plural(f.length, 'pedido abierto', 'pedidos abiertos')}; ${f.filter(x => x.estatus === 'Listo para entrega').length} listos para entrega.`,
+    resumen: f => `${plural(f.length, 'pedido abierto', 'pedidos abiertos')}; ${f.filter(x => x.estatus === 'Listo para entrega').length} listos para entrega y ${vencidos(f)} con compromiso vencido.`,
   },
   {
     id: 'ordenes-taller', ejemplo: '¿Qué órdenes hay en el taller?', destino: 'ordenes:ordenes-abiertas-concluidas',
     descripcion: 'Órdenes de trabajo del taller que siguen sin facturar: estatus, equipo y responsable',
     claves: ['orden', 'ordenes', 'taller', 'servicio', 'diagnostico', 'reparacion', 'tecnico'],
-    filas: o => ordenesConDetalle(o).filter(x => x.estatus !== 'Facturada').map(x => ({
+    filas: o => ordenesConDetalle(o).filter(x => x.estatus !== 'Facturada')
+      .sort((a, b) => Number(a.estatus === 'Concluida') - Number(b.estatus === 'Concluida') || a.fechaCierreEstimada.localeCompare(b.fechaCierreEstimada)).map(x => ({
       orden: x.id, cliente: x.cliente, equipo: x.equipo ? `${x.equipo.marca} ${x.equipo.modelo}` : 'Sin equipo', tipo: x.tipoOperacion,
       estatus: x.estatus, responsable: x.responsable, cierre_estimado: x.fechaCierreEstimada,
+      situacion: x.estatus === 'Concluida' ? 'Concluida, falta facturar' : plazoHasta(x.fechaCierreEstimada),
     })),
-    resumen: f => `${plural(f.length, 'orden de trabajo sin facturar', 'órdenes de trabajo sin facturar')}.`,
+    resumen: f => `${plural(f.length, 'orden de trabajo sin facturar', 'órdenes de trabajo sin facturar')}; ${vencidos(f)} con cierre estimado vencido.`,
   },
   {
     id: 'rentas-por-vencer', ejemplo: '¿Qué rentas están por vencer?', destino: 'renta:contratos-periodos',
@@ -94,7 +99,7 @@ export const CONSULTAS: Consulta[] = [
     claves: ['montacargas disponible', 'flota', 'rentar', 'equipos disponibles', 'montacargas'],
     filas: () => [...catalogoMontacargas()].sort((a, b) => Number(b.estado === 'Disponible') - Number(a.estado === 'Disponible'))
       .map(m => ({ montacargas: `${m.marca} ${m.modelo}`, serie: m.serie, estado: m.estado })),
-    resumen: f => `${plural(f.filter(x => x.estado === 'Disponible').length, 'montacargas disponible', 'montacargas disponibles')} de ${f.length} en la flota.`,
+    resumen: (f, todas) => `${plural(f.filter(x => x.estado === 'Disponible').length, 'montacargas disponible', 'montacargas disponibles')}; la flota completa tiene ${todas.length}.`,
   },
   {
     id: 'mantenimientos', ejemplo: '¿Qué mantenimientos están pendientes?', destino: 'renta:alertas-calendario',
@@ -113,8 +118,8 @@ export const CONSULTAS: Consulta[] = [
     resumen: f => `${plural(f.length, 'factura por cobrar', 'facturas por cobrar')}: ${sumaMXN(f.map(x => Number(String(x.importe).replace(/[$,]/g, ''))))} en total; ${vencidos(f)} con fecha vencida.`,
   },
   {
-    id: 'prospectos', ejemplo: '¿Qué prospectos no tienen seguimiento?', destino: 'crm:alertas-seguimiento',
-    descripcion: 'Prospectos o leads abiertos sin seguimiento y su próxima actividad',
+    id: 'prospectos', ejemplo: '¿Qué prospectos siguen abiertos?', destino: 'crm:alertas-seguimiento',
+    descripcion: 'Prospectos o leads abiertos o sin seguimiento, días que llevan abiertos y su próxima actividad',
     claves: ['prospecto', 'lead', 'seguimiento', 'cliente nuevo', 'contactar'],
     filas: () => alertasSeguimiento().sort((a, b) => b.diasSinCierre - a.diasSinCierre)
       .map(l => ({ prospecto: l.cliente, canal: l.canalOrigen, abierto: `Hace ${plural(l.diasSinCierre, 'día', 'días')}`, proxima_actividad: l.proximaActividad ?? 'Sin definir' })),
@@ -126,14 +131,19 @@ export const CONSULTAS: Consulta[] = [
     claves: ['margen', 'utilidad', 'rentabilidad', 'ganancia', 'rentable'],
     filas: o => margenesPorServicioLinea(o).sort((a, b) => b.margenPct - a.margenPct)
       .map(m => ({ linea: m.tipoOperacion, ingreso: fmtMXNExacto(m.ingreso), margen: fmtMXNExacto(m.margen), margen_pct: `${m.margenPct.toFixed(1)}%` })),
-    resumen: f => `Margen de ${plural(f.length, 'línea de negocio', 'líneas de negocio')}.`,
+    // «Más margen» puede ser en porcentaje o en importe, y no siempre gana la misma línea: se dicen las dos.
+    resumen: f => {
+      const importe = (x: Fila) => Number(String(x.margen).replace(/[$,]/g, ''));
+      const mayor = [...f].sort((a, b) => importe(b) - importe(a))[0];
+      return `Mayor margen en porcentaje: ${f[0].linea} (${f[0].margen_pct}). Mayor margen en importe: ${mayor.linea} (${mayor.margen}).`;
+    },
   },
 ];
 
 function pedidos(o: OverridesState): Fila[] {
   return pedidosSeguimientoConDetalle(o).sort((a, b) => a.fechaCompromiso.localeCompare(b.fechaCompromiso)).map(p => ({
     pedido: p.folio, cliente: p.cliente, producto: p.productoNombre, cantidad: p.cantidad, estatus: p.estatus,
-    compromiso: p.fechaCompromiso, saldo: fmtMXNExacto(p.saldo),
+    compromiso: p.fechaCompromiso, situacion: plazoHasta(p.fechaCompromiso), saldo: fmtMXNExacto(p.saldo),
   }));
 }
 
@@ -170,7 +180,7 @@ export function ejecutarConsulta(id: string, termino: string, rol: Rol, o: Overr
   const sinCoincidencia = buscadas.length > 0 && filtradas.length === 0;
   const filas = sinCoincidencia ? todas : filtradas;
   // Sin coincidencias se dice explícitamente: nunca se presenta el total como si fuera lo que se buscó.
-  const resumen = `${sinCoincidencia ? `No encontré coincidencias con «${termino}». En general: ` : ignoradas.length ? `Sin filtrar por «${ignoradas.join(' ')}»: ` : ''}${c.resumen(filas)}`;
+  const resumen = `${sinCoincidencia ? `No encontré coincidencias con «${termino}». En general: ` : ignoradas.length ? `Sin filtrar por «${ignoradas.join(' ')}»: ` : ''}${c.resumen(filas, todas)}`;
   return { id: c.id, destino: c.destino, resumen, filas: filas.slice(0, MAX_FILAS), total: filas.length, sinCoincidencia };
 }
 

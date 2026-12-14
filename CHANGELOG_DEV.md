@@ -29,11 +29,13 @@
 | Elegir la pieza y validar compatibilidad | Una persona | `frontendNewGen/src/features/vistas/IdentificacionAsistida.tsx` |
 
 - **Verificado con:**
-  - `npm test`: 22 pruebas en `frontendNewGen` y 8 en `backend`, todas correctas. `npm run build` sin errores.
+  - `npm test`: 26 pruebas en `frontendNewGen` y 8 en `backend`, todas correctas. `npm run build` sin errores.
   - Recorrido en navegador con Ollama simulado, con Ollama apagado y con el backend apagado, sin conexiones externas.
   - DINOv2 real en CPU: unos 67 ms por imagen en una Mac; después de descargarse carga sin internet.
   - Primera prueba con `qwen3:8b` en la RTX 4060: entre 6 y 7 GB de 8 en uso; unos 0.5 s para interpretar y 2 s o menos para redactar. Eligió bien la consulta en las preguntas de ensayo.
     Un comentario presentó un contrato vencido como por vencer; desde entonces los plazos van en palabras y se verifica su sentido.
+  - Ensayo con `npm run ensayo`: 16 de 16 consultas correctas, 100% GPU, 0.5 s para interpretar y 1.7 s para redactar en promedio.
+    La revisión manual de los comentarios encontró 5 respuestas engañosas (urgencia, fechas vencidas, margen, prospectos y total de la flota); corregidas, falta repetir el ensayo.
   - Foto: 3 de 3 aciertos con **dibujos sintéticos**. No dice nada sobre la precisión con fotos reales.
   - Revisión adversarial: 2 hallazgos bloqueantes, 5 importantes y 4 menores. Corregidos, salvo lo indicado en pendientes.
 
