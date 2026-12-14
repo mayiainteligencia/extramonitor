@@ -19,11 +19,17 @@ export async function consultar(pregunta: string, rol: Rol, ia = clienteIA): Pro
 
 /** Paso 2: el modelo comenta lo ya calculado. Si no pasa el control de texto, o no hubo coincidencias, no se muestra. */
 export async function explicar(pregunta: string, r: ResultadoConsulta, ia = clienteIA): Promise<string | null> {
-  if (r.sinCoincidencia || r.filas.length === 0) return null;
+  if (r.sinCoincidencia || r.filas.length === 0) {
+    console.info('[MAYIA] Sin comentario: la consulta no tuvo coincidencias.');
+    return null;
+  }
   // Si el primer texto no pasa el control, se pide uno sin cifras. El control es el mismo en ambos intentos.
   for (const sinCifras of [false, true]) {
     const texto = (await ia.redactar(pregunta, r.resumen, r.filas, sinCifras))?.texto;
-    if (!texto) return null;
+    if (!texto) {
+      console.info('[MAYIA] Sin comentario: el backend no devolvió texto.');
+      return null;
+    }
     if (textoAceptable(texto, r.resumen, JSON.stringify(r.filas))) return texto;
     console.info('[MAYIA] Comentario descartado por el control de cifras:', texto);
   }

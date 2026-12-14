@@ -29,7 +29,7 @@
 | Elegir la pieza y validar compatibilidad | Una persona | `frontendNewGen/src/features/vistas/IdentificacionAsistida.tsx` |
 
 - **Verificado con:**
-  - `npm test`: 19 pruebas en `frontendNewGen` y 7 en `backend`, todas correctas. `npm run build` sin errores.
+  - `npm test`: 20 pruebas en `frontendNewGen` y 8 en `backend`, todas correctas. `npm run build` sin errores.
   - Recorrido en navegador con Ollama simulado, con Ollama apagado y con el backend apagado, sin conexiones externas.
   - DINOv2 real en CPU: unos 67 ms por imagen en una Mac; después de descargarse carga sin internet.
   - Foto: 3 de 3 aciertos con **dibujos sintéticos**. No dice nada sobre la precisión con fotos reales.

@@ -70,6 +70,17 @@ describe('consultas', () => {
     for (const c of CONSULTAS) expect([c.ejemplo, (await consultar(c.ejemplo, 'direccion', sinIA)).resultado?.id, (await consultar(c.ejemplo, 'direccion', sinIA)).resultado?.resumen.startsWith('Sin filtrar')]).toEqual([c.ejemplo, c.id, false]);
   });
 
+  it('ignora filtros genéricos del modelo, pero no los nombres que no existen', () => {
+    const casos: [string, string][] = [['stock-bajo', 'refacciones'], ['stock-bajo', 'piezas por agotarse'], ['stock-bajo', 'piezas urgentes'], ['cobranza', 'clientes'], ['rentas-por-vencer', 'rentas por vencer'], ['mantenimientos', 'mantenimientos pendientes']];
+    for (const [id, termino] of casos) {
+      const r = ejecutarConsulta(id, termino, 'direccion')!;
+      expect([termino, r.sinCoincidencia, r.total]).toEqual([termino, false, ejecutarConsulta(id, '', 'direccion')!.total]);
+    }
+    expect(ejecutarConsulta('cobranza', 'Zapatería López', 'direccion')!.sinCoincidencia).toBe(true);
+    expect(ejecutarConsulta('cobranza', 'cliente Logística Industrial', 'direccion')!.total).toBe(1);
+    expect(ejecutarConsulta('montacargas-disponibles', 'disponibles', 'direccion')!.filas.every(f => f.estado === 'Disponible')).toBe(true);
+  });
+
   it('la ubicación de almacén y el proveedor respetan el perfil', () => {
     expect(ejecutarConsulta('existencias', '', 'comercial')!.filas[0]).not.toHaveProperty('ubicacion');
     expect(ejecutarConsulta('existencias', '', 'inventarios')!.filas[0]).toHaveProperty('ubicacion');

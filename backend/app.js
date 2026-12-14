@@ -13,9 +13,15 @@ export function crearApp({ proveedor, imagenes, dirDatos }) {
 
   const tarea = (esquema, fn) => async (req, res) => {
     const entrada = esquema.safeParse(req.body);
-    if (!entrada.success) return res.status(400).json({ error: 'Solicitud inválida' });
+    if (!entrada.success) {
+      console.error(`[ia] ${req.path}: solicitud inválida en ${entrada.error.issues.map(i => i.path.join('.')).join(', ')}`);
+      return res.status(400).json({ error: 'Solicitud inválida' });
+    }
+    const inicio = Date.now();
     try {
-      res.json(await fn(proveedor, entrada.data));
+      const salida = await fn(proveedor, entrada.data);
+      console.log(`[ia] ${req.path}: listo en ${((Date.now() - inicio) / 1000).toFixed(1)} s`);
+      res.json(salida);
     } catch (e) {
       // Sin el contenido de la pregunta: los registros no deben guardar datos de clientes.
       console.error(`[ia] ${req.path}: ${e instanceof ErrorIA ? e.message : e.name}`);

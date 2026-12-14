@@ -135,9 +135,10 @@ export function consultasPermitidas(rol: Rol): Consulta[] {
   return CONSULTAS.filter(c => visibles.has(c.destino.split(':')[0]) && (!c.requiereCostos || puedeVerCostos(rol)));
 }
 
+const raiz = (t: string) => (t.length > 4 ? t.replace(/e?s$/, '') : t);
+
 export interface ResultadoConsulta { id: string; destino: string; resumen: string; filas: Fila[]; total: number; sinCoincidencia: boolean }
 
-const raiz = (t: string) => (t.length > 4 ? t.replace(/e?s$/, '') : t);
 const palabras = (t: string) => norm(t).split(/[^a-z0-9./-]+/).filter(p => p.length > 2 || /\d/.test(p)).map(raiz);
 
 export const MAX_FILAS = 15;
@@ -146,7 +147,14 @@ export function ejecutarConsulta(id: string, termino: string, rol: Rol, o: Overr
   const c = consultasPermitidas(rol).find(x => x.id === id);
   if (!c) return null;
   const todas = c.filas(o, rol);
-  const buscadas = palabras(termino);
+  // El modelo a veces devuelve como filtro una palabra genérica («refacciones», «clientes»). Se ignora si no
+  // aparece en los datos; un nombre, medida o código que no aparezca sí se conserva y se avisa.
+  const datos = norm(todas.map(f => Object.values(f).join(' ')).join(' '));
+  const claves = palabras(c.claves.join(' '));
+  const buscadas = palabras(termino).filter(p => {
+    const generica = COMUNES_RAIZ.has(p) || claves.some(k => k.length > 3 && p.startsWith(k));
+    return !generica || (p.length > 3 && datos.includes(p));
+  });
   const filtradas = buscadas.length
     ? todas.filter(f => { const t = norm(Object.values(f).join(' ')); return buscadas.every(p => t.includes(p)); })
     : todas;
@@ -157,7 +165,8 @@ export function ejecutarConsulta(id: string, termino: string, rol: Rol, o: Overr
   return { id: c.id, destino: c.destino, resumen, filas: filas.slice(0, MAX_FILAS), total: filas.length, sinCoincidencia };
 }
 
-const COMUNES = new Set(['para', 'por', 'los', 'las', 'del', 'que', 'cual', 'cuales', 'cuanto', 'cuanta', 'cuantos', 'cuantas', 'tiene', 'tienen', 'una', 'uno', 'con', 'estan', 'esta', 'son', 'hay', 'tenemos', 'precio', 'cuesta', 'existencia', 'existencias', 'disponible', 'disponibles', 'donde', 'ubicacion', 'catalogo', 'pieza', 'piezas', 'producto', 'productos', 'dime', 'quiero', 'saber', 'mis', 'nos', 'hoy', 'pedido', 'pedidos', 'refaccion', 'refacciones', 'cliente', 'clientes', 'siguen', 'sigue', 'pendiente', 'pendientes', 'abierto', 'abiertos', 'abierta', 'abiertas', 'muestrame', 'dame', 'lista', 'mas', 'muy', 'linea', 'deja', 'como', 'cuando', 'quien', 'quienes', 'proximo', 'proximos', 'proximas', 'total', 'todo', 'todos', 'todas', 'sin', 'nuestro', 'nuestros', 'ahora', 'actualmente', 'ver', 'necesito', 'favor']);
+const COMUNES = new Set(['para', 'por', 'los', 'las', 'del', 'que', 'cual', 'cuales', 'cuanto', 'cuanta', 'cuantos', 'cuantas', 'tiene', 'tienen', 'una', 'uno', 'con', 'estan', 'esta', 'son', 'hay', 'tenemos', 'precio', 'cuesta', 'existencia', 'existencias', 'disponible', 'disponibles', 'donde', 'ubicacion', 'catalogo', 'pieza', 'piezas', 'producto', 'productos', 'dime', 'quiero', 'saber', 'mis', 'nos', 'hoy', 'agotarse', 'agotado', 'agotados', 'agotadas', 'urge', 'urgente', 'urgentes', 'surtir', 'resurtir', 'llevan', 'pedido', 'pedidos', 'refaccion', 'refacciones', 'cliente', 'clientes', 'siguen', 'sigue', 'pendiente', 'pendientes', 'abierto', 'abiertos', 'abierta', 'abiertas', 'muestrame', 'dame', 'lista', 'mas', 'muy', 'linea', 'deja', 'como', 'cuando', 'quien', 'quienes', 'proximo', 'proximos', 'proximas', 'total', 'todo', 'todos', 'todas', 'sin', 'nuestro', 'nuestros', 'ahora', 'actualmente', 'ver', 'necesito', 'favor']);
+const COMUNES_RAIZ = new Set([...COMUNES].map(raiz));
 
 /** Modo básico, sin modelo: elige la consulta por palabras clave. */
 export function interpretarSinIA(pregunta: string, rol: Rol, o: OverridesState = getOverridesSnapshot()): { consulta: string; termino: string; ignoradas: string[] } | null {
