@@ -1,7 +1,7 @@
 // Ensayo de la demo: hace las preguntas al modelo real con el mismo código de la app y deja un resumen corto.
 // Uso: npm run ensayo. Si el backend no está corriendo, lo arranca y lo cierra al terminar.
 import { execFileSync, spawn } from 'node:child_process';
-import { existsSync, writeFileSync } from 'node:fs';
+import { existsSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { createServer } from 'vite';
 
@@ -50,6 +50,9 @@ const infoReal = console.info;
 console.info = (...a) => (String(a[0]).startsWith('[MAYIA]') ? avisos.push(a.join(' ').replace('[MAYIA] ', '')) : infoReal(...a));
 
 const estado = async () => { try { return await (await fetchReal(`${BASE}/api/ia/estado`, { signal: AbortSignal.timeout(5_000) })).json(); } catch { return null; } };
+
+// Si el ensayo se detiene, que no quede un resultado anterior que parezca nuevo.
+rmSync(SALIDA, { force: true });
 
 let hijo, vite;
 try {

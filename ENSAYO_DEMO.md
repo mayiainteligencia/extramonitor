@@ -4,7 +4,7 @@ Instrucciones para el agente (Antigravity) que trabaja en esa PC. **Objetivo:** 
 
 ## Reglas
 - **No modifiques código ni archivos versionados**, aunque algo falle. Reporta el error; las correcciones se hacen en otra computadora.
-- **No hagas commit ni push.** El repositorio es público.
+- **No uses `git commit` ni `git push`.** El repositorio es público. Lo único que se publica es el resumen, con el comando de la sección 4.
 - Las fotos se quedan en `backend/datos/`. No las subas a ningún servicio.
 - No borres fotos originales: cópialas a su carpeta.
 - No cierres programas que no sean de esta demo.
@@ -64,8 +64,12 @@ npm run ensayo
 Tarda alrededor de un minuto. Hace 16 preguntas al modelo, mide tiempos y evalúa las fotos. Arranca el backend si hace falta y lo cierra al terminar.
 
 ## 4. Qué entregar
-1. El contenido completo de `frontendNewGen/ensayo-resultado.md`, en un bloque de código y sin cambios.
-2. Debajo, máximo 5 líneas: archivos que omitió `npm run indexar`, piezas sin foto de prueba y cualquier error.
+1. Publica el resumen, sin editarlo. En `frontendNewGen`:
+   ```
+   npm run ensayo:publicar
+   ```
+   Sube solo `ensayo-resultado.md` a la rama `ensayos-gid`, sin tocar la rama del código. Si falla (por ejemplo, por permisos de GitHub), no lo intentes de otra forma: entrega el contenido del archivo en un bloque de código.
+2. Responde con la línea `Publicado en la rama…` y, en máximo 5 líneas: archivos que omitió `npm run indexar`, piezas sin foto de prueba y cualquier error.
 
 Si el ensayo se detuvo, entrega el mensaje de error completo.
 
