@@ -5,7 +5,7 @@ import { ROLES } from '../../domain/auth/types';
 import { destinosDe, SECCIONES_POR_ROL } from '../../domain/navegacion/secciones';
 import { clienteIA } from '../../infrastructure/ia/clienteIA';
 import { getOverridesSnapshot, mock } from '../../infrastructure/planeacion/store';
-import { CONSULTAS, consultasPermitidas, ejecutarConsulta, interpretarSinIA } from './catalogoConsultas';
+import { CONSULTAS, consultasPermitidas, ejecutarConsulta, interpretarSinIA, plazo } from './catalogoConsultas';
 import { consultar, explicar } from './responderPregunta';
 
 const ia = (parcial: Partial<typeof clienteIA>) => ({ ...clienteIA, ...parcial });
@@ -91,6 +91,18 @@ describe('consultas', () => {
     const r = await consultar('¿Qué pedidos esperan proveedor?', 'direccion', ia({ interpretar: async () => null }));
     expect(r.modoBasico).toBe(true);
     expect(r.resultado!.total).toBe(mock.pedidosSeguimiento.filter(p => p.estatus === 'En espera de proveedor').length);
+  });
+});
+
+describe('plazos', () => {
+  it('se escriben con sentido explícito', () => {
+    expect([-14, -1, 0, 1, 6].map(plazo)).toEqual(['Venció hace 14 días', 'Venció hace 1 día', 'Vence hoy', 'Vence en 1 día', 'Vence en 6 días']);
+  });
+  it('descarta un comentario que presenta lo vencido como por vencer', async () => {
+    const r = { id: 'x', destino: 'x', resumen: '1 contrato.', filas: [{ contrato: 'CR4', situacion: plazo(-14) }], total: 1, sinCoincidencia: false };
+    const con = (texto: string) => explicar('p', r, ia({ redactar: async () => ({ texto }) }));
+    expect(await con('El contrato CR4 vence en 14 días.')).toBeNull();
+    expect(await con('El contrato CR4 venció hace 14 días.')).not.toBeNull();
   });
 });
 

@@ -17,7 +17,14 @@ export function numerosDe(texto: string): number[] {
 /** ¿Se puede mostrar el texto del modelo? Solo si sus cifras tienen respaldo y no afirma compatibilidad. */
 export function textoAceptable(texto: string, ...fuentes: string[]): boolean {
   const t = norm(texto);
-  return !NO_VERIFICABLES.test(t) && !AFIRMACION_PROHIBIDA.test(t) && cifrasRespaldadas(texto, ...fuentes);
+  return !NO_VERIFICABLES.test(t) && !AFIRMACION_PROHIBIDA.test(t) && cifrasRespaldadas(texto, ...fuentes) && plazosRespaldados(texto, ...fuentes);
+}
+
+/** «Hace N días» y «en N días» deben aparecer con el mismo sentido en los datos: vencido no es lo mismo que por vencer. */
+export function plazosRespaldados(texto: string, ...fuentes: string[]): boolean {
+  const plazos = (t: string) => [...norm(t).matchAll(/\b(hace|en|dentro de|faltan?|quedan?)\s+(\d+)\s+dias?\b/g)].map(m => `${m[1] === 'hace' ? 'hace' : 'en'} ${m[2]}`);
+  const validos = new Set(fuentes.flatMap(plazos));
+  return plazos(texto).every(p => validos.has(p));
 }
 
 /** Detecta cifras que no están en la fuente. No detecta una cifra correcta atribuida al renglón equivocado:

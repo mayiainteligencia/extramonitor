@@ -25,6 +25,14 @@ export interface Consulta {
 
 const plural = (n: number, uno: string, varios: string) => `${n} ${n === 1 ? uno : varios}`;
 
+/** Plazo en palabras: con un número negativo el modelo confundía «venció hace 14 días» con «vence en 14 días». */
+export function plazo(diasRestantes: number): string {
+  if (diasRestantes === 0) return 'Vence hoy';
+  const dias = plural(Math.abs(diasRestantes), 'día', 'días');
+  return diasRestantes < 0 ? `Venció hace ${dias}` : `Vence en ${dias}`;
+}
+const vencidos = (filas: Fila[]) => filas.filter(f => String(f.situacion).startsWith('Venció')).length;
+
 /** Suma en centavos para no arrastrar error de punto flotante. */
 const sumaMXN = (valores: number[]) => fmtMXNExacto(valores.reduce((s, v) => s + Math.round(v * 100), 0) / 100);
 
@@ -77,8 +85,8 @@ export const CONSULTAS: Consulta[] = [
     descripcion: 'Contratos de renta de montacargas vencidos o próximos a vencer',
     claves: ['renta', 'rentas', 'contrato', 'vence', 'vencer', 'renovar'],
     filas: () => contratosConSemaforo().filter(c => c.estatus !== 'Cerrado' && (c.semaforo !== 'verde' || c.estatus !== 'Activo')).sort((a, b) => a.diasParaVencer - b.diasParaVencer)
-      .map(c => ({ contrato: c.id, cliente: c.cliente, montacargas: c.montacargas, fecha_fin: c.fechaFin, dias_para_vencer: c.diasParaVencer })),
-    resumen: f => `${plural(f.length, 'contrato de renta vencido o por vencer', 'contratos de renta vencidos o por vencer')}; ${f.filter(x => Number(x.dias_para_vencer) < 0).length} ya con fecha vencida.`,
+      .map(c => ({ contrato: c.id, cliente: c.cliente, montacargas: c.montacargas, fecha_fin: c.fechaFin, situacion: plazo(c.diasParaVencer) })),
+    resumen: f => `${plural(f.length, 'contrato de renta vencido o por vencer', 'contratos de renta vencidos o por vencer')}; ${vencidos(f)} ya con fecha vencida.`,
   },
   {
     id: 'montacargas-disponibles', ejemplo: '¿Qué montacargas están disponibles?', destino: 'renta:disponibilidad-reservaciones',
@@ -93,23 +101,23 @@ export const CONSULTAS: Consulta[] = [
     descripcion: 'Mantenimientos pendientes, programados o vencidos y sus fechas',
     claves: ['mantenimiento', 'preventivo', 'programado'],
     filas: () => alertasCalendario().sort((a, b) => a.diasParaVencer - b.diasParaVencer)
-      .map(m => ({ mantenimiento: m.id, unidad: m.montacargasId ?? m.equipoId ?? '—', tipo: m.tipo, fecha: m.fechaProgramada, dias: m.diasParaVencer, estatus: m.estatus })),
-    resumen: f => `${plural(f.length, 'mantenimiento pendiente', 'mantenimientos pendientes')}; ${f.filter(x => x.estatus === 'Vencido').length} con fecha vencida.`,
+      .map(m => ({ mantenimiento: m.id, unidad: m.montacargasId ?? m.equipoId ?? '—', tipo: m.tipo, fecha: m.fechaProgramada, situacion: plazo(m.diasParaVencer), estatus: m.estatus })),
+    resumen: f => `${plural(f.length, 'mantenimiento pendiente', 'mantenimientos pendientes')}; ${vencidos(f)} con fecha vencida.`,
   },
   {
     id: 'cobranza', ejemplo: '¿Qué clientes nos deben?', destino: 'facturacion:cobranza',
     descripcion: 'Facturas por cobrar, clientes que deben y días de vencimiento',
     claves: ['cobrar', 'cobranza', 'debe', 'deben', 'adeudo', 'factura', 'vencida'],
     filas: () => cobranza().sort((a, b) => b.diasVencido - a.diasVencido)
-      .map(f => ({ factura: f.id, cliente: f.cliente, importe: fmtMXNExacto(f.importe), vencimiento: f.fechaVencimiento, dias_vencido: Math.max(0, f.diasVencido) })),
-    resumen: f => `${plural(f.length, 'factura por cobrar', 'facturas por cobrar')}: ${sumaMXN(f.map(x => Number(String(x.importe).replace(/[$,]/g, ''))))} en total; ${f.filter(x => Number(x.dias_vencido) > 0).length} con fecha vencida.`,
+      .map(f => ({ factura: f.id, cliente: f.cliente, importe: fmtMXNExacto(f.importe), vencimiento: f.fechaVencimiento, situacion: plazo(-f.diasVencido) })),
+    resumen: f => `${plural(f.length, 'factura por cobrar', 'facturas por cobrar')}: ${sumaMXN(f.map(x => Number(String(x.importe).replace(/[$,]/g, ''))))} en total; ${vencidos(f)} con fecha vencida.`,
   },
   {
     id: 'prospectos', ejemplo: '¿Qué prospectos no tienen seguimiento?', destino: 'crm:alertas-seguimiento',
     descripcion: 'Prospectos o leads abiertos sin seguimiento y su próxima actividad',
     claves: ['prospecto', 'lead', 'seguimiento', 'cliente nuevo', 'contactar'],
     filas: () => alertasSeguimiento().sort((a, b) => b.diasSinCierre - a.diasSinCierre)
-      .map(l => ({ prospecto: l.cliente, canal: l.canalOrigen, dias_abierto: l.diasSinCierre, proxima_actividad: l.proximaActividad ?? 'Sin definir' })),
+      .map(l => ({ prospecto: l.cliente, canal: l.canalOrigen, abierto: `Hace ${plural(l.diasSinCierre, 'día', 'días')}`, proxima_actividad: l.proximaActividad ?? 'Sin definir' })),
     resumen: f => `${plural(f.length, 'prospecto abierto', 'prospectos abiertos')}.`,
   },
   {
