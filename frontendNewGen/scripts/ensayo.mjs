@@ -27,6 +27,14 @@ const CASOS = [
   ['¿Qué prospectos siguen abiertos?', 'direccion', 'prospectos'],
   ['¿Qué línea deja más margen?', 'direccion', 'margenes'],
   ['¿Qué línea deja más margen?', 'comercial', null],
+  ['¿Qué servicios se le han hecho al TY-88214?', 'direccion', 'historial-equipo'],
+  ['¿Qué equipos tiene Logística Industrial?', 'direccion', 'equipos-cliente'],
+  ['¿Qué ha salido del almacén?', 'direccion', 'movimientos'],
+  ['¿Qué trabajos adicionales faltan por autorizar?', 'direccion', 'trabajos-adicionales'],
+  ['¿Cuánto cuesta rentar un Caterpillar P5000 por semana?', 'direccion', 'tarifas-renta'],
+  ['¿Cuánto cuesta prensar una llanta 6.50-10?', 'direccion', 'precio-prensado'],
+  ['¿Qué cotizaciones siguen sin cerrar?', 'direccion', 'cotizaciones'],
+  ['¿Cuánto facturamos en noviembre?', 'direccion', 'facturacion'],
   ['¿Cómo estará el clima mañana?', 'direccion', null],
 ];
 

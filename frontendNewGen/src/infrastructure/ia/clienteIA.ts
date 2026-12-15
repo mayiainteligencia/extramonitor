@@ -1,5 +1,10 @@
 // Único punto de contacto con el backend de IA. Si algo falla devuelve null y la pantalla usa el modo básico.
-export interface EstadoIA { texto: boolean; imagenes: boolean; modelo: string; fotos: Record<string, string> }
+export interface EstadoIA { texto: boolean; imagenes: boolean; modelo: string; fotos: Record<string, string>; registro?: boolean }
+/** Lo que se guarda de cada pregunta en el registro local del backend (sin las tablas). */
+export interface EntradaConversacion {
+  rol: string; pregunta: string; modo: 'ia' | 'basico'; consulta: string | null; termino: string; resumen: string | null; total: number | null;
+  sinCoincidencia: boolean; comentario: string | null; descartados: string[]; segundos: { consulta: number; comentario: number | null };
+}
 export interface PiezaExtraida { terminos: string[]; familia: string; medida: string; marca: string; modelo: string }
 export interface CandidatoFoto { codigo: string; archivo: string; similitud: number }
 export interface ResultadoFoto { coincidencia: boolean; mejorSimilitud: number; candidatos: CandidatoFoto[] }
@@ -31,6 +36,8 @@ export const clienteIA = {
     post<{ consulta: string | null; termino: string }>('interpretar', { pregunta, consultas }),
   redactar: (pregunta: string, resumen: string, filas: Fila[], sinCifras = false) =>
     post<{ texto: string }>('redactar', { pregunta, resumen, filas, sinCifras }),
+  /** Si el registro falla, la conversación sigue igual. Devuelve si quedó guardado, para el aviso en pantalla. */
+  registrar: async (entrada: EntradaConversacion) => (await post<{ guardado: boolean }>('conversacion', entrada))?.guardado === true,
   extraerPieza: (descripcion: string, familias: string[]) =>
     post<PiezaExtraida>('extraer-pieza', { descripcion, familias }),
 

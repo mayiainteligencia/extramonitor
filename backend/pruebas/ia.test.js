@@ -91,3 +91,33 @@ test('cada producto cuenta su mejor foto y el umbral evita proponer por proponer
   assert.deepEqual(r.candidatos.map(c => [c.codigo, c.archivo]), [['A', 'A/2'], ['B', 'B/1']]);
   assert.deepEqual(compararConIndice([-1, 0], items, { umbral: 0.5 }).candidatos, []);
 });
+
+test('registro de conversaciones: guarda una línea por pregunta, valida y se puede apagar', async () => {
+  const { crearRegistro, diaLocal } = await import('../ia/conversaciones.js');
+  const { readFile } = await import('node:fs/promises');
+  const dir = await mkdtemp(join(tmpdir(), 'gid-conv-'));
+  const entrada = {
+    rol: 'direccion', pregunta: '¿Qué está por agotarse?', modo: 'ia', consulta: 'stock-bajo', termino: '', resumen: '9 productos.', total: 9,
+    sinCoincidencia: false, comentario: 'Conviene resurtir.', descartados: ['Hay 7 urgentes.'], segundos: { consulta: 0.4, comentario: 1.8 },
+  };
+  for (const activo of [true, false]) {
+    const app = crearApp({ proveedor: crearProveedorOllama({ fetchFn: fetchFalso }), imagenes: crearBuscadorImagenes({ dirDatos: dir, vectorizar: async () => [1, 0] }), dirDatos: dir, registro: crearRegistro({ dir: join(dir, String(activo)), activo }) });
+    const s = await new Promise(r => { const x = app.listen(0, '127.0.0.1', () => r(x)); });
+    const url = `http://127.0.0.1:${s.address().port}/api/ia`;
+    const enviar = cuerpo => fetch(`${url}/conversacion`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(cuerpo) });
+    assert.deepEqual(await (await enviar(entrada)).json(), { guardado: activo });
+    assert.equal((await enviar({ ...entrada, pregunta: 'x'.repeat(501) })).status, 400);
+    assert.equal((await enviar({ ...entrada, rol: 'otro' })).status, 400);
+    assert.equal((await (await fetch(`${url}/estado`)).json()).registro, activo);
+    s.close();
+    const archivo = await readFile(join(dir, String(activo), `${diaLocal()}.jsonl`), 'utf8').catch(() => null);
+    if (activo) assert.deepEqual(archivo.trim().split('\n').map(l => { const { fecha, ...resto } = JSON.parse(l); assert.ok(fecha); return resto; }), [entrada]);
+    else assert.equal(archivo, null);
+  }
+  // Se borran los días viejos y se conserva el de hoy.
+  const { writeFile: escribir, readdir } = await import('node:fs/promises');
+  const reg = crearRegistro({ dir: join(dir, 'true'), activo: true, diasConservar: 30 });
+  await escribir(join(dir, 'true', '2020-01-01.jsonl'), '{}\n');
+  assert.equal(await reg.purgar(), 1);
+  assert.deepEqual(await readdir(join(dir, 'true')), [`${diaLocal()}.jsonl`]);
+});

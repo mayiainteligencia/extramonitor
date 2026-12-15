@@ -110,10 +110,20 @@ cd frontendNewGen && npm run dev
 Abrir la dirección que muestra Vite. `http://localhost:3001/api/ia/estado` indica si el texto y las fotos están listos.
 
 ### Antes de presentar
-- Correr `npm run ensayo` en `frontendNewGen`: hace 16 preguntas al modelo y guarda un resumen. Guía para un agente: [ENSAYO_DEMO.md](ENSAYO_DEMO.md).
+- Correr `npm run ensayo` en `frontendNewGen`: hace 24 preguntas al modelo y guarda un resumen. Guía para un agente: [ENSAYO_DEMO.md](ENSAYO_DEMO.md).
 - Probar una vez **sin internet** y otra con **Ollama cerrado**: debe seguir respondiendo con el aviso "Modo básico".
 - El dictado por voz usa el servicio del navegador y requiere internet; sin él, escribir.
 - "Restablecer demo" (Datos e integración → Fuentes) borra los borradores creados en los ensayos.
+
+### Registro de conversaciones
+Cada pregunta al asistente se guarda en `backend/datos/conversaciones/AAAA-MM-DD.jsonl`, solo en esta PC y fuera de git. Se guardan la pregunta, la consulta elegida, el resumen, el comentario de la IA, los textos que rechazó el control y los tiempos; las tablas no. Mientras está activo, la pantalla del asistente lo indica.
+
+```bash
+cd backend && npm run conversaciones                      # todo el registro
+cd backend && npm run conversaciones -- --desde 2026-12-17
+```
+
+La sección "Sin consulta" es la lista de preguntas que el asistente no supo contestar: de ahí salen las siguientes consultas. Para apagarlo: `REGISTRAR_CONVERSACIONES=false` en `backend/.env`. Guarda lo que la persona escriba: no compartir los archivos. Al arrancar, el backend borra los de más de 30 días; cada día tiene un tope de 5 MB.
 
 ### Pruebas
 ```bash

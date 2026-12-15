@@ -6,10 +6,12 @@ import { norm } from '../../domain/comun/texto';
 import { diasEntre } from '../../domain/planeacion/metricas';
 import { SECCIONES_POR_ROL } from '../../domain/navegacion/secciones';
 import type { Fila } from '../../infrastructure/ia/clienteIA';
-import { getOverridesSnapshot, type OverridesState } from '../../infrastructure/planeacion/store';
+import { getOverridesSnapshot, mock, type OverridesState } from '../../infrastructure/planeacion/store';
 import {
-  alertasCalendario, alertasSeguimiento, catalogoMontacargas, cobranza, contratosConSemaforo, existenciasConSemaforo,
-  margenesPorServicioLinea, ordenesConDetalle, pedidosSeguimientoConDetalle, puedeVerCostos, recomendacionesReposicion,
+  alertasCalendario, alertasSeguimiento, catalogoMontacargas, cobranza, contratosConSemaforo, costeoPrecio, existenciasConSemaforo,
+  facturasConDetalle, historialCronologicoEquipo, margenesPorServicioLinea, movimientosConDetalle, ordenesConDetalle,
+  pedidosSeguimientoConDetalle, puedeVerCostos, recomendacionesReposicion, registroEquipoCliente, tarifariosRentaYPrensado,
+  trabajosAdicionalesConDetalle,
 } from '../planeacion/consultas';
 
 export interface Consulta {
@@ -38,6 +40,28 @@ const vencidos = (filas: Fila[]) => filas.filter(f => String(f.situacion).starts
 
 /** Suma en centavos para no arrastrar error de punto flotante. */
 const sumaMXN = (valores: number[]) => fmtMXNExacto(valores.reduce((s, v) => s + Math.round(v * 100), 0) / 100);
+const importeDe = (x: Fila, campo: string) => Number(String(x[campo]).replace(/[$,]/g, ''));
+
+const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+/** «noviembre 2026»: con la columna en palabras, «¿cuánto facturamos en noviembre?» se resuelve con el filtro normal. */
+const mesDe = (fecha: string) => `${MESES[Number(fecha.slice(5, 7)) - 1]} ${fecha.slice(0, 4)}`;
+/** El periodo se dice siempre: estas consultas no filtran por fecha y no deben parecer «de esta semana». */
+const periodo = (filas: Fila[], campo: string) => {
+  const f = filas.map(x => String(x[campo])).sort();
+  return f.length ? (f[0] === f.at(-1) ? `del ${f[0]}` : `del ${f[0]} al ${f.at(-1)}`) : '';
+};
+const distintos = (filas: Fila[], campo: string) => new Set(filas.map(x => x[campo])).size;
+
+/** Equipos de clientes y montacargas de la flota de renta, con su nombre para mostrar. */
+const equiposConocidos = () => [
+  ...mock.equipos.map(e => ({ id: e.id, nombre: `${e.marca} ${e.modelo} · ${e.serie}`, propietario: mock.clientes.find(c => c.id === e.clienteId)?.nombre ?? '—' })),
+  ...mock.montacargasRenta.map(m => ({ id: m.id, nombre: `${m.marca} ${m.modelo} · ${m.serie}`, propietario: 'Flota de renta GID' })),
+];
+const ABIERTAS = ['Borrador', 'Enviada'];
+const SIN_EVENTOS = 'Sin servicios registrados';
+const hoy = () => new Date().toISOString().slice(0, 10);
+/** 0 = ya ocurrió, 1 = programado a futuro, 2 = equipo sin eventos. */
+const orden = (x: Fila) => (x.evento === SIN_EVENTOS ? 2 : String(x.estado).endsWith('(próximo)') ? 1 : 0);
 
 export const CONSULTAS: Consulta[] = [
   {
@@ -138,6 +162,122 @@ export const CONSULTAS: Consulta[] = [
       return `Mayor margen en porcentaje: ${f[0].linea} (${f[0].margen_pct}). Mayor margen en importe: ${mayor.linea} (${mayor.margen}).`;
     },
   },
+  {
+    id: 'historial-equipo', ejemplo: '¿Qué servicios se le han hecho al TY-88214?', destino: 'ordenes:registro-equipo-cliente',
+    descripcion: 'Historial de un montacargas o equipo por serie, marca o modelo: órdenes de servicio, hallazgos, mantenimientos y contratos de renta',
+    claves: ['historial', 'historial del', 'historial de', 'bitacora', 'hoja de vida', 'se le ha hecho', 'se le han hecho', 'se le hizo', 'servicios del', 'servicios al'],
+    // Primero lo ya ocurrido (lo más reciente arriba) y después lo programado; un equipo sin eventos sale con una fila
+    // propia para no responder «no encontré» cuando la serie sí existe.
+    filas: o => equiposConocidos().flatMap(e => {
+      const eventos = historialCronologicoEquipo(e.id, o).map(ev => ({
+        equipo: e.nombre, propietario: e.propietario, fecha: ev.fecha, evento: ev.titulo,
+        estado: ev.fecha > hoy() ? `${ev.estado} (próximo)` : ev.estado,
+      }));
+      return eventos.length ? eventos : [{ equipo: e.nombre, propietario: e.propietario, fecha: '—', evento: SIN_EVENTOS, estado: '—' }];
+    }).sort((a, b) => orden(a) - orden(b) || (orden(a) === 0 ? b.fecha.localeCompare(a.fecha) : a.fecha.localeCompare(b.fecha))),
+    resumen: f => {
+      const eventos = f.filter(x => x.evento !== SIN_EVENTOS);
+      const pasados = eventos.filter(x => !String(x.estado).endsWith('(próximo)'));
+      const proximos = eventos.filter(x => String(x.estado).endsWith('(próximo)'));
+      if (distintos(f, 'equipo') > 1)
+        return `${plural(eventos.length, 'evento', 'eventos')} de ${plural(distintos(eventos, 'equipo'), 'equipo', 'equipos')}: primero lo ya realizado, del más reciente al más antiguo, y al final lo programado. Indica la serie o el modelo para ver uno solo.`;
+      if (!eventos.length) return `${f[0].equipo} (${f[0].propietario}) no tiene servicios registrados.`;
+      return `${f[0].equipo} (${f[0].propietario}): ${plural(pasados.length, 'evento registrado', 'eventos registrados')}`
+        + (pasados.length ? `; el más reciente es ${pasados[0].evento} (${pasados[0].fecha}, ${pasados[0].estado})` : '')
+        + (proximos.length ? `. Próximo: ${proximos[0].evento} el ${proximos[0].fecha}` : '') + '.';
+    },
+  },
+  {
+    id: 'equipos-cliente', ejemplo: '¿Qué equipos tiene Logística Industrial?', destino: 'ordenes:registro-equipo-cliente',
+    descripcion: 'Equipos o montacargas propiedad de cada cliente: marca, modelo, serie, combustible y horas de uso',
+    claves: ['equipos tiene', 'equipos del cliente', 'equipos de', 'horas de uso', 'parque'],
+    filas: () => registroEquipoCliente().sort((a, b) => a.cliente.localeCompare(b.cliente) || b.horasUso - a.horasUso)
+      .map(e => ({ cliente: e.cliente, equipo: `${e.marca} ${e.modelo}`, serie: e.serie, combustible: e.tipoCombustible, horas_uso: e.horasUso })),
+    resumen: f => distintos(f, 'cliente') === 1
+      ? `${f[0].cliente} tiene ${plural(f.length, 'equipo registrado', 'equipos registrados')}.`
+      : `${plural(f.length, 'equipo registrado', 'equipos registrados')} de ${plural(distintos(f, 'cliente'), 'cliente', 'clientes')}.`,
+  },
+  {
+    id: 'movimientos', ejemplo: '¿Qué ha salido del almacén?', destino: 'inventarios:movimientos',
+    descripcion: 'Movimientos de almacén: entradas y salidas de piezas, vales, qué entró o salió, cuándo y quién',
+    claves: ['movimiento', 'entrada', 'salida', 'entro', 'salio', 'entrado', 'salido', 'vales', 'vale de', 'almacen', 'kardex'],
+    filas: o => movimientosConDetalle(o).sort((a, b) => b.fecha.localeCompare(a.fecha)).map(m => ({
+      vale: m.folioVale, fecha: m.fecha, tipo: m.tipoMovimiento, producto: `${m.productoId} · ${m.producto}`, cantidad: m.cantidad,
+      referencia: m.referencia, contraparte: m.contraparte, responsable: m.responsable,
+    })),
+    resumen: f => `${plural(f.length, 'movimiento', 'movimientos')} ${periodo(f, 'fecha')}: ${f.filter(x => x.tipo === 'Entrada').length} entradas y ${f.filter(x => x.tipo === 'Salida').length} salidas.`,
+  },
+  {
+    id: 'trabajos-adicionales', ejemplo: '¿Qué trabajos adicionales faltan por autorizar?', destino: 'ordenes:trabajos-adicionales',
+    descripcion: 'Hallazgos del taller y trabajos adicionales que generan: monto y si están autorizados o pendientes de autorizar',
+    claves: ['trabajo adicional', 'trabajos adicionales', 'trabajo extra', 'hallazgo', 'faltan por autorizar', 'autorizar', 'autorizacion'],
+    filas: o => {
+      const ordenes = ordenesConDetalle(o);
+      return trabajosAdicionalesConDetalle().sort((a, b) => Number(b.estatus === 'Pendiente') - Number(a.estatus === 'Pendiente')).map(t => ({
+        trabajo: t.descripcion, orden: t.ordenId, cliente: ordenes.find(x => x.id === t.ordenId)?.cliente ?? '—',
+        hallazgo: mock.hallazgos.find(h => h.ordenId === t.ordenId)?.descripcion ?? '—', monto: fmtMXNExacto(t.monto), estatus: t.estatus,
+      }));
+    },
+    resumen: f => {
+      const pendientes = f.filter(x => x.estatus === 'Pendiente');
+      return `${plural(f.length, 'trabajo adicional', 'trabajos adicionales')}; ${pendientes.length} pendientes de autorizar por ${sumaMXN(pendientes.map(x => importeDe(x, 'monto')))}.`;
+    },
+  },
+  {
+    id: 'tarifas-renta', ejemplo: '¿Cuánto cuesta rentar un Toyota 8FGU25?', destino: 'renta:tarifarios',
+    descripcion: 'Tarifas o precios de renta de montacargas por día, semana o mes según el modelo',
+    claves: ['tarifa', 'cuesta rentar', 'precio de renta', 'renta por', 'rentar un', 'por dia', 'por semana', 'por mes'],
+    filas: () => [...tarifariosRentaYPrensado().renta].sort((a, b) => a.tarifaMes - b.tarifaMes).map(t => ({
+      modelo: t.modelo, capacidad: t.capacidadLb, combustible: t.combustible,
+      por_dia: fmtMXNExacto(t.tarifaDia), por_semana: fmtMXNExacto(t.tarifaSemana), por_mes: fmtMXNExacto(t.tarifaMes),
+    })),
+    resumen: f => (f.length === 1
+      ? `Renta de ${f[0].modelo}: ${f[0].por_dia} por día, ${f[0].por_semana} por semana o ${f[0].por_mes} por mes.`
+      : `Tarifas de renta de ${plural(f.length, 'modelo', 'modelos')}, de la más baja a la más alta por mes.`),
+  },
+  {
+    id: 'precio-prensado', ejemplo: '¿Cuánto cuesta prensar una llanta 6.50-10?', destino: 'renta:tarifarios',
+    descripcion: 'Precio del servicio de prensado de llantas según la medida',
+    claves: ['prensado', 'prensar', 'prensa'],
+    filas: () => tarifariosRentaYPrensado().prensado.map(t => ({
+      medida: t.medida, tipo: `Llanta ${t.tipoLlanta.toLowerCase()}`, precio_sin_iva: fmtMXNExacto(t.precioSinIva), notas: t.notas,
+    })),
+    resumen: f => (f.length === 1
+      ? `Prensado de llanta ${f[0].medida}: ${f[0].precio_sin_iva} sin IVA (${f[0].notas}).`
+      : `Precios de prensado de ${plural(f.length, 'medida', 'medidas')}, sin IVA.`),
+  },
+  {
+    id: 'cotizaciones', ejemplo: '¿Qué cotizaciones siguen sin cerrar?', destino: 'cotizador:generador-cotizacion',
+    descripcion: 'Cotizaciones a clientes: productos, total, fecha y estatus (borrador, enviada, aceptada)',
+    claves: ['cotizacion', 'cotizado', 'cotizamos', 'presupuesto', 'sin cerrar'],
+    filas: (o, rol) => costeoPrecio(o)
+      .sort((a, b) => Number(ABIERTAS.includes(b.estatus)) - Number(ABIERTAS.includes(a.estatus)) || b.fecha.localeCompare(a.fecha))
+      .map(c => ({
+        cotizacion: c.id, cliente: c.cliente, fecha: c.fecha, productos: c.items.map(i => `${i.cantidad} × ${i.productoId}`).join(', '),
+        total_sin_iva: fmtMXNExacto(c.total), estatus: c.estatus,
+        ...(puedeVerCostos(rol) ? { margen_previsto: `${c.margenPrevistoPct}%` } : {}),
+      })),
+    resumen: f => {
+      const abiertas = f.filter(x => ABIERTAS.includes(String(x.estatus)));
+      return `${plural(f.length, 'cotización', 'cotizaciones')}; ${abiertas.length} sin cerrar (borrador o enviada) por ${sumaMXN(abiertas.map(x => importeDe(x, 'total_sin_iva')))} sin IVA.`;
+    },
+  },
+  {
+    id: 'facturacion', ejemplo: '¿Cuánto facturamos en noviembre?', destino: 'facturacion:validacion-documental',
+    descripcion: 'Facturas registradas: cuánto se facturó en un mes o periodo, a qué cliente y su estatus (pagada, validada o pendiente)',
+    claves: ['facturamos', 'facturado', 'facturacion', 'facturas emitidas', 'vendimos', 'ventas'],
+    filas: () => facturasConDetalle().filter(f => f.estatus !== 'Rechazada').sort((a, b) => b.fechaEmision.localeCompare(a.fechaEmision)).map(f => ({
+      factura: f.id, cliente: f.cliente, emision: f.fechaEmision, mes: mesDe(f.fechaEmision),
+      concepto: f.ordenId ? `Orden ${f.ordenId}` : f.contratoRentaId ? `Renta ${f.contratoRentaId}` : '—', importe: fmtMXNExacto(f.importe), estatus: f.estatus,
+    })),
+    resumen: f => {
+      // Se desglosa con el estatus tal cual: «Pendiente» en la pantalla de Facturación significa por facturar,
+      // así que no se presenta como facturado ni como cobrado.
+      const porEstatus = [...new Set(f.map(x => String(x.estatus)))].sort()
+        .map(e => { const g = f.filter(x => x.estatus === e); return `${e}: ${g.length} por ${sumaMXN(g.map(x => importeDe(x, 'importe')))}`; });
+      return `${plural(f.length, 'factura registrada', 'facturas registradas')} ${periodo(f, 'emision')} por ${sumaMXN(f.map(x => importeDe(x, 'importe')))}. ${porEstatus.join('; ')}.`;
+    },
+  },
 ];
 
 function pedidos(o: OverridesState): Fila[] {
@@ -184,7 +324,7 @@ export function ejecutarConsulta(id: string, termino: string, rol: Rol, o: Overr
   return { id: c.id, destino: c.destino, resumen, filas: filas.slice(0, MAX_FILAS), total: filas.length, sinCoincidencia };
 }
 
-const COMUNES = new Set(['para', 'por', 'los', 'las', 'del', 'que', 'cual', 'cuales', 'cuanto', 'cuanta', 'cuantos', 'cuantas', 'tiene', 'tienen', 'una', 'uno', 'con', 'estan', 'esta', 'son', 'hay', 'tenemos', 'precio', 'cuesta', 'existencia', 'existencias', 'disponible', 'disponibles', 'donde', 'ubicacion', 'catalogo', 'pieza', 'piezas', 'producto', 'productos', 'dime', 'quiero', 'saber', 'mis', 'nos', 'hoy', 'mayor', 'mayores', 'menor', 'menores', 'mejor', 'mejores', 'alto', 'alta', 'bajo', 'baja', 'agotarse', 'agotado', 'agotados', 'agotadas', 'urge', 'urgente', 'urgentes', 'surtir', 'resurtir', 'llevan', 'pedido', 'pedidos', 'refaccion', 'refacciones', 'cliente', 'clientes', 'siguen', 'sigue', 'pendiente', 'pendientes', 'abierto', 'abiertos', 'abierta', 'abiertas', 'muestrame', 'dame', 'lista', 'mas', 'muy', 'linea', 'deja', 'como', 'cuando', 'quien', 'quienes', 'proximo', 'proximos', 'proximas', 'total', 'todo', 'todos', 'todas', 'sin', 'nuestro', 'nuestros', 'ahora', 'actualmente', 'ver', 'necesito', 'favor']);
+const COMUNES = new Set(['para', 'por', 'los', 'las', 'del', 'que', 'cual', 'cuales', 'cuanto', 'cuanta', 'cuantos', 'cuantas', 'tiene', 'tienen', 'una', 'uno', 'con', 'estan', 'esta', 'son', 'hay', 'tenemos', 'precio', 'cuesta', 'existencia', 'existencias', 'disponible', 'disponibles', 'donde', 'ubicacion', 'catalogo', 'pieza', 'piezas', 'producto', 'productos', 'dime', 'quiero', 'saber', 'mis', 'nos', 'hoy', 'mayor', 'mayores', 'menor', 'menores', 'mejor', 'mejores', 'alto', 'alta', 'bajo', 'baja', 'agotarse', 'agotado', 'agotados', 'agotadas', 'urge', 'urgente', 'urgentes', 'surtir', 'resurtir', 'llevan', 'pedido', 'pedidos', 'refaccion', 'refacciones', 'cliente', 'clientes', 'siguen', 'sigue', 'pendiente', 'pendientes', 'abierto', 'abiertos', 'abierta', 'abiertas', 'muestrame', 'dame', 'lista', 'mas', 'muy', 'linea', 'deja', 'como', 'cuando', 'quien', 'quienes', 'proximo', 'proximos', 'proximas', 'total', 'todo', 'todos', 'todas', 'sin', 'nuestro', 'nuestros', 'ahora', 'actualmente', 'ver', 'necesito', 'favor', 'servicios', 'equipo', 'equipos', 'montacargas', 'han', 'hizo']);
 const COMUNES_RAIZ = new Set([...COMUNES].map(raiz));
 
 /** Modo básico, sin modelo: elige la consulta por palabras clave. */

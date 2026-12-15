@@ -61,7 +61,7 @@ Con Ollama abierto, en `frontendNewGen`:
 ```
 npm run ensayo
 ```
-Tarda alrededor de un minuto. Hace 16 preguntas al modelo, mide tiempos y evalúa las fotos. Arranca el backend si hace falta y lo cierra al terminar.
+Tarda alrededor de un minuto. Hace 24 preguntas al modelo, mide tiempos y evalúa las fotos. Arranca el backend si hace falta y lo cierra al terminar.
 
 ## 4. Qué entregar
 1. Publica el resumen, sin editarlo. En `frontendNewGen`:

@@ -3,7 +3,7 @@ import { textoAceptable, urgenciaRespaldada } from '../../domain/asistente/cifra
 import { clienteIA } from '../../infrastructure/ia/clienteIA';
 import { consultasPermitidas, ejecutarConsulta, interpretarSinIA, type ResultadoConsulta } from './catalogoConsultas';
 
-export interface RespuestaDatos { resultado: ResultadoConsulta | null; modoBasico: boolean }
+export interface RespuestaDatos { resultado: ResultadoConsulta | null; modoBasico: boolean; termino: string }
 
 /** Paso 1: el modelo elige la consulta y el código la ejecuta. Sin modelo, se elige por palabras clave. */
 export async function consultar(pregunta: string, rol: Rol, ia = clienteIA): Promise<RespuestaDatos> {
@@ -14,11 +14,13 @@ export async function consultar(pregunta: string, rol: Rol, ia = clienteIA): Pro
   return {
     resultado: eleccion?.consulta ? ejecutarConsulta(eleccion.consulta, eleccion.termino, rol, undefined, basica?.ignoradas) : null,
     modoBasico: r === null,
+    termino: eleccion?.termino ?? '',
   };
 }
 
 /** Paso 2: el modelo comenta lo ya calculado. Si no pasa el control de texto, o no hubo coincidencias, no se muestra. */
-export async function explicar(pregunta: string, r: ResultadoConsulta, ia = clienteIA): Promise<string | null> {
+/** `descartados` recibe los textos que no pasaron el control, para el registro de conversaciones. */
+export async function explicar(pregunta: string, r: ResultadoConsulta, ia = clienteIA, descartados: string[] = []): Promise<string | null> {
   if (r.sinCoincidencia || r.filas.length === 0) {
     console.info('[MAYIA] Sin comentario: la consulta no tuvo coincidencias.');
     return null;
@@ -33,6 +35,7 @@ export async function explicar(pregunta: string, r: ResultadoConsulta, ia = clie
     }
     if (textoAceptable(texto, r.resumen, JSON.stringify(r.filas)) && urgenciaRespaldada(texto, primera)) return texto;
     console.info('[MAYIA] Comentario descartado por el control:', texto);
+    descartados.push(texto.slice(0, 700));
   }
   return null;
 }

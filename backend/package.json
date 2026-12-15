@@ -9,7 +9,8 @@
     "dev": "nodemon index.js",
     "indexar": "node scripts/indexar.js",
     "test": "node --test \"pruebas/*.test.js\"",
-    "evaluar": "node scripts/evaluar.js"
+    "evaluar": "node scripts/evaluar.js",
+    "conversaciones": "node scripts/conversaciones.js"
   },
   "dependencies": {
     "@huggingface/transformers": "^4.3.2",

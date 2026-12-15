@@ -5,6 +5,7 @@ import { consultar, explicar } from '../../application/asistente/responderPregun
 import { responder } from '../../domain/asistente/responder';
 import type { Rol } from '../../domain/auth/types';
 import type { Destino } from '../../domain/navegacion/secciones';
+import { clienteIA, type EntradaConversacion } from '../../infrastructure/ia/clienteIA';
 import { BrainCanvas } from '../../ui/widgets/BrainCanvas';
 import { useDictado } from '../../ui/hooks/useDictado';
 import './MayiaChat.css';
@@ -26,6 +27,7 @@ export function MayiaChat({ rol, abierto, onCerrar, secciones, onNavegar, acento
   // Respuestas anteriores con su tabla desplegada; la última siempre la muestra.
   const [desplegadas, setDesplegadas] = useState<Set<number>>(new Set());
   const finRef = useRef<HTMLDivElement>(null);
+  const [registrando, setRegistrando] = useState(false);
 
   const enviar = async (entrada: string) => {
     const texto = entrada.trim().slice(0, 500);
@@ -35,8 +37,16 @@ export function MayiaChat({ rol, abierto, onCerrar, secciones, onNavegar, acento
     if (r.irA) { onNavegar(r.irA); onCerrar(); return; }
     setMensajes(m => [...m, { rol: 'user', texto }]);
     setConsultando(true);
+    const inicio = performance.now();
+    const seg = (desde: number) => Math.round((performance.now() - desde) / 100) / 10;
+    let registro: EntradaConversacion | null = null;
     try {
-      const { resultado, modoBasico } = await consultar(texto, rol);
+      const { resultado, modoBasico, termino } = await consultar(texto, rol);
+      registro = {
+        rol, pregunta: texto, modo: modoBasico ? 'basico' : 'ia', consulta: resultado?.id ?? null, termino: termino.slice(0, 120),
+        resumen: resultado?.resumen.slice(0, 1000) ?? null, total: resultado?.total ?? null, sinCoincidencia: resultado?.sinCoincidencia ?? false,
+        comentario: null, descartados: [], segundos: { consulta: seg(inicio), comentario: null },
+      };
       if (!resultado) {
         const ejemplos = consultasPermitidas(rol).slice(0, 3).map(c => `«${c.ejemplo}»`).join(', ');
         setMensajes(m => [...m, { rol: 'assistant', texto: ejemplos ? `Eso no está entre las consultas que puedo hacer con tu perfil. Prueba con ${ejemplos}.` : r.texto }]);
@@ -46,10 +56,14 @@ export function MayiaChat({ rol, abierto, onCerrar, secciones, onNavegar, acento
       const base: Mensaje = { rol: 'assistant', texto: resultado.resumen, resultado, nota: modoBasico ? 'Modo básico: modelo de IA no disponible' : undefined };
       setMensajes(m => [...m, base]);
       if (modoBasico) return;
-      const explicacion = await explicar(texto, resultado);
+      const inicioComentario = performance.now();
+      const explicacion = await explicar(texto, resultado, undefined, registro.descartados);
+      registro.comentario = explicacion;
+      registro.segundos.comentario = seg(inicioComentario);
       if (explicacion) setMensajes(m => m.map(x => (x === base ? { ...x, explicacion } : x)));
     } finally {
       setConsultando(false);
+      if (registro) void clienteIA.registrar(registro).then(guardado => { if (guardado) setRegistrando(true); });
     }
   };
 
@@ -74,6 +88,9 @@ export function MayiaChat({ rol, abierto, onCerrar, secciones, onNavegar, acento
     return () => { window.removeEventListener('keydown', tecla); document.body.style.overflow = prev; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [abierto]);
+
+  // Se avisa en pantalla cuando las preguntas quedan guardadas en el registro local.
+  useEffect(() => { if (abierto) void clienteIA.estado().then(e => setRegistrando(Boolean(e.registro))); }, [abierto]);
 
   useEffect(() => { finRef.current?.scrollIntoView({ behavior: 'smooth' }); }, [mensajes, consultando]);
 
@@ -145,7 +162,7 @@ export function MayiaChat({ rol, abierto, onCerrar, secciones, onNavegar, acento
           <Send size={19} />
         </button>
       </div>
-      <p className="mayia__hint">Esc para cerrar · Las cifras salen del sistema, no de la IA · El dictado por voz requiere internet</p>
+      <p className="mayia__hint">Esc para cerrar · Las cifras salen del sistema, no de la IA · El dictado por voz requiere internet{registrando ? ' · Las preguntas se guardan en esta PC' : ''}</p>
     </div>
   );
 }

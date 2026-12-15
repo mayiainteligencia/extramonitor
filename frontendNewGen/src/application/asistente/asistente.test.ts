@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { cifrasRespaldadas } from '../../domain/asistente/cifras';
 import { responder } from '../../domain/asistente/responder';
-import { ROLES } from '../../domain/auth/types';
+import { ROLES, type Rol } from '../../domain/auth/types';
 import { destinosDe, SECCIONES_POR_ROL } from '../../domain/navegacion/secciones';
 import { clienteIA } from '../../infrastructure/ia/clienteIA';
 import { getOverridesSnapshot, mock } from '../../infrastructure/planeacion/store';
@@ -127,6 +127,70 @@ describe('correcciones del ensayo con el modelo real', () => {
     const con = (texto: string) => explicar('p', r, ia({ redactar: async () => ({ texto }) }));
     expect(await con('La más urgente es FAC4.')).toBeNull();
     expect(await con('La más urgente es FAC5.')).not.toBeNull();
+  });
+});
+
+describe('consultas nuevas', () => {
+  const r = (id: string, t = '', rol: Rol = 'direccion') => ejecutarConsulta(id, t, rol);
+  it('filtran por serie, cliente, modelo, medida y mes', () => {
+    expect(r('historial-equipo', 'TY-88214')!.filas.every(f => String(f.equipo).includes('TY-88214'))).toBe(true);
+    expect(r('equipos-cliente', 'Logística Industrial')!.resumen).toMatch(/^Logística Industrial del Bajío S\.A\. tiene 2 equipos/);
+    expect(r('tarifas-renta', 'Caterpillar P5000')!.resumen).toBe('Renta de Caterpillar P5000: $1,950.00 por día, $7,800.00 por semana o $21,500.00 por mes.');
+    expect(r('precio-prensado', '6.50-10')!.resumen).toContain('$480.00 sin IVA');
+    expect(r('facturacion', 'noviembre')!.sinCoincidencia).toBe(false);
+    expect(r('facturacion', 'marzo')!.sinCoincidencia).toBe(true);
+  });
+  it('los totales se suman en centavos y dicen el periodo', () => {
+    expect(r('facturacion')!.resumen).toBe('5 facturas registradas del 2026-11-01 al 2026-11-13 por $76,328.00. Pagada: 2 por $14,018.00; Pendiente: 2 por $48,900.00; Validada: 1 por $13,410.00.');
+    expect(r('trabajos-adicionales')!.resumen).toBe('3 trabajos adicionales; 2 pendientes de autorizar por $2,600.00.');
+    expect(r('movimientos')!.resumen).toMatch(/^\d+ movimientos del 2026-10-10 al 2026-11-26: \d+ entradas y \d+ salidas\.$/);
+  });
+  it('el historial no presenta lo programado como lo último hecho, y avisa si un equipo no tiene eventos', () => {
+    const rt = r('historial-equipo', 'GID-RT-102')!;
+    expect(rt.resumen).toMatch(/Próximo: MT5 · Mantenimiento preventivo el 2026-12-28\.$/);
+    expect(rt.filas.at(-1)!.estado).toMatch(/\(próximo\)$/);
+    expect(r('historial-equipo', 'HY-19822')!.resumen).toMatch(/no tiene servicios registrados\.$/);
+  });
+  it('un periodo que no se puede filtrar se avisa, no se ignora', async () => {
+    expect(r('rentas-por-vencer', 'esta semana')!.sinCoincidencia).toBe(true);
+    const sinIA = ia({ interpretar: async () => null });
+    expect((await consultar('¿Qué rentas vencen esta semana?', 'direccion', sinIA)).resultado!.resumen).toMatch(/^Sin filtrar por «semana»/);
+    expect(interpretarSinIA('¿Cuánto cuesta rentar un Toyota 8FGU25 por semana?', 'direccion')).toEqual({ consulta: 'tarifas-renta', termino: 'toyota 8fgu25', ignoradas: [] });
+  });
+  it('respetan el perfil: margen previsto y facturación', () => {
+    expect(r('cotizaciones')!.filas[0]).toHaveProperty('margen_previsto');
+    expect(r('cotizaciones', '', 'comercial')!.filas[0]).not.toHaveProperty('margen_previsto');
+    expect(r('facturacion', '', 'comercial')).toBeNull();
+    expect(r('movimientos', '', 'servicio')).toBeNull();
+  });
+  it('el modo básico las reconoce y no las confunde con navegación', () => {
+    const d = destinosDe(SECCIONES_POR_ROL.direccion);
+    const casos: [string, string, string][] = [
+      ['¿Qué servicios se le han hecho al TY-88214?', 'historial-equipo', 'ty-88214'],
+      ['¿Qué equipos tiene Logística Industrial?', 'equipos-cliente', 'logistica industrial'],
+      ['¿Qué salió del almacén?', 'movimientos', ''],
+      ['¿Qué trabajos adicionales faltan por autorizar?', 'trabajos-adicionales', ''],
+      ['¿Cuánto cuesta rentar un Caterpillar P5000 por semana?', 'tarifas-renta', 'caterpillar p5000'],
+      ['¿Cuánto cuesta prensar una llanta 5.00-8?', 'precio-prensado', 'llanta 5.00-8'],
+      ['¿Qué cotizaciones siguen sin cerrar?', 'cotizaciones', ''],
+      ['¿Cuánto facturamos en noviembre?', 'facturacion', 'noviembre'],
+    ];
+    expect(interpretarSinIA('¿Cuánto vale el filtro de aire?', 'direccion')?.consulta).not.toBe('movimientos');
+    expect(interpretarSinIA('¿Hay llantas extra anchas?', 'direccion')?.consulta).not.toBe('trabajos-adicionales');
+    expect(interpretarSinIA('historial del montacargas Toyota', 'direccion')!.consulta).toBe('historial-equipo');
+    for (const [pregunta, consulta, termino] of casos) {
+      expect([pregunta, responder(pregunta, d).irA]).toEqual([pregunta, undefined]);
+      expect([pregunta, interpretarSinIA(pregunta, 'direccion')]).toEqual([pregunta, { consulta, termino, ignoradas: [] }]);
+    }
+  });
+});
+
+describe('registro de conversaciones', () => {
+  it('explicar entrega los textos descartados por el control', async () => {
+    const r = { id: 'x', destino: 'x', resumen: '2 productos.', filas: [{ producto: 'FIL-0001', disponible: 3 }], total: 1, sinCoincidencia: false };
+    const descartados: string[] = [];
+    const texto = await explicar('p', r, ia({ redactar: async (_p, _r, _f, sinCifras) => ({ texto: sinCifras ? 'Conviene resurtir.' : 'Hay 9 piezas.' }) }), descartados);
+    expect([texto, descartados]).toEqual(['Conviene resurtir.', ['Hay 9 piezas.']]);
   });
 });
 
