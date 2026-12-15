@@ -12,7 +12,7 @@ import './MayiaChat.css';
 interface Mensaje { rol: 'user' | 'assistant'; texto: string; resultado?: ResultadoConsulta; nota?: string; explicacion?: string }
 interface Props { rol: Rol; abierto: boolean; onCerrar: () => void; secciones: Destino[]; onNavegar: (id: string) => void; acento: string; nombre?: string }
 
-const FILAS_VISIBLES = 5;
+const FILAS_VISIBLES = 10;
 const etiqueta = (k: string) => k.replace(/_/g, ' ');
 
 const PALABRA_ENVIO = /\b(mayia|enviar|envía|manda)\b/gi;
@@ -23,6 +23,8 @@ export function MayiaChat({ rol, abierto, onCerrar, secciones, onNavegar, acento
   const [mensajes, setMensajes] = useState<Mensaje[]>([{ rol: 'assistant', texto: saludo }]);
   const [input, setInput] = useState('');
   const [consultando, setConsultando] = useState(false);
+  // Respuestas anteriores con su tabla desplegada; la última siempre la muestra.
+  const [desplegadas, setDesplegadas] = useState<Set<number>>(new Set());
   const finRef = useRef<HTMLDivElement>(null);
 
   const enviar = async (entrada: string) => {
@@ -96,7 +98,9 @@ export function MayiaChat({ rol, abierto, onCerrar, secciones, onNavegar, acento
             <div key={i} className={`mayia__msg ${m.rol === 'user' ? 'is-user' : ''} ${ultimo ? 'is-last' : ''}`}>
               {m.rol === 'user' && <small>Tú</small>}
               <p>{m.texto}</p>
-              {m.resultado && m.resultado.filas.length > 0 && (
+              {m.explicacion && <p className="mayia__explica"><b>Comentario de la IA:</b> {m.explicacion}</p>}
+              {m.nota && <span className="mayia__nota">{m.nota}</span>}
+              {m.resultado && m.resultado.filas.length > 0 && (ultimo || desplegadas.has(i) ? (
                 <div className="mayia__datos">
                   <div className="mayia__tabla">
                     <table>
@@ -112,9 +116,9 @@ export function MayiaChat({ rol, abierto, onCerrar, secciones, onNavegar, acento
                     {m.resultado.total > FILAS_VISIBLES ? `Mostrando ${FILAS_VISIBLES} de ${m.resultado.total} · Ver sección` : 'Ver sección'}
                   </button>
                 </div>
-              )}
-              {m.explicacion && <p className="mayia__explica"><b>Comentario de la IA:</b> {m.explicacion}</p>}
-              {m.nota && <span className="mayia__nota">{m.nota}</span>}
+              ) : (
+                <button type="button" className="mayia__ver" onClick={() => setDesplegadas(d => new Set(d).add(i))}>Ver tabla ({m.resultado.total})</button>
+              ))}
             </div>
           );
         })}
