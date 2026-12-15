@@ -29,7 +29,7 @@ const conIA = conDatos.filter(f => f.modo === 'ia');
 const descartados = filas.filter(f => f.descartados.length);
 
 console.log([
-  `CONVERSACIONES GID · ${archivos[0].slice(0, 10)} a ${archivos.at(-1).slice(0, 10)} · ${filas.length} preguntas`,
+  `CONVERSACIONES git · ${archivos[0].slice(0, 10)} a ${archivos.at(-1).slice(0, 10)} · ${filas.length} preguntas`,
   `Modo IA: ${filas.filter(f => f.modo === 'ia').length} · Modo básico: ${filas.filter(f => f.modo === 'basico').length}`,
   `Con datos: ${conDatos.length} · Sin coincidencias: ${sinCoincidencia.length} · Sin consulta: ${sinConsulta.length}`,
   `Comentario de la IA: ${conIA.filter(f => f.comentario).length} de ${conIA.length} · Con algún texto descartado por el control: ${descartados.length}`,

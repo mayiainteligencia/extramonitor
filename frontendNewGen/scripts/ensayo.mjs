@@ -105,7 +105,7 @@ try {
   }
 
   const reporte = [
-    `ENSAYO GID · ${new Date().toISOString().slice(0, 16)}Z · versión ${ejecutar('git', ['rev-parse', '--short', 'HEAD']) ?? '?'}${ejecutar('git', ['status', '--porcelain', '--untracked-files=no']) ? ' con cambios locales' : ''}`,
+    `ENSAYO git · ${new Date().toISOString().slice(0, 16)}Z · versión ${ejecutar('git', ['rev-parse', '--short', 'HEAD']) ?? '?'}${ejecutar('git', ['status', '--porcelain', '--untracked-files=no']) ? ' con cambios locales' : ''}`,
     `Modelo: ${e.modelo} · ${ejecutar('ollama', ['ps'])?.match(/\d+%[^\n]*?[GC]PU/)?.[0] ?? 'GPU sin dato'}`,
     `Consulta correcta: ${bien}/${CASOS.length} · Con comentario: ${comentarios}/${conDatos}`,
     `Interpretar: ${media(interpretar)} · Redactar: ${media(redactar)}`,

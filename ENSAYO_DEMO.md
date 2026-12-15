@@ -1,4 +1,4 @@
-# Ensayo de la demo GID en la PC con RTX 4060
+# Ensayo de la demo git en la PC con RTX 4060
 
 Instrucciones para el agente (Antigravity) que trabaja en esa PC. **Objetivo:** actualizar la demo, ordenar las fotos, correr el ensayo y entregar un resumen corto.
 
@@ -68,7 +68,7 @@ Tarda alrededor de un minuto. Hace 24 preguntas al modelo, mide tiempos y evalú
    ```
    npm run ensayo:publicar
    ```
-   Sube solo `ensayo-resultado.md` a la rama `ensayos-gid`, sin tocar la rama del código. Si falla (por ejemplo, por permisos de GitHub), no lo intentes de otra forma: entrega el contenido del archivo en un bloque de código.
+   Sube solo `ensayo-resultado.md` a la rama `ensayos-git`, sin tocar la rama del código. Si falla (por ejemplo, por permisos de GitHub), no lo intentes de otra forma: entrega el contenido del archivo en un bloque de código.
 2. Responde con la línea `Publicado en la rama…` y, en máximo 5 líneas: archivos que omitió `npm run indexar`, piezas sin foto de prueba y cualquier error.
 
 Si el ensayo se detuvo, entrega el mensaje de error completo.

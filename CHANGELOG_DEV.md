@@ -10,13 +10,13 @@
 - **Pantalla del asistente:** con conversación activa, el encabezado ocupa una línea y la tabla muestra hasta 10 filas; las respuestas anteriores esconden su tabla tras "Ver tabla".
 - **8 consultas nuevas (19 en total):** historial de un equipo, equipos por cliente, movimientos de almacén, trabajos adicionales, tarifas de renta, precio de prensado, cotizaciones y facturación. Mismas reglas: el modelo solo elige, el código calcula (sumas en centavos) y aplica el perfil (el margen previsto de las cotizaciones solo con permiso de costos).
 - **Límite conocido:** no hay filtro por fecha. Movimientos y facturación dicen siempre el periodo que cubren, y la facturación tiene una columna de mes para preguntas como "¿cuánto facturamos en noviembre?". Si se pide "esta semana" en otra consulta, se avisa que no se filtró.
-- **Facturación:** se desglosa por estatus (Pagada, Validada, Pendiente) sin llamarlas "emitidas", porque la pantalla de Facturación cuenta las `Pendiente` como por facturar. Falta confirmar con GID qué significa cada estatus.
+- **Facturación:** se desglosa por estatus (Pagada, Validada, Pendiente) sin llamarlas "emitidas", porque la pantalla de Facturación cuenta las `Pendiente` como por facturar. Falta confirmar con git qué significa cada estatus.
 - **Registro de conversaciones:** `POST /api/ia/conversacion` guarda un archivo por día en `backend/datos/conversaciones/` (fuera de git) y `npm run conversaciones` lo resume. Se apaga con `REGISTRAR_CONVERSACIONES=false`; conserva 30 días y un máximo de 5 MB por día.
 - **Verificado:** 33 pruebas en frontend, 9 en backend y compilación. Revisión adversarial: 2 bloqueantes y 2 importantes, corregidos. El ensayo pasa de 16 a 24 preguntas; falta correrlo con el modelo real.
 
 ---
 
-## 2026-12-14 — Demo de IA local para GID (rama: `gitGuanajuato-demo-ia`)
+## 2026-12-14 — Demo de IA local para git (rama: `gitGuanajuato-demo-ia`)
 
 **Estado:** nivel `L0` (demo con datos de muestra). Primeras pruebas hechas con el modelo real; falta medir la búsqueda por foto. Instalación y arranque: sección 2 de [COMO_CORRER.md](COMO_CORRER.md).
 
@@ -71,7 +71,7 @@
 
 ---
 
-## 2026-12-14 — Exportación a Excel de GID (rama: `gitGuanajuato`)
+## 2026-12-14 — Exportación a Excel de git (rama: `gitGuanajuato`)
 - **Entregado:**
   - Descarga de una copia en Excel de los datos del sistema, con la misma estructura de hojas que el archivo de muestra.
 - **Verificado con:**

@@ -133,7 +133,7 @@ cd backend/monitorsol
 ./venv/bin/uvicorn main:app --port 8001    # sin --reload
 ```
 
-El backend Node (`:3001`) sirve la IA local de la demo GID (`/api/ia/*`). El resto del
+El backend Node (`:3001`) sirve la IA local de la demo git (`/api/ia/*`). El resto del
 tablero no lo necesita. Instalación y arranque: sección 2 de `COMO_CORRER.md`.
 
 ### Variables de entorno

@@ -55,7 +55,7 @@ const distintos = (filas: Fila[], campo: string) => new Set(filas.map(x => x[cam
 /** Equipos de clientes y montacargas de la flota de renta, con su nombre para mostrar. */
 const equiposConocidos = () => [
   ...mock.equipos.map(e => ({ id: e.id, nombre: `${e.marca} ${e.modelo} · ${e.serie}`, propietario: mock.clientes.find(c => c.id === e.clienteId)?.nombre ?? '—' })),
-  ...mock.montacargasRenta.map(m => ({ id: m.id, nombre: `${m.marca} ${m.modelo} · ${m.serie}`, propietario: 'Flota de renta GID' })),
+  ...mock.montacargasRenta.map(m => ({ id: m.id, nombre: `${m.marca} ${m.modelo} · ${m.serie}`, propietario: 'Flota de renta git' })),
 ];
 const ABIERTAS = ['Borrador', 'Enviada'];
 const SIN_EVENTOS = 'Sin servicios registrados';

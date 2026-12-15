@@ -21,7 +21,7 @@ const registro = crearRegistro({ dir: join(dirDatos, 'conversaciones'), activo: 
 
 // Solo esta computadora: el servicio no tiene autenticación y no debe quedar abierto a la red.
 crearApp({ proveedor, imagenes, dirDatos, registro }).listen(PORT, '127.0.0.1', async () => {
-  console.log(`Backend GID en http://localhost:${PORT}`);
+  console.log(`Backend git en http://localhost:${PORT}`);
   await proveedor.precargar();
   console.log(`Texto (${proveedor.nombre}): ${(await proveedor.estado()) ? 'listo' : 'no disponible, la app usará el modo básico'}`);
   if (registro.activo) await registro.purgar();

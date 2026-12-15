@@ -65,7 +65,7 @@ git show "$C:backend/monitorsol/db/testigos.sqlite" > backend/monitorsol/db/test
 
 ---
 
-## 2. Backend Node (IA de la demo GID) — puerto 3001
+## 2. Backend Node (IA de la demo git) — puerto 3001
 
 En esta rama el backend ya no usa Gemini ni llaves de API: el texto lo atiende un modelo local
 en Ollama y las fotos se comparan con DINOv2 en el procesador. **Los datos del tablero son de muestra.**

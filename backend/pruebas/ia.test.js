@@ -20,7 +20,7 @@ const fetchFalso = async (url, opts) => {
 
 let servidor, base;
 before(async () => {
-  const dirDatos = await mkdtemp(join(tmpdir(), 'gid-'));
+  const dirDatos = await mkdtemp(join(tmpdir(), 'git-'));
   await writeFile(join(dirDatos, 'indice-fotos.json'), JSON.stringify({ modelo: MODELO, items: [{ codigo: 'FIL-0001', archivo: 'FIL-0001/1.jpg', vector: [1, 0] }] }));
   const vectorizar = async b => { if (b.toString() === 'rota') throw new ErrorImagen('El archivo no es una imagen válida'); return [1, 0]; };
   const app = crearApp({ proveedor: crearProveedorOllama({ fetchFn: fetchFalso }), imagenes: crearBuscadorImagenes({ dirDatos, vectorizar }), dirDatos });
@@ -95,7 +95,7 @@ test('cada producto cuenta su mejor foto y el umbral evita proponer por proponer
 test('registro de conversaciones: guarda una línea por pregunta, valida y se puede apagar', async () => {
   const { crearRegistro, diaLocal } = await import('../ia/conversaciones.js');
   const { readFile } = await import('node:fs/promises');
-  const dir = await mkdtemp(join(tmpdir(), 'gid-conv-'));
+  const dir = await mkdtemp(join(tmpdir(), 'git-conv-'));
   const entrada = {
     rol: 'direccion', pregunta: '¿Qué está por agotarse?', modo: 'ia', consulta: 'stock-bajo', termino: '', resumen: '9 productos.', total: 9,
     sinCoincidencia: false, comentario: 'Conviene resurtir.', descartados: ['Hay 7 urgentes.'], segundos: { consulta: 0.4, comentario: 1.8 },

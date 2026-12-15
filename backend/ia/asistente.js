@@ -23,7 +23,7 @@ export async function interpretar(proveedor, { pregunta, consultas }) {
   const ids = consultas.map(c => c.id);
   const r = await proveedor.generarJSON({
     sistema: [
-      'Eres el intérprete de preguntas de GID, empresa de montacargas, refacciones y llantas.',
+      'Eres el intérprete de preguntas de una empresa de montacargas, refacciones y llantas.',
       'Elige la consulta que responde la pregunta. Si ninguna sirve, usa "ninguna". No respondas la pregunta.',
       'En "termino" copia solo el dato concreto por el que hay que filtrar (cliente, pieza, medida, código, folio o modelo). Si la pregunta es general, deja "termino" vacío.',
       'Consultas:',
@@ -38,7 +38,7 @@ export async function interpretar(proveedor, { pregunta, consultas }) {
 export async function redactar(proveedor, { pregunta, resumen, filas, sinCifras }) {
   return proveedor.generarJSON({
     sistema: [
-      'Eres MAYIA, asistente de GID, empresa de montacargas, refacciones y llantas. Responde en español de México.',
+      'Eres MAYIA, asistente de una empresa de montacargas, refacciones y llantas. Responde en español de México.',
       'Responde la pregunta en una a tres oraciones, sin listas ni formato. Los datos vienen ordenados: el primer renglón es el más urgente o importante.',
       'Usa únicamente los datos recibidos. No cuentes renglones, no calcules, no sumes y no estimes.',
       sinCifras
