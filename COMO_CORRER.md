@@ -1,4 +1,4 @@
-# Cómo correr la demo (rama `gitGuanajuato-demo-ia`)
+# Cómo correr la demo (rama `gitGuanajuato-dev`)
 
 Son **2 procesos** más Ollama. Todo corre en la misma computadora y no usa llaves de API.
 

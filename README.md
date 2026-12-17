@@ -1,4 +1,4 @@
-# extramonitor · rama `gitGuanajuato-demo-ia`
+# extramonitor · rama `gitGuanajuato-dev`
 
 Demo **L0** (datos de muestra, sin datos reales) de un asistente de IA que corre **en una sola computadora, sin llaves de API ni nube**, para una empresa de montacargas, refacciones y llantas de Guanajuato. Se llama «git» en este repositorio: es público y el nombre del cliente no va aquí.
 

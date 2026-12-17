@@ -14,10 +14,11 @@ Instrucciones para el agente (Antigravity) que trabaja en esa PC. **Objetivo:** 
 Desde la carpeta `extramonitor`:
 ```
 git status --short
-git switch gitGuanajuato-demo-ia
+git fetch --prune
+git switch gitGuanajuato-dev
 git pull --ff-only
 ```
-Si `git status` muestra cambios locales o `git pull` falla, detente y repórtalo. No uses `reset`, `stash` ni `checkout` para descartar cambios.
+Si `git status` muestra cambios locales o `git pull` falla, detente y repórtalo. La rama anterior, `gitGuanajuato-demo-ia`, ya no existe en GitHub: se trabaja en `gitGuanajuato-dev`. No uses `reset`, `stash` ni `checkout` para descartar cambios.
 
 Cierra el backend y la app de la demo si siguen abiertos de una prueba anterior. Después:
 ```
