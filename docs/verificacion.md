@@ -49,4 +49,5 @@ Hasta que se confirmen los requerimientos con el cliente (el documento privado l
 | Búsqueda por foto de punta a punta en pantalla | — | Sin prueba automática; solo el recorrido manual del CHANGELOG |
 | Modo básico en navegador (sin internet, Ollama cerrado) | — | Sin prueba automática; ensayo manual pendiente |
 | Pantallas de cada rol (render) | — | Sin pruebas de componentes; solo `npm run build` |
+| Consumo de GPU, RAM y latencia con varias personas a la vez (infraestructura) | — | Sin evidencia; solo una medición puntual de VRAM y tiempos en el CHANGELOG. Ver [arquitectura.md](arquitectura.md), sección 8 |
 | Exclusión de datos del cliente del repositorio | — | Sin prueba automática; revisión manual |

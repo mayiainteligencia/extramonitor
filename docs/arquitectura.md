@@ -145,3 +145,27 @@ Solo nombres; los valores van en `backend/.env` (no versionado) y el ejemplo en 
 - No hay flujo de autorización de cotizaciones: cualquier perfil con acceso al cotizador puede pasar un borrador a «Enviada».
 - Importes de muestra guardados como números de punto flotante en pesos; el cálculo es en centavos enteros, pero el almacenamiento no es `numeric(18,2)`. Antes de L1 hay que pasar a centavos enteros o a una base de datos con decimales exactos.
 - Sin base de datos ni conexión con el Excel o sistema que usa el cliente.
+
+## 8. Infraestructura
+
+IA local: un modelo de texto en GPU y uno de visión en CPU, en la misma computadora. Limita la memoria de video (VRAM), no el servidor web. El tamaño para producción, los costos y los volúmenes están en el estudio privado (RNF-06).
+
+| Proceso | Recurso | Consumo | Origen |
+|---|---|---|---|
+| Ollama con `qwen3:8b` (puerto 11434) | VRAM | 6 a 7 GB con una petición | Medido en una GPU de 8 GB |
+| | Tiempo | 0.5 s para interpretar y 1.7 s para redactar | Medido, promedio de 16 preguntas |
+| DINOv2-small en el backend (puerto 3001, solo `127.0.0.1`) | CPU | 67 ms por imagen | Medido en una Mac |
+| Modelos | Disco | 5.23 GB y 84 MB | Registro de Ollama y `du -sh` |
+| Registro de conversaciones | Disco | 150 MB como máximo | 5 MB por día × 30 días |
+
+**VRAM calculada** para `num_ctx` de 8192: pesos (5.23 GB) + contexto (1.21 GB por petición simultánea) + 10 % de margen.
+
+| Peticiones a la vez | `qwen3:8b` | `qwen3:4b` (plan B, sin probar) |
+|---|---|---|
+| 1 | 7.1 GB | 4.1 GB |
+| 2 | 8.4 GB | 5.4 GB |
+| 4 | 11.1 GB | 8.1 GB |
+
+**Para correr la demo:** Node.js 22 o posterior, Ollama, GPU de 8 GB, 16 GB de RAM (recomendación, sin medir) e internet solo para instalar. Con 8 GB se atiende una pregunta a la vez; con varias, cada una espera a las anteriores.
+
+**Falta medir:** latencia con 2 y 4 preguntas simultáneas, RAM del backend con fotos, arranque en frío y el plan B (`npm run ensayo` con `OLLAMA_MODEL=qwen3:4b`). La VRAM se comprueba con `nvidia-smi --query-gpu=memory.used,memory.total --format=csv` y `ollama ps`.

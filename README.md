@@ -77,7 +77,7 @@ Los requerimientos (RF/RNF), reglas de negocio (RN) y casos de uso (CU) se manti
 Estos elementos están en el árbol pero **esta demo no los usa**. Conviene sacarlos antes de compartir el repositorio con terceros:
 
 - `backend/monitorsol/` (monitor de radio en Python, solo `.pyc` y una base SQLite sin código fuente), `backend/datalab/` (ETL de inventario publicitario) y `backend/config/empresaConfig.js` (ficha de otra empresa; nadie la importa).
-- `Especificaciones/`, `Diagnosticos/`, `presentacion-15/` y los logos de otras empresas en `frontendNewGen/assets/`.
+- Los logos de otras empresas en `frontendNewGen/assets/`.
 
 ## Reglas del repositorio
 
