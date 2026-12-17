@@ -2,17 +2,22 @@
   "name": "asistente-backend",
   "version": "1.0.0",
   "type": "module",
-  "description": "Backend del asistente (Gemini) del AI Acceleration Lab Mexico",
+  "description": "Backend de IA local de la demo git",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",
-    "dev": "nodemon index.js"
+    "dev": "nodemon index.js",
+    "indexar": "node scripts/indexar.js",
+    "test": "node --test \"pruebas/*.test.js\"",
+    "evaluar": "node scripts/evaluar.js",
+    "conversaciones": "node scripts/conversaciones.js"
   },
   "dependencies": {
-    "@google/generative-ai": "^0.24.1",
-    "cors": "^2.8.5",
+    "@huggingface/transformers": "^4.3.2",
     "dotenv": "^16.4.7",
-    "express": "^4.21.2"
+    "express": "^4.21.2",
+    "sharp": "^0.35.6",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "nodemon": "^3.1.9"

@@ -1,0 +1,20 @@
+.ident { display: grid; gap: 14px; }
+.ident__entrada { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; align-items: start; }
+.ident__texto { width: 100%; min-height: 76px; padding: 10px 14px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface2); color: var(--text); font: inherit; font-size: 13.5px; resize: vertical; }
+.ident__foto { display: grid; place-items: center; width: 150px; height: 112px; border: 1px dashed var(--border); border-radius: 14px; color: var(--text-muted); font-size: 12.5px; text-align: center; cursor: pointer; overflow: hidden; }
+.ident__foto:focus-within { border-color: var(--accent); }
+.ident__foto img { width: 100%; height: 100%; object-fit: cover; }
+.ident__foto input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.ident__acciones { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 12.5px; color: var(--text-muted); }
+.ident__lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+.ident__pieza { display: grid; gap: 4px; padding: 12px; text-align: left; border-radius: 14px; border: 1px solid var(--border); background: transparent; color: var(--text); font: inherit; font-size: 12.5px; cursor: pointer; }
+.ident__pieza.is-on { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.ident__pieza img, .ident__sinfoto { width: 100%; height: 110px; border-radius: 10px; object-fit: cover; background: var(--surface2); }
+.ident__sinfoto { display: grid; place-items: center; color: var(--text-muted); }
+.ident__pieza b { font-size: 13.5px; }
+.ident__pieza small { color: var(--text-muted); }
+.ident__borrador { display: flex; flex-wrap: wrap; gap: 14px; align-items: end; }
+.ident__borrador label { display: grid; gap: 4px; font-size: 12.5px; color: var(--text-muted); }
+.ident__borrador .ident__check { display: flex; align-items: center; gap: 8px; flex-basis: 100%; color: var(--text); }
+.ident__importes { display: flex; gap: 18px; font-size: 13px; }
+@media (max-width: 640px) { .ident__entrada { grid-template-columns: 1fr; } }

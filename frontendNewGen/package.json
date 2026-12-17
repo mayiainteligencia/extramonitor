@@ -7,7 +7,9 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "test": "vitest run",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "ensayo": "node scripts/ensayo.mjs",
+    "ensayo:publicar": "node scripts/publicar-ensayo.mjs"
   },
   "dependencies": {
     "@fontsource/inter": "^5.3.0",

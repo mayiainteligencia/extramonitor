@@ -9,12 +9,43 @@
 .mayia__state { display: inline-flex; align-items: center; gap: 7px; margin-top: 6px; font-size: 12.5px; font-weight: 500; color: rgba(255, 255, 255, .72); z-index: 1; }
 .mayia__dot { width: 8px; height: 8px; border-radius: 50%; background: #10B981; }
 .mayia__dot.is-on { background: #EF4444; animation: mayia-blink 1s ease-in-out infinite; }
-.mayia__thread { width: 100%; max-width: 680px; margin: 26px 0 auto; max-height: 34vh; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; padding: 4px 6px; z-index: 1; scrollbar-width: thin; }
+.mayia__thread { width: 100%; max-width: 860px; margin: 26px 0 auto; max-height: 46vh; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; padding: 4px 6px; z-index: 1; scrollbar-width: thin; }
 .mayia__msg { text-align: center; animation: mayia-msg .4s ease both; }
 .mayia__msg p { font-size: 16px; line-height: 1.55; color: rgba(255, 255, 255, .55); }
 .mayia__msg.is-last p { font-size: 20px; font-weight: 500; color: #fff; }
 .mayia__msg.is-user p { font-size: 15px; font-style: italic; color: rgba(255, 255, 255, .62); }
 .mayia__msg small { display: block; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: rgba(255, 255, 255, .4); margin-bottom: 5px; }
+/* Con conversación en curso el núcleo se encoge para dar lugar a los datos. */
+.mayia.is-activa .mayia__brain, .mayia.is-activa .mayia__halo { display: none; }
+.mayia__msg.is-last:has(.mayia__datos) p { font-size: 17px; }
+.mayia__ver { margin-top: 6px; padding: 2px 0; border: 0; background: none; color: rgba(255, 255, 255, .6); font-size: 12.5px; text-decoration: underline; cursor: pointer; }
+
+/* Con conversación: encabezado de una línea y el historial ocupa toda la altura libre. */
+.mayia.is-activa { padding: 16px 20px 14px; }
+.mayia.is-activa .mayia__core { margin-top: 0; flex-direction: row; gap: 14px; align-items: baseline; }
+.mayia.is-activa .mayia__name { font-size: 17px; margin-top: 0; }
+.mayia.is-activa .mayia__state { margin-top: 0; }
+.mayia.is-activa .mayia__close { top: 10px; right: 16px; width: 38px; height: 38px; }
+.mayia.is-activa .mayia__thread { flex: 1; min-height: 0; max-height: none; max-width: 1100px; margin: 12px 0; gap: 14px; }
+.mayia.is-activa .mayia__msg { text-align: left; }
+.mayia.is-activa .mayia__msg.is-user { text-align: right; }
+.mayia.is-activa .mayia__msg.is-last p { font-size: 17px; }
+.mayia.is-activa .mayia__msg p.mayia__explica { margin-top: 6px; }
+.mayia.is-activa .mayia__datos { margin-top: 10px; }
+.mayia.is-activa .mayia__tabla { max-height: max(220px, calc(100vh - 300px)); overflow: auto; }
+.mayia.is-activa .mayia__datos thead th { position: sticky; top: 0; background: #1c1c1c; z-index: 1; }
+.mayia.is-activa .mayia__datos td { padding: 6px 10px; }
+.mayia.is-activa .mayia__datos td:not(:first-child) { white-space: nowrap; }
+.mayia.is-activa .mayia__hint { margin-top: 6px; font-size: 11px; }
+.mayia__datos { margin-top: 12px; text-align: left; }
+.mayia__tabla { overflow-x: auto; border: 1px solid rgba(255, 255, 255, .16); border-radius: 12px; background: rgba(0, 0, 0, .28); }
+.mayia__datos table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.mayia__datos th { padding: 8px 10px; text-align: left; font-weight: 600; color: rgba(255, 255, 255, .6); white-space: nowrap; }
+.mayia__datos th::first-letter { text-transform: uppercase; }
+.mayia__datos td { padding: 7px 10px; border-top: 1px solid rgba(255, 255, 255, .1); }
+.mayia__datos button { margin-top: 8px; padding: 4px 0; border: 0; background: none; color: rgba(255, 255, 255, .8); font-size: 12.5px; text-decoration: underline; cursor: pointer; }
+.mayia__msg p.mayia__explica { margin-top: 12px; font-size: 14.5px !important; font-weight: 400; color: rgba(255, 255, 255, .85); text-align: left; }
+.mayia__nota { display: inline-block; margin-top: 8px; font-size: 12px; color: #FCD34D; }
 .mayia__bar { width: 100%; max-width: 680px; display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 999px; background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .18); backdrop-filter: blur(10px); z-index: 1; }
 .mayia__bar input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: #fff; font-size: 15px; padding: 0 6px; }
 .mayia__bar input::placeholder { color: rgba(255, 255, 255, .45); }
@@ -29,5 +60,5 @@
 @keyframes mayia-breathe { 0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: .5; } 50% { transform: translate(-50%, -50%) scale(1.18); opacity: .85; } }
 @keyframes mayia-ping { 0% { box-shadow: 0 0 0 0 #EF444466; } 70% { box-shadow: 0 0 0 18px #EF444400; } 100% { box-shadow: 0 0 0 0 #EF444400; } }
 @keyframes mayia-blink { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
-@media (max-width: 640px) { .mayia__halo { width: 300px; height: 300px; } .mayia__brain { width: 200px; height: 200px; } }
+@media (max-width: 640px) { .mayia__halo { width: 300px; height: 300px; } .mayia__brain { width: 200px; height: 200px; } .mayia.is-activa .mayia__datos td:not(:first-child) { white-space: normal; } }
 @media (prefers-reduced-motion: reduce) { .mayia__halo, .mayia__dot, .mayia__btn { animation: none !important; } }

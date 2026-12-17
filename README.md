@@ -133,15 +133,15 @@ cd backend/monitorsol
 ./venv/bin/uvicorn main:app --port 8001    # sin --reload
 ```
 
-El backend Node (`:3001`) solo sirve `/api/chat/message`, que consume
-`AsistenteIAChat.tsx`. El resto del tablero no lo necesita.
+El backend Node (`:3001`) sirve la IA local de la demo git (`/api/ia/*`). El resto del
+tablero no lo necesita. Instalación y arranque: sección 2 de `COMO_CORRER.md`.
 
 ### Variables de entorno
 
 | Archivo | Variable | Para qué |
 |---|---|---|
 | `frontend/.env` (de `.env.example`) | `VITE_MONITOR_WS_URL` | WebSocket del monitor. Default `ws://localhost:8001` |
-| `backend/.env` (de `.env.example`) | `GEMINI_API_KEY` | Chat del backend Node |
+| `backend/.env` (de `.env.example`) | `OLLAMA_MODEL`, `OLLAMA_URL`, `IMAGEN_UMBRAL` | IA local; no lleva llaves |
 | `backend/.env` | `PORT` | Puerto del Node, default 3001 |
 
 El REST del monitor va por el proxy de Vite (`/api/monitor` → `:8001`); el

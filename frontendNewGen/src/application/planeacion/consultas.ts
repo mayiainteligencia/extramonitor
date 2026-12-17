@@ -43,7 +43,8 @@ export function pctOrdenesTrazabilidadCompleta(o: OverridesState = getOverridesS
 }
 
 export function pctCotizacionesValidanInventario(o: OverridesState = getOverridesSnapshot()) {
-  const cots = getCotizaciones(o);
+  // Los borradores del cotizador visual todavía no son cotizaciones emitidas.
+  const cots = getCotizaciones(o).filter(c => c.solicitudId !== null || c.estatus !== 'Borrador');
   const total = cots.length;
   const validan = cots.filter(c => c.validaInventario).length;
   return total > 0 ? (validan / total) * 100 : 0;
@@ -363,7 +364,7 @@ export function historialCronologicoPieza(productoId: string, o: OverridesState 
       tipo: 'Cotización',
       titulo: `${c.id} · Cotización visual`,
       detalle: `${nombreCliente(c.clienteId)} · Valida stock: ${c.validaInventario ? 'Sí' : 'No'}`,
-      actor: 'Marco Ríos (Comercial)',
+      actor: c.solicitudId === null ? 'Cotizador visual' : 'Marco Ríos (Comercial)',
       estado: c.estatus,
       tono: c.estatus === 'Aceptada' ? 'ok' : c.estatus === 'Rechazada' ? 'alerta' : 'pend',
     });

@@ -1,51 +1,30 @@
+import { join } from 'node:path';
 import dotenv from 'dotenv';
-dotenv.config();
+import { crearApp } from './app.js';
+import { crearRegistro } from './ia/conversaciones.js';
+import { crearBuscadorImagenes, crearVectorizador } from './ia/imagenes.js';
+import { crearProveedor } from './ia/proveedor.js';
 
-import express from 'express';
-import cors from 'cors';
-import { initGeminiClient } from './config/gemini.js';
-import chatRoutes from './routes/chatRoutes.js';
-// El monitoreo de radio corre aparte, como servicio Python (monitorsol, uvicorn :8001).
+const RAIZ = import.meta.dirname;
+dotenv.config({ path: join(RAIZ, '.env'), quiet: true });
 
-const app = express();
-const PORT = process.env.PORT || 3001;
-
-app.use(
-  cors({
-    origin: 'http://localhost:5173',
-    methods: ['GET', 'POST', 'DELETE'],  // ← agregamos DELETE
-    allowedHeaders: ['Content-Type'],
-  })
-);
-
-app.use(express.json());
-
-// Routes
-app.use('/api/chat', chatRoutes);
-
-// Health check
-app.get('/health', (req, res) => {
-  res.json({ status: 'ok', message: 'Backend del asistente en linea' });
+const dirDatos = join(RAIZ, 'datos');
+const PORT = Number(process.env.PORT) || 3001;
+const proveedor = crearProveedor();
+const imagenes = crearBuscadorImagenes({
+  dirDatos,
+  umbral: Number(process.env.IMAGEN_UMBRAL) || undefined,
+  vectorizar: crearVectorizador(join(dirDatos, 'modelos')),
 });
 
-async function startServer() {
-  try {
-    console.log('Iniciando servidor...\n');
+const registro = crearRegistro({ dir: join(dirDatos, 'conversaciones'), activo: process.env.REGISTRAR_CONVERSACIONES !== 'false' });
 
-    if (!process.env.GEMINI_API_KEY) {
-      throw new Error('GEMINI_API_KEY no está configurada');
-    }
-
-    initGeminiClient();
-
-    app.listen(PORT, () => {
-      console.log(`\nServidor corriendo en http://localhost:${PORT}`);
-      console.log(`API disponible en http://localhost:${PORT}/api`);
-    });
-  } catch (error) {
-    console.error('❌ Error al iniciar el servidor:', error.message);
-    process.exit(1);
-  }
-}
-
-startServer();
+// Solo esta computadora: el servicio no tiene autenticación y no debe quedar abierto a la red.
+crearApp({ proveedor, imagenes, dirDatos, registro }).listen(PORT, '127.0.0.1', async () => {
+  console.log(`Backend git en http://localhost:${PORT}`);
+  await proveedor.precargar();
+  console.log(`Texto (${proveedor.nombre}): ${(await proveedor.estado()) ? 'listo' : 'no disponible, la app usará el modo básico'}`);
+  if (registro.activo) await registro.purgar();
+  console.log(`Registro de conversaciones: ${registro.activo ? 'activo en datos/conversaciones, se conservan 30 días (npm run conversaciones)' : 'apagado'}`);
+  console.log(`Fotos indexadas de ${Object.keys(await imagenes.fotos()).length} producto(s)`);
+});

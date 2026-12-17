@@ -1,36 +1,77 @@
 import { useEffect, useRef, useState } from 'react';
 import { Mic, MicOff, Send, X } from 'lucide-react';
+import { consultasPermitidas, type ResultadoConsulta } from '../../application/asistente/catalogoConsultas';
+import { consultar, explicar } from '../../application/asistente/responderPregunta';
 import { responder } from '../../domain/asistente/responder';
+import type { Rol } from '../../domain/auth/types';
 import type { Destino } from '../../domain/navegacion/secciones';
+import { clienteIA, type EntradaConversacion } from '../../infrastructure/ia/clienteIA';
 import { BrainCanvas } from '../../ui/widgets/BrainCanvas';
 import { useDictado } from '../../ui/hooks/useDictado';
 import './MayiaChat.css';
 
-interface Mensaje { rol: 'user' | 'assistant'; texto: string }
-interface Props { abierto: boolean; onCerrar: () => void; secciones: Destino[]; onNavegar: (id: string) => void; acento: string; nombre?: string }
+interface Mensaje { rol: 'user' | 'assistant'; texto: string; resultado?: ResultadoConsulta; nota?: string; explicacion?: string }
+interface Props { rol: Rol; abierto: boolean; onCerrar: () => void; secciones: Destino[]; onNavegar: (id: string) => void; acento: string; nombre?: string }
+
+const FILAS_VISIBLES = 10;
+const etiqueta = (k: string) => k.replace(/_/g, ' ');
 
 const PALABRA_ENVIO = /\b(mayia|enviar|envía|manda)\b/gi;
 
 /** Asistente a pantalla completa: núcleo animado al centro, hilo de texto y barra de entrada. */
-export function MayiaChat({ abierto, onCerrar, secciones, onNavegar, acento, nombre = 'MAYIA' }: Props) {
-  const saludo = `Soy ${nombre}. Dime «ve a ${secciones[0]?.titulo ?? 'inicio'}» o pregúntame lo que necesites.`;
+export function MayiaChat({ rol, abierto, onCerrar, secciones, onNavegar, acento, nombre = 'MAYIA' }: Props) {
+  const saludo = `Soy ${nombre}. Pregúntame por los datos de la demo o dime «ve a ${secciones[0]?.titulo ?? 'inicio'}».`;
   const [mensajes, setMensajes] = useState<Mensaje[]>([{ rol: 'assistant', texto: saludo }]);
   const [input, setInput] = useState('');
+  const [consultando, setConsultando] = useState(false);
+  // Respuestas anteriores con su tabla desplegada; la última siempre la muestra.
+  const [desplegadas, setDesplegadas] = useState<Set<number>>(new Set());
   const finRef = useRef<HTMLDivElement>(null);
+  const [registrando, setRegistrando] = useState(false);
 
-  const enviar = (texto: string) => {
-    if (!texto.trim()) return;
+  const enviar = async (entrada: string) => {
+    const texto = entrada.trim().slice(0, 500);
+    if (!texto || consultando) return;
     const r = responder(texto, secciones);
     setInput('');
     if (r.irA) { onNavegar(r.irA); onCerrar(); return; }
-    setMensajes(m => [...m, { rol: 'user', texto }, { rol: 'assistant', texto: r.texto }]);
+    setMensajes(m => [...m, { rol: 'user', texto }]);
+    setConsultando(true);
+    const inicio = performance.now();
+    const seg = (desde: number) => Math.round((performance.now() - desde) / 100) / 10;
+    let registro: EntradaConversacion | null = null;
+    try {
+      const { resultado, modoBasico, termino } = await consultar(texto, rol);
+      registro = {
+        rol, pregunta: texto, modo: modoBasico ? 'basico' : 'ia', consulta: resultado?.id ?? null, termino: termino.slice(0, 120),
+        resumen: resultado?.resumen.slice(0, 1000) ?? null, total: resultado?.total ?? null, sinCoincidencia: resultado?.sinCoincidencia ?? false,
+        comentario: null, descartados: [], segundos: { consulta: seg(inicio), comentario: null },
+      };
+      if (!resultado) {
+        const ejemplos = consultasPermitidas(rol).slice(0, 3).map(c => `«${c.ejemplo}»`).join(', ');
+        setMensajes(m => [...m, { rol: 'assistant', texto: ejemplos ? `Eso no está entre las consultas que puedo hacer con tu perfil. Prueba con ${ejemplos}.` : r.texto }]);
+        return;
+      }
+      // Primero los datos calculados; la explicación del modelo llega después y no los sustituye.
+      const base: Mensaje = { rol: 'assistant', texto: resultado.resumen, resultado, nota: modoBasico ? 'Modo básico: modelo de IA no disponible' : undefined };
+      setMensajes(m => [...m, base]);
+      if (modoBasico) return;
+      const inicioComentario = performance.now();
+      const explicacion = await explicar(texto, resultado, undefined, registro.descartados);
+      registro.comentario = explicacion;
+      registro.segundos.comentario = seg(inicioComentario);
+      if (explicacion) setMensajes(m => m.map(x => (x === base ? { ...x, explicacion } : x)));
+    } finally {
+      setConsultando(false);
+      if (registro) void clienteIA.registrar(registro).then(guardado => { if (guardado) setRegistrando(true); });
+    }
   };
 
   const dictado = useDictado((texto, esFinal) => {
     if (esFinal && PALABRA_ENVIO.test(texto)) {
       PALABRA_ENVIO.lastIndex = 0;
       dictado.detener();
-      enviar(texto.replace(PALABRA_ENVIO, '').trim());
+      void enviar(texto.replace(PALABRA_ENVIO, '').trim());
       return;
     }
     PALABRA_ENVIO.lastIndex = 0;
@@ -39,7 +80,7 @@ export function MayiaChat({ abierto, onCerrar, secciones, onNavegar, acento, nom
 
   useEffect(() => {
     if (!abierto) { dictado.detener(); return; }
-    dictado.iniciar();
+    // El micrófono no se enciende solo: el dictado del navegador puede enviar el audio a un servicio externo.
     const tecla = (e: KeyboardEvent) => { if (e.key === 'Escape') onCerrar(); };
     window.addEventListener('keydown', tecla);
     const prev = document.body.style.overflow;
@@ -48,13 +89,16 @@ export function MayiaChat({ abierto, onCerrar, secciones, onNavegar, acento, nom
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [abierto]);
 
-  useEffect(() => { finRef.current?.scrollIntoView({ behavior: 'smooth' }); }, [mensajes]);
+  // Se avisa en pantalla cuando las preguntas quedan guardadas en el registro local.
+  useEffect(() => { if (abierto) void clienteIA.estado().then(e => setRegistrando(Boolean(e.registro))); }, [abierto]);
+
+  useEffect(() => { finRef.current?.scrollIntoView({ behavior: 'smooth' }); }, [mensajes, consultando]);
 
   if (!abierto) return null;
-  const estado = dictado.escuchando ? 'Escuchando…' : 'En línea';
+  const estado = dictado.escuchando ? 'Escuchando…' : consultando ? 'Consultando…' : 'Datos de muestra';
 
   return (
-    <div className="mayia" role="dialog" aria-modal="true" aria-label={`Asistente ${nombre}`} onClick={e => { if (e.target === e.currentTarget) onCerrar(); }}>
+    <div className={`mayia ${mensajes.length > 1 ? 'is-activa' : ''}`} role="dialog" aria-modal="true" aria-label={`Asistente ${nombre}`} onClick={e => { if (e.target === e.currentTarget) onCerrar(); }}>
       <button className="mayia__close" aria-label="Cerrar asistente" onClick={onCerrar}><X size={20} /></button>
 
       <div className="mayia__core">
@@ -71,6 +115,27 @@ export function MayiaChat({ abierto, onCerrar, secciones, onNavegar, acento, nom
             <div key={i} className={`mayia__msg ${m.rol === 'user' ? 'is-user' : ''} ${ultimo ? 'is-last' : ''}`}>
               {m.rol === 'user' && <small>Tú</small>}
               <p>{m.texto}</p>
+              {m.explicacion && <p className="mayia__explica"><b>Comentario de la IA:</b> {m.explicacion}</p>}
+              {m.nota && <span className="mayia__nota">{m.nota}</span>}
+              {m.resultado && m.resultado.filas.length > 0 && (ultimo || desplegadas.has(i) ? (
+                <div className="mayia__datos">
+                  <div className="mayia__tabla">
+                    <table>
+                      <thead><tr>{Object.keys(m.resultado.filas[0]).map(k => <th key={k}>{etiqueta(k)}</th>)}</tr></thead>
+                      <tbody>
+                        {m.resultado.filas.slice(0, FILAS_VISIBLES).map((f, j) => (
+                          <tr key={j}>{Object.values(f).map((v, k) => <td key={k}>{v}</td>)}</tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                  <button type="button" onClick={() => { onNavegar(m.resultado!.destino); onCerrar(); }}>
+                    {m.resultado.total > FILAS_VISIBLES ? `Mostrando ${FILAS_VISIBLES} de ${m.resultado.total} · Ver sección` : 'Ver sección'}
+                  </button>
+                </div>
+              ) : (
+                <button type="button" className="mayia__ver" onClick={() => setDesplegadas(d => new Set(d).add(i))}>Ver tabla ({m.resultado.total})</button>
+              ))}
             </div>
           );
         })}
@@ -90,14 +155,14 @@ export function MayiaChat({ abierto, onCerrar, secciones, onNavegar, acento, nom
         </button>
         <input
           autoFocus value={input} onChange={e => setInput(e.target.value)}
-          onKeyDown={e => e.key === 'Enter' && enviar(input)}
+          onKeyDown={e => e.key === 'Enter' && void enviar(input)}
           placeholder={dictado.escuchando ? 'Escuchando… di «MAYIA» para enviar' : 'Escribe o habla…'}
         />
-        <button className="mayia__btn mayia__send" style={input.trim() ? { background: acento } : undefined} disabled={!input.trim()} aria-label="Enviar" onClick={() => enviar(input)}>
+        <button className="mayia__btn mayia__send" style={input.trim() ? { background: acento } : undefined} disabled={!input.trim() || consultando} aria-label="Enviar" onClick={() => void enviar(input)}>
           <Send size={19} />
         </button>
       </div>
-      <p className="mayia__hint">Esc para cerrar</p>
+      <p className="mayia__hint">Esc para cerrar · Las cifras salen del sistema, no de la IA · El dictado por voz requiere internet{registrando ? ' · Las preguntas se guardan en esta PC' : ''}</p>
     </div>
   );
 }
