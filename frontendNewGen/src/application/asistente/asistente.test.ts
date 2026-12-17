@@ -101,7 +101,7 @@ describe('plazos', () => {
     expect([-14, -1, 0, 1, 6].map(plazo)).toEqual(['Venció hace 14 días', 'Venció hace 1 día', 'Vence hoy', 'Vence en 1 día', 'Vence en 6 días']);
   });
   it('descarta un comentario que presenta lo vencido como por vencer', async () => {
-    const r = { id: 'x', destino: 'x', resumen: '1 contrato.', filas: [{ contrato: 'CR4', situacion: plazo(-14) }], total: 1, sinCoincidencia: false };
+    const r = { id: 'x', destino: 'x', resumen: '1 contrato.', filas: [{ contrato: 'CR4', situacion: plazo(-14) }], todas: [], total: 1, sinCoincidencia: false };
     const con = (texto: string) => explicar('p', r, ia({ redactar: async () => ({ texto }) }));
     expect(await con('El contrato CR4 vence en 14 días.')).toBeNull();
     expect(await con('El contrato CR4 venció hace 14 días.')).not.toBeNull();
@@ -187,7 +187,7 @@ describe('consultas nuevas', () => {
 
 describe('registro de conversaciones', () => {
   it('explicar entrega los textos descartados por el control', async () => {
-    const r = { id: 'x', destino: 'x', resumen: '2 productos.', filas: [{ producto: 'FIL-0001', disponible: 3 }], total: 1, sinCoincidencia: false };
+    const r = { id: 'x', destino: 'x', resumen: '2 productos.', filas: [{ producto: 'FIL-0001', disponible: 3 }], todas: [], total: 1, sinCoincidencia: false };
     const descartados: string[] = [];
     const texto = await explicar('p', r, ia({ redactar: async (_p, _r, _f, sinCifras) => ({ texto: sinCifras ? 'Conviene resurtir.' : 'Hay 9 piezas.' }) }), descartados);
     expect([texto, descartados]).toEqual(['Conviene resurtir.', ['Hay 9 piezas.']]);
@@ -195,7 +195,7 @@ describe('registro de conversaciones', () => {
 });
 
 describe('control de cifras', () => {
-  const r = { id: 'x', destino: 'x', resumen: '2 productos.', filas: [{ producto: 'FIL-0001', disponible: 3, precio: '$1,234.50' }], total: 1, sinCoincidencia: false };
+  const r = { id: 'x', destino: 'x', resumen: '2 productos.', filas: [{ producto: 'FIL-0001', disponible: 3, precio: '$1,234.50' }], todas: [], total: 1, sinCoincidencia: false };
   it('acepta cifras de la fuente y descarta las inventadas', async () => {
     expect(await explicar('p', r, ia({ redactar: async () => ({ texto: 'Quedan 3 piezas de $1,234.50.' }) }))).not.toBeNull();
     expect(await explicar('p', r, ia({ redactar: async () => ({ texto: 'Quedan 4 piezas.' }) }))).toBeNull();

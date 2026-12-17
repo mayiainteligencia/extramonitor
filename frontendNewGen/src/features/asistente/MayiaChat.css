@@ -45,6 +45,19 @@
 .mayia__datos td { padding: 7px 10px; border-top: 1px solid rgba(255, 255, 255, .1); }
 .mayia__datos button { margin-top: 8px; padding: 4px 0; border: 0; background: none; color: rgba(255, 255, 255, .8); font-size: 12.5px; text-decoration: underline; cursor: pointer; }
 .mayia__msg p.mayia__explica { margin-top: 12px; font-size: 14.5px !important; font-weight: 400; color: rgba(255, 255, 255, .85); text-align: left; }
+.mayia__widgets { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; color: var(--text); text-align: left; animation: mayia-msg .4s ease both; }
+.mayia__kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 12px; }
+.mayia__graficas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr)); gap: 12px; }
+.mayia__widget { min-width: 0; }
+.mayia__widget.is-barras, .mayia__widget.is-linea { height: 270px; }
+.mayia__widget.is-dona { min-height: 210px; }
+.mayia__widget .card__right small { margin: 0; font-size: 11.5px; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--text-muted); }
+/* Todas las filas comparten columnas: sin esto el largo de las barras y el cero no serían comparables. */
+.mayia__widget .blist { display: grid; grid-template-columns: fit-content(42%) minmax(60px, 1fr) auto; gap: 10px; }
+.mayia__widget .blist__row { grid-column: 1 / -1; grid-template-columns: subgrid; }
+.mayia__widget .blist__lbl { white-space: normal; }
+/* Reserva el lugar de los widgets para que la tabla no salte tanto al llegar. */
+.mayia__espera { display: grid; place-items: center; min-height: 120px; margin-top: 12px; border: 1px dashed rgba(255, 255, 255, .18); border-radius: 20px; font-size: 12.5px; color: rgba(255, 255, 255, .6); }
 .mayia__nota { display: inline-block; margin-top: 8px; font-size: 12px; color: #FCD34D; }
 .mayia__bar { width: 100%; max-width: 680px; display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 999px; background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .18); backdrop-filter: blur(10px); z-index: 1; }
 .mayia__bar input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: #fff; font-size: 15px; padding: 0 6px; }

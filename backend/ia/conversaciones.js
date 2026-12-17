@@ -18,7 +18,9 @@ export const EntradaConversacion = z.object({
   sinCoincidencia: z.boolean(),
   comentario: texto(700).nullable(),
   descartados: z.array(texto(700)).max(2),
-  segundos: z.object({ consulta: segundos, comentario: segundos.nullable() }),
+  // Opcionales: los registros anteriores a los widgets no los traen.
+  widgets: z.object({ origen: z.enum(['ia', 'defecto']), propuestas: z.array(texto(200)).max(3) }).optional(),
+  segundos: z.object({ consulta: segundos, widgets: segundos.nullable().optional(), comentario: segundos.nullable() }),
 });
 
 /** Fecha local (AAAA-MM-DD): un archivo por día, en el horario de la oficina y no en UTC. */

@@ -1,16 +1,22 @@
 import { useEffect, useRef, useState } from 'react';
 import { Mic, MicOff, Send, X } from 'lucide-react';
 import { consultasPermitidas, type ResultadoConsulta } from '../../application/asistente/catalogoConsultas';
-import { consultar, explicar } from '../../application/asistente/responderPregunta';
+import { consultar, explicar, proponerWidgets, type WidgetsRespuesta } from '../../application/asistente/responderPregunta';
+import { sePuedeGraficar, widgetsPorDefecto, type Widget } from '../../application/asistente/widgets';
 import { responder } from '../../domain/asistente/responder';
 import type { Rol } from '../../domain/auth/types';
 import type { Destino } from '../../domain/navegacion/secciones';
 import { clienteIA, type EntradaConversacion } from '../../infrastructure/ia/clienteIA';
 import { BrainCanvas } from '../../ui/widgets/BrainCanvas';
 import { useDictado } from '../../ui/hooks/useDictado';
+import { WidgetsDeRespuesta } from './WidgetsDeRespuesta';
 import './MayiaChat.css';
 
-interface Mensaje { rol: 'user' | 'assistant'; texto: string; resultado?: ResultadoConsulta; nota?: string; explicacion?: string }
+/** `widgets` es null mientras el modelo los diseña. */
+interface Mensaje { id: number; rol: 'user' | 'assistant'; texto: string; resultado?: ResultadoConsulta; nota?: string; widgets?: Widget[] | null; explicacion?: string }
+
+let siguienteId = 0;
+const mensaje = (m: Omit<Mensaje, 'id'>): Mensaje => ({ ...m, id: siguienteId++ });
 interface Props { rol: Rol; abierto: boolean; onCerrar: () => void; secciones: Destino[]; onNavegar: (id: string) => void; acento: string; nombre?: string }
 
 const FILAS_VISIBLES = 10;
@@ -21,12 +27,12 @@ const PALABRA_ENVIO = /\b(mayia|enviar|envía|manda)\b/gi;
 /** Asistente a pantalla completa: núcleo animado al centro, hilo de texto y barra de entrada. */
 export function MayiaChat({ rol, abierto, onCerrar, secciones, onNavegar, acento, nombre = 'MAYIA' }: Props) {
   const saludo = `Soy ${nombre}. Pregúntame por los datos de la demo o dime «ve a ${secciones[0]?.titulo ?? 'inicio'}».`;
-  const [mensajes, setMensajes] = useState<Mensaje[]>([{ rol: 'assistant', texto: saludo }]);
+  const [mensajes, setMensajes] = useState<Mensaje[]>(() => [mensaje({ rol: 'assistant', texto: saludo })]);
   const [input, setInput] = useState('');
   const [consultando, setConsultando] = useState(false);
-  // Respuestas anteriores con su tabla desplegada; la última siempre la muestra.
+  // Respuestas anteriores con sus widgets y tabla desplegados; la última siempre los muestra.
   const [desplegadas, setDesplegadas] = useState<Set<number>>(new Set());
-  const finRef = useRef<HTMLDivElement>(null);
+  const preguntaRef = useRef<HTMLDivElement>(null);
   const [registrando, setRegistrando] = useState(false);
 
   const enviar = async (entrada: string) => {
@@ -35,7 +41,7 @@ export function MayiaChat({ rol, abierto, onCerrar, secciones, onNavegar, acento
     const r = responder(texto, secciones);
     setInput('');
     if (r.irA) { onNavegar(r.irA); onCerrar(); return; }
-    setMensajes(m => [...m, { rol: 'user', texto }]);
+    setMensajes(m => [...m, mensaje({ rol: 'user', texto })]);
     setConsultando(true);
     const inicio = performance.now();
     const seg = (desde: number) => Math.round((performance.now() - desde) / 100) / 10;
@@ -45,22 +51,32 @@ export function MayiaChat({ rol, abierto, onCerrar, secciones, onNavegar, acento
       registro = {
         rol, pregunta: texto, modo: modoBasico ? 'basico' : 'ia', consulta: resultado?.id ?? null, termino: termino.slice(0, 120),
         resumen: resultado?.resumen.slice(0, 1000) ?? null, total: resultado?.total ?? null, sinCoincidencia: resultado?.sinCoincidencia ?? false,
-        comentario: null, descartados: [], segundos: { consulta: seg(inicio), comentario: null },
+        comentario: null, descartados: [], segundos: { consulta: seg(inicio), widgets: null, comentario: null },
       };
       if (!resultado) {
         const ejemplos = consultasPermitidas(rol).slice(0, 3).map(c => `«${c.ejemplo}»`).join(', ');
-        setMensajes(m => [...m, { rol: 'assistant', texto: ejemplos ? `Eso no está entre las consultas que puedo hacer con tu perfil. Prueba con ${ejemplos}.` : r.texto }]);
+        setMensajes(m => [...m, mensaje({ rol: 'assistant', texto: ejemplos ? `Eso no está entre las consultas que puedo hacer con tu perfil. Prueba con ${ejemplos}.` : r.texto })]);
         return;
       }
-      // Primero los datos calculados; la explicación del modelo llega después y no los sustituye.
-      const base: Mensaje = { rol: 'assistant', texto: resultado.resumen, resultado, nota: modoBasico ? 'Modo básico: modelo de IA no disponible' : undefined };
+      // Primero los datos calculados; los widgets y la explicación llegan después y no los sustituyen.
+      const base = mensaje({
+        rol: 'assistant', texto: resultado.resumen, resultado, nota: modoBasico ? 'Modo básico: modelo de IA no disponible' : undefined,
+        widgets: modoBasico ? widgetsPorDefecto(resultado) : sePuedeGraficar(resultado) ? null : [],
+      });
+      const completar = (cambio: Partial<Mensaje>) => setMensajes(m => m.map(x => (x.id === base.id ? { ...x, ...cambio } : x)));
       setMensajes(m => [...m, base]);
       if (modoBasico) return;
+      const inicioWidgets = performance.now();
+      // Un error aquí no debe dejar la respuesta esperando: se queda con su resumen y su tabla.
+      const diseno = await proponerWidgets(texto, resultado).catch((e): WidgetsRespuesta => { console.error('[MAYIA] Widgets:', e); return { widgets: [], origen: 'defecto', propuestas: [] }; });
+      completar({ widgets: diseno.widgets });
+      registro.widgets = { origen: diseno.origen, propuestas: diseno.propuestas };
+      registro.segundos.widgets = seg(inicioWidgets);
       const inicioComentario = performance.now();
       const explicacion = await explicar(texto, resultado, undefined, registro.descartados);
       registro.comentario = explicacion;
       registro.segundos.comentario = seg(inicioComentario);
-      if (explicacion) setMensajes(m => m.map(x => (x === base ? { ...x, explicacion } : x)));
+      if (explicacion) completar({ explicacion });
     } finally {
       setConsultando(false);
       if (registro) void clienteIA.registrar(registro).then(guardado => { if (guardado) setRegistrando(true); });
@@ -92,9 +108,11 @@ export function MayiaChat({ rol, abierto, onCerrar, secciones, onNavegar, acento
   // Se avisa en pantalla cuando las preguntas quedan guardadas en el registro local.
   useEffect(() => { if (abierto) void clienteIA.estado().then(e => setRegistrando(Boolean(e.registro))); }, [abierto]);
 
-  useEffect(() => { finRef.current?.scrollIntoView({ behavior: 'smooth' }); }, [mensajes, consultando]);
+  // Se sube a la última pregunta, no al final: con widgets y tabla, el final dejaría fuera la respuesta.
+  useEffect(() => { preguntaRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, [mensajes.length]);
 
   if (!abierto) return null;
+  const ultimaPregunta = mensajes.filter(m => m.rol === 'user').at(-1)?.id;
   const estado = dictado.escuchando ? 'Escuchando…' : consultando ? 'Consultando…' : 'Datos de muestra';
 
   return (
@@ -111,13 +129,16 @@ export function MayiaChat({ rol, abierto, onCerrar, secciones, onNavegar, acento
       <div className="mayia__thread">
         {mensajes.map((m, i) => {
           const ultimo = i === mensajes.length - 1;
+          const abierta = ultimo || desplegadas.has(m.id);
           return (
-            <div key={i} className={`mayia__msg ${m.rol === 'user' ? 'is-user' : ''} ${ultimo ? 'is-last' : ''}`}>
+            <div key={m.id} ref={m.id === ultimaPregunta ? preguntaRef : undefined} className={`mayia__msg ${m.rol === 'user' ? 'is-user' : ''} ${ultimo ? 'is-last' : ''}`}>
               {m.rol === 'user' && <small>Tú</small>}
               <p>{m.texto}</p>
-              {m.explicacion && <p className="mayia__explica"><b>Comentario de la IA:</b> {m.explicacion}</p>}
               {m.nota && <span className="mayia__nota">{m.nota}</span>}
-              {m.resultado && m.resultado.filas.length > 0 && (ultimo || desplegadas.has(i) ? (
+              {abierta && m.widgets === null && <div className="mayia__espera" role="status">Preparando los widgets…</div>}
+              {abierta && m.widgets && m.widgets.length > 0 && <WidgetsDeRespuesta widgets={m.widgets} />}
+              {m.explicacion && <p className="mayia__explica"><b>Comentario de la IA:</b> {m.explicacion}</p>}
+              {m.resultado && m.resultado.filas.length > 0 && (abierta ? (
                 <div className="mayia__datos">
                   <div className="mayia__tabla">
                     <table>
@@ -134,12 +155,11 @@ export function MayiaChat({ rol, abierto, onCerrar, secciones, onNavegar, acento
                   </button>
                 </div>
               ) : (
-                <button type="button" className="mayia__ver" onClick={() => setDesplegadas(d => new Set(d).add(i))}>Ver tabla ({m.resultado.total})</button>
+                <button type="button" className="mayia__ver" onClick={() => setDesplegadas(d => new Set(d).add(m.id))}>{m.widgets?.length ? 'Ver widgets y tabla' : 'Ver tabla'} ({m.resultado.total})</button>
               ))}
             </div>
           );
         })}
-        <div ref={finRef} />
       </div>
 
       <div className="mayia__bar">

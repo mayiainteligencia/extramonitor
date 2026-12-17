@@ -70,12 +70,22 @@ Cubre la sección 10 de la plantilla MAYiA. Las fechas son las del commit o de l
 - **Decisión:** `npm run ensayo:publicar` sube únicamente `ensayo-resultado.md` a la rama `ensayos-git`, sin tocar el índice de trabajo ni la rama del código, con una identidad fija que no expone el correo de quien usa la PC.
 - **Por qué:** el repositorio es público y la PC de la demo no debe poder subir otros archivos (fotos, datos).
 
+## DEC-12 Widgets por respuesta: el modelo diseña, el código calcula (2026-12-17)
+
+- **Contexto:** todas las respuestas se veían igual (resumen y tabla). Se pidió que cada una traiga widgets hechos para la pregunta.
+- **Alternativas evaluadas:** un widget fijo por consulta (no responde a la pregunta); que el modelo genere HTML o código de la gráfica (cifras sin control y código sin revisar en pantalla); que el modelo proponga una especificación y el código la calcule.
+- **Decisión:** el modelo devuelve de 1 a 3 propuestas `{tipo, medida, operacion, agrupar, orden}`, limitadas por esquema a los campos de la consulta ya elegida. Recibe la pregunta y los nombres de los campos, **nunca los renglones**. `application/asistente/widgets.ts` valida, calcula en centavos con todas las filas filtradas y escribe títulos y notas.
+- **Reglas del código:** los porcentajes no se suman ni se promedian; los precios se promedian, no se suman; línea solo con fechas, con los periodos vacíos en cero; dona solo con 2 a 6 partes; más de 8 grupos se recortan y se avisa; los negativos se dibujan como lista a la izquierda del cero.
+- **Reglas contra cifras correctas del conjunto equivocado** (salieron de la revisión adversarial): un total que junta estatus distintos, o entradas con salidas, se muestra desglosado, y lo demás lo dice en el título; «¿qué cliente más?» compara el total de cada cliente, no el renglón más grande; si no hubo coincidencias, o el modo básico no pudo aplicar el filtro, no hay widgets.
+- **Por qué:** extiende DEC-02. Una propuesta equivocada puede mostrar un dato poco útil, pero no una cifra inventada. Los campos que el perfil no puede ver no están en las filas, así que no se ofrecen ni se calculan.
+- **Consecuencias y riesgos:** es una llamada más al modelo por pregunta. No cruza dos consultas en un mismo widget. La calidad del diseño con `qwen3:8b` no está medida. La tabla se mantiene siempre (DEC-04). Si el modelo falla o nada de lo que propone sirve, se usan los widgets definidos para la consulta; son los mismos del modo básico.
+
 ## Supuestos y riesgos abiertos
 
 | # | Tema | Estado |
 |---|---|---|
 | 1 | Precisión de la búsqueda por foto con fotos reales y valor definitivo de `IMAGEN_UMBRAL` | Sin medir |
-| 2 | Calidad de los comentarios con `qwen3:8b` en las 19 consultas (el ensayo pasó de 16 a 24 preguntas y falta correrlo con el modelo real) | Pendiente |
+| 2 | Calidad de los comentarios con `qwen3:8b` en las 19 consultas y de los widgets que propone (el ensayo pasó de 16 a 28 preguntas y falta correrlo con el modelo real) | Pendiente |
 | 3 | Significado de los estatus de factura para el cliente | Por confirmar |
 | 4 | Que las 19 consultas cubran lo que el cliente de verdad pregunta | Por confirmar |
 | 5 | Datos del cliente en un repositorio público (nombres en el código, logos de otras empresas, `.pyc` y SQLite heredados) | Revisar antes de compartir el repositorio |

@@ -10,7 +10,7 @@ const BACKEND = join(RAIZ, '..', 'backend');
 const BASE = process.env.IA_URL || 'http://127.0.0.1:3001';
 const SALIDA = join(RAIZ, 'ensayo-resultado.md');
 
-// [pregunta, rol, consulta esperada (null = no debe responder con datos), ¿debe avisar que no hay coincidencias?]
+// [pregunta, rol, consulta esperada (null = no debe responder con datos), ¿debe avisar que no hay coincidencias?, cómo debe empezar el título de algún widget propuesto por el modelo]
 const CASOS = [
   ['¿Qué refacciones están por agotarse?', 'direccion', 'stock-bajo'],
   ['¿Qué piezas urge surtir?', 'direccion', 'stock-bajo'],
@@ -35,6 +35,10 @@ const CASOS = [
   ['¿Cuánto cuesta prensar una llanta 6.50-10?', 'direccion', 'precio-prensado'],
   ['¿Qué cotizaciones siguen sin cerrar?', 'direccion', 'cotizaciones'],
   ['¿Cuánto facturamos en noviembre?', 'direccion', 'facturacion'],
+  ['¿Cuánto hemos facturado a cada cliente?', 'direccion', 'facturacion', false, 'Importe por cliente'],
+  ['¿Cuántas órdenes del taller tiene cada responsable?', 'direccion', 'ordenes-taller', false, 'Órdenes por responsable'],
+  ['¿Cuántas piezas entraron y cuántas salieron del almacén?', 'direccion', 'movimientos', false, 'Piezas movidas por tipo'],
+  ['¿Cuál es el total de las cotizaciones por estatus?', 'direccion', 'cotizaciones', false, 'Total sin IVA por estatus'],
   ['¿Cómo estará el clima mañana?', 'direccion', null],
 ];
 
@@ -74,25 +78,30 @@ try {
   if (!e.texto) throw new Error(`El modelo ${e.modelo} no está disponible. Revisa que Ollama esté abierto y "ollama list".`);
 
   vite = await createServer({ root: RAIZ, logLevel: 'error', appType: 'custom', server: { middlewareMode: true, hmr: false, ws: false } });
-  const { consultar, explicar } = await vite.ssrLoadModule('/src/application/asistente/responderPregunta.ts');
+  const { consultar, explicar, proponerWidgets } = await vite.ssrLoadModule('/src/application/asistente/responderPregunta.ts');
 
   const lineas = [];
-  let bien = 0, comentarios = 0, conDatos = 0;
-  const interpretar = [], redactar = [];
-  for (const [i, [pregunta, rol, esperada, sinCoincidencia = false]] of CASOS.entries()) {
+  let bien = 0, comentarios = 0, conDatos = 0, disenados = 0;
+  const interpretar = [], widgets = [], redactar = [];
+  for (const [i, [pregunta, rol, esperada, sinCoincidencia = false, titulo]] of CASOS.entries()) {
     tiempos = {}; avisos = [];
     const { resultado, modoBasico } = await consultar(pregunta, rol);
+    const diseno = resultado && !modoBasico ? await proponerWidgets(pregunta, resultado) : null;
     const comentario = resultado && !modoBasico ? await explicar(pregunta, resultado) : null;
     const fallas = [];
     if (modoBasico) fallas.push('respondió en modo básico');
     if ((resultado?.id ?? null) !== esperada) fallas.push(`esperaba ${esperada ?? 'no responder'} y eligió ${resultado?.id ?? 'ninguna'}`);
     else if (resultado && resultado.sinCoincidencia !== sinCoincidencia) fallas.push(sinCoincidencia ? 'no avisó que no hay coincidencias' : 'no encontró coincidencias');
-    if (resultado && !resultado.sinCoincidencia) { conDatos++; if (comentario) comentarios++; }
+    // Los widgets por defecto no cuentan: se mide lo que propuso el modelo.
+    else if (titulo && !(diseno?.origen === 'ia' && diseno.widgets.some(w => w.titulo.startsWith(titulo)))) fallas.push(`el modelo no propuso «${titulo}»`);
+    if (resultado && !resultado.sinCoincidencia) { conDatos++; if (comentario) comentarios++; if (diseno?.origen === 'ia') disenados++; }
     if (tiempos.interpretar) interpretar.push(tiempos.interpretar);
+    if (tiempos.widgets) widgets.push(tiempos.widgets);
     if (tiempos.redactar) redactar.push(tiempos.redactar);
     if (!fallas.length) bien++;
     lineas.push(`${i + 1}. ${fallas.length ? `FALLA (${fallas.join('; ')})` : 'OK'} · ${pregunta}${rol === 'direccion' ? '' : ` [${rol}]`}`);
     if (resultado) lineas.push(`   Sistema: ${resultado.resumen}`);
+    if (diseno?.widgets.length) lineas.push(`   Widgets${diseno.origen === 'ia' ? '' : ' (los de la consulta)'}: ${diseno.widgets.map(w => `${w.tipo} «${w.titulo}»`).join(', ')} · propuso: ${diseno.propuestas.join('; ') || 'nada'}`);
     if (comentario) lineas.push(`   IA: ${comentario.replace(/\s+/g, ' ')}`);
     for (const a of avisos) if (!resultado?.sinCoincidencia) lineas.push(`   ${a.replace(/\s+/g, ' ')}`);
     console.log(`${i + 1}/${CASOS.length} ${fallas.length ? 'FALLA' : 'OK'} ${pregunta}`);
@@ -107,8 +116,8 @@ try {
   const reporte = [
     `ENSAYO git · ${new Date().toISOString().slice(0, 16)}Z · versión ${ejecutar('git', ['rev-parse', '--short', 'HEAD']) ?? '?'}${ejecutar('git', ['status', '--porcelain', '--untracked-files=no']) ? ' con cambios locales' : ''}`,
     `Modelo: ${e.modelo} · ${ejecutar('ollama', ['ps'])?.match(/\d+%[^\n]*?[GC]PU/)?.[0] ?? 'GPU sin dato'}`,
-    `Consulta correcta: ${bien}/${CASOS.length} · Con comentario: ${comentarios}/${conDatos}`,
-    `Interpretar: ${media(interpretar)} · Redactar: ${media(redactar)}`,
+    `Consulta correcta: ${bien}/${CASOS.length} · Con comentario: ${comentarios}/${conDatos} · Widgets diseñados por la IA: ${disenados}/${conDatos}`,
+    `Interpretar: ${media(interpretar)} · Widgets: ${media(widgets)} · Redactar: ${media(redactar)}`,
     '', ...lineas, '',
     `Fotos indexadas: ${Object.keys(e.fotos).length} producto(s)`,
     `   ${fotos}`,

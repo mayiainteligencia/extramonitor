@@ -9,6 +9,7 @@ Demo **L0** (datos de muestra, sin datos reales) de un asistente de IA que corre
 | Función | Qué es de verdad | Dónde vive |
 |---|---|---|
 | **Asistente MAYIA** | Responde preguntas con **19 consultas** sobre inventario, pedidos, taller, rentas, mantenimientos, cobranza, prospectos, márgenes, equipos, movimientos, tarifas, cotizaciones y facturación. El modelo solo elige la consulta; el código obtiene los datos y calcula. | `frontendNewGen/src/application/asistente/`, `backend/ia/asistente.js` |
+| **Widgets por respuesta** | De 1 a 3 widgets (indicador, barras, dona, línea o lista) según la pregunta. El modelo propone qué medir y cómo agruparlo, sin ver los datos; el código calcula y titula. | `frontendNewGen/src/application/asistente/widgets.ts` |
 | **Comentario de la IA** | Texto breve sobre el resultado, aparte de la tabla. Se descarta si trae cifras sin respaldo, plazos con sentido contrario o afirma compatibilidad. | `frontendNewGen/src/domain/asistente/cifras.ts` |
 | **Cotizador por foto o descripción** | Propone hasta 5 piezas del catálogo; una persona elige, confirma la compatibilidad y se crea un **borrador** de cotización. | `frontendNewGen/src/features/vistas/IdentificacionAsistida.tsx`, `backend/ia/imagenes.js` |
 | **Modo básico** | Sin Ollama o sin backend, las preguntas y la descripción se resuelven por palabras clave, con aviso en pantalla. | `catalogoConsultas.ts` (`interpretarSinIA`) |
@@ -29,14 +30,14 @@ backend/                     Node + Express, solo escucha en 127.0.0.1:3001
   app.js · index.js          rutas /api/ia/* y arranque
   ia/                        proveedor (Ollama), tareas de texto, fotos (DINOv2), registro
   scripts/                   indexar, evaluar, conversaciones
-  pruebas/ia.test.js         9 pruebas (node --test)
+  pruebas/ia.test.js         11 pruebas (node --test)
   datos/                     fotos, modelos y registros; fuera de git, no subir
 frontendNewGen/              React 19 + Vite + TypeScript, :5173
   src/domain/                reglas puras (cifras, cotización, navegación, roles)
-  src/application/           consultas del asistente, cotizador, exportación
+  src/application/           consultas y widgets del asistente, cotizador, exportación
   src/infrastructure/        cliente de IA, store local, mock.json, login local
   src/features/ · src/ui/    pantallas y componentes
-  scripts/ensayo.mjs         ensayo con el modelo real (24 preguntas)
+  scripts/ensayo.mjs         ensayo con el modelo real (28 preguntas)
 COMO_CORRER.md               instalación y arranque
 ENSAYO_DEMO.md               guía para correr el ensayo en la PC de la demo
 docs/                        arquitectura, dominio, decisiones, marco teórico, verificación

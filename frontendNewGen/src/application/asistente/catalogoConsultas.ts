@@ -295,7 +295,9 @@ export function consultasPermitidas(rol: Rol): Consulta[] {
 
 const raiz = (t: string) => (t.length > 4 ? t.replace(/e?s$/, '') : t);
 
-export interface ResultadoConsulta { id: string; destino: string; resumen: string; filas: Fila[]; total: number; sinCoincidencia: boolean }
+/** `filas` se recorta para la tabla y el comentario; `todas` son las mismas sin recortar, para calcular los widgets.
+ * `sinFiltrar`: el modo básico no pudo usar parte de lo que se buscaba. */
+export interface ResultadoConsulta { id: string; destino: string; resumen: string; filas: Fila[]; todas: Fila[]; total: number; sinCoincidencia: boolean; sinFiltrar?: boolean }
 
 const palabras = (t: string) => norm(t).split(/[^a-z0-9./-]+/).filter(p => p.length > 2 || /\d/.test(p)).map(raiz);
 
@@ -321,7 +323,7 @@ export function ejecutarConsulta(id: string, termino: string, rol: Rol, o: Overr
   const filas = sinCoincidencia ? todas : filtradas;
   // Sin coincidencias se dice explícitamente: nunca se presenta el total como si fuera lo que se buscó.
   const resumen = `${sinCoincidencia ? `No encontré coincidencias con «${termino}». En general: ` : ignoradas.length ? `Sin filtrar por «${ignoradas.join(' ')}»: ` : ''}${c.resumen(filas, todas)}`;
-  return { id: c.id, destino: c.destino, resumen, filas: filas.slice(0, MAX_FILAS), total: filas.length, sinCoincidencia };
+  return { id: c.id, destino: c.destino, resumen, filas: filas.slice(0, MAX_FILAS), todas: filas, total: filas.length, sinCoincidencia, sinFiltrar: ignoradas.length > 0 };
 }
 
 const COMUNES = new Set(['para', 'por', 'los', 'las', 'del', 'que', 'cual', 'cuales', 'cuanto', 'cuanta', 'cuantos', 'cuantas', 'tiene', 'tienen', 'una', 'uno', 'con', 'estan', 'esta', 'son', 'hay', 'tenemos', 'precio', 'cuesta', 'existencia', 'existencias', 'disponible', 'disponibles', 'donde', 'ubicacion', 'catalogo', 'pieza', 'piezas', 'producto', 'productos', 'dime', 'quiero', 'saber', 'mis', 'nos', 'hoy', 'mayor', 'mayores', 'menor', 'menores', 'mejor', 'mejores', 'alto', 'alta', 'bajo', 'baja', 'agotarse', 'agotado', 'agotados', 'agotadas', 'urge', 'urgente', 'urgentes', 'surtir', 'resurtir', 'llevan', 'pedido', 'pedidos', 'refaccion', 'refacciones', 'cliente', 'clientes', 'siguen', 'sigue', 'pendiente', 'pendientes', 'abierto', 'abiertos', 'abierta', 'abiertas', 'muestrame', 'dame', 'lista', 'mas', 'muy', 'linea', 'deja', 'como', 'cuando', 'quien', 'quienes', 'proximo', 'proximos', 'proximas', 'total', 'todo', 'todos', 'todas', 'sin', 'nuestro', 'nuestros', 'ahora', 'actualmente', 'ver', 'necesito', 'favor', 'servicios', 'equipo', 'equipos', 'montacargas', 'han', 'hizo']);

@@ -38,6 +38,7 @@
 .blist__lbl { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-muted); }
 .blist__track { height: 16px; border: 1px solid var(--border); border-radius: 3px; padding: 1px; }
 .blist__fill { display: block; height: 100%; border: 1px solid; border-radius: 2px; background-color: color-mix(in srgb, currentColor 14%, transparent); background-image: repeating-linear-gradient(45deg, currentColor 0 2px, transparent 2px 6px); transition: width .5s; }
+.blist__fill.is-neg { background-image: none; background-color: color-mix(in srgb, currentColor 45%, transparent); }
 .blist__val { font-weight: 600; min-width: 48px; text-align: right; }
 
 .prog { display: block; height: 6px; border-radius: 99px; background: var(--surface2); overflow: hidden; }

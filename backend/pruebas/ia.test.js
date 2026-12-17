@@ -59,10 +59,34 @@ test('el esquema enviado al modelo no lleva límites de longitud', async () => {
   assert.match(peticiones[0].messages[0].content, /No escribas cantidades/);
 });
 
+const widgets = {
+  pregunta: '¿Cuánto facturamos por cliente?', consulta: 'Facturas registradas',
+  dimensiones: [{ id: 'cliente', descripcion: 'por cliente' }], medidas: [{ id: 'importe', descripcion: 'Importe (pesos)' }],
+};
+const propuesta = { tipo: 'lista', medida: 'importe', operacion: 'suma', agrupar: 'cliente', orden: 'mayor' };
+
+test('diseña widgets solo con los campos ofrecidos', async () => {
+  preparar(JSON.stringify({ widgets: [propuesta] }));
+  assert.deepEqual(await (await post('widgets', widgets)).json(), { widgets: [propuesta] });
+  const { medida, agrupar } = peticiones[0].format.properties.widgets.items.properties;
+  assert.deepEqual([medida.enum, agrupar.enum], [['conteo', 'importe'], ['ninguna', 'cliente']]);
+});
+
+test('widgets: rechaza un campo inventado y acepta una consulta sin medidas', async () => {
+  const mala = JSON.stringify({ widgets: [{ ...propuesta, medida: 'utilidad' }] });
+  preparar(mala, mala);
+  assert.equal((await post('widgets', widgets)).status, 503);
+  assert.equal(peticiones.length, 2);
+  preparar(JSON.stringify({ widgets: [{ ...propuesta, medida: 'conteo' }] }));
+  assert.equal((await post('widgets', { ...widgets, medidas: [] })).status, 200);
+  assert.equal((await post('widgets', { ...widgets, consulta: '' })).status, 400);
+});
+
 test('con Ollama apagado responde 503 y lo refleja en el estado', async () => {
   preparar();
   apagado = true;
   assert.equal((await post('interpretar', interpretar)).status, 503);
+  assert.equal((await post('widgets', widgets)).status, 503);
   const estado = await (await fetch(`${base}/estado`)).json();
   assert.equal(estado.texto, false);
   assert.equal(estado.imagenes, true);
@@ -98,7 +122,8 @@ test('registro de conversaciones: guarda una línea por pregunta, valida y se pu
   const dir = await mkdtemp(join(tmpdir(), 'git-conv-'));
   const entrada = {
     rol: 'direccion', pregunta: '¿Qué está por agotarse?', modo: 'ia', consulta: 'stock-bajo', termino: '', resumen: '9 productos.', total: 9,
-    sinCoincidencia: false, comentario: 'Conviene resurtir.', descartados: ['Hay 7 urgentes.'], segundos: { consulta: 0.4, comentario: 1.8 },
+    sinCoincidencia: false, comentario: 'Conviene resurtir.', descartados: ['Hay 7 urgentes.'],
+    widgets: { origen: 'ia', propuestas: ['lista suma sugerido_comprar por producto'] }, segundos: { consulta: 0.4, widgets: 0.9, comentario: 1.8 },
   };
   for (const activo of [true, false]) {
     const app = crearApp({ proveedor: crearProveedorOllama({ fetchFn: fetchFalso }), imagenes: crearBuscadorImagenes({ dirDatos: dir, vectorizar: async () => [1, 0] }), dirDatos: dir, registro: crearRegistro({ dir: join(dir, String(activo)), activo }) });
@@ -108,6 +133,7 @@ test('registro de conversaciones: guarda una línea por pregunta, valida y se pu
     assert.deepEqual(await (await enviar(entrada)).json(), { guardado: activo });
     assert.equal((await enviar({ ...entrada, pregunta: 'x'.repeat(501) })).status, 400);
     assert.equal((await enviar({ ...entrada, rol: 'otro' })).status, 400);
+    assert.equal((await enviar({ ...entrada, widgets: { origen: 'otro', propuestas: [] } })).status, 400);
     assert.equal((await (await fetch(`${url}/estado`)).json()).registro, activo);
     s.close();
     const archivo = await readFile(join(dir, String(activo), `${diaLocal()}.jsonl`), 'utf8').catch(() => null);

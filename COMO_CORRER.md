@@ -70,7 +70,7 @@ Archivo `backend/.env` (se crea con `cp .env.example .env`). El frontend no usa 
 
 ## 5. Antes de presentar
 
-- `npm run ensayo` en `frontendNewGen`: hace 24 preguntas al modelo real y guarda `ensayo-resultado.md`. Guía para quien lo corra en otra PC: [ENSAYO_DEMO.md](ENSAYO_DEMO.md).
+- `npm run ensayo` en `frontendNewGen`: hace 28 preguntas al modelo real y guarda `ensayo-resultado.md`. Guía para quien lo corra en otra PC: [ENSAYO_DEMO.md](ENSAYO_DEMO.md).
 - Probar una vez **sin internet** y otra con **Ollama cerrado**: debe seguir respondiendo con el aviso «Modo básico».
 - El dictado por voz usa el servicio del navegador y requiere internet; sin él, escribir.
 - «Restablecer demo» (Datos e integración → Fuentes) borra los borradores y vales creados durante los ensayos.

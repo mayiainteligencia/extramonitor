@@ -5,6 +5,23 @@
 
 ---
 
+## 2026-12-17 — Widgets por respuesta en el asistente (rama: `gitGuanajuato-dev`)
+
+- **Qué cambió:** cada respuesta trae de 1 a 3 widgets según la pregunta, encima de la tabla. El modelo propone qué medir, cómo agruparlo y con qué forma (`POST /api/ia/widgets`); el código valida, calcula en centavos y escribe títulos y cifras. El modelo no recibe los renglones. En modo básico, o si la propuesta no sirve, se usan los widgets definidos para la consulta. Detalle en DEC-12.
+- **También:** la lista de barras dibuja valores negativos (una línea de negocio de la muestra está en pérdida); el registro de conversaciones guarda lo que propuso el modelo; el ensayo pasa de 24 a 28 preguntas y reporta los widgets; la conversación se desplaza a la última pregunta y no al final.
+- **Verificado con:** 60 pruebas en frontend, 11 en backend y compilación; recorrido en navegador con un modelo simulado (escritorio, móvil y modo básico). Revisión adversarial: 0 bloqueantes y 5 importantes, corregidos.
+- **Falta:** correr el ensayo con `qwen3:8b` en la PC de la demo. Hasta entonces no se sabe si el modelo propone buenos widgets ni cuánto tarda.
+- **Límite conocido:** un widget usa una sola consulta; no cruza, por ejemplo, facturación con inventario.
+
+---
+
+## 2026-12-17 — Limpieza de ramas
+
+- **Qué cambió:** el trabajo sigue en `gitGuanajuato-dev`, creada desde `gitGuanajuato-demo-ia` (`110a73d`). Se borraron `gitGuanajuato-demo-ia`, `docs/gitGuanajuato-demo-ia` (`3cedcc5`) y una rama de respaldo local con el mismo contenido. `gitGuanajuato` es la rama estable.
+- **En otras copias del repositorio:** `git fetch --prune` y `git switch gitGuanajuato-dev`.
+
+---
+
 ## 2026-12-17 — Apartado de infraestructura (rama: `gitGuanajuato-demo-ia`)
 
 - **Qué cambió:** `docs/arquitectura.md` tiene una sección 8 de infraestructura: qué recurso usa cada proceso, VRAM calculada según peticiones simultáneas y requisitos para correr la demo. El dimensionamiento de producción y sus costos se documentaron fuera del repositorio (RNF-06).

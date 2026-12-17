@@ -62,7 +62,7 @@ Con Ollama abierto, en `frontendNewGen`:
 ```
 npm run ensayo
 ```
-Tarda alrededor de un minuto. Hace 24 preguntas al modelo, mide tiempos y evalúa las fotos. Arranca el backend si hace falta y lo cierra al terminar.
+Tarda alrededor de un minuto. Hace 28 preguntas al modelo, mide tiempos y evalúa las fotos. Arranca el backend si hace falta y lo cierra al terminar.
 
 ## 4. Qué entregar
 1. Publica el resumen, sin editarlo. En `frontendNewGen`:
@@ -76,4 +76,5 @@ Si el ensayo se detuvo, entrega el mensaje de error completo.
 
 ## Cómo leerlo
 - **OK / FALLA** solo revisa que se eligiera la consulta correcta. **No** confirma que el comentario de la IA sea cierto: eso se revisa a mano contra los datos.
+- **Widgets** muestra lo que se vio en pantalla y lo que propuso el modelo. «(los de la consulta)» indica que no se pudo usar ninguna propuesta. En las preguntas 24 a 27 también es FALLA que el modelo no proponga el widget pedido. Si el widget ayuda a contestar se revisa a mano.
 - **"Comentario descartado"** indica que el control funcionó; no es un error.

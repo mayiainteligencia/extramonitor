@@ -1,7 +1,8 @@
 import type { Rol } from '../../domain/auth/types';
 import { textoAceptable, urgenciaRespaldada } from '../../domain/asistente/cifras';
 import { clienteIA } from '../../infrastructure/ia/clienteIA';
-import { consultasPermitidas, ejecutarConsulta, interpretarSinIA, type ResultadoConsulta } from './catalogoConsultas';
+import { CONSULTAS, consultasPermitidas, ejecutarConsulta, interpretarSinIA, type ResultadoConsulta } from './catalogoConsultas';
+import { calcularWidgets, camposDisponibles, describirPropuesta, sePuedeGraficar, widgetsPorDefecto, type Widget } from './widgets';
 
 export interface RespuestaDatos { resultado: ResultadoConsulta | null; modoBasico: boolean; termino: string }
 
@@ -18,7 +19,21 @@ export async function consultar(pregunta: string, rol: Rol, ia = clienteIA): Pro
   };
 }
 
-/** Paso 2: el modelo comenta lo ya calculado. Si no pasa el control de texto, o no hubo coincidencias, no se muestra. */
+export interface WidgetsRespuesta { widgets: Widget[]; origen: 'ia' | 'defecto'; propuestas: string[] }
+
+/** Paso 2: el modelo propone los widgets con los nombres de los campos, sin ver los datos, y el código los calcula.
+ * Si no contesta o ninguna propuesta sirve, se usan los de la consulta. */
+export async function proponerWidgets(pregunta: string, r: ResultadoConsulta, ia = clienteIA): Promise<WidgetsRespuesta> {
+  // Si no hay nada que graficar, no se gasta una llamada al modelo.
+  if (!sePuedeGraficar(r)) return { widgets: [], origen: 'defecto', propuestas: [] };
+  const consulta = CONSULTAS.find(c => c.id === r.id)?.descripcion ?? r.id;
+  const propuestas = (await ia.widgets(pregunta, consulta, camposDisponibles(r)))?.widgets ?? [];
+  const widgets = calcularWidgets(propuestas, r);
+  if (!widgets.length) console.info('[MAYIA] Widgets por defecto:', propuestas.length ? 'ninguna propuesta del modelo se pudo usar.' : 'el backend no devolvió propuestas.');
+  return { widgets: widgets.length ? widgets : widgetsPorDefecto(r), origen: widgets.length ? 'ia' : 'defecto', propuestas: propuestas.map(describirPropuesta) };
+}
+
+/** Paso 3: el modelo comenta lo ya calculado. Si no pasa el control de texto, o no hubo coincidencias, no se muestra. */
 /** `descartados` recibe los textos que no pasaron el control, para el registro de conversaciones. */
 export async function explicar(pregunta: string, r: ResultadoConsulta, ia = clienteIA, descartados: string[] = []): Promise<string | null> {
   if (r.sinCoincidencia || r.filas.length === 0) {

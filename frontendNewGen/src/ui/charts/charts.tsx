@@ -24,7 +24,8 @@ function Hatch({ id, color }: { id: string; color: string }) {
 }
 
 // ─────────── Barras verticales (una o varias series) ───────────
-export interface DatoBarra { label: string; valores: number[] }
+/** `texto`: valor exacto para la etiqueta, cuando `formato` lo abrevia en el eje. */
+export interface DatoBarra { label: string; valores: number[]; texto?: string }
 
 export function BarChart({ data, series = [''], formato = compacto, destacar }: {
   data: DatoBarra[]; series?: string[]; formato?: (v: number) => string; destacar?: number;
@@ -67,7 +68,7 @@ export function BarChart({ data, series = [''], formato = compacto, destacar }: 
                     </g>
                   );
                 })}
-                {(k === 1 ? activo : hover === i) && <text className="chart__val" x={m.l + band * i + band / 2} y={y(Math.max(...d.valores)) - 8} textAnchor="middle">{formato(d.valores[0])}</text>}
+                {(k === 1 ? activo : hover === i) && <text className="chart__val" x={m.l + band * i + band / 2} y={y(Math.max(...d.valores)) - 8} textAnchor="middle">{d.texto ?? formato(d.valores[0])}</text>}
                 <text className={`chart__tick ${activo ? 'is-on' : ''}`} textAnchor={rot ? 'end' : 'middle'}
                   transform={rot ? `translate(${m.l + band * i + band / 2},${m.t + ph + 14}) rotate(-30)` : undefined}
                   x={rot ? undefined : m.l + band * i + band / 2} y={rot ? undefined : m.t + ph + 18}>{corto(d.label, rot ? 14 : 12)}</text>
@@ -88,8 +89,8 @@ export const Leyenda = ({ items }: { items: string[] }) => (
 );
 
 // ─────────── Línea / área ───────────
-export function LineChart({ labels, series, area = true, formato = compacto }: {
-  labels: string[]; series: { nombre: string; valores: number[] }[]; area?: boolean; formato?: (v: number) => string;
+export function LineChart({ labels, series, area = true, formato = compacto, detalle = formato }: {
+  labels: string[]; series: { nombre: string; valores: number[] }[]; area?: boolean; formato?: (v: number) => string; detalle?: (v: number) => string;
 }) {
   const [ref, { w, h }] = useSize<HTMLDivElement>();
   const uid = useId().replace(/:/g, '');
@@ -137,7 +138,7 @@ export function LineChart({ labels, series, area = true, formato = compacto }: {
       {hover !== null && w > 0 && (
         <div className="chart__tip" style={{ left: Math.min(Math.max(x(hover) + 10, 0), w - 140), top: 6 }}>
           <b>{labels[hover]}</b>
-          {series.map((s, i) => <span key={s.nombre}><i style={{ background: serie(i) }} />{s.nombre} {formato(s.valores[hover])}</span>)}
+          {series.map((s, i) => <span key={s.nombre}><i style={{ background: serie(i) }} />{s.nombre} {detalle(s.valores[hover])}</span>)}
         </div>
       )}
       </div>
@@ -148,7 +149,7 @@ export function LineChart({ labels, series, area = true, formato = compacto }: {
 
 // ─────────── Dona con total al centro ───────────
 export function DonutChart({ datos, formato = compacto, centro }: {
-  datos: { nombre: string; valor: number }[]; formato?: (v: number) => string; centro?: { etiqueta: string; valor: string };
+  datos: { nombre: string; valor: number; texto?: string }[]; formato?: (v: number) => string; centro?: { etiqueta: string; valor: string };
 }) {
   const [hover, setHover] = useState<number | null>(null);
   const total = datos.reduce((s, d) => s + d.valor, 0) || 1;
@@ -175,7 +176,7 @@ export function DonutChart({ datos, formato = compacto, centro }: {
       <ul className="donut__list">
         {datos.map((d, i) => (
           <li key={d.nombre} onMouseEnter={() => setHover(i)} onMouseLeave={() => setHover(null)} className={hover === i ? 'is-on' : ''}>
-            <i style={{ background: serie(i) }} /><span>{d.nombre}</span><b>{((d.valor / total) * 100).toFixed(1)}%</b>
+            <i style={{ background: serie(i) }} /><span>{d.nombre}</span><b>{d.texto && `${d.texto} · `}{((d.valor / total) * 100).toFixed(1)}%</b>
           </li>
         ))}
       </ul>
@@ -204,14 +205,17 @@ export function Gauge({ valor, max = 100, etiqueta, formato }: { valor: number; 
 export function BarList({ items, formato = compacto, destacar }: {
   items: { label: string; valor: number; texto?: string }[]; formato?: (v: number) => string; destacar?: number;
 }) {
-  const max = Math.max(...items.map(i => i.valor), 1);
+  // Con negativos, el cero se recorre y esas barras crecen hacia la izquierda.
+  const min = Math.min(...items.map(i => i.valor), 0);
+  const rango = Math.max(...items.map(i => i.valor), min < 0 ? 0 : 1) - min;
+  const cero = (-min / rango) * 100;
   return (
     <div className="blist">
       {items.map((it, i) => (
         <div key={it.label} className="blist__row">
           <span className="blist__lbl" title={it.label}>{it.label}</span>
           <span className="blist__track">
-            <span className="blist__fill" style={{ width: `${(it.valor / max) * 100}%`, color: i === (destacar ?? 0) ? 'var(--serie1)' : 'var(--serie5)', borderColor: i === (destacar ?? 0) ? 'var(--serie1)' : 'var(--serie5)' }} />
+            <span className={`blist__fill ${it.valor < 0 ? 'is-neg' : ''}`} style={{ marginLeft: min < 0 ? `${it.valor < 0 ? cero - (-it.valor / rango) * 100 : cero}%` : undefined, width: `${(Math.abs(it.valor) / rango) * 100}%`, color: i === (destacar ?? 0) ? 'var(--serie1)' : 'var(--serie5)', borderColor: i === (destacar ?? 0) ? 'var(--serie1)' : 'var(--serie5)' }} />
           </span>
           <b className="blist__val">{it.texto ?? formato(it.valor)}</b>
         </div>

@@ -28,7 +28,7 @@ flowchart TB
 | `frontendNewGen` | Pantallas por rol, asistente, cotizador, exportación. Toda la lógica de datos y permisos. | Navegador, `:5173` | Crítico: aquí se calculan cifras y permisos. |
 | `backend/app.js` | Rutas `/api/ia/*`, validación con Zod, errores genéricos. | Node, `127.0.0.1:3001` | Sin autenticación: no debe abrirse a la red. |
 | `backend/ia/proveedor.js` | Único contacto con Ollama. `generarJSON()` valida contra un esquema Zod y reintenta una vez. | Dentro del backend | Cambiar de proveedor es agregar otra fábrica. |
-| `backend/ia/asistente.js` | Los tres prompts: interpretar, redactar, extraer pieza. | Dentro del backend | Los prompts mencionan el giro del cliente en español. |
+| `backend/ia/asistente.js` | Los cuatro prompts: interpretar, diseñar widgets, redactar, extraer pieza. | Dentro del backend | Los prompts mencionan el giro del cliente en español. |
 | `backend/ia/imagenes.js` | Vectoriza fotos con DINOv2 y compara por coseno contra `datos/indice-fotos.json`. | CPU, dentro del backend | Frágil: el umbral es provisional y no hay fotos reales medidas. |
 | `backend/ia/conversaciones.js` | Registro JSONL por día, con purga a 30 días y tope de 5 MB por día. | Disco local | Guarda lo que la persona escriba. |
 | `mock.json` + `store.ts` | Datos de muestra y cambios del usuario (`localStorage`). | Navegador | Maqueta: sin base de datos. |
@@ -37,7 +37,7 @@ Dependencias externas en ejecución: ninguna después de la instalación. En la 
 
 ## 2. Pregunta al asistente
 
-El modelo **elige**; el código **consulta, filtra por rol y calcula**; el modelo **comenta** lo ya calculado; el código **controla** el comentario.
+El modelo **elige**; el código **consulta, filtra por rol y calcula**; el modelo **propone los widgets** y el código **los calcula**; el modelo **comenta** lo ya calculado; el código **controla** el comentario.
 
 ```mermaid
 sequenceDiagram
@@ -53,6 +53,11 @@ sequenceDiagram
   B-->>F: Consulta elegida
   F->>F: ejecutarConsulta (datos y cifras)
   F-->>U: Resumen y tabla
+  F->>B: POST /api/ia/widgets
+  B->>M: Proponer widgets (nombres de campos, sin datos)
+  M-->>B: {widgets}
+  F->>F: calcularWidgets (validar, agrupar, sumar, titular)
+  F-->>U: Widgets propuestos, o los de la consulta
   F->>B: POST /api/ia/redactar
   B->>M: Comentar (sin calcular)
   M-->>B: {texto}
@@ -62,6 +67,8 @@ sequenceDiagram
 ```
 
 Si `interpretar` falla (Ollama apagado, backend caído, JSON inválido dos veces), el front devuelve `null` y usa `interpretarSinIA` (palabras clave): **modo básico**, con aviso en pantalla. Si el modelo elige una consulta que el rol no tiene permitida, no se ejecuta (`ejecutarConsulta` solo busca entre `consultasPermitidas`).
+
+Los widgets (`application/asistente/widgets.ts`) se calculan con todas las filas filtradas, no solo con las que se ven en la tabla. `CAMPOS` declara, para cada consulta, qué se puede medir y agrupar y qué se muestra por defecto: una consulta nueva debe agregarse ahí (lo exige una prueba). Reglas en DEC-12.
 
 El control del comentario (`domain/asistente/cifras.ts`) lo descarta si: usa un numeral en letra que no puede verificar, afirma compatibilidad, escribe una cifra o un plazo («hace N días», «en N días») que no está en los datos, o dice «lo más urgente» sin incluir el primer renglón. Si el primer texto no pasa, se pide uno sin cifras; si tampoco pasa, no se muestra comentario. **Límite conocido:** no detecta una cifra correcta atribuida al renglón equivocado; por eso la tabla siempre se muestra.
 
@@ -92,6 +99,7 @@ Todas bajo `127.0.0.1:3001`. Los cuerpos JSON están limitados a 100 kB.
 | Método | Ruta | Entrada | Salida | Errores |
 |---|---|---|---|---|
 | POST | `/api/ia/interpretar` | `pregunta` (≤500), `consultas[]` de `{id, descripcion}` (1 a 30) | `{consulta \| null, termino}` | 400 solicitud inválida · 503 modelo no disponible |
+| POST | `/api/ia/widgets` | `pregunta` (≤500), `consulta` (descripción, ≤300), `dimensiones[]` y `medidas[]` de `{id, descripcion}` (≤15 cada una) | `{widgets[1..3]}` | 400 · 503 |
 | POST | `/api/ia/redactar` | `pregunta`, `resumen` (≤1000), `sinCifras?`, `filas[]` (≤15) | `{texto}` (≤700) | 400 · 503 |
 | POST | `/api/ia/extraer-pieza` | `descripcion` (≤500), `familias[]` (1 a 30) | `{terminos[≤5], familia, medida, marca, modelo}` | 400 · 503 |
 | POST | `/api/ia/identificar` | Cuerpo binario `image/jpeg`, `image/png` o `image/webp` (≤8 MB) | `{coincidencia, mejorSimilitud, candidatos[{codigo, archivo, similitud}]}` | 415 no es imagen · 413 demasiado grande · 422 imagen inválida o sin fotos indexadas · 503 |
@@ -109,6 +117,7 @@ El backend los envía a Ollama como JSON Schema (sin límites de longitud, que c
 | Tarea | Esquema de la respuesta |
 |---|---|
 | Interpretar | `{ consulta: enum(ids de las consultas permitidas, "ninguna"), termino: string ≤120 }` |
+| Diseñar widgets | `{ widgets: [1..3] de { tipo: enum(indicador, barras, dona, linea, lista), medida: enum("conteo", ids de medidas), operacion: enum(suma, promedio, maximo, minimo), agrupar: enum("ninguna", ids de dimensiones), orden: enum(mayor, menor) } }` |
 | Redactar | `{ texto: string 1..700 }` |
 | Extraer pieza | `{ terminos: string[≤5], familia: enum(familias del catálogo, "desconocida"), medida, marca, modelo }` |
 
@@ -116,7 +125,7 @@ Parámetros de la llamada a Ollama: `temperature: 0`, `num_ctx: 8192`, `num_pred
 
 ### Registro de conversaciones (`POST /api/ia/conversacion`)
 
-`rol` (uno de los 5 roles), `pregunta`, `modo` (`ia` o `basico`), `consulta`, `termino`, `resumen`, `total`, `sinCoincidencia`, `comentario`, `descartados[≤2]`, `segundos {consulta, comentario}`. No incluye las tablas.
+`rol` (uno de los 5 roles), `pregunta`, `modo` (`ia` o `basico`), `consulta`, `termino`, `resumen`, `total`, `sinCoincidencia`, `comentario`, `descartados[≤2]`, `widgets? {origen: ia | defecto, propuestas[≤3]}`, `segundos {consulta, widgets?, comentario}`. No incluye las tablas.
 
 ## 5. Variables de entorno
 
@@ -153,7 +162,7 @@ IA local: un modelo de texto en GPU y uno de visión en CPU, en la misma computa
 | Proceso | Recurso | Consumo | Origen |
 |---|---|---|---|
 | Ollama con `qwen3:8b` (puerto 11434) | VRAM | 6 a 7 GB con una petición | Medido en una GPU de 8 GB |
-| | Tiempo | 0.5 s para interpretar y 1.7 s para redactar | Medido, promedio de 16 preguntas |
+| | Tiempo | 0.5 s para interpretar y 1.7 s para redactar; diseñar widgets, sin medir | Medido, promedio de 16 preguntas |
 | DINOv2-small en el backend (puerto 3001, solo `127.0.0.1`) | CPU | 67 ms por imagen | Medido en una Mac |
 | Modelos | Disco | 5.23 GB y 84 MB | Registro de Ollama y `du -sh` |
 | Registro de conversaciones | Disco | 150 MB como máximo | 5 MB por día × 30 días |

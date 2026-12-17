@@ -1,7 +1,7 @@
 import { join } from 'node:path';
 import express from 'express';
 import { EntradaConversacion } from './ia/conversaciones.js';
-import { EntradaInterpretar, EntradaPieza, EntradaRedactar, extraerPieza, interpretar, redactar } from './ia/asistente.js';
+import { EntradaInterpretar, EntradaPieza, EntradaRedactar, EntradaWidgets, disenarWidgets, extraerPieza, interpretar, redactar } from './ia/asistente.js';
 import { ErrorImagen } from './ia/imagenes.js';
 import { ErrorIA } from './ia/proveedor.js';
 
@@ -31,6 +31,7 @@ export function crearApp({ proveedor, imagenes, dirDatos, registro = null }) {
   };
 
   app.post('/api/ia/interpretar', json, tarea(EntradaInterpretar, interpretar));
+  app.post('/api/ia/widgets', json, tarea(EntradaWidgets, disenarWidgets));
   app.post('/api/ia/redactar', json, tarea(EntradaRedactar, redactar));
   app.post('/api/ia/extraer-pieza', json, tarea(EntradaPieza, extraerPieza));
 

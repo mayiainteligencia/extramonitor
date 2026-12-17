@@ -1,4 +1,4 @@
-// Las tres tareas de texto. El modelo interpreta y redacta; nunca calcula ni consulta datos:
+// Las cuatro tareas de texto. El modelo interpreta y redacta; nunca calcula ni consulta datos:
 // las cifras llegan ya calculadas desde la aplicación.
 import { z } from 'zod';
 
@@ -14,6 +14,8 @@ export const EntradaRedactar = z.object({
   sinCifras: z.boolean().optional(),
   filas: z.array(z.record(z.string(), z.union([z.string().max(300), z.number(), z.null()]))).max(15),
 });
+const campos = z.array(z.object({ id: texto(60), descripcion: texto(120) })).max(15);
+export const EntradaWidgets = z.object({ pregunta: texto(500), consulta: texto(300), dimensiones: campos, medidas: campos });
 export const EntradaPieza = z.object({
   descripcion: texto(500),
   familias: z.array(texto(80)).min(1).max(30),
@@ -33,6 +35,42 @@ export async function interpretar(proveedor, { pregunta, consultas }) {
     esquema: z.object({ consulta: z.enum([...ids, 'ninguna']), termino: z.string().max(120) }),
   });
   return { consulta: r.consulta === 'ninguna' ? null : r.consulta, termino: r.termino.trim() };
+}
+
+/** El modelo solo elige campos y forma. No recibe renglones ni escribe títulos o cifras: eso lo hace la aplicación. */
+export async function disenarWidgets(proveedor, { pregunta, consulta, dimensiones, medidas }) {
+  return proveedor.generarJSON({
+    sistema: [
+      'Diseñas los widgets que acompañan la respuesta a una pregunta en el tablero de una empresa de montacargas, refacciones y llantas.',
+      `Los datos ya consultados son: ${consulta}.`,
+      'El primer widget debe contestar la pregunta. Agrega otro solo si aporta un dato distinto; casi siempre bastan uno o dos.',
+      'No respondas la pregunta: solo elige "tipo", "medida", "operacion", "agrupar" y "orden".',
+      'Tipos:',
+      '- indicador: un solo número. Para un total, "agrupar": "ninguna". Para saber qué cliente, producto o equipo tiene más, agrupa por él con "operacion": "maximo".',
+      '- lista: comparar u ordenar por cliente, producto, equipo o cualquier nombre largo.',
+      '- barras: comparar pocas categorías de nombre corto.',
+      '- dona: cómo se reparte un total entre pocas categorías.',
+      '- linea: cómo cambia en el tiempo. Solo si "agrupar" es "mes" o "dia".',
+      'Medidas:',
+      '- conteo: cuántos registros hay',
+      ...medidas.map(m => `- ${m.id}: ${m.descripcion}`),
+      'Agrupar:',
+      '- ninguna: sin agrupar',
+      ...dimensiones.map(d => `- ${d.id}: ${d.descripcion}`),
+      '"operacion": "suma" para totales y conteos; "promedio", "maximo" o "minimo" solo si la pregunta lo pide.',
+      '"orden": "menor" solo si preguntan por lo más bajo; si no, "mayor".',
+    ].join('\n'),
+    usuario: pregunta,
+    esquema: z.object({
+      widgets: z.array(z.object({
+        tipo: z.enum(['indicador', 'barras', 'dona', 'linea', 'lista']),
+        medida: z.enum(['conteo', ...medidas.map(m => m.id)]),
+        operacion: z.enum(['suma', 'promedio', 'maximo', 'minimo']),
+        agrupar: z.enum(['ninguna', ...dimensiones.map(d => d.id)]),
+        orden: z.enum(['mayor', 'menor']),
+      })).min(1).max(3),
+    }),
+  });
 }
 
 export async function redactar(proveedor, { pregunta, resumen, filas, sinCifras }) {

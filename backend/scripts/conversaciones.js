@@ -26,6 +26,7 @@ const conDatos = filas.filter(f => f.consulta && !f.sinCoincidencia);
 const sinConsulta = filas.filter(f => !f.consulta);
 const sinCoincidencia = filas.filter(f => f.consulta && f.sinCoincidencia);
 const conIA = conDatos.filter(f => f.modo === 'ia');
+const conWidgets = filas.filter(f => f.modo === 'ia' && f.widgets?.propuestas);
 const descartados = filas.filter(f => f.descartados.length);
 
 console.log([
@@ -33,8 +34,10 @@ console.log([
   `Modo IA: ${filas.filter(f => f.modo === 'ia').length} · Modo básico: ${filas.filter(f => f.modo === 'basico').length}`,
   `Con datos: ${conDatos.length} · Sin coincidencias: ${sinCoincidencia.length} · Sin consulta: ${sinConsulta.length}`,
   `Comentario de la IA: ${conIA.filter(f => f.comentario).length} de ${conIA.length} · Con algún texto descartado por el control: ${descartados.length}`,
-  `Tiempo medio: consulta ${media(filas.map(f => f.segundos.consulta))} · comentario ${media(filas.flatMap(f => (f.segundos.comentario === null ? [] : [f.segundos.comentario])))}`,
+  `Widgets diseñados por la IA: ${conWidgets.filter(f => f.widgets.origen === 'ia').length} de ${conWidgets.length}`,
+  `Tiempo medio: consulta ${media(filas.map(f => f.segundos.consulta))} · widgets ${media(filas.flatMap(f => (f.segundos.widgets == null ? [] : [f.segundos.widgets])))} · comentario ${media(filas.flatMap(f => (f.segundos.comentario === null ? [] : [f.segundos.comentario])))}`,
   '', 'Por consulta:', ...cuenta(filas, f => f.consulta ?? '(ninguna)').map(([c, n]) => `  ${c}: ${n}`),
+  '', 'Widgets propuestos por la IA:', ...(conWidgets.length ? conWidgets.map(f => `${linea(f)} → ${f.widgets.propuestas.map(limpio).join('; ') || 'ninguno'}${f.widgets.origen === 'defecto' ? ' (se usó el de la consulta)' : ''}`) : ['  ninguno']),
   '', 'Sin consulta (no supo contestar):', ...(sinConsulta.length ? sinConsulta.map(linea) : ['  ninguna']),
   '', 'Sin coincidencias:', ...(sinCoincidencia.length ? sinCoincidencia.map(f => `${linea(f)} → ${f.consulta}`) : ['  ninguna']),
   '', 'Textos descartados por el control:', ...(descartados.length ? descartados.flatMap(f => [linea(f), ...f.descartados.map(t => `      ${limpio(t)}`)]) : ['  ninguno']),
