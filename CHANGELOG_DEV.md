@@ -5,6 +5,27 @@
 
 ---
 
+## 2026-12-17 — Apartado de infraestructura (rama: `gitGuanajuato-demo-ia`)
+
+- **Qué cambió:** `docs/arquitectura.md` tiene una sección 8 de infraestructura: qué recurso usa cada proceso, VRAM calculada según peticiones simultáneas y requisitos para correr la demo. El dimensionamiento de producción y sus costos se documentaron fuera del repositorio (RNF-06).
+- **Verificado con:** las mediciones vienen de este CHANGELOG y de `du -sh`; la VRAM es un cálculo que, sin margen, da 6.4 GB y coincide con los 6 a 7 GB medidos. No se midió RAM, arranque en frío ni concurrencia.
+- **Por qué:** los datos de hardware estaban dispersos y no había un requisito de infraestructura.
+
+---
+
+## 2026-12-17 — Documentación de la rama (rama: `gitGuanajuato-demo-ia`)
+
+- **Qué cambió:** se reescribieron `README.md` y `COMO_CORRER.md` a partir del código (los anteriores eran los de la rama de medios y describían carpetas que no existen aquí) y se agregó `docs/` con arquitectura e interfaces, dominio, decisiones (DEC-01 a DEC-11), marco teórico (6 apartados, con fuentes buscadas en línea; las no confirmadas van como «por verificar») y verificación. Los requerimientos, reglas y casos de uso del cliente se documentaron fuera del repositorio; aquí solo se citan sus identificadores.
+- **Verificado con:** `npm test` en `backend` (9 de 9) y en `frontendNewGen` (33 de 33) y `npm run build` sin errores. No se corrió el ensayo con el modelo real ni la medición de fotos.
+- **Por qué:** el README heredado afirmaba un monitor de radio y un tablero de medios que esta demo no tiene; un segundo desarrollador no habría podido levantarla con él.
+- **Encontrado y sin resolver (no se tocó código):**
+  - `backend/monitorsol/` (solo `.pyc` y SQLite), `backend/datalab/` y `backend/config/empresaConfig.js` son de otras ramas y no se usan aquí.
+  - Quedan en el árbol logos de otras empresas y `frontendNewGen/tsconfig.tsbuildinfo`.
+  - El nombre del cliente sigue en el código (claves de `localStorage`, nombres de archivos de logo y de la base de muestra, textos y tipos).
+  - `ENSAYO_DEMO.md` menciona la tarjeta gráfica y el agente de la PC de la demo.
+
+---
+
 ## 2026-12-15 — Más consultas y registro de conversaciones (rama: `gitGuanajuato-demo-ia`)
 
 - **Pantalla del asistente:** con conversación activa, el encabezado ocupa una línea y la tabla muestra hasta 10 filas; las respuestas anteriores esconden su tabla tras "Ver tabla".
