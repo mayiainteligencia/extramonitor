@@ -1,179 +1,85 @@
-# AI Acceleration Lab México · plataforma de inteligencia de medios
+# extramonitor · rama `gitGuanajuato-demo-ia`
 
-Tablero de inteligencia de medios y marketing para **Havas Media México**.
-Convierte el monitoreo de radio en vivo, la inversión publicitaria y las señales
-digitales en una vista de mando por cuenta: Share of Voice por plaza, valor de
-la inversión, alertas accionables y un asistente que conoce toda la plataforma.
+Demo **L0** (datos de muestra, sin datos reales) de un asistente de IA que corre **en una sola computadora, sin llaves de API ni nube**, para una empresa de montacargas, refacciones y llantas de Guanajuato. Se llama «git» en este repositorio: es público y el nombre del cliente no va aquí.
 
-**Cuenta activa del tablero:** Liverpool. **Único módulo con datos reales:**
-Testigos IA (servicio Python de monitoreo on-air). Todo lo demás corre con datos
-mock deterministas y está marcado como tal en la interfaz.
+> Esta rama no es el tablero de medios de otras ramas de `extramonitor`. El monitor de radio, el mapa de plazas y los mocks de medios no forman parte de esta demo (ver [Heredado de otras ramas](#heredado-de-otras-ramas)).
 
----
+## Qué hace
 
-## Secciones
-
-Cada una lleva en el menú un punto de estado: 🟢 activo (datos reales) ·
-🟡 demo (datos estructurados) · ⚪ en activación (maqueta).
-
-| Sección | id | Componente | Estado | Qué muestra |
-|---|---|---|---|---|
-| War Room de Cliente | `warroom` | `WarRoom.tsx` | 🟡 | Bienvenida + MAYIA, cartera de 12 cuentas, mapa de SOV por plaza, resumen y accesos |
-| Testigos IA | `testigos` | `TestigosIA.tsx` | 🟢 | Radio en vivo: transcripción y verificación de pauta on-air |
-| Cerebro Orquestador | `cerebro` | `CerebroOrquestador.tsx` | ⚪ | 10 módulos con detalle en modal (ver jerarquía abajo) |
-| Comando de Campaña | `comando` | `ComandoCampana.tsx` | 🟡 | KPIs, alertas del sistema, actividad, inversión por marca, pauta por franja |
-| Investment Value IA | `investment` | `InvestmentValue.tsx` | 🟡 | Selector de periodo, plazas lideradas, tendencia de SOV, top plazas |
-| Alertas de Marca | `alertas` | `AlertasMarca.tsx` | 🟡 | Alertas en vivo, discrepancias de pauta, riesgo de cobertura, competencia |
-| Monitor Digital & E-Commerce | `digital` | `MonitorDigital.tsx` | ⚪ | Embudo, marketplaces, GEO/AEO, conexión de cuentas y su feedback |
-| Journey Intelligence | `journey` | `JourneyIntelligence.tsx` | ⚪ | Etapas del journey, fricciones, touchpoints por canal, drop-off |
-| Ad Fraud & Brand Safety | `adfraud` | `departamentos/AdFraudBrandSafety.tsx` | ⚪ | Tráfico inválido, viewability, adyacencia riesgosa, presupuesto recuperable |
-| Studio Creativo | `studio` | `departamentos/StudioCreativo.tsx` | ⚪ | Brief → variantes por formato → prueba A/B |
-| Academia | `academia` | `departamentos/Academia.tsx` | ⚪ | 3 rutas de capacitación, 12 cursos |
-
-Navegación sin router: `src/App.tsx` con `useState` + `switch`.
-
-**Fuente única del menú:** [`src/config/menu.ts`](frontend/src/config/menu.ts).
-De ahí leen `Sidebar.tsx`, `ResponsiveLayout.tsx`, el título del header, el
-buscador y el asistente. Para agregar una sección: entrada en `menu.ts` + `case`
-en el `switch`. Nada más se mantiene a mano.
-
----
-
-## Datos
-
-Todo lo que no viene del monitor Python sale de **mocks deterministas** — misma
-salida en cada carga, con las cifras derivadas unas de otras para que sean
-coherentes entre paneles.
-
-```
-frontend/src/data/
-├── media.ts        marcas, 32 plazas, 3 periodos, alertas, cartera de clientes
-├── plataforma.ts   catálogo de los 10 módulos del Cerebro Orquestador
-├── asistente.ts    cerebro de MAYIA (navegación + conocimiento + respuestas)
-└── mexicoPaths.ts  geometría SVG de los 32 estados (no editar)
-```
-
-**`media.ts`** es la capa central. Las plazas son las 32 entidades de
-`mexicoPaths.ts` leídas como mercados. Reglas que respeta:
-
-- El SOV por plaza **siempre suma 100%**.
-- La inversión sale del peso de la plaza; los GRPs, de la inversión.
-- La inversión crece periodo a periodo (2023 → 2025).
-
-Cuenta activa: **Liverpool**, contra su set competitivo real (El Palacio de
-Hierro, Sears, Coppel). Suburbia no entra como competidor: es del mismo grupo.
-Cambiar de cuenta hoy es editar `MARCAS` en `media.ts` — no hay selector en la UI.
-
-### Chequeos ejecutables
-
-```bash
-cd frontend
-node --experimental-strip-types scripts/media.check.ts     # coherencia de los datos
-npx esbuild scripts/asistente.check.ts --bundle --platform=node --format=esm \
-  --outfile=/tmp/ck.mjs && node /tmp/ck.mjs                # conocimiento del asistente
-```
-
-El de `media` verifica que el SOV cierre en 100, que inversión y GRPs
-correlacionen y que la tendencia sea creciente. El del asistente verifica que
-navegue, que conozca las 11 secciones y los 10 módulos. Si agregas una sección o
-un módulo y el asistente se queda atrás, ese check falla.
-
----
-
-## Cerebro Orquestador
-
-Nomenclatura fija — **"agente" no se usa como término genérico**:
-
-| Capa | Cuántos | Qué hacen | Módulos |
-|---|---|---|---|
-| **Operadores** | 4 | Ejecutan | Testigos (🟢 en vivo), Pauta, Contenido, E-Commerce |
-| **Modelos** | 3 | Predicen | Mix de Medios (MMM), Predictivo de Alcance, Elasticidad de Precio |
-| **Agentes de Insights** | 3 | Generan hallazgos | Consumidor, Competencia, Anomalías |
-
-El catálogo vive en `data/plataforma.ts`; la grid y los modales lo consumen y le
-suman lo visual (icono, métricas, gráfica). El asistente lo lee de ahí también.
-
----
-
-## Piezas interactivas
-
-- **MAYIA (asistente)** — `Herocard.tsx` + `data/asistente.ts`. **Front-only, sin
-  LLM**: reconocimiento de patrones sobre los datos reales de la plataforma. Se
-  abre a pantalla completa con el núcleo (`BrainCanvas.tsx`) girando al centro y
-  el fondo desenfocado. Sabe navegar ("ve a Alertas"), explicar cualquier sección
-  o módulo, y responder por plazas, inversión, alcance, competencia, cartera y
-  alertas. Escucha por voz (Web Speech API); di **"MAYIA"** para enviar. El mismo
-  núcleo está en el header como mini-jarvis (evento `jarvis:open`).
-- **Buscador de secciones** — en el header; filtra por título/alias y navega.
-- **Toasts en vivo** — `components/shared/toast.tsx`. Simulan detecciones on-air.
-- **Confirmar plan** — `components/shared/confirm.tsx`. Todo botón "Activar plan"
-  pide confirmación antes de aplicar.
-- **Mapa por plaza** — `MapaMexicoDashboard.tsx`. La intensidad es el SOV del
-  cliente; hover/click abre inversión, GRPs, alcance y señales por canal.
-
----
-
-## Correr el proyecto
-
-Detalle de los 3 procesos en [`COMO_CORRER.md`](./COMO_CORRER.md).
-
-Todo el tablero **menos Testigos IA** funciona solo con el frontend:
-
-```bash
-cd frontend
-npm install
-npm run dev        # http://localhost:5173
-npm run build      # tsc -b && vite build
-```
-
-**Testigos IA** requiere el servicio Python en `:8001`:
-
-```bash
-cd backend/monitorsol
-./venv/bin/uvicorn main:app --port 8001    # sin --reload
-```
-
-El backend Node (`:3001`) sirve la IA local de la demo git (`/api/ia/*`). El resto del
-tablero no lo necesita. Instalación y arranque: sección 2 de `COMO_CORRER.md`.
-
-### Variables de entorno
-
-| Archivo | Variable | Para qué |
+| Función | Qué es de verdad | Dónde vive |
 |---|---|---|
-| `frontend/.env` (de `.env.example`) | `VITE_MONITOR_WS_URL` | WebSocket del monitor. Default `ws://localhost:8001` |
-| `backend/.env` (de `.env.example`) | `OLLAMA_MODEL`, `OLLAMA_URL`, `IMAGEN_UMBRAL` | IA local; no lleva llaves |
-| `backend/.env` | `PORT` | Puerto del Node, default 3001 |
+| **Asistente MAYIA** | Responde preguntas con **19 consultas** sobre inventario, pedidos, taller, rentas, mantenimientos, cobranza, prospectos, márgenes, equipos, movimientos, tarifas, cotizaciones y facturación. El modelo solo elige la consulta; el código obtiene los datos y calcula. | `frontendNewGen/src/application/asistente/`, `backend/ia/asistente.js` |
+| **Comentario de la IA** | Texto breve sobre el resultado, aparte de la tabla. Se descarta si trae cifras sin respaldo, plazos con sentido contrario o afirma compatibilidad. | `frontendNewGen/src/domain/asistente/cifras.ts` |
+| **Cotizador por foto o descripción** | Propone hasta 5 piezas del catálogo; una persona elige, confirma la compatibilidad y se crea un **borrador** de cotización. | `frontendNewGen/src/features/vistas/IdentificacionAsistida.tsx`, `backend/ia/imagenes.js` |
+| **Modo básico** | Sin Ollama o sin backend, las preguntas y la descripción se resuelven por palabras clave, con aviso en pantalla. | `catalogoConsultas.ts` (`interpretarSinIA`) |
+| **Registro de conversaciones** | Guarda cada pregunta en un archivo local por día para ver qué no supo contestar. | `backend/ia/conversaciones.js` |
+| **Exportación a Excel** | Descarga una copia de los datos de muestra en 6 hojas. | `frontendNewGen/src/application/planeacion/exportarExcel.ts` |
 
-El REST del monitor va por el proxy de Vite (`/api/monitor` → `:8001`); el
-WebSocket no puede, por eso su URL es configurable.
+## Qué es maqueta
 
----
+- **Todos los datos** salen de `frontendNewGen/src/infrastructure/planeacion/mock.json` (`origen: simulado`) y los cambios del usuario viven en `localStorage` del navegador. No hay base de datos.
+- **El inicio de sesión es abierto**: cualquier usuario y contraseña entran, y el rol se toma del texto escrito. Los permisos por rol se aplican en el navegador; sirven para la demo, no son seguridad.
+- La pantalla del asistente indica «Datos de muestra».
+- La búsqueda por foto solo se ha medido con dibujos sintéticos. El umbral `IMAGEN_UMBRAL=0.60` es provisional.
 
-## Branding
+## Estructura real
 
-`src/config/branding.ts` centraliza nombre, logo y colores:
-**AI Acceleration Lab México**, logo `assets/logosNativos/logohavas.png`,
-primario morado `#8B5CF6` sobre fondo claro.
+```
+backend/                     Node + Express, solo escucha en 127.0.0.1:3001
+  app.js · index.js          rutas /api/ia/* y arranque
+  ia/                        proveedor (Ollama), tareas de texto, fotos (DINOv2), registro
+  scripts/                   indexar, evaluar, conversaciones
+  pruebas/ia.test.js         9 pruebas (node --test)
+  datos/                     fotos, modelos y registros; fuera de git, no subir
+frontendNewGen/              React 19 + Vite + TypeScript, :5173
+  src/domain/                reglas puras (cifras, cotización, navegación, roles)
+  src/application/           consultas del asistente, cotizador, exportación
+  src/infrastructure/        cliente de IA, store local, mock.json, login local
+  src/features/ · src/ui/    pantallas y componentes
+  scripts/ensayo.mjs         ensayo con el modelo real (24 preguntas)
+COMO_CORRER.md               instalación y arranque
+ENSAYO_DEMO.md               guía para correr el ensayo en la PC de la demo
+docs/                        arquitectura, dominio, decisiones, marco teórico, verificación
+CHANGELOG_DEV.md             bitácora
+```
 
-El logo de Havas es blanco sobre transparente: donde se pinta va sobre el negro
-`colores.secundario`. Los favicons se generaron desde ese mismo PNG.
+## Cómo correrla
+
+Resumen (detalle y solución de errores en [COMO_CORRER.md](COMO_CORRER.md)):
+
+```bash
+ollama pull qwen3:8b
+cd backend && npm install && cp .env.example .env && npm run indexar && npm start
+cd frontendNewGen && npm install && npm run dev      # http://localhost:5173
+```
+
+Pruebas: `cd backend && npm test` · `cd frontendNewGen && npm test && npm run build`.
 
 ## Stack
 
-React 19 · Vite 7 · TypeScript · recharts · lucide-react · estilos inline con
-tokens de `branding.ts`. Sin router, sin Tailwind, sin design system externo.
-Backend Node/Express (`:3001`) + monitor Python FastAPI (`:8001`).
+React 19 · Vite 7 · TypeScript · vitest · Node ≥ 22 · Express 4 · Zod 4 · Ollama (`qwen3:8b`) · `@huggingface/transformers` (DINOv2-small, en CPU) · sharp · write-excel-file.
 
----
+## Documentación
 
-## Deuda conocida
+| Documento | Contenido |
+|---|---|
+| [docs/arquitectura.md](docs/arquitectura.md) | Componentes, flujos, endpoints, esquemas y variables de entorno |
+| [docs/dominio.md](docs/dominio.md) | Modelo de datos de muestra, roles y secciones |
+| [docs/decisiones.md](docs/decisiones.md) | Decisiones técnicas con contexto y consecuencias |
+| [docs/marco-teorico.md](docs/marco-teorico.md) | Antecedentes, estado del arte, bases teóricas, conceptos, normativas y metodología |
+| [docs/verificacion.md](docs/verificacion.md) | Pruebas, ensayo y qué requisito cubre cada una |
+| [CHANGELOG_DEV.md](CHANGELOG_DEV.md) | Bitácora de cambios |
 
-- **`backend/monitorsol` solo existe como `.pyc`** (Python 3.12), sin código
-  fuente. Es el único componente realmente funcional y no se puede editar ni
-  recompilar. Recuperar el `.py` es la prioridad técnica del proyecto.
-- Las cifras son demo con **nombres de marcas reales**: cuidado con leerlas como
-  datos de negocio en una presentación.
-- No hay selector de cuenta en la UI; cambiar de cliente es editar `media.ts`.
-- Bundle 936 kB (279 kB gzip), recharts sin code-splitting.
-- 23 errores de lint preexistentes, concentrados en `Herocard.tsx`,
-  `TestigosIA.tsx` y las cards del dashboard.
+Los requerimientos (RF/RNF), reglas de negocio (RN) y casos de uso (CU) se mantienen fuera del repositorio porque describen al cliente. Aquí solo se citan sus identificadores.
+
+## Heredado de otras ramas
+
+Estos elementos están en el árbol pero **esta demo no los usa**. Conviene sacarlos antes de compartir el repositorio con terceros:
+
+- `backend/monitorsol/` (monitor de radio en Python, solo `.pyc` y una base SQLite sin código fuente), `backend/datalab/` (ETL de inventario publicitario) y `backend/config/empresaConfig.js` (ficha de otra empresa; nadie la importa).
+- `Especificaciones/`, `Diagnosticos/`, `presentacion-15/` y los logos de otras empresas en `frontendNewGen/assets/`.
+
+## Reglas del repositorio
+
+- Es **público**: no subir fotos del catálogo, archivos de `backend/datos/`, registros de conversaciones, `.env`, ni datos reales del cliente.
+- Nivel `L0`: no usar esta demo como si leyera datos reales.
